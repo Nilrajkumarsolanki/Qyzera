@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free QR Code Generator — PNG &amp; SVG, No Expiry, No Sign-Up | FreeWorkTools</title>
+<title>Free QR Code Generator — PNG &amp; SVG, No Expiry, No Sign-Up | Pixtool</title>
 <meta name="description" content="Create QR codes for links, text, Wi-Fi and phone numbers. Free QR code generator with PNG and SVG download, no expiry, no watermark, no sign-up.">
 <meta name="robots" content="index,follow">
-<link rel="canonical" href="https://freeworktools.pages.dev/qr-generator/">
+<link rel="canonical" href="https://pixtool.pages.dev/qr-generator/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Free QR Code Generator — PNG &amp; SVG">
 <meta property="og:description" content="Make permanent QR codes for free. No expiry, no watermark, no sign-up.">
-<meta property="og:url" content="https://freeworktools.pages.dev/qr-generator/">
+<meta property="og:url" content="https://pixtool.pages.dev/qr-generator/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f46e5'/><text x='16' y='22' font-size='18' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'>F</text></svg>">
 <link rel="stylesheet" href="/assets/css/main.css">
 <style>
@@ -25,7 +25,7 @@
 @media(max-width:600px){.wifi-fields{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"FreeWorkTools QR Code Generator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free online QR code generator for links, text, Wi-Fi and phone numbers. High-resolution PNG and SVG download, no expiry, no watermark, no sign-up. Runs in your browser."}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Pixtool QR Code Generator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free online QR code generator for links, text, Wi-Fi and phone numbers. High-resolution PNG and SVG download, no expiry, no watermark, no sign-up. Runs in your browser."}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
@@ -39,7 +39,7 @@
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a class="logo" href="/"><span class="mark">F</span>FreeWorkTools</a>
+    <a class="logo" href="/"><span class="mark">F</span>Pixtool</a>
     <nav>
       <a class="nav-link" href="/resume-builder/">Resume Builder</a>
       <a class="nav-link" href="/invoice-generator/">Invoice Generator</a>
@@ -154,7 +154,7 @@
 
 <footer class="site-footer">
   <div class="wrap cols">
-    <div>&copy; 2026 FreeWorkTools. All tools free forever.</div>
+    <div>&copy; 2026 Pixtool. All tools free forever.</div>
     <div class="related">
       <a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a>
     </div>
@@ -247,13 +247,13 @@
     if (!lastPng) return;
     var a = document.createElement('a');
     a.href = lastPng;
-    a.download = 'freeworktools-qr-' + document.getElementById('qrSize').value + '.png';
+    a.download = 'pixtool-qr-' + document.getElementById('qrSize').value + '.png';
     document.body.appendChild(a); a.click(); a.remove();
   });
 
   dlSvg.addEventListener('click', function () {
     if (!lastSvg) return;
-    FWT.downloadBlob(new Blob([lastSvg], { type: 'image/svg+xml' }), 'freeworktools-qr.svg');
+    FWT.downloadBlob(new Blob([lastSvg], { type: 'image/svg+xml' }), 'pixtool-qr.svg');
   });
 })();
 </script>

@@ -1,20 +1,20 @@
-# FreeWorkTools
+# Pixtool
 
-> FreeWorkTools is a 100% free online tool hub. Every tool runs entirely in the visitor's browser: files are never uploaded to a server, there is no login or sign-up, and no watermarks. The site is supported by ads.
+> Pixtool is a 100% free online tool hub. Every tool runs entirely in the visitor's browser: files are never uploaded to a server, there is no login or sign-up, and no watermarks. The site is supported by ads.
 
-FreeWorkTools offers these free browser-based tools:
+Pixtool offers these free browser-based tools:
 
-- [JPG to PDF Converter](https://freeworktools.pages.dev/jpg-to-pdf/): Combine JPG, PNG and WebP images into a single PDF with A4, Letter or fit-to-image pages.
-- [PDF to JPG Converter](https://freeworktools.pages.dev/pdf-to-jpg/): Export every page of a PDF as a JPG or PNG image, individually or as a ZIP.
-- [Compress PDF](https://freeworktools.pages.dev/compress-pdf/): Compress a PDF to an exact target size: 50KB, 100KB, 200KB, 500KB, 1MB or 2MB.
-- [Compress Image](https://freeworktools.pages.dev/compress-image/): Shrink JPG and PNG photos to a target size in KB with batch support.
-- [Merge, Split & Organize PDF](https://freeworktools.pages.dev/merge-pdf/): Merge PDFs, extract page ranges, and delete, rotate or reorder pages.
-- [Edit & Sign PDF](https://freeworktools.pages.dev/edit-pdf/): Add text anywhere on a PDF page and draw an e-signature.
-- [Passport Photo Resizer](https://freeworktools.pages.dev/passport-photo/): Crop photos to official passport, visa and ID sizes with exact 300 DPI pixel dimensions and a print sheet.
-- [Convert Images](https://freeworktools.pages.dev/convert-images/): Convert HEIC, WebP and AVIF photos to standard JPG or PNG, up to 50 files per batch.
-- [Resume Builder](https://freeworktools.pages.dev/resume-builder/): Build a clean professional resume with a live preview and free PDF download, no paywall.
-- [QR Code Generator](https://freeworktools.pages.dev/qr-generator/): Create permanent QR codes for links, text, Wi-Fi and phone numbers with PNG and SVG download.
-- [Invoice Generator](https://freeworktools.pages.dev/invoice-generator/): Create professional invoices with line items, tax and totals, and download as PDF.
+- [JPG to PDF Converter](https://pixtool.pages.dev/jpg-to-pdf/): Combine JPG, PNG and WebP images into a single PDF with A4, Letter or fit-to-image pages.
+- [PDF to JPG Converter](https://pixtool.pages.dev/pdf-to-jpg/): Export every page of a PDF as a JPG or PNG image, individually or as a ZIP.
+- [Compress PDF](https://pixtool.pages.dev/compress-pdf/): Compress a PDF to an exact target size: 50KB, 100KB, 200KB, 500KB, 1MB or 2MB.
+- [Compress Image](https://pixtool.pages.dev/compress-image/): Shrink JPG and PNG photos to a target size in KB with batch support.
+- [Merge, Split & Organize PDF](https://pixtool.pages.dev/merge-pdf/): Merge PDFs, extract page ranges, and delete, rotate or reorder pages.
+- [Edit & Sign PDF](https://pixtool.pages.dev/edit-pdf/): Add text anywhere on a PDF page and draw an e-signature.
+- [Passport Photo Resizer](https://pixtool.pages.dev/passport-photo/): Crop photos to official passport, visa and ID sizes with exact 300 DPI pixel dimensions and a print sheet.
+- [Convert Images](https://pixtool.pages.dev/convert-images/): Convert HEIC, WebP and AVIF photos to standard JPG or PNG, up to 50 files per batch.
+- [Resume Builder](https://pixtool.pages.dev/resume-builder/): Build a clean professional resume with a live preview and free PDF download, no paywall.
+- [QR Code Generator](https://pixtool.pages.dev/qr-generator/): Create permanent QR codes for links, text, Wi-Fi and phone numbers with PNG and SVG download.
+- [Invoice Generator](https://pixtool.pages.dev/invoice-generator/): Create professional invoices with line items, tax and totals, and download as PDF.
 
 ## How it works
 

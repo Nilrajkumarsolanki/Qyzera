@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Compress Image to 50KB, 100KB or Any Size — Free &amp; Private | FreeWorkTools</title>
+<title>Compress Image to 50KB, 100KB or Any Size — Free &amp; Private | Pixtool</title>
 <meta name="description" content="Compress JPG and PNG photos to a target size in KB. Free image compressor with no upload, no watermark, no sign-up — photos are processed inside your browser.">
 <meta name="robots" content="index,follow">
-<link rel="canonical" href="https://freeworktools.pages.dev/compress-image/">
+<link rel="canonical" href="https://pixtool.pages.dev/compress-image/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Compress Images to a Target KB — Free">
 <meta property="og:description" content="Shrink photos to 50KB, 100KB or any target. Free, private, browser-based.">
-<meta property="og:url" content="https://freeworktools.pages.dev/compress-image/">
+<meta property="og:url" content="https://pixtool.pages.dev/compress-image/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f46e5'/><text x='16' y='22' font-size='18' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'>F</text></svg>">
 <link rel="stylesheet" href="/assets/css/main.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"FreeWorkTools Image Compressor","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free online image compressor with target sizes in KB. Compress JPG and PNG photos in your browser — no upload, no watermark, no sign-up, no limits."}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Pixtool Image Compressor","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free online image compressor with target sizes in KB. Compress JPG and PNG photos in your browser — no upload, no watermark, no sign-up, no limits."}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"How do I compress a photo to 100KB?","acceptedAnswer":{"@type":"Answer","text":"Add your photos to the FreeWorkTools image compressor, set the target size to 100KB and compress. Each photo is adjusted until it fits under your target, then downloads instantly."}},
+{"@type":"Question","name":"How do I compress a photo to 100KB?","acceptedAnswer":{"@type":"Answer","text":"Add your photos to the Pixtool image compressor, set the target size to 100KB and compress. Each photo is adjusted until it fits under your target, then downloads instantly."}},
 {"@type":"Question","name":"Are my photos uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Compression happens inside your browser. Your photos never leave your device."}},
 {"@type":"Question","name":"How many photos can I compress at once?","acceptedAnswer":{"@type":"Answer","text":"There is no fixed limit. Most browsers handle dozens of photos comfortably because all the work happens on your own device."}},
 {"@type":"Question","name":"Does compression reduce photo quality?","acceptedAnswer":{"@type":"Answer","text":"Any compression trades some detail for a smaller file. The tool only reduces quality as much as needed to hit your target, so a photo compressed to 100KB from 4MB keeps most of its visible sharpness."}}
@@ -28,7 +28,7 @@
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a class="logo" href="/"><span class="mark">F</span>FreeWorkTools</a>
+    <a class="logo" href="/"><span class="mark">F</span>Pixtool</a>
     <nav>
       <a class="nav-link" href="/compress-pdf/">Compress PDF</a>
       <a class="nav-link" href="/convert-images/">Convert Images</a>
@@ -112,7 +112,7 @@
 
 <footer class="site-footer">
   <div class="wrap cols">
-    <div>&copy; 2026 FreeWorkTools. All tools free forever.</div>
+    <div>&copy; 2026 Pixtool. All tools free forever.</div>
     <div class="related">
       <a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a>
     </div>
@@ -280,7 +280,7 @@
       var z = new JSZip();
       results.forEach(function (r) { if (r.blob) z.file(r.name, r.blob); });
       return z.generateAsync({ type: 'blob', compression: 'STORE' });
-    }).then(function (b) { FWT.downloadBlob(b, 'freeworktools-compressed.zip'); FWT.setStatus(statusEl, '', ''); })
+    }).then(function (b) { FWT.downloadBlob(b, 'pixtool-compressed.zip'); FWT.setStatus(statusEl, '', ''); })
       .catch(function () { FWT.setStatus(statusEl, 'Could not create the ZIP. Try downloading one by one.', 'err'); })
       .then(function () { zipBtn.disabled = false; });
   });

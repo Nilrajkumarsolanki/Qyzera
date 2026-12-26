@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Passport Photo Resizer — Free, No Upload | FreeWorkTools</title>
+<title>Passport Photo Resizer — Free, No Upload | Pixtool</title>
 <meta name="description" content="Resize any photo to passport, visa and ID photo sizes: US 2x2 inch, EU 35x45mm, India 35x45mm and more. Free with a print sheet download, no upload, no watermark, no sign-up.">
 <meta name="robots" content="index,follow">
-<link rel="canonical" href="https://freeworktools.pages.dev/passport-photo/">
+<link rel="canonical" href="https://pixtool.pages.dev/passport-photo/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Free Passport Photo Resizer — All Standard Sizes">
 <meta property="og:description" content="Crop and resize photos to passport, visa and ID standards, with a print-ready sheet. 100% free and private.">
-<meta property="og:url" content="https://freeworktools.pages.dev/passport-photo/">
+<meta property="og:url" content="https://pixtool.pages.dev/passport-photo/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f46e5'/><text x='16' y='22' font-size='18' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'>F</text></svg>">
 <link rel="stylesheet" href="/assets/css/main.css">
 <style>
@@ -23,11 +23,11 @@
 @media(max-width:600px){.size-grid{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"FreeWorkTools Passport Photo Resizer","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free online passport, visa and ID photo resizer with standard sizes (US 2x2 inch, EU/India 35x45mm and more) and a print-ready 4x6 sheet. Runs entirely in your browser."}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Pixtool Passport Photo Resizer","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free online passport, visa and ID photo resizer with standard sizes (US 2x2 inch, EU/India 35x45mm and more) and a print-ready 4x6 sheet. Runs entirely in your browser."}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"How do I resize a photo for a passport?","acceptedAnswer":{"@type":"Answer","text":"Add your photo to the FreeWorkTools passport photo tool, pick your country's standard size, adjust the crop and download. The file comes with the correct pixel dimensions for online uploads and a print sheet."}},
+{"@type":"Question","name":"How do I resize a photo for a passport?","acceptedAnswer":{"@type":"Answer","text":"Add your photo to the Pixtool passport photo tool, pick your country's standard size, adjust the crop and download. The file comes with the correct pixel dimensions for online uploads and a print sheet."}},
 {"@type":"Question","name":"Is my photo uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Cropping and resizing happen inside your browser. Your photo never leaves your device."}},
 {"@type":"Question","name":"Which photo sizes are included?","acceptedAnswer":{"@type":"Answer","text":"US passport and visa (2x2 inch), EU standard (35x45mm), India (35x45mm), UK (35x45mm), Canada (50x70mm), China (33x48mm), Japan (35x45mm), Australia (35x45mm) and a square profile photo option."}},
 {"@type":"Question","name":"Does the tool take the photo for me?","acceptedAnswer":{"@type":"Answer","text":"No, it resizes and crops a photo you already have. Take your photo against a plain light background with even light on your face, then use this tool to size it correctly."}}
@@ -37,7 +37,7 @@
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a class="logo" href="/"><span class="mark">F</span>FreeWorkTools</a>
+    <a class="logo" href="/"><span class="mark">F</span>Pixtool</a>
     <nav>
       <a class="nav-link" href="/compress-image/">Compress Image</a>
       <a class="nav-link" href="/jpg-to-pdf/">JPG to PDF</a>
@@ -117,7 +117,7 @@
 
 <footer class="site-footer">
   <div class="wrap cols">
-    <div>&copy; 2026 FreeWorkTools. All tools free forever.</div>
+    <div>&copy; 2026 Pixtool. All tools free forever.</div>
     <div class="related">
       <a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a>
     </div>
@@ -264,7 +264,7 @@
     if (!bmp) return;
     var c = renderOutput();
     c.toBlob(function (b) {
-      FWT.downloadBlob(b, 'freeworktools-' + cur.id + '-photo.jpg');
+      FWT.downloadBlob(b, 'pixtool-' + cur.id + '-photo.jpg');
       FWT.setStatus(statusEl, cur.name + ' photo downloaded (' + outPixels(cur).w + 'x' + outPixels(cur).h + ' px).', 'ok');
     }, 'image/jpeg', 0.95);
   });
@@ -291,7 +291,7 @@
       }
     }
     sheet.toBlob(function (b) {
-      FWT.downloadBlob(b, 'freeworktools-print-sheet-4x6.jpg');
+      FWT.downloadBlob(b, 'pixtool-print-sheet-4x6.jpg');
       FWT.setStatus(statusEl, 'Print sheet downloaded: ' + (cols * rows) + ' copies on a 4x6 inch page.', 'ok');
     }, 'image/jpeg', 0.95);
   });
