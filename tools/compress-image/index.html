@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compress Image to 50KB, 100KB or Any Size — Free &amp; Private | FreeWorkTools</title>
+<meta name="description" content="Compress JPG and PNG photos to a target size in KB. Free image compressor with no upload, no watermark, no sign-up — photos are processed inside your browser.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://freeworktools.pages.dev/compress-image/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Compress Images to a Target KB — Free">
+<meta property="og:description" content="Shrink photos to 50KB, 100KB or any target. Free, private, browser-based.">
+<meta property="og:url" content="https://freeworktools.pages.dev/compress-image/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f46e5'/><text x='16' y='22' font-size='18' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'>F</text></svg>">
+<link rel="stylesheet" href="/assets/css/main.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"FreeWorkTools Image Compressor","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free online image compressor with target sizes in KB. Compress JPG and PNG photos in your browser — no upload, no watermark, no sign-up, no limits."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I compress a photo to 100KB?","acceptedAnswer":{"@type":"Answer","text":"Add your photos to the FreeWorkTools image compressor, set the target size to 100KB and compress. Each photo is adjusted until it fits under your target, then downloads instantly."}},
+{"@type":"Question","name":"Are my photos uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Compression happens inside your browser. Your photos never leave your device."}},
+{"@type":"Question","name":"How many photos can I compress at once?","acceptedAnswer":{"@type":"Answer","text":"There is no fixed limit. Most browsers handle dozens of photos comfortably because all the work happens on your own device."}},
+{"@type":"Question","name":"Does compression reduce photo quality?","acceptedAnswer":{"@type":"Answer","text":"Any compression trades some detail for a smaller file. The tool only reduces quality as much as needed to hit your target, so a photo compressed to 100KB from 4MB keeps most of its visible sharpness."}}
+]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/"><span class="mark">F</span>FreeWorkTools</a>
+    <nav>
+      <a class="nav-link" href="/compress-pdf/">Compress PDF</a>
+      <a class="nav-link" href="/convert-images/">Convert Images</a>
+      <a class="nav-link" href="/">All tools</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="tool-hero wrap">
+    <h1>Compress Images to a target size</h1>
+    <p class="sub">Shrink JPG and PNG photos to 50KB, 100KB, 200KB or any target you set. Free, no watermark, and your photos never leave your device — it all happens inside your browser.</p>
+  </section>
+
+  <div class="wrap">
+    <div class="tool-panel">
+      <div id="dropzone" class="dropzone">
+        <div class="big">Add your photos</div>
+        <div class="small">Click to choose files or drag &amp; drop. JPG, PNG, WebP supported.</div>
+      </div>
+
+      <div id="fileList" class="file-list"></div>
+
+      <fieldset class="opts">
+        <legend>Target size per photo</legend>
+        <div class="opt-row">
+          <label><input type="radio" name="target" value="50" checked> 50 KB</label>
+          <label><input type="radio" name="target" value="100"> 100 KB</label>
+          <label><input type="radio" name="target" value="200"> 200 KB</label>
+          <label><input type="radio" name="target" value="500"> 500 KB</label>
+          <label><input type="radio" name="target" value="1024"> 1 MB</label>
+          <label><input type="radio" name="target" value="custom"> Custom:
+            <input type="number" id="customKB" min="10" max="20480" value="300" style="width:80px"> KB
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="btn-row">
+        <button id="convertBtn" class="btn primary" disabled>Compress images</button>
+        <button id="clearBtn" class="btn" disabled>Clear all</button>
+      </div>
+      <progress id="progress" value="0" max="100" style="display:none"></progress>
+      <div id="status" class="status"></div>
+      <div id="resultBox" class="result-box">
+        <div class="size-line" id="resultLine"></div>
+        <div class="btn-row"><button id="zipBtn" class="btn primary">Download all as ZIP</button></div>
+      </div>
+      <div id="thumbs" class="thumb-grid"></div>
+    </div>
+
+    <div class="ad-slot leader" data-ad-slot="tool-mid" aria-hidden="true" style="margin:28px 0"></div>
+
+    <section class="section">
+      <h2>How to compress photos</h2>
+      <ol class="steps">
+        <li>Add your photos — click the box above or drag and drop. As many as you like.</li>
+        <li>Set the target size for each photo: 50KB, 100KB, 200KB, 500KB, 1MB or a custom value.</li>
+        <li>Click <strong>Compress images</strong>. Check the before/after sizes, download one by one or all as a ZIP.</li>
+      </ol>
+    </section>
+
+    <section class="section faq">
+      <h2>Questions people ask</h2>
+      <details open><summary>Are my photos uploaded anywhere?</summary><p>No. Compression runs entirely inside your browser. Your photos are read from your device, compressed on your device and saved by your browser.</p></details>
+      <details><summary>Will my photos still look good?</summary><p>Yes for typical use. To hit a tight target like 50KB, the tool reduces resolution a little along with quality. For forms, profile pictures and documents this is usually invisible. If a photo must stay full resolution, choose a higher target.</p></details>
+      <details><summary>Does it work on my phone?</summary><p>Yes. It works in mobile browsers on Android and iPhone, and on Windows, Mac and Linux. No app needed.</p></details>
+      <details><summary>Is there a limit per day?</summary><p>No. Use it as many times as you like, for free, with no sign-up.</p></details>
+    </section>
+
+    <section class="section">
+      <h2>Related free tools</h2>
+      <div class="related">
+        <a href="/compress-pdf/">Compress PDF</a>
+        <a href="/jpg-to-pdf/">JPG to PDF</a>
+        <a href="/convert-images/">Convert Images</a>
+        <a href="/passport-photo/">Passport Photo</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap cols">
+    <div>&copy; 2026 FreeWorkTools. All tools free forever.</div>
+    <div class="related">
+      <a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var drop = document.getElementById('dropzone');
+  var listEl = document.getElementById('fileList');
+  var convertBtn = document.getElementById('convertBtn');
+  var clearBtn = document.getElementById('clearBtn');
+  var progressEl = document.getElementById('progress');
+  var statusEl = document.getElementById('status');
+  var resultBox = document.getElementById('resultBox');
+  var resultLine = document.getElementById('resultLine');
+  var zipBtn = document.getElementById('zipBtn');
+  var thumbsEl = document.getElementById('thumbs');
+  var customKB = document.getElementById('customKB');
+
+  var items = [];
+  var results = [];
+
+  function getTargetKB() {
+    var v = document.querySelector('input[name=target]:checked').value;
+    return v === 'custom' ? Math.max(10, parseFloat(customKB.value) || 300) : parseFloat(v);
+  }
+
+  function render() {
+    listEl.textContent = '';
+    items.forEach(function (it, idx) {
+      var row = document.createElement('div');
+      row.className = 'file-row';
+      var name = document.createElement('span'); name.className = 'name'; name.textContent = it.file.name;
+      var size = document.createElement('span'); size.className = 'size'; size.textContent = FWT.formatBytes(it.file.size);
+      var rm = document.createElement('button'); rm.className = 'iconbtn'; rm.type = 'button'; rm.textContent = '\u2715';
+      rm.addEventListener('click', function () { items.splice(idx, 1); render(); });
+      row.appendChild(name); row.appendChild(size); row.appendChild(rm);
+      listEl.appendChild(row);
+    });
+    convertBtn.disabled = items.length === 0;
+    clearBtn.disabled = items.length === 0;
+    hideResults();
+  }
+
+  function hideResults() {
+    results.forEach(function (r) { if (r.url) URL.revokeObjectURL(r.url); });
+    results = [];
+    thumbsEl.textContent = '';
+    resultBox.classList.remove('show');
+  }
+
+  function canvasToBlob(canvas, type, q) {
+    return new Promise(function (resolve, reject) {
+      canvas.toBlob(function (b) { b ? resolve(b) : reject(new Error('encode failed')); }, type, q);
+    });
+  }
+
+  function compressToTarget(file, targetBytes) {
+    return createImageBitmap(file).then(function (bmp0) {
+      var W = bmp0.width, H = bmp0.height;
+      var c = document.createElement('canvas');
+      var ctx = c.getContext('2d');
+
+      function tryScale(sw, sh) {
+        c.width = Math.max(1, Math.round(sw));
+        c.height = Math.max(1, Math.round(sh));
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, c.width, c.height);
+        ctx.drawImage(bmp0, 0, 0, c.width, c.height);
+        var lo = 0.05, hi = 0.95, lastGood = null, loB = lo, hiB = hi;
+        function attempt() {
+          var q = (loB + hiB) / 2;
+          return canvasToBlob(c, 'image/jpeg', q).then(function (b) {
+            if (b.size <= targetBytes) { lastGood = b; loB = q; }
+            else hiB = q;
+            if (hiB - loB < 0.02) return lastGood;
+            return attempt();
+          });
+        }
+        return attempt();
+      }
+
+      var scales = [1, 0.85, 0.7, 0.55, 0.4, 0.3];
+      var i = 0;
+      function nextScale() {
+        if (i >= scales.length) return Promise.resolve(null);
+        var s = scales[i++];
+        return tryScale(W * s, H * s).then(function (blob) {
+          if (blob) return blob;
+          return nextScale();
+        });
+      }
+      return nextScale().then(function (blob) {
+        bmp0.close && bmp0.close();
+        return blob;
+      });
+    });
+  }
+
+  convertBtn.addEventListener('click', function () {
+    if (!items.length) return;
+    var targetKB = getTargetKB();
+    var targetBytes = targetKB * 1024;
+    convertBtn.disabled = true;
+    clearBtn.disabled = true;
+    hideResults();
+    progressEl.style.display = 'block';
+    progressEl.value = 0; progressEl.max = items.length;
+
+    var chain = Promise.resolve();
+    items.forEach(function (it, idx) {
+      chain = chain.then(function () {
+        FWT.setStatus(statusEl, 'Compressing ' + (idx + 1) + ' of ' + items.length + '\u2026', 'info');
+        return compressToTarget(it.file, targetBytes).then(function (blob) {
+          var outName = it.file.name.replace(/\.[^.]+$/, '') + '-' + targetKB + 'kb.jpg';
+          results.push({ name: outName, blob: blob, before: it.file.size, after: blob.size });
+          progressEl.value = idx + 1;
+        }).catch(function () {
+          results.push({ name: it.file.name, blob: null, before: it.file.size, after: null });
+        });
+      });
+    });
+
+    chain.then(function () {
+      thumbsEl.textContent = '';
+      var okCount = 0, beforeTotal = 0, afterTotal = 0;
+      results.forEach(function (r) {
+        if (!r.blob) return;
+        okCount++; beforeTotal += r.before; afterTotal += r.after;
+        r.url = URL.createObjectURL(r.blob);
+        var t = document.createElement('div');
+        t.className = 'thumb';
+        var img = document.createElement('img');
+        img.src = r.url; img.alt = r.name; img.loading = 'lazy';
+        var line = document.createElement('div');
+        line.style.cssText = 'font-size:11px;margin-top:6px';
+        line.textContent = FWT.formatBytes(r.before) + ' \u2192 ' + FWT.formatBytes(r.after);
+        var a = document.createElement('a');
+        a.href = r.url; a.download = r.name;
+        a.textContent = 'Download';
+        a.style.cssText = 'display:block;font-size:12px';
+        t.appendChild(img); t.appendChild(line); t.appendChild(a);
+        thumbsEl.appendChild(t);
+      });
+      if (okCount) {
+        resultLine.textContent = 'Done! ' + okCount + ' photo' + (okCount > 1 ? 's' : '') + ' compressed \u00b7 ' + FWT.formatBytes(beforeTotal) + ' \u2192 ' + FWT.formatBytes(afterTotal);
+        resultBox.classList.add('show');
+      }
+      var fails = results.length - okCount;
+      FWT.setStatus(statusEl, fails ? (fails + ' photo' + (fails > 1 ? 's' : '') + ' could not be compressed. Try a higher target for them.') : '', fails ? 'err' : '');
+    }).finally(function () {
+      convertBtn.disabled = items.length === 0;
+      clearBtn.disabled = items.length === 0;
+      progressEl.style.display = 'none';
+    });
+  });
+
+  zipBtn.addEventListener('click', function () {
+    if (!results.length) return;
+    zipBtn.disabled = true;
+    FWT.setStatus(statusEl, 'Packing the ZIP\u2026', 'info');
+    FWT.loadLib('jszip').then(function (JSZip) {
+      var z = new JSZip();
+      results.forEach(function (r) { if (r.blob) z.file(r.name, r.blob); });
+      return z.generateAsync({ type: 'blob', compression: 'STORE' });
+    }).then(function (b) { FWT.downloadBlob(b, 'freeworktools-compressed.zip'); FWT.setStatus(statusEl, '', ''); })
+      .catch(function () { FWT.setStatus(statusEl, 'Could not create the ZIP. Try downloading one by one.', 'err'); })
+      .then(function () { zipBtn.disabled = false; });
+  });
+
+  clearBtn.addEventListener('click', function () { items = []; render(); FWT.setStatus(statusEl, '', ''); });
+  FWT.wireDropzone(drop, { multiple: true, accept: 'image/*' }, function (files) {
+    var imgs = files.filter(function (f) { return /^image\//.test(f.type) || /\.(jpe?g|png|webp)$/i.test(f.name); });
+    if (!imgs.length) { FWT.setStatus(statusEl, 'No image files found. Please add JPG or PNG photos.', 'err'); return; }
+    imgs.forEach(function (f) { items.push({ file: f }); });
+    render();
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF to JPG Converter — Free, Private, No Watermark | FreeWorkTools</title>
+<meta name="description" content="Convert PDF pages to JPG or PNG images right in your browser. Free PDF to JPG converter with no upload, no watermark, no sign-up. Download pages one by one or all as a ZIP.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://freeworktools.pages.dev/pdf-to-jpg/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free PDF to JPG Converter — No Upload, No Watermark">
+<meta property="og:description" content="Turn every PDF page into a JPG or PNG image inside your browser. 100% free and private.">
+<meta property="og:url" content="https://freeworktools.pages.dev/pdf-to-jpg/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f46e5'/><text x='16' y='22' font-size='18' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'>F</text></svg>">
+<link rel="stylesheet" href="/assets/css/main.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"FreeWorkTools PDF to JPG Converter","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free online PDF to JPG converter that runs entirely in your browser. Export every PDF page as a JPG or PNG image, download individually or as a ZIP. No upload, no watermark, no sign-up."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I convert a PDF to JPG for free?","acceptedAnswer":{"@type":"Answer","text":"Open the FreeWorkTools PDF to JPG converter, add your PDF, pick a quality level and click Convert. Each page becomes an image you can download, or grab them all as one ZIP file."}},
+{"@type":"Question","name":"Does converting a PDF to JPG upload my file?","acceptedAnswer":{"@type":"Answer","text":"No. Your PDF is opened and rendered inside your own browser. Nothing is uploaded to any server."}},
+{"@type":"Question","name":"Can I choose JPG or PNG output?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can export every page as JPG (smaller files) or PNG (lossless quality)."}},
+{"@type":"Question","name":"Why does my scanned PDF come out blurry?","acceptedAnswer":{"@type":"Answer","text":"A JPG is a picture of a page, so its sharpness depends on the scan quality inside your PDF. Choose the High or Max quality setting for sharper output."}}
+]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/"><span class="mark">F</span>FreeWorkTools</a>
+    <nav>
+      <a class="nav-link" href="/jpg-to-pdf/">JPG to PDF</a>
+      <a class="nav-link" href="/compress-pdf/">Compress PDF</a>
+      <a class="nav-link" href="/">All tools</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="tool-hero wrap">
+    <h1>PDF to JPG Converter</h1>
+    <p class="sub">Turn every page of a PDF into a JPG or PNG image. Free, no watermark, and your PDF never leaves your device — it all happens inside your browser.</p>
+  </section>
+
+  <div class="wrap">
+    <div class="tool-panel">
+      <div id="dropzone" class="dropzone">
+        <div class="big">Add your PDF</div>
+        <div class="small">Click to choose a file or drag &amp; drop. One PDF at a time.</div>
+      </div>
+
+      <div id="fileList" class="file-list"></div>
+
+      <fieldset class="opts">
+        <legend>Output settings</legend>
+        <div class="opt-row">
+          <label>Format
+            <select id="format">
+              <option value="jpeg" selected>JPG</option>
+              <option value="png">PNG</option>
+            </select>
+          </label>
+          <label>Quality
+            <select id="quality">
+              <option value="1.5" selected>Normal</option>
+              <option value="2.5">High</option>
+              <option value="4">Max</option>
+            </select>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="btn-row">
+        <button id="convertBtn" class="btn primary" disabled>Convert to images</button>
+        <button id="clearBtn" class="btn" disabled>Clear</button>
+      </div>
+      <progress id="progress" value="0" max="100" style="display:none"></progress>
+      <div id="status" class="status"></div>
+      <div id="resultBox" class="result-box">
+        <div class="size-line" id="resultLine"></div>
+        <div class="btn-row"><button id="zipBtn" class="btn primary">Download all as ZIP</button></div>
+      </div>
+      <div id="thumbs" class="thumb-grid"></div>
+    </div>
+
+    <div class="ad-slot leader" data-ad-slot="tool-mid" aria-hidden="true" style="margin:28px 0"></div>
+
+    <section class="section">
+      <h2>How to convert PDF to JPG</h2>
+      <ol class="steps">
+        <li>Add your PDF — click the box above or drag and drop the file in.</li>
+        <li>Pick the image format (JPG or PNG) and the quality you want.</li>
+        <li>Click <strong>Convert to images</strong>. Preview every page, download one by one, or take them all as a ZIP.</li>
+      </ol>
+    </section>
+
+    <section class="section faq">
+      <h2>Questions people ask</h2>
+      <details open><summary>Does my PDF get uploaded anywhere?</summary><p>No. Your PDF is opened and drawn inside your own browser. Nothing is uploaded and nothing is stored anywhere.</p></details>
+      <details><summary>Can I convert a password-protected PDF?</summary><p>You can convert PDFs that open without a password. If a PDF asks for a password to open it, remove the password first (with the app you created it in), then convert here.</p></details>
+      <details><summary>What quality should I choose?</summary><p>Normal is fine for sharing and viewing. High is good for printing. Max gives the sharpest output but makes larger files, so it takes a little longer.</p></details>
+      <details><summary>Does it work on my phone?</summary><p>Yes. It works in mobile browsers on Android and iPhone, and on Windows, Mac and Linux. No app needed.</p></details>
+    </section>
+
+    <section class="section">
+      <h2>Related free tools</h2>
+      <div class="related">
+        <a href="/jpg-to-pdf/">JPG to PDF</a>
+        <a href="/compress-image/">Compress Image</a>
+        <a href="/compress-pdf/">Compress PDF</a>
+        <a href="/merge-pdf/">Merge PDF</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap cols">
+    <div>&copy; 2026 FreeWorkTools. All tools free forever.</div>
+    <div class="related">
+      <a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var drop = document.getElementById('dropzone');
+  var listEl = document.getElementById('fileList');
+  var convertBtn = document.getElementById('convertBtn');
+  var clearBtn = document.getElementById('clearBtn');
+  var progressEl = document.getElementById('progress');
+  var statusEl = document.getElementById('status');
+  var resultBox = document.getElementById('resultBox');
+  var resultLine = document.getElementById('resultLine');
+  var zipBtn = document.getElementById('zipBtn');
+  var thumbsEl = document.getElementById('thumbs');
+  var formatEl = document.getElementById('format');
+  var qualityEl = document.getElementById('quality');
+
+  var file = null;
+  var results = [];   // {blob, name, url}
+  var zipBlob = null;
+
+  function renderFile() {
+    listEl.textContent = '';
+    if (!file) return;
+    var row = document.createElement('div');
+    row.className = 'file-row';
+    var name = document.createElement('span'); name.className = 'name'; name.textContent = file.name;
+    var size = document.createElement('span'); size.className = 'size'; size.textContent = FWT.formatBytes(file.size);
+    var rm = document.createElement('button'); rm.className = 'iconbtn'; rm.type = 'button'; rm.textContent = '\u2715';
+    rm.addEventListener('click', function () { file = null; reset(); });
+    row.appendChild(name); row.appendChild(size); row.appendChild(rm);
+    listEl.appendChild(row);
+  }
+
+  function reset() {
+    results.forEach(function (r) { if (r.url) URL.revokeObjectURL(r.url); });
+    results = []; zipBlob = null;
+    renderFile();
+    thumbsEl.textContent = '';
+    resultBox.classList.remove('show');
+    convertBtn.disabled = !file;
+    clearBtn.disabled = !file;
+    FWT.setStatus(statusEl, '', '');
+  }
+
+  function baseName() {
+    return (file && file.name ? file.name : 'document').replace(/\.pdf$/i, '');
+  }
+
+  convertBtn.addEventListener('click', function () {
+    if (!file) return;
+    convertBtn.disabled = true;
+    clearBtn.disabled = true;
+    resultBox.classList.remove('show');
+    thumbsEl.textContent = '';
+    FWT.setStatus(statusEl, 'Loading the PDF engine\u2026', 'info');
+    var q = parseFloat(qualityEl.value);
+    var type = formatEl.value === 'png' ? 'image/png' : 'image/jpeg';
+
+    Promise.all([FWT.loadLib('pdfjs'), FWT.loadLib('jszip')]).then(function (libs) {
+      var pdfjsLib = libs[0];
+      FWT.setStatus(statusEl, 'Reading your PDF\u2026', 'info');
+      return file.arrayBuffer().then(function (buf) {
+        return pdfjsLib.getDocument({ data: buf }).promise;
+      });
+    }).then(function (pdf) {
+      progressEl.style.display = 'block';
+      progressEl.value = 0; progressEl.max = pdf.numPages;
+      var canvas = document.createElement('canvas');
+      var ctx = canvas.getContext('2d', { willReadFrequently: false });
+      var out = [];
+      var i = 1;
+
+      function page() {
+        if (i > pdf.numPages) return Promise.resolve(out);
+        FWT.setStatus(statusEl, 'Rendering page ' + i + ' of ' + pdf.numPages + '\u2026', 'info');
+        return pdf.getPage(i).then(function (pg) {
+          var vp = pg.getViewport({ scale: q });
+          canvas.width = Math.floor(vp.width);
+          canvas.height = Math.floor(vp.height);
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          var task = pg.render({ canvasContext: ctx, viewport: vp });
+          return task.promise.then(function () {
+            return new Promise(function (resolve, reject) {
+              canvas.toBlob(function (blob) {
+                if (!blob) return reject(new Error('Could not create an image from page ' + i + '.'));
+                resolve(blob);
+              }, type, 0.92);
+            });
+          }).then(function (blob) {
+            var ext = formatEl.value === 'png' ? 'png' : 'jpg';
+            out.push({ blob: blob, name: baseName() + '-page-' + i + '.' + ext });
+            i++;
+            progressEl.value = i - 1;
+            return page();
+          });
+        });
+      }
+
+      return page().then(function (out) {
+        results = out;
+        thumbsEl.textContent = '';
+        out.forEach(function (r) {
+          r.url = URL.createObjectURL(r.blob);
+          var t = document.createElement('div');
+          t.className = 'thumb';
+          var img = document.createElement('img');
+          img.src = r.url; img.alt = r.name; img.loading = 'lazy';
+          var a = document.createElement('a');
+          a.href = r.url; a.download = r.name;
+          a.textContent = r.name.replace(baseName() + '-', '');
+          a.style.display = 'block'; a.style.marginTop = '6px'; a.style.fontSize = '12px';
+          t.appendChild(img); t.appendChild(a);
+          thumbsEl.appendChild(t);
+        });
+        resultLine.textContent = 'Done! ' + out.length + ' image' + (out.length > 1 ? 's' : '') + ' created.';
+        resultBox.classList.add('show');
+        FWT.setStatus(statusEl, '', '');
+      });
+    }).catch(function (err) {
+      var msg = 'Could not convert this PDF.';
+      if (err && err.name === 'PasswordException') msg = 'This PDF is password-protected. Remove the password first, then try again.';
+      else if (err && err.message) msg = err.message;
+      FWT.setStatus(statusEl, msg, 'err');
+    }).then(function () {
+      convertBtn.disabled = !file;
+      clearBtn.disabled = !file;
+      progressEl.style.display = 'none';
+    });
+  });
+
+  zipBtn.addEventListener('click', function () {
+    if (!results.length) return;
+    zipBtn.disabled = true;
+    FWT.setStatus(statusEl, 'Packing the ZIP\u2026', 'info');
+    FWT.loadLib('jszip').then(function (JSZip) {
+      var z = new JSZip();
+      results.forEach(function (r) { z.file(r.name, r.blob); });
+      return z.generateAsync({ type: 'blob', compression: 'STORE' });
+    }).then(function (blob) {
+      zipBlob = blob;
+      FWT.downloadBlob(zipBlob, baseName() + '-images.zip');
+      FWT.setStatus(statusEl, '', '');
+    }).catch(function () {
+      FWT.setStatus(statusEl, 'Could not create the ZIP. Try downloading images one by one.', 'err');
+    }).then(function () { zipBtn.disabled = false; });
+  });
+
+  clearBtn.addEventListener('click', function () { file = null; reset(); });
+  FWT.wireDropzone(drop, { multiple: false, accept: 'application/pdf,.pdf' }, function (files) {
+    if (files[0] && !/\.pdf$/i.test(files[0].name) && files[0].type !== 'application/pdf') {
+      FWT.setStatus(statusEl, 'Please add a PDF file.', 'err');
+      return;
+    }
+    file = files[0];
+    reset();
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free QR Code Generator — PNG &amp; SVG, No Expiry, No Sign-Up | FreeWorkTools</title>
+<meta name="description" content="Create QR codes for links, text, Wi-Fi and phone numbers. Free QR code generator with PNG and SVG download, no expiry, no watermark, no sign-up.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://freeworktools.pages.dev/qr-generator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free QR Code Generator — PNG &amp; SVG">
+<meta property="og:description" content="Make permanent QR codes for free. No expiry, no watermark, no sign-up.">
+<meta property="og:url" content="https://freeworktools.pages.dev/qr-generator/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f46e5'/><text x='16' y='22' font-size='18' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'>F</text></svg>">
+<link rel="stylesheet" href="/assets/css/main.css">
+<style>
+.qr-modes{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.qr-modes button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.qr-modes button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.qr-mode{display:none}.qr-mode.show{display:block}
+.qr-out{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start;margin-top:16px}
+#qrBox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;align-items:center;justify-content:center;min-width:240px;min-height:240px}
+.wifi-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wifi-fields .full{grid-column:1/-1}
+@media(max-width:600px){.wifi-fields{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"FreeWorkTools QR Code Generator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free online QR code generator for links, text, Wi-Fi and phone numbers. High-resolution PNG and SVG download, no expiry, no watermark, no sign-up. Runs in your browser."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is this QR code generator free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every QR code is free with no limits and no sign-up. Many QR websites generate a free code and then switch it off or charge a monthly fee unless you pay — these QR codes are permanent and never expire."}},
+{"@type":"Question","name":"Do the QR codes expire?","acceptedAnswer":{"@type":"Answer","text":"No. These are standard static QR codes that encode your content directly. They keep working forever, with no account and no monthly fee."}},
+{"@type":"Question","name":"What can I put in a QR code?","acceptedAnswer":{"@type":"Answer","text":"A website link, plain text, Wi-Fi network details (so guests can join without typing the password), or a phone number for a one-tap call."}},
+{"@type":"Question","name":"Which download format should I use?","acceptedAnswer":{"@type":"Answer","text":"PNG works everywhere and is ideal for screens and print. SVG is a vector file that stays razor sharp at any size, which is best for large print like posters and signage."}}
+]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/"><span class="mark">F</span>FreeWorkTools</a>
+    <nav>
+      <a class="nav-link" href="/resume-builder/">Resume Builder</a>
+      <a class="nav-link" href="/invoice-generator/">Invoice Generator</a>
+      <a class="nav-link" href="/">All tools</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="tool-hero wrap">
+    <h1>QR Code Generator</h1>
+    <p class="sub">Make a permanent QR code for a link, text, Wi-Fi or phone number. Free, high-resolution PNG and SVG download, no expiry, no watermark, no sign-up.</p>
+  </section>
+
+  <div class="wrap">
+    <div class="tool-panel" style="max-width:none">
+      <div class="qr-modes">
+        <button id="mLink" class="active" type="button">Website link</button>
+        <button id="mText" type="button">Text</button>
+        <button id="mWifi" type="button">Wi-Fi</button>
+        <button id="mPhone" type="button">Phone</button>
+      </div>
+
+      <div id="pLink" class="qr-mode show">
+        <div class="field" style="max-width:480px"><label>Website URL</label><input type="url" id="linkUrl" placeholder="https://example.com"></div>
+      </div>
+      <div id="pText" class="qr-mode">
+        <div class="field" style="max-width:480px"><label>Text</label><textarea id="textContent" rows="3" placeholder="Any text message"></textarea></div>
+      </div>
+      <div id="pWifi" class="qr-mode">
+        <div class="wifi-fields" style="max-width:480px">
+          <div class="field full"><label>Network name (SSID)</label><input type="text" id="wifiSsid" placeholder="Home WiFi"></div>
+          <div class="field"><label>Password</label><input type="text" id="wifiPass" placeholder="WiFi password"></div>
+          <div class="field"><label>Security</label>
+            <select id="wifiSec">
+              <option value="WPA" selected>WPA / WPA2 / WPA3</option>
+              <option value="WEP">WEP</option>
+              <option value="nopass">Open (no password)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div id="pPhone" class="qr-mode">
+        <div class="field" style="max-width:480px"><label>Phone number</label><input type="tel" id="phoneNum" placeholder="+1 555 000 1234"></div>
+      </div>
+
+      <fieldset class="opts" style="max-width:480px">
+        <legend>Appearance</legend>
+        <div class="opt-row">
+          <label>Size
+            <select id="qrSize">
+              <option value="512">512 px</option>
+              <option value="1024" selected>1024 px</option>
+              <option value="2048">2048 px</option>
+            </select>
+          </label>
+          <label>Color <input type="color" id="qrColor" value="#111827"></label>
+          <label>Background <input type="color" id="qrBg" value="#ffffff"></label>
+          <label>Error correction
+            <select id="qrEcc">
+              <option value="L">Low</option>
+              <option value="M" selected>Medium</option>
+              <option value="Q">Quartile</option>
+              <option value="H">High</option>
+            </select>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="qr-out">
+        <div id="qrBox"><span style="color:#98a1ad;font-size:14px">Your QR code appears here</span></div>
+        <div>
+          <div class="btn-row" style="margin-top:0">
+            <button id="genBtn" class="btn primary" type="button">Generate</button>
+            <button id="dlPng" class="btn" type="button" disabled>Download PNG</button>
+            <button id="dlSvg" class="btn" type="button" disabled>Download SVG</button>
+          </div>
+          <div id="status" class="status"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ad-slot leader" data-ad-slot="tool-mid" aria-hidden="true" style="margin:28px 0"></div>
+
+    <section class="section">
+      <h2>How to make a QR code</h2>
+      <ol class="steps">
+        <li>Choose what the QR code should do: open a website, show text, join Wi-Fi or call a number.</li>
+        <li>Fill in the details and pick the size and colors you want.</li>
+        <li>Click <strong>Generate</strong>, then download the PNG for screens or the SVG for print.</li>
+      </ol>
+    </section>
+
+    <section class="section faq">
+      <h2>Questions people ask</h2>
+      <details open><summary>Are these QR codes really permanent?</summary><p>Yes. The QR code encodes your content directly, so it keeps working forever. There is no account, no tracking redirect and no monthly fee that could switch it off later.</p></details>
+      <details><summary>Can I print the QR code large?</summary><p>Yes. Download the SVG for posters and signage; it stays sharp at any size. The 1024 and 2048 pixel PNGs are also fine for menus, flyers and business cards.</p></details>
+      <details><summary>How does the Wi-Fi QR code work?</summary><p>Scanning it offers to join your Wi-Fi network with the password filled in, so guests never type it. Only share it with people you trust, because anyone who scans can join the network.</p></details>
+      <details><summary>Does it work on my phone?</summary><p>Yes. Generate and download QR codes on Android and iPhone, plus Windows, Mac and Linux browsers.</p></details>
+    </section>
+
+    <section class="section">
+      <h2>Related free tools</h2>
+      <div class="related">
+        <a href="/invoice-generator/">Invoice Generator</a>
+        <a href="/resume-builder/">Resume Builder</a>
+        <a href="/jpg-to-pdf/">JPG to PDF</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap cols">
+    <div>&copy; 2026 FreeWorkTools. All tools free forever.</div>
+    <div class="related">
+      <a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var MODES = ['Link', 'Text', 'Wifi', 'Phone'];
+  var curMode = 'Link';
+  MODES.forEach(function (m) {
+    document.getElementById('m' + m).addEventListener('click', function () {
+      curMode = m;
+      MODES.forEach(function (mm) {
+        document.getElementById('m' + mm).classList.toggle('active', mm === m);
+        document.getElementById('p' + mm).classList.toggle('show', mm === m);
+      });
+    });
+  });
+
+  var genBtn = document.getElementById('genBtn');
+  var dlPng = document.getElementById('dlPng');
+  var dlSvg = document.getElementById('dlSvg');
+  var qrBox = document.getElementById('qrBox');
+  var statusEl = document.getElementById('status');
+
+  var lastPng = null, lastSvg = null;
+
+  function payload() {
+    var esc = function (s) { return s.replace(/([\\;,:"])/g, '\\$1'); };
+    switch (curMode) {
+      case 'Link': return document.getElementById('linkUrl').value.trim();
+      case 'Text': return document.getElementById('textContent').value;
+      case 'Wifi': {
+        var ssid = document.getElementById('wifiSsid').value.trim();
+        var pass = document.getElementById('wifiPass').value;
+        var sec = document.getElementById('wifiSec').value;
+        if (!ssid) return null;
+        return 'WIFI:T:' + sec + ';S:' + esc(ssid) + (sec === 'nopass' ? ';' : ';P:' + esc(pass) + ';;;');
+      }
+      case 'Phone': {
+        var n = document.getElementById('phoneNum').value.trim();
+        return n ? ('tel:' + n) : null;
+      }
+    }
+    return null;
+  }
+
+  genBtn.addEventListener('click', function () {
+    var text = payload();
+    if (!text) { FWT.setStatus(statusEl, 'Fill in the details above first.', 'err'); return; }
+    FWT.setStatus(statusEl, 'Generating\u2026', 'info');
+    FWT.loadLib('qrcode').then(function (QRCode) {
+      var size = parseInt(document.getElementById('qrSize').value, 10);
+      var opts = {
+        errorCorrectionLevel: document.getElementById('qrEcc').value,
+        color: { dark: document.getElementById('qrColor').value, light: document.getElementById('qrBg').value },
+        width: size,
+        margin: 2
+      };
+      return QRCode.toDataURL(text, opts).then(function (url) {
+        return new Promise(function (res) {
+          var img = new Image();
+          img.onload = function () { res({ url: url, img: img }); };
+          img.src = url;
+        });
+      }).then(function (r) {
+        qrBox.textContent = '';
+        var im = document.createElement('img');
+        im.src = r.url;
+        im.alt = 'Your QR code';
+        im.style.maxWidth = '220px';
+        im.style.width = '100%';
+        qrBox.appendChild(im);
+        lastPng = r.url;
+        return QRCode.toString(text, Object.assign({}, opts, { type: 'svg' }));
+      }).then(function (svg) {
+        lastSvg = svg;
+        dlPng.disabled = false;
+        dlSvg.disabled = false;
+        FWT.setStatus(statusEl, 'QR code ready. Download PNG or SVG.', 'ok');
+      });
+    }).catch(function (err) {
+      FWT.setStatus(statusEl, err && err.message ? err.message : 'Could not generate the QR code. Try shorter text.', 'err');
+    });
+  });
+
+  dlPng.addEventListener('click', function () {
+    if (!lastPng) return;
+    var a = document.createElement('a');
+    a.href = lastPng;
+    a.download = 'freeworktools-qr-' + document.getElementById('qrSize').value + '.png';
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+
+  dlSvg.addEventListener('click', function () {
+    if (!lastSvg) return;
+    FWT.downloadBlob(new Blob([lastSvg], { type: 'image/svg+xml' }), 'freeworktools-qr.svg');
+  });
+})();
+</script>
+</body>
+</html>

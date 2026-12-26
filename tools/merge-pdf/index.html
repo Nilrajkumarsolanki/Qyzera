@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merge PDF, Split PDF &amp; Organize Pages — Free &amp; Private | FreeWorkTools</title>
+<meta name="description" content="Merge PDF files into one, split a PDF by page ranges, or delete, rotate and reorder pages. Free browser-based PDF editor with no upload, no watermark, no sign-up.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://freeworktools.pages.dev/merge-pdf/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Merge, Split &amp; Organize PDF Pages — Free">
+<meta property="og:description" content="Combine PDFs or manage their pages right in your browser. 100% free and private.">
+<meta property="og:url" content="https://freeworktools.pages.dev/merge-pdf/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f46e5'/><text x='16' y='22' font-size='18' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'>F</text></svg>">
+<link rel="stylesheet" href="/assets/css/main.css">
+<style>
+.tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.tabs button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.pane{display:none}.pane.show{display:block}
+.page-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;margin-top:14px}
+.page-cell{background:#fafafc;border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;position:relative}
+.page-cell .num{font-size:12px;color:var(--muted);margin-bottom:6px}
+.page-cell img{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
+.page-cell .acts{display:flex;justify-content:center;gap:4px;margin-top:6px}
+.page-cell .acts button{border:none;background:#fff;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:13px;padding:3px 8px}
+.page-cell .acts button:hover{border-color:var(--accent);color:var(--accent)}
+.page-cell.deleted{opacity:.35}
+.page-cell.deleted img{filter:grayscale(1)}
+#organizeHint{font-size:13px;color:var(--muted);margin-top:10px}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"FreeWorkTools Merge, Split & Organize PDF","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free online tool to merge PDF files, split a PDF by page ranges, and delete, rotate or reorder pages. Runs entirely in your browser — no upload, no watermark, no sign-up."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I merge PDF files for free?","acceptedAnswer":{"@type":"Answer","text":"Add two or more PDFs to the Merge tab, arrange them in the order you want and click Merge. You get one combined PDF, completely free and without any upload."}},
+{"@type":"Question","name":"How do I extract certain pages from a PDF?","acceptedAnswer":{"@type":"Answer","text":"Open the Split tab, add your PDF and type the pages you want, for example 1-3,5,8. The extracted pages download as a new PDF."}},
+{"@type":"Question","name":"Are my files uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. All merging, splitting and editing happens inside your browser. Your files never leave your device."}},
+{"@type":"Question","name":"Can I rotate or delete pages?","acceptedAnswer":{"@type":"Answer","text":"Yes. The Organize tab shows every page as a thumbnail. Delete any page, rotate it, and save the cleaned-up PDF."}}
+]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/"><span class="mark">F</span>FreeWorkTools</a>
+    <nav>
+      <a class="nav-link" href="/compress-pdf/">Compress PDF</a>
+      <a class="nav-link" href="/edit-pdf/">Edit PDF</a>
+      <a class="nav-link" href="/">All tools</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="tool-hero wrap">
+    <h1>Merge, Split &amp; Organize PDF</h1>
+    <p class="sub">Combine PDFs into one, pull out the pages you need, or delete, rotate and reorder pages. Free, no watermark, and your files never leave your browser.</p>
+  </section>
+
+  <div class="wrap">
+    <div class="tool-panel">
+      <div class="tabs" role="tablist">
+        <button id="tabMerge" class="active" type="button">Merge PDFs</button>
+        <button id="tabSplit" type="button">Split / Extract</button>
+        <button id="tabOrganize" type="button">Organize pages</button>
+      </div>
+
+      <div id="paneMerge" class="pane show">
+        <div id="dropMerge" class="dropzone">
+          <div class="big">Add PDF files to merge</div>
+          <div class="small">Click to choose files or drag &amp; drop. Two or more PDFs.</div>
+        </div>
+        <div id="mergeList" class="file-list"></div>
+        <div class="btn-row">
+          <button id="mergeBtn" class="btn primary" disabled>Merge into one PDF</button>
+        </div>
+        <div id="mergeStatus" class="status"></div>
+        <div id="mergeResult" class="result-box">
+          <div class="size-line" id="mergeLine"></div>
+          <div class="btn-row"><button id="mergeDownload" class="btn primary">Download merged PDF</button></div>
+        </div>
+      </div>
+
+      <div id="paneSplit" class="pane">
+        <div id="dropSplit" class="dropzone">
+          <div class="big">Add a PDF to split</div>
+          <div class="small">Click to choose a file or drag &amp; drop. One PDF at a time.</div>
+        </div>
+        <div id="splitList" class="file-list"></div>
+        <fieldset class="opts">
+          <legend>What to extract</legend>
+          <div class="opt-row">
+            <label>Pages <input type="text" id="splitRanges" placeholder="e.g. 1-3, 5, 8-10" style="width:200px"></label>
+          </div>
+        </fieldset>
+        <div class="btn-row">
+          <button id="splitBtn" class="btn primary" disabled>Extract pages</button>
+        </div>
+        <div id="splitStatus" class="status"></div>
+        <div id="splitResult" class="result-box">
+          <div class="size-line" id="splitLine"></div>
+          <div class="btn-row"><button id="splitDownload" class="btn primary">Download extracted PDF</button></div>
+        </div>
+      </div>
+
+      <div id="paneOrganize" class="pane">
+        <div id="dropOrg" class="dropzone">
+          <div class="big">Add a PDF to organize</div>
+          <div class="small">Click to choose a file or drag &amp; drop. One PDF at a time.</div>
+        </div>
+        <div id="orgList" class="file-list"></div>
+        <div class="page-grid" id="orgGrid"></div>
+        <div id="organizeHint"></div>
+        <div class="btn-row">
+          <button id="orgBtn" class="btn primary" disabled>Save organized PDF</button>
+        </div>
+        <div id="orgStatus" class="status"></div>
+        <div id="orgResult" class="result-box">
+          <div class="size-line" id="orgLine"></div>
+          <div class="btn-row"><button id="orgDownload" class="btn primary">Download PDF</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ad-slot leader" data-ad-slot="tool-mid" aria-hidden="true" style="margin:28px 0"></div>
+
+    <section class="section">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><strong>Merge:</strong> add PDFs in any order, use the arrows to arrange them, then merge into one file.</li>
+        <li><strong>Split / Extract:</strong> add one PDF and type page numbers like 1-3, 5, 8-10 to pull those pages into a new PDF.</li>
+        <li><strong>Organize:</strong> see every page as a thumbnail, delete or rotate pages, then save the cleaned PDF.</li>
+      </ol>
+    </section>
+
+    <section class="section faq">
+      <h2>Questions people ask</h2>
+      <details open><summary>Are my files uploaded anywhere?</summary><p>No. Every operation runs inside your browser. Your PDFs are read from your device, changed on your device and saved by your browser.</p></details>
+      <details><summary>Does merging reduce the quality?</summary><p>No. Pages are copied exactly as they are, so text, images and scanned quality stay identical.</p></details>
+      <details><summary>How do I write page ranges?</summary><p>Use commas between pages and dashes for ranges: 1-3, 5, 8-10 extracts pages 1 to 3, page 5, and pages 8 to 10.</p></details>
+      <details><summary>Does it work on my phone?</summary><p>Yes. It works in mobile browsers on Android and iPhone, and on Windows, Mac and Linux. No app needed.</p></details>
+    </section>
+
+    <section class="section">
+      <h2>Related free tools</h2>
+      <div class="related">
+        <a href="/edit-pdf/">Edit &amp; Sign PDF</a>
+        <a href="/compress-pdf/">Compress PDF</a>
+        <a href="/jpg-to-pdf/">JPG to PDF</a>
+        <a href="/pdf-to-jpg/">PDF to JPG</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap cols">
+    <div>&copy; 2026 FreeWorkTools. All tools free forever.</div>
+    <div class="related">
+      <a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  function tab(name) {
+    ['Merge', 'Split', 'Organize'].forEach(function (n) {
+      document.getElementById('tab' + n).classList.toggle('active', n === name);
+      document.getElementById('pane' + n).classList.toggle('show', n === name);
+    });
+  }
+  ['Merge', 'Split', 'Organize'].forEach(function (n) {
+    document.getElementById('tab' + n).addEventListener('click', function () { tab(n); });
+  });
+
+  function parseRanges(text, max) {
+    var out = [];
+    text.split(',').forEach(function (part) {
+      part = part.trim();
+      if (!part) return;
+      var m = part.match(/^(\d+)\s*-\s*(\d+)$/);
+      if (m) {
+        var a = parseInt(m[1], 10), b = parseInt(m[2], 10);
+        if (a > b) { var t = a; a = b; b = t; }
+        for (var i = a; i <= b; i++) out.push(i);
+      } else if (/^\d+$/.test(part)) {
+        out.push(parseInt(part, 10));
+      }
+    });
+    out = out.filter(function (n, i, arr) { return n >= 1 && n <= max && arr.indexOf(n) === i; });
+    return out.sort(function (a, b) { return a - b; });
+  }
+
+  /* ---------- MERGE ---------- */
+  var mergeFiles = [];
+  var mergeBlob = null;
+  var dropMerge = document.getElementById('dropMerge');
+  var mergeList = document.getElementById('mergeList');
+  var mergeBtn = document.getElementById('mergeBtn');
+  var mergeStatus = document.getElementById('mergeStatus');
+  var mergeResult = document.getElementById('mergeResult');
+  var mergeLine = document.getElementById('mergeLine');
+  var mergeDownload = document.getElementById('mergeDownload');
+
+  function renderMerge() {
+    mergeList.textContent = '';
+    mergeFiles.forEach(function (f, idx) {
+      var row = document.createElement('div');
+      row.className = 'file-row';
+      var name = document.createElement('span'); name.className = 'name'; name.textContent = (idx + 1) + '. ' + f.name;
+      var size = document.createElement('span'); size.className = 'size'; size.textContent = FWT.formatBytes(f.size);
+      var up = document.createElement('button'); up.className = 'iconbtn'; up.type = 'button'; up.textContent = '\u2191'; up.disabled = idx === 0;
+      var down = document.createElement('button'); down.className = 'iconbtn'; down.type = 'button'; down.textContent = '\u2193'; down.disabled = idx === mergeFiles.length - 1;
+      var rm = document.createElement('button'); rm.className = 'iconbtn'; rm.type = 'button'; rm.textContent = '\u2715';
+      up.addEventListener('click', function () { var t = mergeFiles[idx - 1]; mergeFiles[idx - 1] = mergeFiles[idx]; mergeFiles[idx] = t; renderMerge(); });
+      down.addEventListener('click', function () { var t = mergeFiles[idx + 1]; mergeFiles[idx + 1] = mergeFiles[idx]; mergeFiles[idx] = t; renderMerge(); });
+      rm.addEventListener('click', function () { mergeFiles.splice(idx, 1); renderMerge(); });
+      row.appendChild(name); row.appendChild(size); row.appendChild(up); row.appendChild(down); row.appendChild(rm);
+      mergeList.appendChild(row);
+    });
+    mergeBtn.disabled = mergeFiles.length < 2;
+    mergeResult.classList.remove('show');
+    mergeBlob = null;
+  }
+
+  mergeBtn.addEventListener('click', function () {
+    if (mergeFiles.length < 2) return;
+    mergeBtn.disabled = true;
+    mergeResult.classList.remove('show');
+    FWT.setStatus(mergeStatus, 'Loading the PDF engine\u2026', 'info');
+    FWT.loadLib('pdf-lib').then(function (PDFLib) {
+      return PDFLib.PDFDocument.create().then(function (out) {
+        var chain = Promise.resolve();
+        mergeFiles.forEach(function (f) {
+          chain = chain.then(function () {
+            FWT.setStatus(mergeStatus, 'Adding ' + f.name + '\u2026', 'info');
+            return f.arrayBuffer().then(function (buf) {
+              return PDFLib.PDFDocument.load(buf, { ignoreEncryption: false }).then(function (src) {
+                return out.copyPages(src, src.getPageIndices()).then(function (pages) {
+                  pages.forEach(function (p) { out.addPage(p); });
+                });
+              });
+            });
+          });
+        });
+        return chain.then(function () { return out.save({ useObjectStreams: true }); });
+      });
+    }).then(function (bytes) {
+      mergeBlob = new Blob([bytes], { type: 'application/pdf' });
+      mergeLine.textContent = 'Merged! ' + mergeFiles.length + ' files \u00b7 ' + FWT.formatBytes(mergeBlob.size);
+      mergeResult.classList.add('show');
+      FWT.setStatus(mergeStatus, '', '');
+    }).catch(function (err) {
+      FWT.setStatus(mergeStatus, err && err.message ? err.message : 'Could not merge these PDFs. Make sure they are not password-protected.', 'err');
+    }).then(function () { mergeBtn.disabled = mergeFiles.length < 2; });
+  });
+
+  mergeDownload.addEventListener('click', function () {
+    if (mergeBlob) FWT.downloadBlob(mergeBlob, 'freeworktools-merged.pdf');
+  });
+
+  FWT.wireDropzone(dropMerge, { multiple: true, accept: 'application/pdf,.pdf' }, function (files) {
+    files.forEach(function (f) { if (/\.pdf$/i.test(f.name) || f.type === 'application/pdf') mergeFiles.push(f); });
+    renderMerge();
+    FWT.setStatus(mergeStatus, mergeFiles.length + ' PDF' + (mergeFiles.length === 1 ? '' : 's') + ' added.', 'info');
+  });
+
+  /* ---------- SPLIT ---------- */
+  var splitFile = null;
+  var splitBlob = null;
+  var dropSplit = document.getElementById('dropSplit');
+  var splitList = document.getElementById('splitList');
+  var splitBtn = document.getElementById('splitBtn');
+  var splitStatus = document.getElementById('splitStatus');
+  var splitResult = document.getElementById('splitResult');
+  var splitLine = document.getElementById('splitLine');
+  var splitDownload = document.getElementById('splitDownload');
+  var splitRangesEl = document.getElementById('splitRanges');
+
+  function renderSplit() {
+    splitList.textContent = '';
+    if (!splitFile) return;
+    var row = document.createElement('div');
+    row.className = 'file-row';
+    var name = document.createElement('span'); name.className = 'name'; name.textContent = splitFile.name;
+    var size = document.createElement('span'); size.className = 'size'; size.textContent = FWT.formatBytes(splitFile.size);
+    var rm = document.createElement('button'); rm.className = 'iconbtn'; rm.type = 'button'; rm.textContent = '\u2715';
+    rm.addEventListener('click', function () { splitFile = null; splitBtn.disabled = true; renderSplit(); });
+    row.appendChild(name); row.appendChild(size); row.appendChild(rm);
+    splitList.appendChild(row);
+  }
+
+  splitRangesEl.addEventListener('input', function () { splitBtn.disabled = !splitFile || !splitRangesEl.value.trim(); });
+
+  splitBtn.addEventListener('click', function () {
+    if (!splitFile) return;
+    var ranges = parseRanges(splitRangesEl.value, 100000);
+    if (!ranges.length) { FWT.setStatus(splitStatus, 'Type the pages you want, like 1-3, 5, 8-10.', 'err'); return; }
+    splitBtn.disabled = true;
+    splitResult.classList.remove('show');
+    FWT.setStatus(splitStatus, 'Loading the PDF engine\u2026', 'info');
+    FWT.loadLib('pdf-lib').then(function (PDFLib) {
+      return splitFile.arrayBuffer().then(function (buf) {
+        return PDFLib.PDFDocument.load(buf, { ignoreEncryption: false }).then(function (src) {
+          var max = src.getPageCount();
+          ranges = parseRanges(splitRangesEl.value, max);
+          if (!ranges.length) throw new Error('This PDF has ' + max + ' pages. Choose pages from 1 to ' + max + '.');
+          return PDFLib.PDFDocument.create().then(function (out) {
+            return out.copyPages(src, ranges.map(function (n) { return n - 1; })).then(function (pages) {
+              pages.forEach(function (p) { out.addPage(p); });
+              return out.save({ useObjectStreams: true });
+            });
+          });
+        });
+      });
+    }).then(function (bytes) {
+      splitBlob = new Blob([bytes], { type: 'application/pdf' });
+      splitLine.textContent = 'Extracted ' + ranges.length + ' page' + (ranges.length > 1 ? 's' : '') + ' \u00b7 ' + FWT.formatBytes(splitBlob.size);
+      splitResult.classList.add('show');
+      FWT.setStatus(splitStatus, '', '');
+    }).catch(function (err) {
+      FWT.setStatus(splitStatus, err && err.message ? err.message : 'Could not read this PDF. Make sure it is not password-protected.', 'err');
+    }).then(function () { splitBtn.disabled = !splitFile || !splitRangesEl.value.trim(); });
+  });
+
+  splitDownload.addEventListener('click', function () {
+    if (splitBlob) FWT.downloadBlob(splitBlob, 'freeworktools-extracted-pages.pdf');
+  });
+
+  FWT.wireDropzone(dropSplit, { multiple: false, accept: 'application/pdf,.pdf' }, function (files) {
+    if (files[0] && (/\.pdf$/i.test(files[0].name) || files[0].type === 'application/pdf')) {
+      splitFile = files[0];
+      splitResult.classList.remove('show');
+      splitBlob = null;
+      renderSplit();
+      FWT.setStatus(splitStatus, '', '');
+    }
+  });
+
+  /* ---------- ORGANIZE ---------- */
+  var orgFile = null;
+  var orgBlob = null;
+  var orgPages = [];    // {index0, rotation, deleted}
+  var dropOrg = document.getElementById('dropOrg');
+  var orgList = document.getElementById('orgList');
+  var orgGrid = document.getElementById('orgGrid');
+  var orgBtn = document.getElementById('orgBtn');
+  var orgStatus = document.getElementById('orgStatus');
+  var orgResult = document.getElementById('orgResult');
+  var orgLine = document.getElementById('orgLine');
+  var orgDownload = document.getElementById('orgDownload');
+  var orgHint = document.getElementById('organizeHint');
+  var MAX_THUMBS = 60;
+
+  function renderOrg() {
+    orgList.textContent = '';
+    if (!orgFile) return;
+    var row = document.createElement('div');
+    row.className = 'file-row';
+    var name = document.createElement('span'); name.className = 'name'; name.textContent = orgFile.name;
+    var size = document.createElement('span'); size.className = 'size'; size.textContent = FWT.formatBytes(orgFile.size);
+    var rm = document.createElement('button'); rm.className = 'iconbtn'; rm.type = 'button'; rm.textContent = '\u2715';
+    rm.addEventListener('click', function () { orgFile = null; orgPages = []; orgBtn.disabled = true; renderOrg(); });
+    row.appendChild(name); row.appendChild(size); row.appendChild(rm);
+    orgList.appendChild(row);
+  }
+
+  function drawThumbs(pdf) {
+    orgGrid.textContent = '';
+    var count = Math.min(orgPages.length, MAX_THUMBS);
+    var canvas = document.createElement('canvas');
+    var ctx = canvas.getContext('2d');
+    var chain = Promise.resolve();
+    for (var k = 0; k < count; k++) (function (k) {
+      chain = chain.then(function () {
+        FWT.setStatus(orgStatus, 'Building page previews ' + (k + 1) + ' of ' + count + '\u2026', 'info');
+        return pdf.getPage(orgPages[k].index0 + 1).then(function (pg) {
+          var base = pg.getViewport({ scale: 1 });
+          var s = 130 / Math.max(base.width, base.height);
+          var vp = pg.getViewport({ scale: s, rotation: (base.rotation + orgPages[k].rotation) % 360 });
+          canvas.width = Math.max(1, Math.floor(vp.width));
+          canvas.height = Math.max(1, Math.floor(vp.height));
+          ctx.fillStyle = '#fff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          return pg.render({ canvasContext: ctx, viewport: vp }).promise.then(function () {
+            return new Promise(function (res) { canvas.toBlob(function (b) { res(b); }, 'image/jpeg', 0.7); });
+          }).then(function (b) {
+            var url = URL.createObjectURL(b);
+            var cell = document.createElement('div');
+            cell.className = 'page-cell' + (orgPages[k].deleted ? ' deleted' : '');
+            cell.dataset.k = k;
+            var num = document.createElement('div');
+            num.className = 'num';
+            num.textContent = 'Page ' + (k + 1);
+            var img = document.createElement('img');
+            img.src = url; img.alt = 'Page ' + (k + 1); img.loading = 'lazy';
+            var acts = document.createElement('div');
+            acts.className = 'acts';
+            function btn(txt, title, fn) {
+              var b = document.createElement('button');
+              b.type = 'button'; b.textContent = txt; b.title = title;
+              b.addEventListener('click', fn);
+              return b;
+            }
+            acts.appendChild(btn('\u21BA', 'Rotate left', function () {
+              orgPages[k].rotation = (orgPages[k].rotation + 270) % 360;
+              refreshCell(k);
+            }));
+            acts.appendChild(btn('\u21BB', 'Rotate right', function () {
+              orgPages[k].rotation = (orgPages[k].rotation + 90) % 360;
+              refreshCell(k);
+            }));
+            acts.appendChild(btn('\u2715', orgPages[k].deleted ? 'Restore page' : 'Delete page', function () {
+              orgPages[k].deleted = !orgPages[k].deleted;
+              refreshCell(k);
+            }));
+            cell.appendChild(num); cell.appendChild(img); cell.appendChild(acts);
+            orgGrid.appendChild(cell);
+          });
+        });
+      });
+    })(k);
+    chain.then(function () {
+      var left = orgPages.length - count;
+      orgHint.textContent = left > 0
+        ? ('Showing the first ' + count + ' of ' + orgPages.length + ' pages. Saving works on all ' + orgPages.length + ' pages; rotate and delete apply to what you see.')
+        : '';
+      FWT.setStatus(orgStatus, '', '');
+      orgBtn.disabled = false;
+    }).catch(function () {
+      FWT.setStatus(orgStatus, 'Could not build previews for this PDF.', 'err');
+      orgBtn.disabled = false;
+    });
+  }
+
+  function refreshCell(k) {
+    var cell = orgGrid.querySelector('[data-k="' + k + '"]');
+    if (!cell) return;
+    cell.classList.toggle('deleted', !!orgPages[k].deleted);
+    var btn = cell.querySelector('.acts button:nth-child(3)');
+    if (btn) btn.title = orgPages[k].deleted ? 'Restore page' : 'Delete page';
+  }
+
+  orgBtn.addEventListener('click', function () {
+    if (!orgFile) return;
+    orgBtn.disabled = true;
+    orgResult.classList.remove('show');
+    FWT.setStatus(orgStatus, 'Loading the PDF engine\u2026', 'info');
+    Promise.all([FWT.loadLib('pdf-lib'), FWT.loadLib('pdfjs')]).then(function (libs) {
+      var PDFLib = libs[0], pdfjsLib = libs[1];
+      return orgFile.arrayBuffer().then(function (buf) {
+        var srcLib = PDFLib.PDFDocument.load(buf.slice(0), { ignoreEncryption: false });
+        var pdfPromise = pdfjsLib.getDocument({ data: buf.slice(0) }).promise;
+        return Promise.all([srcLib, pdfPromise]);
+      });
+    }).then(function (rs) {
+      var src = rs[0], PDFLib = null;
+      return FWT.loadLib('pdf-lib').then(function (PL) {
+        var out0 = PL.PDFDocument.create();
+        return out0.then(function (out) {
+          var keep = orgPages.filter(function (p) { return !p.deleted; });
+          if (!keep.length) throw new Error('All pages are deleted. Restore at least one page.');
+          return out.copyPages(src, keep.map(function (p) { return p.index0; })).then(function (pages) {
+            var deg = PL.degrees;
+            pages.forEach(function (pg, i) {
+              var rot = keep[i].rotation;
+              if (rot) {
+                var baseAngle = pg.getRotation().angle || 0;
+                pg.setRotation(deg((baseAngle + rot) % 360));
+              }
+              out.addPage(pg);
+            });
+            return out.save({ useObjectStreams: true });
+          });
+        });
+      });
+    }).then(function (bytes) {
+      orgBlob = new Blob([bytes], { type: 'application/pdf' });
+      var kept = orgPages.filter(function (p) { return !p.deleted; }).length;
+      orgLine.textContent = 'Saved! ' + kept + ' of ' + orgPages.length + ' pages \u00b7 ' + FWT.formatBytes(orgBlob.size);
+      orgResult.classList.add('show');
+      FWT.setStatus(orgStatus, '', '');
+    }).catch(function (err) {
+      FWT.setStatus(orgStatus, err && err.message ? err.message : 'Could not save this PDF.', 'err');
+    }).then(function () { orgBtn.disabled = !orgFile; });
+  });
+
+  orgDownload.addEventListener('click', function () {
+    if (orgBlob) FWT.downloadBlob(orgBlob, 'freeworktools-organized.pdf');
+  });
+
+  FWT.wireDropzone(dropOrg, { multiple: false, accept: 'application/pdf,.pdf' }, function (files) {
+    if (!files[0] || !(/\.pdf$/i.test(files[0].name) || files[0].type === 'application/pdf')) return;
+    orgFile = files[0];
+    orgBlob = null;
+    orgResult.classList.remove('show');
+    orgBtn.disabled = true;
+    orgGrid.textContent = '';
+    renderOrg();
+    FWT.loadLib('pdfjs').then(function (pdfjsLib) {
+      return orgFile.arrayBuffer().then(function (buf) {
+        return pdfjsLib.getDocument({ data: buf }).promise;
+      });
+    }).then(function (pdf) {
+      orgPages = [];
+      for (var i = 0; i < pdf.numPages; i++) orgPages.push({ index0: i, rotation: 0, deleted: false });
+      if (orgPages.length > MAX_THUMBS) {
+        orgHint.textContent = '';
+      }
+      drawThumbs(pdf);
+    }).catch(function () {
+      FWT.setStatus(orgStatus, 'Could not read this PDF. Make sure it is not password-protected.', 'err');
+    });
+  });
+})();
+</script>
+</body>
+</html>

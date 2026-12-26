@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compress PDF to 50KB, 100KB or 2MB — Free &amp; Private | FreeWorkTools</title>
+<meta name="description" content="Compress a PDF to an exact size: 50KB, 100KB, 200KB, 500KB, 1MB or 2MB. Free PDF compressor with no upload, no watermark, no sign-up — files are processed inside your browser.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://freeworktools.pages.dev/compress-pdf/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Compress PDF to 50KB, 100KB or 2MB — Free">
+<meta property="og:description" content="Hit the exact file-size limit your form or portal demands. Free, private, browser-based PDF compression.">
+<meta property="og:url" content="https://freeworktools.pages.dev/compress-pdf/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f46e5'/><text x='16' y='22' font-size='18' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'>F</text></svg>">
+<link rel="stylesheet" href="/assets/css/main.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"FreeWorkTools PDF Compressor","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free online PDF compressor with exact target sizes: 50KB, 100KB, 200KB, 500KB, 1MB and 2MB. Runs entirely in your browser — no upload, no watermark, no sign-up."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I compress a PDF to 100KB?","acceptedAnswer":{"@type":"Answer","text":"Add your PDF to the FreeWorkTools compressor, choose 100KB as the target size and click Compress. The tool works down through quality levels until the file fits under 100KB, then gives you the best-looking version it can."}},
+{"@type":"Question","name":"Is my PDF uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Compression happens inside your browser. Your file is never uploaded anywhere."}},
+{"@type":"Question","name":"Why does compressed PDF text look like an image?","acceptedAnswer":{"@type":"Answer","text":"To hit an exact size like 50KB or 100KB, pages are re-drawn as sharp images at the right quality level. The text looks the same on screen and prints fine, but it can no longer be selected or searched. If you only need a smaller file without an exact size, heavier text PDFs may stay searchable at larger targets."}},
+{"@type":"Question","name":"What if my PDF cannot get small enough?","acceptedAnswer":{"@type":"Answer","text":"If a file is very long or full of photos, the lowest quality setting may still be over the target. The tool will tell you the smallest size it could reach instead of pretending otherwise."}}
+]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/"><span class="mark">F</span>FreeWorkTools</a>
+    <nav>
+      <a class="nav-link" href="/compress-image/">Compress Image</a>
+      <a class="nav-link" href="/jpg-to-pdf/">JPG to PDF</a>
+      <a class="nav-link" href="/">All tools</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="tool-hero wrap">
+    <h1>Compress PDF to an exact size</h1>
+    <p class="sub">Need a PDF under 50KB for a government form, 100KB for a visa portal, or 2MB for an upload box? Pick the target, add the file, and the compressor works down through quality levels until it fits. Everything runs in your browser.</p>
+  </section>
+
+  <div class="wrap">
+    <div class="tool-panel">
+      <div id="dropzone" class="dropzone">
+        <div class="big">Add your PDF</div>
+        <div class="small">Click to choose a file or drag &amp; drop. One PDF at a time.</div>
+      </div>
+
+      <div id="fileList" class="file-list"></div>
+
+      <fieldset class="opts">
+        <legend>Target size</legend>
+        <div class="opt-row">
+          <label><input type="radio" name="target" value="50" checked> 50 KB</label>
+          <label><input type="radio" name="target" value="100"> 100 KB</label>
+          <label><input type="radio" name="target" value="200"> 200 KB</label>
+          <label><input type="radio" name="target" value="500"> 500 KB</label>
+          <label><input type="radio" name="target" value="1024"> 1 MB</label>
+          <label><input type="radio" name="target" value="2048"> 2 MB</label>
+        </div>
+      </fieldset>
+
+      <div class="btn-row">
+        <button id="convertBtn" class="btn primary" disabled>Compress PDF</button>
+        <button id="clearBtn" class="btn" disabled>Clear</button>
+      </div>
+      <progress id="progress" value="0" max="100" style="display:none"></progress>
+      <div id="status" class="status"></div>
+      <div id="resultBox" class="result-box">
+        <div class="size-line" id="resultLine"></div>
+        <div class="btn-row"><button id="downloadBtn" class="btn primary">Download compressed PDF</button></div>
+      </div>
+    </div>
+
+    <div class="ad-slot leader" data-ad-slot="tool-mid" aria-hidden="true" style="margin:28px 0"></div>
+
+    <section class="section">
+      <h2>How to compress a PDF</h2>
+      <ol class="steps">
+        <li>Add your PDF — click the box above or drag and drop the file in.</li>
+        <li>Choose the size limit your form or portal asks for: 50KB, 100KB, 200KB, 500KB, 1MB or 2MB.</li>
+        <li>Click <strong>Compress PDF</strong>. You get the sharpest version that fits under your target, and it downloads instantly.</li>
+      </ol>
+    </section>
+
+    <section class="section faq">
+      <h2>Questions people ask</h2>
+      <details open><summary>Does compression upload my file?</summary><p>No. The whole process runs inside your browser. Your PDF is read from your device, compressed on your device and saved by your browser.</p></details>
+      <details><summary>Will compressed text still be readable?</summary><p>Yes, it looks the same and prints fine. At tight targets (50KB, 100KB) pages are re-drawn as sharp images, so text can no longer be selected or searched after compression. This is how every free compressor that hits exact sizes works.</p></details>
+      <details><summary>Which target should I pick?</summary><p>Whatever your form or portal demands. If it just says "maximum 2 MB", pick 2 MB for the best quality. If nothing demands a size, a smaller target keeps the file easy to email.</p></details>
+      <details><summary>Does it work on my phone?</summary><p>Yes. It works in mobile browsers on Android and iPhone, and on Windows, Mac and Linux. No app needed.</p></details>
+    </section>
+
+    <section class="section">
+      <h2>Related free tools</h2>
+      <div class="related">
+        <a href="/compress-image/">Compress Image</a>
+        <a href="/jpg-to-pdf/">JPG to PDF</a>
+        <a href="/merge-pdf/">Merge PDF</a>
+        <a href="/pdf-to-jpg/">PDF to JPG</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap cols">
+    <div>&copy; 2026 FreeWorkTools. All tools free forever.</div>
+    <div class="related">
+      <a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var drop = document.getElementById('dropzone');
+  var listEl = document.getElementById('fileList');
+  var convertBtn = document.getElementById('convertBtn');
+  var clearBtn = document.getElementById('clearBtn');
+  var progressEl = document.getElementById('progress');
+  var statusEl = document.getElementById('status');
+  var resultBox = document.getElementById('resultBox');
+  var resultLine = document.getElementById('resultLine');
+  var downloadBtn = document.getElementById('downloadBtn');
+
+  var file = null;
+  var outBlob = null;
+
+  function renderFile() {
+    listEl.textContent = '';
+    if (!file) return;
+    var row = document.createElement('div');
+    row.className = 'file-row';
+    var name = document.createElement('span'); name.className = 'name'; name.textContent = file.name;
+    var size = document.createElement('span'); size.className = 'size'; size.textContent = FWT.formatBytes(file.size);
+    var rm = document.createElement('button'); rm.className = 'iconbtn'; rm.type = 'button'; rm.textContent = '\u2715';
+    rm.addEventListener('click', function () { file = null; reset(); });
+    row.appendChild(name); row.appendChild(size); row.appendChild(rm);
+    listEl.appendChild(row);
+  }
+
+  function reset() {
+    outBlob = null;
+    renderFile();
+    resultBox.classList.remove('show');
+    convertBtn.disabled = !file;
+    clearBtn.disabled = !file;
+    FWT.setStatus(statusEl, '', '');
+  }
+
+  function renderPage(pg, scale, canvas, ctx) {
+    var vp = pg.getViewport({ scale: scale });
+    canvas.width = Math.max(1, Math.floor(vp.width));
+    canvas.height = Math.max(1, Math.floor(vp.height));
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    return pg.render({ canvasContext: ctx, viewport: vp }).promise.then(function () {
+      return new Promise(function (resolve) {
+        canvas.toBlob(function (b) { resolve(b); }, 'image/jpeg', 0.92);
+      });
+    });
+  }
+
+  convertBtn.addEventListener('click', function () {
+    if (!file) return;
+    convertBtn.disabled = true;
+    clearBtn.disabled = true;
+    resultBox.classList.remove('show');
+    var targetKB = parseFloat(document.querySelector('input[name=target]:checked').value);
+    var targetBytes = targetKB * 1024;
+
+    FWT.setStatus(statusEl, 'Loading the PDF engine\u2026', 'info');
+    Promise.all([FWT.loadLib('pdfjs'), FWT.loadLib('pdf-lib')]).then(function (libs) {
+      var pdfjsLib = libs[0], PDFLib = libs[1];
+      return file.arrayBuffer().then(function (buf) {
+        return pdfjsLib.getDocument({ data: buf.slice(0) }).promise.then(function (pdf) {
+          var ladder = [
+            [2.0, 0.85], [2.0, 0.65], [1.5, 0.70], [1.5, 0.50],
+            [1.0, 0.55], [1.0, 0.40], [0.75, 0.45], [0.60, 0.35],
+            [0.45, 0.30], [0.35, 0.25]
+          ];
+          var canvas = document.createElement('canvas');
+          var ctx = canvas.getContext('2d');
+
+          function attempt(idx, pdf) {
+            if (idx >= ladder.length) return Promise.resolve(null);
+            var scale = ladder[idx][0], q = ladder[idx][1];
+            FWT.setStatus(statusEl, 'Trying quality level ' + (idx + 1) + ' of ' + ladder.length + '\u2026', 'info');
+            progressEl.style.display = 'block';
+            progressEl.value = 0; progressEl.max = pdf.numPages;
+
+            var PDFDocument = PDFLib.PDFDocument;
+            var out = PDFDocument.create();
+            var total = 0;
+            var jpegs = [];
+            var i = 1;
+
+            function page() {
+              if (i > pdf.numPages) {
+                return out.then(function (doc) {
+                  if (total > targetBytes) return null;
+                  var spots = [];
+                  jpegs.forEach(function (j) { spots.push(doc.embedJpg(j.bytes)); });
+                  return Promise.all(spots).then(function (imgs) {
+                    imgs.forEach(function (img, k) {
+                      var s = jpegs[k].pageW, t = jpegs[k].pageH;
+                      var pg = doc.addPage([s, t]);
+                      pg.drawImage(img, { x: 0, y: 0, width: s, height: t });
+                    });
+                    return doc.save({ useObjectStreams: true }).then(function (bytes) {
+                      return new Blob([bytes], { type: 'application/pdf' });
+                    });
+                  });
+                });
+              }
+              FWT.setStatus(statusEl, 'Compressing page ' + i + ' of ' + pdf.numPages + '\u2026', 'info');
+              return pdf.getPage(i).then(function (pg) {
+                var vp1 = pg.getViewport({ scale: 1 });
+                return renderPage(pg, scale, canvas, ctx).then(function (blob) {
+                  return blob.arrayBuffer().then(function (ab) {
+                    jpegs.push({ bytes: ab, pageW: vp1.width, pageH: vp1.height });
+                    total += ab.byteLength;
+                    i++;
+                    progressEl.value = i - 1;
+                    if (total > targetBytes) return 'over';
+                    return page();
+                  });
+                });
+              });
+            }
+
+            return page().then(function (res) {
+              if (res === 'over') {
+                progressEl.style.display = 'none';
+                return attempt(idx + 1, pdf);
+              }
+              progressEl.style.display = 'none';
+              return res;
+            });
+          }
+
+          return attempt(0, pdf);
+        });
+      });
+    }).then(function (blob) {
+      if (blob) {
+        outBlob = blob;
+        resultLine.textContent = 'Compressed: ' + FWT.formatBytes(file.size) + ' \u2192 ' + FWT.formatBytes(blob.size) + ' (target: ' + targetKB + ' KB)';
+        resultBox.classList.add('show');
+        FWT.setStatus(statusEl, '', '');
+      } else {
+        FWT.setStatus(statusEl, 'This PDF could not fit under ' + targetKB + ' KB even at the lowest quality. Try a higher target like 100KB or 200KB.', 'err');
+      }
+    }).catch(function (err) {
+      var msg = 'Could not compress this PDF.';
+      if (err && err.name === 'PasswordException') msg = 'This PDF is password-protected. Remove the password first, then try again.';
+      else if (err && err.message) msg = err.message;
+      FWT.setStatus(statusEl, msg, 'err');
+    }).then(function () {
+      convertBtn.disabled = !file;
+      clearBtn.disabled = !file;
+      progressEl.style.display = 'none';
+    });
+  });
+
+  downloadBtn.addEventListener('click', function () {
+    if (outBlob) {
+      var n = file.name.replace(/\.pdf$/i, '') + '-' + document.querySelector('input[name=target]:checked').value + 'kb.pdf';
+      FWT.downloadBlob(outBlob, n);
+    }
+  });
+
+  clearBtn.addEventListener('click', function () { file = null; reset(); });
+  FWT.wireDropzone(drop, { multiple: false, accept: 'application/pdf,.pdf' }, function (files) {
+    if (files[0] && !/\.pdf$/i.test(files[0].name) && files[0].type !== 'application/pdf') {
+      FWT.setStatus(statusEl, 'Please add a PDF file.', 'err');
+      return;
+    }
+    file = files[0];
+    reset();
+  });
+})();
+</script>
+</body>
+</html>

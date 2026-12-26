@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convert HEIC, WebP &amp; AVIF to JPG or PNG — Free &amp; Private | FreeWorkTools</title>
+<meta name="description" content="Convert HEIC, WebP and AVIF photos to standard JPG or PNG right in your browser. Batch convert up to 50 photos. Free, no upload, no watermark, no sign-up.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://freeworktools.pages.dev/convert-images/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free HEIC/WebP/AVIF to JPG Converter">
+<meta property="og:description" content="Convert modern photo formats to standard JPG or PNG inside your browser. 100% free and private.">
+<meta property="og:url" content="https://freeworktools.pages.dev/convert-images/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f46e5'/><text x='16' y='22' font-size='18' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'>F</text></svg>">
+<link rel="stylesheet" href="/assets/css/main.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"FreeWorkTools Image Converter","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free online image converter for HEIC, WebP and AVIF files to standard JPG or PNG. Batch conversion in your browser — no upload, no watermark, no sign-up."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I convert iPhone HEIC photos to JPG?","acceptedAnswer":{"@type":"Answer","text":"Add your HEIC photos to the FreeWorkTools converter and click Convert. Each photo becomes a standard JPG that any app, website or Windows PC can open. Everything happens in your browser."}},
+{"@type":"Question","name":"Are my photos uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Conversion happens inside your browser. Your photos never leave your device."}},
+{"@type":"Question","name":"How many photos can I convert at once?","acceptedAnswer":{"@type":"Answer","text":"Up to 50 photos in one batch. There is no daily limit and no sign-up."}},
+{"@type":"Question","name":"Which formats can this tool read?","acceptedAnswer":{"@type":"Answer","text":"HEIC and HEIF (iPhone photos), WebP, AVIF, plus common formats like JPG, PNG and GIF. Output is JPG or PNG."}}
+]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/"><span class="mark">F</span>FreeWorkTools</a>
+    <nav>
+      <a class="nav-link" href="/jpg-to-pdf/">JPG to PDF</a>
+      <a class="nav-link" href="/compress-image/">Compress Image</a>
+      <a class="nav-link" href="/">All tools</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="tool-hero wrap">
+    <h1>Convert images to JPG or PNG</h1>
+    <p class="sub">Turn iPhone HEIC photos, WebP and AVIF files into standard JPG or PNG that opens anywhere. Batch of up to 50 photos, all inside your browser — nothing is uploaded.</p>
+  </section>
+
+  <div class="wrap">
+    <div class="tool-panel">
+      <div id="dropzone" class="dropzone">
+        <div class="big">Add your photos</div>
+        <div class="small">Click to choose files or drag &amp; drop. HEIC, WebP, AVIF, JPG, PNG. Up to 50.</div>
+      </div>
+
+      <div id="fileList" class="file-list"></div>
+
+      <fieldset class="opts">
+        <legend>Output format</legend>
+        <div class="opt-row">
+          <label><input type="radio" name="fmt" value="jpeg" checked> JPG (smaller)</label>
+          <label><input type="radio" name="fmt" value="png"> PNG (lossless)</label>
+        </div>
+      </fieldset>
+
+      <div class="btn-row">
+        <button id="convertBtn" class="btn primary" disabled>Convert</button>
+        <button id="clearBtn" class="btn" disabled>Clear all</button>
+      </div>
+      <progress id="progress" value="0" max="100" style="display:none"></progress>
+      <div id="status" class="status"></div>
+      <div id="resultBox" class="result-box">
+        <div class="size-line" id="resultLine"></div>
+        <div class="btn-row"><button id="zipBtn" class="btn primary">Download all as ZIP</button></div>
+      </div>
+      <div id="thumbs" class="thumb-grid"></div>
+    </div>
+
+    <div class="ad-slot leader" data-ad-slot="tool-mid" aria-hidden="true" style="margin:28px 0"></div>
+
+    <section class="section">
+      <h2>How to convert photos</h2>
+      <ol class="steps">
+        <li>Add your photos — click the box above or drag and drop. Up to 50 at a time.</li>
+        <li>Choose the output format: JPG for smaller files, PNG for lossless quality.</li>
+        <li>Click <strong>Convert</strong>. Download the images one by one or all as a ZIP.</li>
+      </ol>
+    </section>
+
+    <section class="section faq">
+      <h2>Questions people ask</h2>
+      <details open><summary>Why won't my HEIC photo open on my computer?</summary><p>HEIC is Apple's photo format. Windows, older Android phones and many websites cannot read it. Converting to JPG makes the photo open everywhere.</p></details>
+      <details><summary>Are my photos uploaded anywhere?</summary><p>No. Conversion runs entirely inside your browser. Your photos never leave your device.</p></details>
+      <details><summary>Does converting reduce quality?</summary><p>JPG keeps excellent visual quality at a much smaller size. PNG is lossless, so pixels are identical, but files are bigger. Choose JPG for sharing, PNG for editing.</p></details>
+      <details><summary>Does it work on my phone?</summary><p>Yes. It works in mobile browsers on Android and iPhone, and on Windows, Mac and Linux. No app needed.</p></details>
+    </section>
+
+    <section class="section">
+      <h2>Related free tools</h2>
+      <div class="related">
+        <a href="/compress-image/">Compress Image</a>
+        <a href="/jpg-to-pdf/">JPG to PDF</a>
+        <a href="/passport-photo/">Passport Photo</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap cols">
+    <div>&copy; 2026 FreeWorkTools. All tools free forever.</div>
+    <div class="related">
+      <a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var MAX_FILES = 50;
+  var drop = document.getElementById('dropzone');
+  var listEl = document.getElementById('fileList');
+  var convertBtn = document.getElementById('convertBtn');
+  var clearBtn = document.getElementById('clearBtn');
+  var progressEl = document.getElementById('progress');
+  var statusEl = document.getElementById('status');
+  var resultBox = document.getElementById('resultBox');
+  var resultLine = document.getElementById('resultLine');
+  var zipBtn = document.getElementById('zipBtn');
+  var thumbsEl = document.getElementById('thumbs');
+
+  var items = [];
+  var results = [];
+
+  function isHeic(f) { return /\.(heic|heif)$/i.test(f.name) || /heic|heif/i.test(f.type); }
+
+  function render() {
+    listEl.textContent = '';
+    items.forEach(function (it, idx) {
+      var row = document.createElement('div');
+      row.className = 'file-row';
+      var name = document.createElement('span'); name.className = 'name'; name.textContent = it.file.name;
+      var size = document.createElement('span'); size.className = 'size'; size.textContent = FWT.formatBytes(it.file.size);
+      var rm = document.createElement('button'); rm.className = 'iconbtn'; rm.type = 'button'; rm.textContent = '\u2715';
+      rm.addEventListener('click', function () { items.splice(idx, 1); render(); });
+      row.appendChild(name); row.appendChild(size); row.appendChild(rm);
+      listEl.appendChild(row);
+    });
+    convertBtn.disabled = items.length === 0;
+    clearBtn.disabled = items.length === 0;
+    hideResults();
+  }
+
+  function hideResults() {
+    results.forEach(function (r) { if (r.url) URL.revokeObjectURL(r.url); });
+    results = [];
+    thumbsEl.textContent = '';
+    resultBox.classList.remove('show');
+  }
+
+  function decodeAny(file) {
+    if (isHeic(file)) {
+      return FWT.loadLib('heic2any').then(function (heic2any) {
+        return file.arrayBuffer().then(function (buf) {
+          return heic2any({ buffer: buf, toType: 'image/jpeg', quality: 0.92 });
+        });
+      }).then(function (out) {
+        var blob = Array.isArray(out) ? out[0] : out;
+        return createImageBitmap(blob);
+      });
+    }
+    return createImageBitmap(file);
+  }
+
+  function bitmapToBlob(bmp, type, q) {
+    var c = document.createElement('canvas');
+    c.width = bmp.width; c.height = bmp.height;
+    var ctx = c.getContext('2d');
+    if (type === 'image/jpeg') { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height); }
+    ctx.drawImage(bmp, 0, 0);
+    bmp.close && bmp.close();
+    return new Promise(function (resolve, reject) {
+      c.toBlob(function (b) { b ? resolve(b) : reject(new Error('encode failed')); }, type, q);
+    });
+  }
+
+  convertBtn.addEventListener('click', function () {
+    if (!items.length) return;
+    var type = document.querySelector('input[name=fmt]:checked').value === 'png' ? 'image/png' : 'image/jpeg';
+    var ext = type === 'image/png' ? 'png' : 'jpg';
+    convertBtn.disabled = true;
+    clearBtn.disabled = true;
+    hideResults();
+    progressEl.style.display = 'block';
+    progressEl.value = 0; progressEl.max = items.length;
+
+    var chain = Promise.resolve();
+    items.forEach(function (it, idx) {
+      chain = chain.then(function () {
+        FWT.setStatus(statusEl, 'Converting ' + (idx + 1) + ' of ' + items.length + '\u2026', 'info');
+        return decodeAny(it.file).then(function (bmp) {
+          return bitmapToBlob(bmp, type, type === 'image/jpeg' ? 0.92 : undefined);
+        }).then(function (blob) {
+          var outName = it.file.name.replace(/\.[^.]+$/, '') + '.' + ext;
+          results.push({ name: outName, blob: blob });
+          progressEl.value = idx + 1;
+        }).catch(function () {
+          results.push({ name: it.file.name, blob: null });
+        });
+      });
+    });
+
+    chain.then(function () {
+      thumbsEl.textContent = '';
+      var ok = 0;
+      results.forEach(function (r) {
+        if (!r.blob) return;
+        ok++;
+        r.url = URL.createObjectURL(r.blob);
+        var t = document.createElement('div');
+        t.className = 'thumb';
+        var img = document.createElement('img');
+        img.src = r.url; img.alt = r.name; img.loading = 'lazy';
+        var line = document.createElement('div');
+        line.style.cssText = 'font-size:11px;margin-top:6px';
+        line.textContent = FWT.formatBytes(r.blob.size);
+        var a = document.createElement('a');
+        a.href = r.url; a.download = r.name;
+        a.textContent = 'Download';
+        a.style.cssText = 'display:block;font-size:12px';
+        t.appendChild(img); t.appendChild(line); t.appendChild(a);
+        thumbsEl.appendChild(t);
+      });
+      var fails = results.length - ok;
+      if (ok) {
+        resultLine.textContent = 'Done! ' + ok + ' photo' + (ok > 1 ? 's' : '') + ' converted to ' + ext.toUpperCase() + '.';
+        resultBox.classList.add('show');
+      }
+      FWT.setStatus(statusEl, fails ? (fails + ' file' + (fails > 1 ? 's' : '') + ' could not be converted. They may be corrupted.') : '', fails ? 'err' : '');
+    }).finally(function () {
+      convertBtn.disabled = items.length === 0;
+      clearBtn.disabled = items.length === 0;
+      progressEl.style.display = 'none';
+    });
+  });
+
+  zipBtn.addEventListener('click', function () {
+    if (!results.length) return;
+    zipBtn.disabled = true;
+    FWT.setStatus(statusEl, 'Packing the ZIP\u2026', 'info');
+    FWT.loadLib('jszip').then(function (JSZip) {
+      var z = new JSZip();
+      results.forEach(function (r) { if (r.blob) z.file(r.name, r.blob); });
+      return z.generateAsync({ type: 'blob', compression: 'STORE' });
+    }).then(function (b) { FWT.downloadBlob(b, 'freeworktools-converted.zip'); FWT.setStatus(statusEl, '', ''); })
+      .catch(function () { FWT.setStatus(statusEl, 'Could not create the ZIP. Try downloading one by one.', 'err'); })
+      .then(function () { zipBtn.disabled = false; });
+  });
+
+  clearBtn.addEventListener('click', function () { items = []; render(); FWT.setStatus(statusEl, '', ''); });
+  FWT.wireDropzone(drop, { multiple: true, accept: 'image/*,.heic,.heif,.avif' }, function (files) {
+    var imgs = files.filter(function (f) { return /^image\//.test(f.type) || /\.(jpe?g|png|webp|gif|heic|heif|avif)$/i.test(f.name); });
+    if (!imgs.length) { FWT.setStatus(statusEl, 'No image files found.', 'err'); return; }
+    if (items.length + imgs.length > MAX_FILES) {
+      imgs = imgs.slice(0, MAX_FILES - items.length);
+      FWT.setStatus(statusEl, 'Batch limit is ' + MAX_FILES + ' photos. Extra files were not added — run another batch after this one.', 'info');
+    }
+    imgs.forEach(function (f) { items.push({ file: f }); });
+    render();
+  });
+})();
+</script>
+</body>
+</html>

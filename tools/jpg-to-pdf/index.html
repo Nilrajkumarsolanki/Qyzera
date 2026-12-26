@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JPG to PDF Converter — Free, No Upload, No Watermark | FreeWorkTools</title>
+<meta name="description" content="Convert JPG, PNG, WebP and HEIC photos to a single PDF in your browser. Free JPG to PDF converter with no upload, no watermark and no sign-up — your images never leave your device.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://freeworktools.pages.dev/jpg-to-pdf/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free JPG to PDF Converter — No Upload, No Watermark">
+<meta property="og:description" content="Combine JPG, PNG and WebP images into one PDF right in your browser. 100% free, private and watermark-free.">
+<meta property="og:url" content="https://freeworktools.pages.dev/jpg-to-pdf/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f46e5'/><text x='16' y='22' font-size='18' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'>F</text></svg>">
+<link rel="stylesheet" href="/assets/css/main.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"FreeWorkTools JPG to PDF Converter","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free online JPG to PDF converter that runs entirely in your browser. Combine JPG, PNG and WebP images into one PDF with A4, Letter or fit-to-image pages. No upload, no watermark, no sign-up."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I convert JPG to PDF for free?","acceptedAnswer":{"@type":"Answer","text":"Open the FreeWorkTools JPG to PDF converter, add your images, choose a page size and click Convert. The PDF downloads instantly and it is completely free."}},
+{"@type":"Question","name":"Are my images uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. The conversion happens inside your own browser. Your images are never uploaded anywhere, so they stay 100% private."}},
+{"@type":"Question","name":"How many images can I convert at once?","acceptedAnswer":{"@type":"Answer","text":"There is no fixed limit. Most browsers handle dozens of photos comfortably because everything is processed on your own device."}},
+{"@type":"Question","name":"Does the converted PDF have a watermark?","acceptedAnswer":{"@type":"Answer","text":"No. FreeWorkTools never adds watermarks, and there is no sign-up required."}}
+]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/"><span class="mark">F</span>FreeWorkTools</a>
+    <nav>
+      <a class="nav-link" href="/pdf-to-jpg/">PDF to JPG</a>
+      <a class="nav-link" href="/compress-pdf/">Compress PDF</a>
+      <a class="nav-link" href="/">All tools</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="tool-hero wrap">
+    <h1>JPG to PDF Converter</h1>
+    <p class="sub">Combine JPG, PNG or WebP images into one clean PDF. Free, no watermark, and everything happens inside your browser — your photos never leave your device.</p>
+  </section>
+
+  <div class="wrap">
+    <div class="tool-panel">
+      <div id="dropzone" class="dropzone">
+        <div class="big">Add your images</div>
+        <div class="small">Click to choose files or drag &amp; drop. JPG, PNG, WebP supported.</div>
+      </div>
+
+      <div id="fileList" class="file-list"></div>
+
+      <fieldset class="opts">
+        <legend>Page setup</legend>
+        <div class="opt-row">
+          <label>Page size
+            <select id="pageSize">
+              <option value="a4" selected>A4</option>
+              <option value="letter">US Letter</option>
+              <option value="fit">Fit to image</option>
+            </select>
+          </label>
+          <label>Orientation
+            <select id="orientation">
+              <option value="auto" selected>Auto (per image)</option>
+              <option value="portrait">Portrait</option>
+              <option value="landscape">Landscape</option>
+            </select>
+          </label>
+          <label>Margin
+            <select id="margin">
+              <option value="none">None</option>
+              <option value="small" selected>Small</option>
+              <option value="normal">Normal</option>
+            </select>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="btn-row">
+        <button id="convertBtn" class="btn primary" disabled>Convert to PDF</button>
+        <button id="clearBtn" class="btn" disabled>Clear all</button>
+      </div>
+      <progress id="progress" value="0" max="100" style="display:none"></progress>
+      <div id="status" class="status"></div>
+      <div id="resultBox" class="result-box">
+        <div class="size-line" id="resultLine"></div>
+        <div class="btn-row"><button id="downloadBtn" class="btn primary">Download PDF</button></div>
+      </div>
+    </div>
+
+    <div class="ad-slot leader" data-ad-slot="tool-mid" aria-hidden="true" style="margin:28px 0"></div>
+
+    <section class="section">
+      <h2>How to convert JPG to PDF</h2>
+      <ol class="steps">
+        <li>Add your images — click the box above or drag and drop. Use the arrows to set the page order.</li>
+        <li>Choose the page size (A4, US Letter or fit to image) and how much margin you want.</li>
+        <li>Click <strong>Convert to PDF</strong>. Your PDF is built on your device and downloads instantly.</li>
+      </ol>
+    </section>
+
+    <section class="section faq">
+      <h2>Questions people ask</h2>
+      <details open><summary>Are my images uploaded anywhere?</summary><p>No. This converter runs completely inside your browser. Your photos are read from your device, assembled into a PDF on your device and saved by your browser. Nothing is uploaded and nothing is stored.</p></details>
+      <details><summary>Which image formats work?</summary><p>JPG, PNG and WebP convert directly. GIF files convert using their first frame. If your photos are HEIC (iPhone photos), convert them first with our free <a href="/convert-images/">HEIC to JPG converter</a>.</p></details>
+      <details><summary>Can I choose which page each image goes on?</summary><p>Yes. Every image becomes one PDF page, and you can reorder or remove images before converting so the pages come out exactly the way you want.</p></details>
+      <details><summary>Does it work on my phone?</summary><p>Yes. The tool works in mobile browsers on Android and iPhone, and on Windows, Mac and Linux desktops. No app install is needed.</p></details>
+    </section>
+
+    <section class="section">
+      <h2>Related free tools</h2>
+      <div class="related">
+        <a href="/pdf-to-jpg/">PDF to JPG</a>
+        <a href="/compress-pdf/">Compress PDF</a>
+        <a href="/compress-image/">Compress Image</a>
+        <a href="/merge-pdf/">Merge PDF</a>
+        <a href="/convert-images/">Convert Images</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap cols">
+    <div>&copy; 2026 FreeWorkTools. All tools free forever.</div>
+    <div class="related">
+      <a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var drop = document.getElementById('dropzone');
+  var listEl = document.getElementById('fileList');
+  var convertBtn = document.getElementById('convertBtn');
+  var clearBtn = document.getElementById('clearBtn');
+  var progressEl = document.getElementById('progress');
+  var statusEl = document.getElementById('status');
+  var resultBox = document.getElementById('resultBox');
+  var resultLine = document.getElementById('resultLine');
+  var downloadBtn = document.getElementById('downloadBtn');
+  var pageSizeEl = document.getElementById('pageSize');
+  var orientationEl = document.getElementById('orientation');
+  var marginEl = document.getElementById('margin');
+
+  var items = [];        // {id, file, ok}
+  var nextId = 1;
+  var outBlob = null;
+
+  function fmt(n) { return FWT.formatBytes(n); }
+
+  function render() {
+    listEl.textContent = '';
+    items.forEach(function (it, idx) {
+      var row = document.createElement('div');
+      row.className = 'file-row';
+
+      var name = document.createElement('span');
+      name.className = 'name';
+      name.textContent = (idx + 1) + '. ' + it.file.name;
+      row.appendChild(name);
+
+      var size = document.createElement('span');
+      size.className = 'size';
+      size.textContent = fmt(it.file.size);
+      row.appendChild(size);
+
+      function mkBtn(txt, title, fn, dis) {
+        var b = document.createElement('button');
+        b.className = 'iconbtn';
+        b.type = 'button';
+        b.textContent = txt;
+        b.title = title;
+        b.disabled = !!dis;
+        b.addEventListener('click', fn);
+        return b;
+      }
+      row.appendChild(mkBtn('\u2191', 'Move up', function () { swap(idx, -1); }, idx === 0));
+      row.appendChild(mkBtn('\u2193', 'Move down', function () { swap(idx, 1); }, idx === items.length - 1));
+      row.appendChild(mkBtn('\u2715', 'Remove', function () { items.splice(idx, 1); render(); }));
+
+      listEl.appendChild(row);
+    });
+    convertBtn.disabled = items.length === 0;
+    clearBtn.disabled = items.length === 0;
+    hideResult();
+  }
+
+  function swap(i, dir) {
+    var j = i + dir;
+    if (j < 0 || j >= items.length) return;
+    var t = items[i]; items[i] = items[j]; items[j] = t;
+    render();
+  }
+
+  function addFiles(files) {
+    var accepted = [];
+    files.forEach(function (f) {
+      var isImg = /^image\//.test(f.type) || /\.(jpe?g|png|webp|gif|heic|heif)$/i.test(f.name);
+      if (isImg) accepted.push(f);
+    });
+    if (!accepted.length) { FWT.setStatus(statusEl, 'No image files found. Please add JPG, PNG or WebP images.', 'err'); return; }
+    accepted.forEach(function (f) { items.push({ id: nextId++, file: f }); });
+    render();
+    FWT.setStatus(statusEl, accepted.length + ' image' + (accepted.length > 1 ? 's' : '') + ' added.', 'info');
+  }
+
+  function hideResult() {
+    resultBox.classList.remove('show');
+    outBlob = null;
+  }
+
+  function readAsImage(file) {
+    return createImageBitmap(file);
+  }
+
+  function canvasToJpegBytes(bmp) {
+    var c = document.createElement('canvas');
+    c.width = bmp.width; c.height = bmp.height;
+    var ctx = c.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.drawImage(bmp, 0, 0);
+    bmp.close && bmp.close();
+    return new Promise(function (resolve, reject) {
+      c.toBlob(function (blob) {
+        if (!blob) return reject(new Error('Could not process this image.'));
+        blob.arrayBuffer().then(resolve, reject);
+      }, 'image/jpeg', 0.92);
+    });
+  }
+
+  convertBtn.addEventListener('click', function () {
+    if (!items.length) return;
+    convertBtn.disabled = true;
+    clearBtn.disabled = true;
+    hideResult();
+    FWT.setStatus(statusEl, 'Loading the PDF engine\u2026', 'info');
+    progressEl.style.display = 'none';
+
+    FWT.loadLib('pdf-lib').then(function (PDFLib) {
+      return PDFLib.PDFDocument.create().then(function (doc) {
+        var sizes = { a4: [595.28, 841.89], letter: [612, 792] };
+        var margins = { none: 0, small: 20, normal: 40 };
+        var mode = pageSizeEl.value;
+        var orient = orientationEl.value;
+        var margin = margins[marginEl.value];
+
+        var i = 0;
+        progressEl.style.display = 'block';
+        progressEl.value = 0;
+        progressEl.max = items.length;
+
+        function step() {
+          if (i >= items.length) return Promise.resolve();
+          var it = items[i];
+          var p = (it.file.type === 'image/jpeg' || /\.jpe?g$/i.test(it.file.name))
+            ? Promise.resolve(it.file)
+            : ((it.file.type === 'image/png' || /\.png$/i.test(it.file.name))
+              ? Promise.resolve(it.file)
+              : readAsImage(it.file).then(canvasToJpegBytes).then(function (buf) {
+                  return new File([buf], it.file.name.replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg' });
+                }));
+
+          return p.then(function (usable) {
+            return usable.arrayBuffer().then(function (bytes) {
+              var isJpg = usable.type === 'image/jpeg';
+              var embed = isJpg ? doc.embedJpg(bytes) : doc.embedPng(bytes);
+              return embed.then(function (img) {
+                var imgW = img.width, imgH = img.height;
+                var pw, ph;
+                if (mode === 'fit') {
+                  pw = imgW + margin * 2; ph = imgH + margin * 2;
+                } else {
+                  var base = sizes[mode];
+                  var portrait = orient === 'portrait' || (orient === 'auto' && imgH >= imgW);
+                  pw = portrait ? base[0] : base[1];
+                  ph = portrait ? base[1] : base[0];
+                }
+                var page = doc.addPage([pw, ph]);
+                var boxW = pw - margin * 2, boxH = ph - margin * 2;
+                var scale = Math.min(boxW / imgW, boxH / imgH);
+                var w = imgW * scale, h = imgH * scale;
+                page.drawImage(img, { x: (pw - w) / 2, y: (ph - h) / 2, width: w, height: h });
+                i++;
+                progressEl.value = i;
+                FWT.setStatus(statusEl, 'Processing ' + i + ' of ' + items.length + '\u2026', 'info');
+                return step();
+              });
+            });
+          }).catch(function (err) {
+            throw { index: i + 1, name: it.file.name, cause: err };
+          });
+        }
+
+        return step().then(function () {
+          return doc.save({ useObjectStreams: true });
+        }).then(function (bytes) {
+          outBlob = new Blob([bytes], { type: 'application/pdf' });
+          resultLine.textContent = 'Done! ' + items.length + ' page' + (items.length > 1 ? 's' : '') + ' \u00b7 ' + fmt(outBlob.size);
+          resultBox.classList.add('show');
+          FWT.setStatus(statusEl, '', '');
+        });
+      });
+    }).catch(function (err) {
+      var msg = (err && err.name) ? ('Could not read "' + err.name + '". Try removing that image and converting again.') : (err && err.message) || 'Something went wrong. Please try again.';
+      FWT.setStatus(statusEl, msg, 'err');
+    }).then(function () {
+      convertBtn.disabled = items.length === 0;
+      clearBtn.disabled = items.length === 0;
+    });
+  });
+
+  downloadBtn.addEventListener('click', function () {
+    if (outBlob) FWT.downloadBlob(outBlob, 'freeworktools-images.pdf');
+  });
+
+  clearBtn.addEventListener('click', function () { items = []; render(); FWT.setStatus(statusEl, '', ''); });
+
+  FWT.wireDropzone(drop, { multiple: true, accept: 'image/*' }, addFiles);
+})();
+</script>
+</body>
+</html>

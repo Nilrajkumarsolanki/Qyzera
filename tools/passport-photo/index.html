@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passport Photo Resizer — Free, No Upload | FreeWorkTools</title>
+<meta name="description" content="Resize any photo to passport, visa and ID photo sizes: US 2x2 inch, EU 35x45mm, India 35x45mm and more. Free with a print sheet download, no upload, no watermark, no sign-up.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://freeworktools.pages.dev/passport-photo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Passport Photo Resizer — All Standard Sizes">
+<meta property="og:description" content="Crop and resize photos to passport, visa and ID standards, with a print-ready sheet. 100% free and private.">
+<meta property="og:url" content="https://freeworktools.pages.dev/passport-photo/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f46e5'/><text x='16' y='22' font-size='18' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'>F</text></svg>">
+<link rel="stylesheet" href="/assets/css/main.css">
+<style>
+.size-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:14px}
+.size-grid label{display:flex;gap:8px;align-items:center;background:#fafafc;border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font-size:14px}
+.size-grid label:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.preview-wrap{display:flex;gap:20px;flex-wrap:wrap;margin-top:18px;justify-content:center}
+.preview-wrap img{border:1px solid var(--line);border-radius:8px;background:#fff;max-width:100%}
+.sheet-note{font-size:13px;color:var(--muted);text-align:center;margin-top:8px}
+@media(max-width:600px){.size-grid{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"FreeWorkTools Passport Photo Resizer","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free online passport, visa and ID photo resizer with standard sizes (US 2x2 inch, EU/India 35x45mm and more) and a print-ready 4x6 sheet. Runs entirely in your browser."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I resize a photo for a passport?","acceptedAnswer":{"@type":"Answer","text":"Add your photo to the FreeWorkTools passport photo tool, pick your country's standard size, adjust the crop and download. The file comes with the correct pixel dimensions for online uploads and a print sheet."}},
+{"@type":"Question","name":"Is my photo uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Cropping and resizing happen inside your browser. Your photo never leaves your device."}},
+{"@type":"Question","name":"Which photo sizes are included?","acceptedAnswer":{"@type":"Answer","text":"US passport and visa (2x2 inch), EU standard (35x45mm), India (35x45mm), UK (35x45mm), Canada (50x70mm), China (33x48mm), Japan (35x45mm), Australia (35x45mm) and a square profile photo option."}},
+{"@type":"Question","name":"Does the tool take the photo for me?","acceptedAnswer":{"@type":"Answer","text":"No, it resizes and crops a photo you already have. Take your photo against a plain light background with even light on your face, then use this tool to size it correctly."}}
+]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/"><span class="mark">F</span>FreeWorkTools</a>
+    <nav>
+      <a class="nav-link" href="/compress-image/">Compress Image</a>
+      <a class="nav-link" href="/jpg-to-pdf/">JPG to PDF</a>
+      <a class="nav-link" href="/">All tools</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="tool-hero wrap">
+    <h1>Passport &amp; visa photo resizer</h1>
+    <p class="sub">Crop any photo to official passport, visa and ID sizes — with the exact pixel dimensions online forms ask for and a print-ready sheet. Free, private, no watermark.</p>
+  </section>
+
+  <div class="wrap">
+    <div class="tool-panel">
+      <div id="dropzone" class="dropzone">
+        <div class="big">Add your photo</div>
+        <div class="small">Click to choose a photo or drag &amp; drop. Taken against a plain background.</div>
+      </div>
+
+      <div id="controls" style="display:none">
+        <fieldset class="opts">
+          <legend>Standard size</legend>
+          <div class="size-grid" id="sizeGrid"></div>
+          <div class="opt-row" style="margin-top:10px">
+            <label>Background color <input type="color" id="bgColor" value="#ffffff"></label>
+            <label><input type="checkbox" id="makeSheet" checked> Also make a 4x6 inch print sheet</label>
+          </div>
+        </fieldset>
+
+        <p class="sheet-note">Drag on the photo to choose what stays inside the frame.</p>
+        <div class="preview-wrap">
+          <div style="text-align:center">
+            <canvas id="cropCanvas" style="cursor:move;touch-action:none;border-radius:8px"></canvas>
+            <div class="sheet-note" id="cropLabel"></div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button id="saveBtn" class="btn primary" type="button">Download photo</button>
+          <button id="sheetBtn" class="btn" type="button">Download print sheet</button>
+        </div>
+        <div id="status" class="status"></div>
+      </div>
+    </div>
+
+    <div class="ad-slot leader" data-ad-slot="tool-mid" aria-hidden="true" style="margin:28px 0"></div>
+
+    <section class="section">
+      <h2>How to make a passport photo</h2>
+      <ol class="steps">
+        <li>Add a photo of yourself taken against a plain light background, face straight and evenly lit.</li>
+        <li>Pick your standard size and drag the crop box until your face sits in the right place.</li>
+        <li>Download the correctly sized photo for online forms, and the print sheet if you need paper copies.</li>
+      </ol>
+    </section>
+
+    <section class="section faq">
+      <h2>Questions people ask</h2>
+      <details open><summary>Does my photo get uploaded anywhere?</summary><p>No. Everything happens inside your browser. Your photo never leaves your device.</p></details>
+      <details><summary>Are the output sizes exact?</summary><p>Yes. Each standard produces the official pixel dimensions at 300 DPI (for example 600x600 pixels for the US 2x2 inch standard), plus a 1200x1800 pixel 4x6 inch sheet that fits several copies for printing.</p></details>
+      <details><summary>Can I change the background?</summary><p>You can fill the area around your photo with white or another plain color. The tool does not remove people or objects from a busy background; take your photo against a plain wall for the best result.</p></details>
+      <details><summary>Does it work on my phone?</summary><p>Yes. Drag the crop with your finger. Works on Android and iPhone browsers, plus Windows, Mac and Linux.</p></details>
+    </section>
+
+    <section class="section">
+      <h2>Related free tools</h2>
+      <div class="related">
+        <a href="/compress-image/">Compress Image</a>
+        <a href="/jpg-to-pdf/">JPG to PDF</a>
+        <a href="/convert-images/">Convert Images</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap cols">
+    <div>&copy; 2026 FreeWorkTools. All tools free forever.</div>
+    <div class="related">
+      <a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var SIZES = [
+    { id: 'us',      name: 'US Passport / Visa',   wmm: 50.8, hmm: 50.8, note: '2 x 2 inch' },
+    { id: 'eu',      name: 'EU / Schengen Visa',   wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
+    { id: 'in',      name: 'India Passport / OCI', wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
+    { id: 'uk',      name: 'UK Passport',          wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
+    { id: 'ca',      name: 'Canada Passport',      wmm: 50,   hmm: 70,   note: '50 x 70 mm' },
+    { id: 'cn',      name: 'China Visa',           wmm: 33,   hmm: 48,   note: '33 x 48 mm' },
+    { id: 'jp',      name: 'Japan Passport',       wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
+    { id: 'au',      name: 'Australia Passport',   wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
+    { id: 'square',  name: 'Square profile photo', wmm: 35,   hmm: 35,   note: '1 x 1 ratio' }
+  ];
+  var DPI = 300;
+
+  var drop = document.getElementById('dropzone');
+  var controls = document.getElementById('controls');
+  var sizeGrid = document.getElementById('sizeGrid');
+  var cropCanvas = document.getElementById('cropCanvas');
+  var ctx = cropCanvas.getContext('2d');
+  var bgColor = document.getElementById('bgColor');
+  var makeSheet = document.getElementById('makeSheet');
+  var saveBtn = document.getElementById('saveBtn');
+  var sheetBtn = document.getElementById('sheetBtn');
+  var statusEl = document.getElementById('status');
+  var cropLabel = document.getElementById('cropLabel');
+
+  var bmp = null;          // ImageBitmap of the source photo
+  var cur = SIZES[1];      // selected size
+  var crop = { x: 0, y: 0, w: 100, h: 100 };  // in source pixels
+  var drag = null;
+  var DISPLAY = 300;       // max displayed canvas dimension
+
+  function buildSizes() {
+    sizeGrid.textContent = '';
+    SIZES.forEach(function (s, i) {
+      var lab = document.createElement('label');
+      var radio = document.createElement('input');
+      radio.type = 'radio'; radio.name = 'psize'; radio.value = s.id; radio.checked = s.id === cur.id;
+      radio.addEventListener('change', function () { cur = s; fitDefaultCrop(); draw(); });
+      var txt = document.createElement('span');
+      txt.innerHTML = '<strong>' + s.name + '</strong><br><small>' + s.note + '</small>';
+      lab.appendChild(radio); lab.appendChild(txt);
+      sizeGrid.appendChild(lab);
+    });
+  }
+
+  function outPixels(s) {
+    var w = Math.round(s.wmm / 25.4 * DPI);
+    var h = Math.round(s.hmm / 25.4 * DPI);
+    return { w: w, h: h };
+  }
+
+  function fitDefaultCrop() {
+    if (!bmp) return;
+    var out = outPixels(cur);
+    var wantRatio = out.w / out.h;
+    var srcRatio = bmp.width / bmp.height;
+    if (srcRatio > wantRatio) {
+      crop.h = bmp.height; crop.w = Math.round(bmp.height * wantRatio);
+      crop.x = Math.round((bmp.width - crop.w) / 2); crop.y = 0;
+    } else {
+      crop.w = bmp.width; crop.h = Math.round(bmp.width / wantRatio);
+      crop.x = 0; crop.y = Math.round((bmp.height - crop.h) / 2);
+    }
+    // keep a face-friendly framing: bias crop upward a bit for portraits
+    crop.y = Math.max(0, Math.round(crop.y * 0.7));
+  }
+
+  function draw() {
+    if (!bmp) return;
+    var dispW = bmp.width, dispH = bmp.height;
+    var k = Math.min(DISPLAY / dispW, DISPLAY / dispH, 1);
+    var dw = Math.round(dispW * k), dh = Math.round(dispH * k);
+    cropCanvas.width = dw; cropCanvas.height = dh;
+    ctx.fillStyle = '#e9eaee';
+    ctx.fillRect(0, 0, dw, dh);
+    ctx.drawImage(bmp, 0, 0, dw, dh);
+    var out = outPixels(cur);
+    // darken outside crop
+    ctx.fillStyle = 'rgba(17,24,39,0.45)';
+    ctx.beginPath();
+    ctx.rect(0, 0, dw, dh);
+    ctx.rect(crop.x * k, crop.y * k, crop.w * k, crop.h * k);
+    ctx.fill('evenodd');
+    // frame lines
+    ctx.strokeStyle = '#4f46e5';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(crop.x * k, crop.y * k, crop.w * k, crop.h * k);
+    cropLabel.textContent = 'Output: ' + out.w + ' x ' + out.h + ' px at 300 DPI (' + cur.note + ')';
+  }
+
+  function canvasPos(e) {
+    var r = cropCanvas.getBoundingClientRect();
+    var p = e.touches ? e.touches[0] : e;
+    var k = cropCanvas.width / r.width;
+    return { x: (p.clientX - r.left) * k, y: (p.clientY - r.top) * k };
+  }
+
+  function posToSrc(p) {
+    var k = bmp.width / cropCanvas.width;
+    return { x: p.x * k, y: p.y * k };
+  }
+
+  cropCanvas.addEventListener('pointerdown', function (e) {
+    if (!bmp) return;
+    e.preventDefault();
+    cropCanvas.setPointerCapture && cropCanvas.setPointerCapture(e.pointerId);
+    drag = { start: posToSrc(canvasPos(e)), orig: Object.assign({}, crop) };
+  });
+  cropCanvas.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    e.preventDefault();
+    var p = posToSrc(canvasPos(e));
+    var nx = drag.orig.x + (p.x - drag.start.x);
+    var ny = drag.orig.y + (p.y - drag.start.y);
+    crop.x = Math.min(Math.max(0, nx), bmp.width - crop.w);
+    crop.y = Math.min(Math.max(0, ny), bmp.height - crop.h);
+    draw();
+  });
+  function endDrag() { drag = null; }
+  cropCanvas.addEventListener('pointerup', endDrag);
+  cropCanvas.addEventListener('pointercancel', endDrag);
+
+  function renderOutput() {
+    var out = outPixels(cur);
+    var c = document.createElement('canvas');
+    c.width = out.w; c.height = out.h;
+    var cx = c.getContext('2d');
+    cx.fillStyle = bgColor.value;
+    cx.fillRect(0, 0, out.w, out.h);
+    cx.drawImage(bmp, crop.x, crop.y, crop.w, crop.h, 0, 0, out.w, out.h);
+    return c;
+  }
+
+  saveBtn.addEventListener('click', function () {
+    if (!bmp) return;
+    var c = renderOutput();
+    c.toBlob(function (b) {
+      FWT.downloadBlob(b, 'freeworktools-' + cur.id + '-photo.jpg');
+      FWT.setStatus(statusEl, cur.name + ' photo downloaded (' + outPixels(cur).w + 'x' + outPixels(cur).h + ' px).', 'ok');
+    }, 'image/jpeg', 0.95);
+  });
+
+  sheetBtn.addEventListener('click', function () {
+    if (!bmp) return;
+    var out = outPixels(cur);
+    var SHEETW = 1200, SHEETH = 1800;  // 4 x 6 inch at 300 DPI
+    var gap = 24;
+    var cellW = out.w + gap, cellH = out.h + gap;
+    var cols = Math.max(1, Math.floor(SHEETW / cellW));
+    var rows = Math.max(1, Math.floor(SHEETH / cellH));
+    var sheet = document.createElement('canvas');
+    sheet.width = SHEETW; sheet.height = SHEETH;
+    var sx = sheet.getContext('2d');
+    sx.fillStyle = '#ffffff';
+    sx.fillRect(0, 0, SHEETW, SHEETH);
+    var photo = renderOutput();
+    for (var r = 0; r < rows; r++) {
+      for (var c2 = 0; c2 < cols; c2++) {
+        var ox = Math.round((SHEETW - cols * cellW + gap) / 2) + c2 * cellW;
+        var oy = Math.round((SHEETH - rows * cellH + gap) / 2) + r * cellH;
+        sx.drawImage(photo, ox, oy);
+      }
+    }
+    sheet.toBlob(function (b) {
+      FWT.downloadBlob(b, 'freeworktools-print-sheet-4x6.jpg');
+      FWT.setStatus(statusEl, 'Print sheet downloaded: ' + (cols * rows) + ' copies on a 4x6 inch page.', 'ok');
+    }, 'image/jpeg', 0.95);
+  });
+
+  FWT.wireDropzone(drop, { multiple: false, accept: 'image/*' }, function (files) {
+    var f = files.find(function (x) { return /^image\//.test(x.type) || /\.(jpe?g|png|webp)$/i.test(x.name); });
+    if (!f) { FWT.setStatus(statusEl, 'Please add a photo.', 'err'); return; }
+    createImageBitmap(f).then(function (b) {
+      bmp = b;
+      controls.style.display = 'block';
+      fitDefaultCrop();
+      draw();
+      FWT.setStatus(statusEl, '', '');
+    }).catch(function () {
+      FWT.setStatus(statusEl, 'Could not read this photo. JPG or PNG works best.', 'err');
+    });
+  });
+
+  bgColor.addEventListener('input', draw);
+  buildSizes();
+})();
+</script>
+</body>
+</html>
