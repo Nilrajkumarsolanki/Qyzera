@@ -11,7 +11,7 @@
                           pdfjsLib.GlobalWorkerOptions.workerSrc = CDN + 'pdfjs-dist@3.11.174/build/pdf.worker.min.js';
                         } },
     'jszip':          { url: CDN + 'jszip@3.10.1/dist/jszip.min.js',                           global: 'JSZip' },
-    'qrcode':         { url: CDN + 'qrcode@1.5.3/build/qrcode.min.js',                         global: 'QRCode' },
+    'qrcode':         { url: '/assets/js/vendor/qrcode.min.js',                                global: 'QRCode' },
     'heic2any':       { url: CDN + 'heic2any@0.0.4/dist/heic2any.min.js',                      global: 'heic2any' },
     'image-compress': { url: CDN + 'browser-image-compression@2.0.2/dist/browser-image-compression.js', global: 'imageCompression' },
     'jspdf':          { url: CDN + 'jspdf@2.5.2/dist/jspdf.umd.min.js',                        global: 'jspdf' },
