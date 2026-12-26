@@ -1,0 +1,277 @@
+{
+ "jpg-to-pdf": {
+  "title": "JPG to PDF Converter — Free, No Upload, No Watermark | ThePixtool",
+  "desc": "Convert JPG, PNG, WebP and HEIC photos to a single PDF in your browser. Free JPG to PDF converter with no upload, no watermark and no sign-up — your images never leave your device.",
+  "h1": "JPG to PDF Converter",
+  "sub": "Combine JPG, PNG or WebP images into one clean PDF. Free, no watermark, and everything happens inside your browser — your photos never leave your device.",
+  "steps": [
+   "Add your images — click the box above or drag and drop. Use the arrows to set the page order.",
+   "Choose the page size (A4, US Letter or fit to image) and how much margin you want.",
+   "Click <strong>Convert to PDF</strong>. Your PDF is built on your device and downloads instantly."
+  ],
+  "faqs": [
+   [
+    "Are my images uploaded anywhere?",
+    "No. This converter runs completely inside your browser. Your photos are read from your device, assembled into a PDF on your device and saved by your browser. Nothing is uploaded and nothing is stored."
+   ],
+   [
+    "Which image formats work?",
+    "JPG, PNG and WebP convert directly. GIF files convert using their first frame. If your photos are HEIC (iPhone photos), convert them first with our free <a href=\"/tools/convert-images/\">HEIC to JPG converter</a>."
+   ],
+   [
+    "Can I choose which page each image goes on?",
+    "Yes. Every image becomes one PDF page, and you can reorder or remove images before converting so the pages come out exactly the way you want."
+   ]
+  ]
+ },
+ "pdf-to-jpg": {
+  "title": "PDF to JPG Converter — Free, Private, No Watermark | ThePixtool",
+  "desc": "Convert PDF pages to JPG or PNG images right in your browser. Free PDF to JPG converter with no upload, no watermark, no sign-up. Download pages one by one or all as a ZIP.",
+  "h1": "PDF to JPG Converter",
+  "sub": "Turn every page of a PDF into a JPG or PNG image. Free, no watermark, and your PDF never leaves your device — it all happens inside your browser.",
+  "steps": [
+   "Add your PDF — click the box above or drag and drop the file in.",
+   "Pick the image format (JPG or PNG) and the quality you want.",
+   "Click <strong>Convert to images</strong>. Preview every page, download one by one, or take them all as a ZIP."
+  ],
+  "faqs": [
+   [
+    "Does my PDF get uploaded anywhere?",
+    "No. Your PDF is opened and drawn inside your own browser. Nothing is uploaded and nothing is stored anywhere."
+   ],
+   [
+    "Can I convert a password-protected PDF?",
+    "You can convert PDFs that open without a password. If a PDF asks for a password to open it, remove the password first (with the app you created it in), then convert here."
+   ],
+   [
+    "What quality should I choose?",
+    "Normal is fine for sharing and viewing. High is good for printing. Max gives the sharpest output but makes larger files, so it takes a little longer."
+   ]
+  ]
+ },
+ "compress-pdf": {
+  "title": "Compress PDF to 50KB, 100KB or 2MB — Free &amp; Private | ThePixtool",
+  "desc": "Compress a PDF to an exact size: 50KB, 100KB, 200KB, 500KB, 1MB or 2MB. Free PDF compressor with no upload, no watermark, no sign-up — files are processed inside your browser.",
+  "h1": "Compress PDF to an exact size",
+  "sub": "Need a PDF under 50KB for a government form, 100KB for a visa portal, or 2MB for an upload box? Pick the target, add the file, and the compressor works down through quality levels until it fits. Everything runs in your browser.",
+  "steps": [
+   "Add your PDF — click the box above or drag and drop the file in.",
+   "Choose the size limit your form or portal asks for: 50KB, 100KB, 200KB, 500KB, 1MB or 2MB.",
+   "Click <strong>Compress PDF</strong>. You get the sharpest version that fits under your target, and it downloads instantly."
+  ],
+  "faqs": [
+   [
+    "Does compression upload my file?",
+    "No. The whole process runs inside your browser. Your PDF is read from your device, compressed on your device and saved by your browser."
+   ],
+   [
+    "Will compressed text still be readable?",
+    "Yes, it looks the same and prints fine. At tight targets (50KB, 100KB) pages are re-drawn as sharp images, so text can no longer be selected or searched after compression. This is how every free compressor that hits exact sizes works."
+   ],
+   [
+    "Which target should I pick?",
+    "Whatever your form or portal demands. If it just says \"maximum 2 MB\", pick 2 MB for the best quality. If nothing demands a size, a smaller target keeps the file easy to email."
+   ]
+  ]
+ },
+ "compress-image": {
+  "title": "Compress Image to 50KB, 100KB or Any Size — Free &amp; Private | ThePixtool",
+  "desc": "Compress JPG and PNG photos to a target size in KB. Free image compressor with no upload, no watermark, no sign-up — photos are processed inside your browser.",
+  "h1": "Compress Images to a target size",
+  "sub": "Shrink JPG and PNG photos to 50KB, 100KB, 200KB or any target you set. Free, no watermark, and your photos never leave your device — it all happens inside your browser.",
+  "steps": [
+   "Add your photos — click the box above or drag and drop. As many as you like.",
+   "Set the target size for each photo: 50KB, 100KB, 200KB, 500KB, 1MB or a custom value.",
+   "Click <strong>Compress images</strong>. Check the before/after sizes, download one by one or all as a ZIP."
+  ],
+  "faqs": [
+   [
+    "Are my photos uploaded anywhere?",
+    "No. Compression runs entirely inside your browser. Your photos are read from your device, compressed on your device and saved by your browser."
+   ],
+   [
+    "Will my photos still look good?",
+    "Yes for typical use. To hit a tight target like 50KB, the tool reduces resolution a little along with quality. For forms, profile pictures and documents this is usually invisible. If a photo must stay full resolution, choose a higher target."
+   ],
+   [
+    "Does it work on my phone?",
+    "Yes. It works in mobile browsers on Android and iPhone, and on Windows, Mac and Linux. No app needed."
+   ]
+  ]
+ },
+ "merge-pdf": {
+  "title": "Merge PDF, Split PDF &amp; Organize Pages — Free &amp; Private | ThePixtool",
+  "desc": "Merge PDF files into one, split a PDF by page ranges, or delete, rotate and reorder pages. Free browser-based PDF editor with no upload, no watermark, no sign-up.",
+  "h1": "Merge, Split &amp; Organize PDF",
+  "sub": "Combine PDFs into one, pull out the pages you need, or delete, rotate and reorder pages. Free, no watermark, and your files never leave your browser.",
+  "steps": [
+   "<strong>Merge:</strong> add PDFs in any order, use the arrows to arrange them, then merge into one file.",
+   "<strong>Split / Extract:</strong> add one PDF and type page numbers like 1-3, 5, 8-10 to pull those pages into a new PDF.",
+   "<strong>Organize:</strong> see every page as a thumbnail, delete or rotate pages, then save the cleaned PDF."
+  ],
+  "faqs": [
+   [
+    "Are my files uploaded anywhere?",
+    "No. Every operation runs inside your browser. Your PDFs are read from your device, changed on your device and saved by your browser."
+   ],
+   [
+    "Does merging reduce the quality?",
+    "No. Pages are copied exactly as they are, so text, images and scanned quality stay identical."
+   ],
+   [
+    "How do I write page ranges?",
+    "Use commas between pages and dashes for ranges: 1-3, 5, 8-10 extracts pages 1 to 3, page 5, and pages 8 to 10."
+   ]
+  ]
+ },
+ "edit-pdf": {
+  "title": "Edit PDF Online — Add Text &amp; E-Signature, Free &amp; Private | ThePixtool",
+  "desc": "Edit a PDF in your browser: add text anywhere on the page, highlight, and draw your e-signature. Free PDF editor with no upload, no watermark, no sign-up.",
+  "h1": "Edit PDF — add text &amp; sign",
+  "sub": "Write on any page, highlight lines and draw your e-signature. Free, no watermark, and your PDF never leaves your browser.",
+  "steps": [
+   "Add your PDF — click the box above or drag and drop the file in.",
+   "Pick <strong>Add text</strong> or <strong>Draw / Sign</strong>, then click or draw on the page. Move between pages with the arrows.",
+   "Click <strong>Save edited PDF</strong>. Your finished file downloads instantly."
+  ],
+  "faqs": [
+   [
+    "Does my PDF get uploaded anywhere?",
+    "No. The editor runs entirely inside your browser. Your PDF is read from your device, edited on your device and saved by your browser."
+   ],
+   [
+    "Can I type into the PDF's existing text?",
+    "This editor adds new text, highlights and signatures on top of your pages. It does not rewrite the words already printed in the PDF."
+   ],
+   [
+    "Will my signature be legal?",
+    "An electronically drawn signature is widely accepted for everyday documents such as forms, agreements and invoices. For documents that legally require a notarised or certified signature, follow the signing requirements of your authority."
+   ]
+  ]
+ },
+ "passport-photo": {
+  "title": "Passport Photo Resizer — Free, No Upload | ThePixtool",
+  "desc": "Resize any photo to passport, visa and ID photo sizes: US 2x2 inch, EU 35x45mm, India 35x45mm and more. Free with a print sheet download, no upload, no watermark, no sign-up.",
+  "h1": "Passport &amp; visa photo resizer",
+  "sub": "Crop any photo to official passport, visa and ID sizes — with the exact pixel dimensions online forms ask for and a print-ready sheet. Free, private, no watermark.",
+  "steps": [
+   "Add a photo of yourself taken against a plain light background, face straight and evenly lit.",
+   "Pick your standard size and drag the crop box until your face sits in the right place.",
+   "Download the correctly sized photo for online forms, and the print sheet if you need paper copies."
+  ],
+  "faqs": [
+   [
+    "Does my photo get uploaded anywhere?",
+    "No. Everything happens inside your browser. Your photo never leaves your device."
+   ],
+   [
+    "Are the output sizes exact?",
+    "Yes. Each standard produces the official pixel dimensions at 300 DPI (for example 600x600 pixels for the US 2x2 inch standard), plus a 1200x1800 pixel 4x6 inch sheet that fits several copies for printing."
+   ],
+   [
+    "Can I change the background?",
+    "You can fill the area around your photo with white or another plain color. The tool does not remove people or objects from a busy background; take your photo against a plain wall for the best result."
+   ]
+  ]
+ },
+ "convert-images": {
+  "title": "Convert HEIC, WebP &amp; AVIF to JPG or PNG — Free &amp; Private | ThePixtool",
+  "desc": "Convert HEIC, WebP and AVIF photos to standard JPG or PNG right in your browser. Batch convert up to 50 photos. Free, no upload, no watermark, no sign-up.",
+  "h1": "Convert images to JPG or PNG",
+  "sub": "Turn iPhone HEIC photos, WebP and AVIF files into standard JPG or PNG that opens anywhere. Batch of up to 50 photos, all inside your browser — nothing is uploaded.",
+  "steps": [
+   "Add your photos — click the box above or drag and drop. Up to 50 at a time.",
+   "Choose the output format: JPG for smaller files, PNG for lossless quality.",
+   "Click <strong>Convert</strong>. Download the images one by one or all as a ZIP."
+  ],
+  "faqs": [
+   [
+    "Why won't my HEIC photo open on my computer?",
+    "HEIC is Apple's photo format. Windows, older Android phones and many websites cannot read it. Converting to JPG makes the photo open everywhere."
+   ],
+   [
+    "Are my photos uploaded anywhere?",
+    "No. Conversion runs entirely inside your browser. Your photos never leave your device."
+   ],
+   [
+    "Does converting reduce quality?",
+    "JPG keeps excellent visual quality at a much smaller size. PNG is lossless, so pixels are identical, but files are bigger. Choose JPG for sharing, PNG for editing."
+   ]
+  ]
+ },
+ "resume-builder": {
+  "title": "Free Resume Builder — No Paywall, No Sign-Up | ThePixtool",
+  "desc": "Build a clean, professional resume for free. Fill the form, see your resume live, download a PDF. No paywall, no watermark, no sign-up — nothing leaves your browser.",
+  "h1": "Free resume builder",
+  "sub": "Fill in your details, watch your resume build itself, and download a clean PDF. Completely free — no paywall at the download step, no watermark, no sign-up. Everything stays in your browser.",
+  "steps": [
+   "Fill in your details, work experience, education and skills on the left.",
+   "Watch the live preview update as you type — that is exactly what employers will see.",
+   "Click <strong>Download PDF</strong> for a print-ready file. Free, instantly, no account needed."
+  ],
+  "faqs": [
+   [
+    "Is there a catch at the download step?",
+    "No. Many resume sites build your resume for free and then ask for payment to download it. Here the PDF download is free, always, with no watermark."
+   ],
+   [
+    "Where is my data stored?",
+    "Only in this browser tab, in memory. Nothing is sent to a server and nothing survives a page refresh. Download your PDF before you close the tab."
+   ],
+   [
+    "Does it work on my phone?",
+    "Yes, though the form and preview stack on small screens. It works on Android, iPhone, Windows, Mac and Linux browsers."
+   ]
+  ]
+ },
+ "qr-generator": {
+  "title": "Free QR Code Generator — PNG &amp; SVG, No Expiry, No Sign-Up | ThePixtool",
+  "desc": "Create QR codes for links, text, Wi-Fi and phone numbers. Free QR code generator with PNG and SVG download, no expiry, no watermark, no sign-up.",
+  "h1": "QR Code Generator",
+  "sub": "Make a permanent QR code for a link, text, Wi-Fi or phone number. Free, high-resolution PNG and SVG download, no expiry, no watermark, no sign-up.",
+  "steps": [
+   "Choose what the QR code should do: open a website, show text, join Wi-Fi or call a number.",
+   "Fill in the details and pick the size and colors you want.",
+   "Click <strong>Generate</strong>, then download the PNG for screens or the SVG for print."
+  ],
+  "faqs": [
+   [
+    "Are these QR codes really permanent?",
+    "Yes. The QR code encodes your content directly, so it keeps working forever. There is no account, no tracking redirect and no monthly fee that could switch it off later."
+   ],
+   [
+    "Can I print the QR code large?",
+    "Yes. Download the SVG for posters and signage; it stays sharp at any size. The 1024 and 2048 pixel PNGs are also fine for menus, flyers and business cards."
+   ],
+   [
+    "How does the Wi-Fi QR code work?",
+    "Scanning it offers to join your Wi-Fi network with the password filled in, so guests never type it. Only share it with people you trust, because anyone who scans can join the network."
+   ]
+  ]
+ },
+ "invoice-generator": {
+  "title": "Free Invoice Generator — PDF Download, No Sign-Up | ThePixtool",
+  "desc": "Create a professional invoice with your logo-free clean layout and download it as a PDF. Free invoice generator with no sign-up, no watermark — runs in your browser.",
+  "h1": "Invoice Generator",
+  "sub": "Create a clean, professional invoice and download it as a PDF. Free, no sign-up, no watermark — everything stays in your browser.",
+  "steps": [
+   "Fill in your details, the client, dates and currency.",
+   "Add each item with its quantity and rate. Tax and totals calculate automatically.",
+   "Click <strong>Download PDF invoice</strong> for a print-ready file you can email to your client."
+  ],
+  "faqs": [
+   [
+    "Are my invoice details uploaded anywhere?",
+    "No. Everything stays in this browser tab. Nothing is sent to a server, and closing the tab clears it. Download your PDF before you leave."
+   ],
+   [
+    "Is a generated invoice legally valid?",
+    "A clear invoice with your details, the client's details, an invoice number and dates is standard business documentation in most countries. Keep your own records; local rules about taxes (like GST or VAT registration) depend on your country."
+   ],
+   [
+    "Does it work on my phone?",
+    "Yes. Create and download invoices on Android and iPhone, plus Windows, Mac and Linux browsers."
+   ]
+  ]
+ }
+}
