@@ -230,6 +230,11 @@
     items.forEach(function (it, idx) {
       chain = chain.then(function () {
         FWT.setStatus(statusEl, 'Compressing ' + (idx + 1) + ' of ' + items.length + '\u2026', 'info');
+        if (it.file.size <= targetBytes) {
+          results.push({ name: it.file.name, blob: it.file, before: it.file.size, after: it.file.size, kept: true });
+          progressEl.value = idx + 1;
+          return;
+        }
         return compressToTarget(it.file, targetBytes).then(function (blob) {
           var outName = it.file.name.replace(/\.[^.]+$/, '') + '-' + targetKB + 'kb.jpg';
           results.push({ name: outName, blob: blob, before: it.file.size, after: blob.size });
@@ -253,7 +258,9 @@
         img.src = r.url; img.alt = r.name; img.loading = 'lazy';
         var line = document.createElement('div');
         line.style.cssText = 'font-size:11px;margin-top:6px';
-        line.textContent = FWT.formatBytes(r.before) + ' \u2192 ' + FWT.formatBytes(r.after);
+        line.textContent = r.kept
+          ? 'Already under ' + targetKB + ' KB, kept as-is (' + FWT.formatBytes(r.before) + ')'
+          : FWT.formatBytes(r.before) + ' \u2192 ' + FWT.formatBytes(r.after);
         var a = document.createElement('a');
         a.href = r.url; a.download = r.name;
         a.textContent = 'Download';

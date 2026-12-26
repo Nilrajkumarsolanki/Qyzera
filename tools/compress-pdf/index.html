@@ -133,6 +133,7 @@
 
   var file = null;
   var outBlob = null;
+  var passThrough = false;
 
   function renderFile() {
     listEl.textContent = '';
@@ -149,6 +150,7 @@
 
   function reset() {
     outBlob = null;
+    passThrough = false;
     renderFile();
     resultBox.classList.remove('show');
     convertBtn.disabled = !file;
@@ -176,6 +178,18 @@
     resultBox.classList.remove('show');
     var targetKB = parseFloat(document.querySelector('input[name=target]:checked').value);
     var targetBytes = targetKB * 1024;
+
+    if (file.size <= targetBytes) {
+      outBlob = file;
+      passThrough = true;
+      resultLine.textContent = 'Your PDF is already under ' + targetKB + ' KB (' + FWT.formatBytes(file.size) + '), so it was kept exactly as-is. Nothing was re-rendered, so no quality was lost.';
+      resultBox.classList.add('show');
+      FWT.setStatus(statusEl, '', '');
+      convertBtn.disabled = !file;
+      clearBtn.disabled = !file;
+      return;
+    }
+    passThrough = false;
 
     FWT.setStatus(statusEl, 'Loading the PDF engine\u2026', 'info');
     Promise.all([FWT.loadLib('pdfjs'), FWT.loadLib('pdf-lib')]).then(function (libs) {
@@ -273,7 +287,7 @@
 
   downloadBtn.addEventListener('click', function () {
     if (outBlob) {
-      var n = file.name.replace(/\.pdf$/i, '') + '-' + document.querySelector('input[name=target]:checked').value + 'kb.pdf';
+      var n = passThrough ? file.name : file.name.replace(/\.pdf$/i, '') + '-' + document.querySelector('input[name=target]:checked').value + 'kb.pdf';
       FWT.downloadBlob(outBlob, n);
     }
   });
