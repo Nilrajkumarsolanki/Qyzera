@@ -157,7 +157,7 @@
     if (done[u]) return; done[u] = 1;
     try { fetch(u, { credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
   }
-  var links = document.querySelectorAll('a[href^="/tools/"]');
+  var links = document.querySelectorAll('a[href]');
   for (var i = 0; i < links.length; i++) {
     (function (a) {
       a.addEventListener('pointerenter', function () { warm(a.href); }, { passive: true });
