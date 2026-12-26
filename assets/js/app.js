@@ -3,20 +3,20 @@
 (function () {
   'use strict';
 
-  var CDN = 'https://cdn.jsdelivr.net/npm/';
+  var V = '/assets/js/vendor/';
   var LIBS = {
-    'pdf-lib':        { url: CDN + 'pdf-lib@1.17.1/dist/pdf-lib.min.js',                       global: 'PDFLib' },
-    'pdfjs':          { url: CDN + 'pdfjs-dist@3.11.174/build/pdf.min.js',                     global: 'pdfjsLib',
+    'pdf-lib':        { url: V + 'pdf-lib.min.js',                       global: 'PDFLib' },
+    'pdfjs':          { url: V + 'pdf.min.js',                     global: 'pdfjsLib',
                         after: function () {
-                          pdfjsLib.GlobalWorkerOptions.workerSrc = CDN + 'pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+                          pdfjsLib.GlobalWorkerOptions.workerSrc = V + 'pdf.worker.min.js';
                         } },
-    'jszip':          { url: CDN + 'jszip@3.10.1/dist/jszip.min.js',                           global: 'JSZip' },
+    'jszip':          { url: V + 'jszip.min.js',                           global: 'JSZip' },
     'qrcode':         { url: '/assets/js/vendor/qrcode.min.js',                                global: 'QRCode' },
-    'heic2any':       { url: CDN + 'heic2any@0.0.4/dist/heic2any.min.js',                      global: 'heic2any' },
-    'image-compress': { url: CDN + 'browser-image-compression@2.0.2/dist/browser-image-compression.js', global: 'imageCompression' },
-    'jspdf':          { url: CDN + 'jspdf@2.5.2/dist/jspdf.umd.min.js',                        global: 'jspdf' },
-    'html2pdf':       { url: CDN + 'html2pdf.js@0.10.2/dist/html2pdf.bundle.min.js',           global: 'html2pdf' },
-    'fabric':         { url: CDN + 'fabric@5.3.0/dist/fabric.min.js',                          global: 'fabric' }
+    'heic2any':       { url: V + 'heic2any.min.js',                      global: 'heic2any' },
+    'image-compress': { url: V + 'browser-image-compression.js', global: 'imageCompression' },
+    'jspdf':          { url: V + 'jspdf.umd.min.js',                        global: 'jspdf' },
+    'html2pdf':       { url: V + 'html2pdf.bundle.min.js',           global: 'html2pdf' },
+    'fabric':         { url: V + 'fabric.min.js',                          global: 'fabric' }
   };
 
   var loaded = {};   // in-memory only
