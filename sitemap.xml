@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://pixtoolapp.pages.dev/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://pixtoolapp.pages.dev/jpg-to-pdf/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://pixtoolapp.pages.dev/pdf-to-jpg/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://pixtoolapp.pages.dev/compress-pdf/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://pixtoolapp.pages.dev/compress-image/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://pixtoolapp.pages.dev/merge-pdf/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://pixtoolapp.pages.dev/edit-pdf/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://pixtoolapp.pages.dev/passport-photo/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://pixtoolapp.pages.dev/convert-images/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://pixtoolapp.pages.dev/resume-builder/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://pixtoolapp.pages.dev/qr-generator/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://pixtoolapp.pages.dev/invoice-generator/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://pixtoolapp.pages.dev/about/</loc><priority>0.5</priority></url>
-  <url><loc>https://pixtoolapp.pages.dev/privacy/</loc><priority>0.3</priority></url>
-  <url><loc>https://pixtoolapp.pages.dev/terms/</loc><priority>0.3</priority></url>
-  <url><loc>https://pixtoolapp.pages.dev/contact/</loc><priority>0.3</priority></url>
+  <url><loc>https://thepixtool.pages.dev/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://thepixtool.pages.dev/jpg-to-pdf/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://thepixtool.pages.dev/pdf-to-jpg/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://thepixtool.pages.dev/compress-pdf/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://thepixtool.pages.dev/compress-image/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://thepixtool.pages.dev/merge-pdf/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://thepixtool.pages.dev/edit-pdf/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://thepixtool.pages.dev/passport-photo/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://thepixtool.pages.dev/convert-images/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://thepixtool.pages.dev/resume-builder/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://thepixtool.pages.dev/qr-generator/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://thepixtool.pages.dev/invoice-generator/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://thepixtool.pages.dev/about/</loc><priority>0.5</priority></url>
+  <url><loc>https://thepixtool.pages.dev/privacy/</loc><priority>0.3</priority></url>
+  <url><loc>https://thepixtool.pages.dev/terms/</loc><priority>0.3</priority></url>
+  <url><loc>https://thepixtool.pages.dev/contact/</loc><priority>0.3</priority></url>
 </urlset>
