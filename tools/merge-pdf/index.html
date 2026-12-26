@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Merge PDF, Split PDF &amp; Organize Pages — Free &amp; Private | Pixtool</title>
+<title>Merge PDF, Split PDF &amp; Organize Pages — Free &amp; Private | ThePixtool</title>
 <meta name="description" content="Merge PDF files into one, split a PDF by page ranges, or delete, rotate and reorder pages. Free browser-based PDF editor with no upload, no watermark, no sign-up.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://thepixtool.pages.dev/tools/merge-pdf/">
@@ -30,7 +30,7 @@
 #organizeHint{font-size:13px;color:var(--muted);margin-top:10px}
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Pixtool Merge, Split & Organize PDF","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free online tool to merge PDF files, split a PDF by page ranges, and delete, rotate or reorder pages. Runs entirely in your browser — no upload, no watermark, no sign-up."}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ThePixtool Merge, Split & Organize PDF","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free online tool to merge PDF files, split a PDF by page ranges, and delete, rotate or reorder pages. Runs entirely in your browser — no upload, no watermark, no sign-up."}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
@@ -40,7 +40,7 @@
 {"@type":"Question","name":"Can I rotate or delete pages?","acceptedAnswer":{"@type":"Answer","text":"Yes. The Organize tab shows every page as a thumbnail. Delete any page, rotate it, and save the cleaned-up PDF."}}
 ]}
 </script>
-<!-- pixtool-preload -->
+<!-- thepixtool-preload -->
   <link rel="preload" as="script" href="/assets/js/vendor/pdf.min.js" crossorigin>
   <link rel="preload" as="script" href="/assets/js/vendor/pdf.worker.min.js" crossorigin>
   <link rel="preload" as="script" href="/assets/js/vendor/pdf-lib.min.js" crossorigin>
@@ -48,7 +48,7 @@
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a class="logo" href="/"><span class="mark">P</span>Pixtool</a>
+    <a class="logo" href="/"><span class="mark">T</span>ThePixtool</a>
     <nav>
       <a class="nav-link" href="/tools/compress-pdf/">Compress PDF</a>
       <a class="nav-link" href="/tools/edit-pdf/">Edit PDF</a>
@@ -161,7 +161,7 @@
 
 <footer class="site-footer">
   <div class="wrap cols">
-    <div>&copy; 2026 Pixtool. All tools free forever.</div>
+    <div>&copy; 2026 ThePixtool. All tools free forever.</div>
     <div class="related">
       <a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a>
     </div>
@@ -266,7 +266,7 @@
   });
 
   mergeDownload.addEventListener('click', function () {
-    if (mergeBlob) FWT.downloadBlob(mergeBlob, 'pixtool-merged.pdf');
+    if (mergeBlob) FWT.downloadBlob(mergeBlob, 'thepixtool-merged.pdf');
   });
 
   FWT.wireDropzone(dropMerge, { multiple: true, accept: 'application/pdf,.pdf' }, function (files) {
@@ -334,7 +334,7 @@
   });
 
   splitDownload.addEventListener('click', function () {
-    if (splitBlob) FWT.downloadBlob(splitBlob, 'pixtool-extracted-pages.pdf');
+    if (splitBlob) FWT.downloadBlob(splitBlob, 'thepixtool-extracted-pages.pdf');
   });
 
   FWT.wireDropzone(dropSplit, { multiple: false, accept: 'application/pdf,.pdf' }, function (files) {
@@ -496,7 +496,7 @@
   });
 
   orgDownload.addEventListener('click', function () {
-    if (orgBlob) FWT.downloadBlob(orgBlob, 'pixtool-organized.pdf');
+    if (orgBlob) FWT.downloadBlob(orgBlob, 'thepixtool-organized.pdf');
   });
 
   FWT.wireDropzone(dropOrg, { multiple: false, accept: 'application/pdf,.pdf' }, function (files) {
@@ -524,7 +524,7 @@
   });
 })();
 </script>
-<script id="pixtool-prefetch">
+<script id="thepixtool-prefetch">
 (function () {
   var conn = navigator.connection || {};
   if (conn.saveData) return;

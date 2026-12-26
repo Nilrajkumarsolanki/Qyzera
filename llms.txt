@@ -1,8 +1,8 @@
-# Pixtool
+# ThePixtool
 
-> Pixtool is a 100% free online tool hub. Every tool runs entirely in the visitor's browser: files are never uploaded to a server, there is no login or sign-up, and no watermarks. The site is supported by ads.
+> ThePixtool is a 100% free online tool hub. Every tool runs entirely in the visitor's browser: files are never uploaded to a server, there is no login or sign-up, and no watermarks. The site is supported by ads.
 
-Pixtool offers these free browser-based tools:
+ThePixtool offers these free browser-based tools:
 
 - [JPG to PDF Converter](https://thepixtool.pages.dev/jpg-to-pdf/): Combine JPG, PNG and WebP images into a single PDF with A4, Letter or fit-to-image pages.
 - [PDF to JPG Converter](https://thepixtool.pages.dev/pdf-to-jpg/): Export every page of a PDF as a JPG or PNG image, individually or as a ZIP.

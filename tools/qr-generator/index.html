@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free QR Code Generator — PNG &amp; SVG, No Expiry, No Sign-Up | Pixtool</title>
+<title>Free QR Code Generator — PNG &amp; SVG, No Expiry, No Sign-Up | ThePixtool</title>
 <meta name="description" content="Create QR codes for links, text, Wi-Fi and phone numbers. Free QR code generator with PNG and SVG download, no expiry, no watermark, no sign-up.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://thepixtool.pages.dev/tools/qr-generator/">
@@ -25,7 +25,7 @@
 @media(max-width:600px){.wifi-fields{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Pixtool QR Code Generator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free online QR code generator for links, text, Wi-Fi and phone numbers. High-resolution PNG and SVG download, no expiry, no watermark, no sign-up. Runs in your browser."}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ThePixtool QR Code Generator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free online QR code generator for links, text, Wi-Fi and phone numbers. High-resolution PNG and SVG download, no expiry, no watermark, no sign-up. Runs in your browser."}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
@@ -35,13 +35,13 @@
 {"@type":"Question","name":"Which download format should I use?","acceptedAnswer":{"@type":"Answer","text":"PNG works everywhere and is ideal for screens and print. SVG is a vector file that stays razor sharp at any size, which is best for large print like posters and signage."}}
 ]}
 </script>
-<!-- pixtool-preload -->
+<!-- thepixtool-preload -->
   <link rel="preload" as="script" href="/assets/js/vendor/qrcode.min.js" crossorigin>
 </head>
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a class="logo" href="/"><span class="mark">P</span>Pixtool</a>
+    <a class="logo" href="/"><span class="mark">T</span>ThePixtool</a>
     <nav>
       <a class="nav-link" href="/tools/resume-builder/">Resume Builder</a>
       <a class="nav-link" href="/tools/invoice-generator/">Invoice Generator</a>
@@ -156,7 +156,7 @@
 
 <footer class="site-footer">
   <div class="wrap cols">
-    <div>&copy; 2026 Pixtool. All tools free forever.</div>
+    <div>&copy; 2026 ThePixtool. All tools free forever.</div>
     <div class="related">
       <a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a>
     </div>
@@ -251,17 +251,17 @@
     if (!lastPng) return;
     var a = document.createElement('a');
     a.href = lastPng;
-    a.download = 'pixtool-qr-' + document.getElementById('qrSize').value + '.png';
+    a.download = 'thepixtool-qr-' + document.getElementById('qrSize').value + '.png';
     document.body.appendChild(a); a.click(); a.remove();
   });
 
   dlSvg.addEventListener('click', function () {
     if (!lastSvg) return;
-    FWT.downloadBlob(new Blob([lastSvg], { type: 'image/svg+xml' }), 'pixtool-qr.svg');
+    FWT.downloadBlob(new Blob([lastSvg], { type: 'image/svg+xml' }), 'thepixtool-qr.svg');
   });
 })();
 </script>
-<script id="pixtool-prefetch">
+<script id="thepixtool-prefetch">
 (function () {
   var conn = navigator.connection || {};
   if (conn.saveData) return;

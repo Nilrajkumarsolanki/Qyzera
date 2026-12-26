@@ -1,4 +1,4 @@
-/* Pixtool shared app helpers.
+/* ThePixtool shared app helpers.
    Rules: 100% browser-side, RAM only. No localStorage/sessionStorage/IndexedDB/cookies. No APIs. */
 (function () {
   'use strict';

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free Invoice Generator — PDF Download, No Sign-Up | Pixtool</title>
+<title>Free Invoice Generator — PDF Download, No Sign-Up | ThePixtool</title>
 <meta name="description" content="Create a professional invoice with your logo-free clean layout and download it as a PDF. Free invoice generator with no sign-up, no watermark — runs in your browser.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://thepixtool.pages.dev/tools/invoice-generator/">
@@ -23,7 +23,7 @@
 @media(max-width:600px){.inv-line{grid-template-columns:1fr 54px 84px 30px}}
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Pixtool Invoice Generator","applicationCategory":"BusinessApplication","operatingSystem":"Any (browser-based)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free online invoice generator with PDF download. Add line items, tax and notes, choose any currency. No sign-up, no watermark — runs entirely in your browser."}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ThePixtool Invoice Generator","applicationCategory":"BusinessApplication","operatingSystem":"Any (browser-based)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free online invoice generator with PDF download. Add line items, tax and notes, choose any currency. No sign-up, no watermark — runs entirely in your browser."}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
@@ -33,13 +33,13 @@
 {"@type":"Question","name":"Can I add tax and notes?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add a tax percentage, payment terms and any notes you want printed on the invoice."}}
 ]}
 </script>
-<!-- pixtool-preload -->
+<!-- thepixtool-preload -->
   <link rel="preload" as="script" href="/assets/js/vendor/jspdf.umd.min.js" crossorigin>
 </head>
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a class="logo" href="/"><span class="mark">P</span>Pixtool</a>
+    <a class="logo" href="/"><span class="mark">T</span>ThePixtool</a>
     <nav>
       <a class="nav-link" href="/tools/resume-builder/">Resume Builder</a>
       <a class="nav-link" href="/tools/qr-generator/">QR Generator</a>
@@ -125,7 +125,7 @@
 
 <footer class="site-footer">
   <div class="wrap cols">
-    <div>&copy; 2026 Pixtool. All tools free forever.</div>
+    <div>&copy; 2026 ThePixtool. All tools free forever.</div>
     <div class="related">
       <a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a>
     </div>
@@ -295,7 +295,7 @@
 
       doc.setFontSize(8);
       doc.setTextColor(130);
-      doc.text('Created with Pixtool (thepixtool.pages.dev) - free invoice generator', M, 288);
+      doc.text('Created with ThePixtool (thepixtool.pages.dev) - free invoice generator', M, 288);
 
       doc.save((invNo.replace(/\s+/g, '-')) + '.pdf');
       FWT.setStatus($('status'), 'Invoice PDF downloaded.', 'ok');
@@ -312,7 +312,7 @@
   renderItems();
 })();
 </script>
-<script id="pixtool-prefetch">
+<script id="thepixtool-prefetch">
 (function () {
   var conn = navigator.connection || {};
   if (conn.saveData) return;
