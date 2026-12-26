@@ -1,0 +1,9 @@
+# Cache policy: assets are long-cached, pages always revalidated.
+/assets/js/vendor/*
+  Cache-Control: public, max-age=604800
+/assets/js/*
+  Cache-Control: public, max-age=86400
+/assets/css/*
+  Cache-Control: public, max-age=86400
+/assets/img/*
+  Cache-Control: public, max-age=86400

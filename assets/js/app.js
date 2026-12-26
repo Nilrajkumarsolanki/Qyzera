@@ -103,6 +103,29 @@
     return input;
   }
 
+
+  // Idle prefetch: tools declare their libraries in window.FWT_PRELOAD and we
+  // warm the browser cache while the user is still picking a file, so the
+  // first action does not wait on a multi-megabyte download.
+  function idlePreload() {
+    var list = window.FWT_PRELOAD || [];
+    list.forEach(function (name) {
+      var def = LIBS[name];
+      if (!def || loaded[name]) return;
+      var l = document.createElement('link');
+      l.rel = 'preload';
+      l.as = 'script';
+      l.href = def.url;
+      l.crossOrigin = 'anonymous';
+      document.head.appendChild(l);
+    });
+  }
+  if ('requestIdleCallback' in window) {
+    requestIdleCallback(idlePreload, { timeout: 2500 });
+  } else {
+    setTimeout(idlePreload, 1500);
+  }
+
   window.FWT = {
     loadLib: loadLibAndGlobal,
     formatBytes: formatBytes,
