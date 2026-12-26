@@ -6,12 +6,12 @@
 <title>Free Invoice Generator — PDF Download, No Sign-Up | Pixtool</title>
 <meta name="description" content="Create a professional invoice with your logo-free clean layout and download it as a PDF. Free invoice generator with no sign-up, no watermark — runs in your browser.">
 <meta name="robots" content="index,follow">
-<link rel="canonical" href="https://thepixtool.pages.dev/invoice-generator/">
+<link rel="canonical" href="https://thepixtool.pages.dev/tools/invoice-generator/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Free Invoice Generator — PDF Download">
 <meta property="og:description" content="Make a clean invoice and download it as a PDF for free. No sign-up, no watermark.">
-<meta property="og:url" content="https://thepixtool.pages.dev/invoice-generator/">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f46e5'/><text x='16' y='22' font-size='18' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'>F</text></svg>">
+<meta property="og:url" content="https://thepixtool.pages.dev/tools/invoice-generator/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f46e5'/><text x='16' y='22' font-size='18' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'>P</text></svg>">
 <link rel="stylesheet" href="/assets/css/main.css">
 <style>
 .inv-line{display:grid;grid-template-columns:1fr 70px 100px 34px;gap:8px;margin-bottom:8px;font-size:14px}
@@ -39,8 +39,8 @@
   <div class="wrap">
     <a class="logo" href="/"><span class="mark">F</span>Pixtool</a>
     <nav>
-      <a class="nav-link" href="/resume-builder/">Resume Builder</a>
-      <a class="nav-link" href="/qr-generator/">QR Generator</a>
+      <a class="nav-link" href="/tools/resume-builder/">Resume Builder</a>
+      <a class="nav-link" href="/tools/qr-generator/">QR Generator</a>
       <a class="nav-link" href="/">All tools</a>
     </nav>
   </div>
@@ -113,9 +113,9 @@
     <section class="section">
       <h2>Related free tools</h2>
       <div class="related">
-        <a href="/qr-generator/">QR Generator</a>
-        <a href="/resume-builder/">Resume Builder</a>
-        <a href="/edit-pdf/">Edit &amp; Sign PDF</a>
+        <a href="/tools/qr-generator/">QR Generator</a>
+        <a href="/tools/resume-builder/">Resume Builder</a>
+        <a href="/tools/edit-pdf/">Edit &amp; Sign PDF</a>
       </div>
     </section>
   </div>
@@ -292,7 +292,7 @@
 
       doc.setFontSize(8);
       doc.setTextColor(130);
-      doc.text('Created with Pixtool (pixtool.pages.dev) - free invoice generator', M, 288);
+      doc.text('Created with Pixtool (thepixtool.pages.dev) - free invoice generator', M, 288);
 
       doc.save((invNo.replace(/\s+/g, '-')) + '.pdf');
       FWT.setStatus($('status'), 'Invoice PDF downloaded.', 'ok');

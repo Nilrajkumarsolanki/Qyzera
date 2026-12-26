@@ -1,0 +1,13 @@
+# Pixtool: tools live under /tools/. Old root-level links 301 to the real pages.
+/jpg-to-pdf/ /tools/jpg-to-pdf/ 301
+/pdf-to-jpg/ /tools/pdf-to-jpg/ 301
+/compress-pdf/ /tools/compress-pdf/ 301
+/compress-image/ /tools/compress-image/ 301
+/convert-images/ /tools/convert-images/ 301
+/edit-pdf/ /tools/edit-pdf/ 301
+/invoice-generator/ /tools/invoice-generator/ 301
+/merge-pdf/ /tools/merge-pdf/ 301
+/passport-photo/ /tools/passport-photo/ 301
+/qr-generator/ /tools/qr-generator/ 301
+/resume-builder/ /tools/resume-builder/ 301
+/invoice /tools/invoice-generator/ 301
