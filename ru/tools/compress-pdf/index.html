@@ -197,7 +197,7 @@
           function attempt(idx, pdf) {
             if (idx >= ladder.length) return Promise.resolve(null);
             var scale = ladder[idx][0], q = ladder[idx][1];
-            FWT.setStatus(statusEl, 'Пробуется уровень качества ' + (idx + 1) + ' of ' + ladder.length + '\u2026', 'info');
+            FWT.setStatus(statusEl, 'Пробуется уровень качества ' + (idx + 1) + ' из ' + ladder.length + '\u2026', 'info');
             progressEl.style.display = 'block';
             progressEl.value = 0; progressEl.max = pdf.numPages;
 
@@ -225,7 +225,7 @@
                   });
                 });
               }
-              FWT.setStatus(statusEl, 'Сжатие страницы ' + i + ' of ' + pdf.numPages + '\u2026', 'info');
+              FWT.setStatus(statusEl, 'Сжатие страницы ' + i + ' из ' + pdf.numPages + '\u2026', 'info');
               return pdf.getPage(i).then(function (pg) {
                 var vp1 = pg.getViewport({ scale: 1 });
                 return renderPage(pg, scale, canvas, ctx).then(function (blob) {

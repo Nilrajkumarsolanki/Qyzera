@@ -120,6 +120,14 @@ def apply_toolui(t, tr, lang):
 
 JS = json.load(open("scripts/js_trans.json", encoding="utf-8"))
 
+def _unescape_js(s):
+    def sub(m):
+        try:
+            return chr(int(m.group(1), 16))
+        except Exception:
+            return m.group(0)
+    return re.sub(r"\\\\u([0-9a-fA-F]{4})", sub, s)
+
 def _jsesc(s, q):
     s = s.replace("\\", "\\\\")
     if q == "'":
@@ -201,23 +209,24 @@ def apply_js(t, lang):
             q, content = mm.group(1), mm.group(2)
             if not content or len(content) > 140:
                 return mm.group(0)
-            cands = [content]
+            content2 = _unescape_js(content)
+            cands = [content2]
             if content.endswith(" "):
                 cands.append(content[:-1])
             if content.startswith(" "):
                 cands.append(content[1:])
-            cands.append(content.rstrip() + " ")
+            cands.append(content2.rstrip() + " ")
             tr = None
-            for c in cands + [content.strip()]:
+            for c in cands + [content2.strip()]:
                 if tr is None and c in m:
                     tr = m[c]
                 if tr is None and c in aux:
                     tr = aux[c]
                 if tr is not None:
-                    if c != content:
-                        if content.endswith(" ") and not tr.endswith(" "):
+                    if c != content2:
+                        if content2.endswith(" ") and not tr.endswith(" "):
                             tr = tr + " "
-                        if content.startswith(" ") and not tr.startswith(" "):
+                        if content2.startswith(" ") and not tr.startswith(" "):
                             tr = " " + tr
                     break
             if not tr:

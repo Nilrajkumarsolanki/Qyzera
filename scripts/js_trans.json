@@ -103,7 +103,10 @@
   "Japan Passport": "जापानी पासपोर्ट",
   "China Visa": "चीन वीज़ा",
   "Square profile photo": "वर्गाकार प्रोफ़ाइल फ़ोटो",
-  "This PDF has ": "इस PDF में "
+  "This PDF has ": "इस PDF में ",
+  "Loading the PDF engine…": "PDF इंजन लोड हो रहा है…",
+  "Processing ": "प्रोसेसिंग ",
+  " of ": " / "
  },
  "gu": {
   "Could not create the ZIP. Try downloading one by one.": "ZIP બની શકી નથી. એક-એક કરીને ડાઉનલોડ કરો.",
@@ -209,7 +212,10 @@
   "Japan Passport": "જાપાની પાસપોર્ટ",
   "China Visa": "ચીન વિઝા",
   "Square profile photo": "ચોરસ પ્રોફાઇલ ફોટો",
-  "This PDF has ": "આ PDF માં "
+  "This PDF has ": "આ PDF માં ",
+  "Loading the PDF engine…": "PDF એન્જિન લોડ થાય છે…",
+  "Processing ": "પ્રોસેસિંગ ",
+  " of ": " / "
  },
  "bn": {
   "Could not create the ZIP. Try downloading one by one.": "ZIP তৈরি হয়নি. একটি একটি করে ডাউনলোড করুন.",
@@ -315,7 +321,10 @@
   "Japan Passport": "জাপানি পাসপোর্ট",
   "China Visa": "চীন ভিসা",
   "Square profile photo": "বর্গাকার প্রোফাইল ছবি",
-  "This PDF has ": "এই PDF-এ "
+  "This PDF has ": "এই PDF-এ ",
+  "Loading the PDF engine…": "PDF ইঞ্জিন লোড হচ্ছে…",
+  "Processing ": "প্রসেসিং ",
+  " of ": " / "
  },
  "es": {
   "Could not create the ZIP. Try downloading one by one.": "No se pudo crear el ZIP. Descarga uno por uno.",
@@ -421,7 +430,10 @@
   "Japan Passport": "Pasaporte Japón",
   "China Visa": "Visado China",
   "Square profile photo": "Foto de perfil cuadrada",
-  "This PDF has ": "Este PDF tiene "
+  "This PDF has ": "Este PDF tiene ",
+  "Loading the PDF engine…": "Cargando el motor PDF…",
+  "Processing ": "Procesando ",
+  " of ": " de "
  },
  "fr": {
   "Could not create the ZIP. Try downloading one by one.": "Impossible de créer le ZIP. Téléchargez un par un.",
@@ -527,7 +539,10 @@
   "Japan Passport": "Passeport Japon",
   "China Visa": "Visa Chine",
   "Square profile photo": "Photo de profil carrée",
-  "This PDF has ": "Ce PDF compte "
+  "This PDF has ": "Ce PDF compte ",
+  "Loading the PDF engine…": "Chargement du moteur PDF…",
+  "Processing ": "Traitement ",
+  " of ": " sur "
  },
  "de": {
   "Could not create the ZIP. Try downloading one by one.": "ZIP konnte nicht erstellt werden. Lade einzeln herunter.",
@@ -633,7 +648,10 @@
   "Japan Passport": "Japanischer Pass",
   "China Visa": "China-Visum",
   "Square profile photo": "Quadratisches Profilfoto",
-  "This PDF has ": "Dieses PDF hat "
+  "This PDF has ": "Dieses PDF hat ",
+  "Loading the PDF engine…": "PDF-Engine wird geladen…",
+  "Processing ": "Verarbeite ",
+  " of ": " von "
  },
  "pt": {
   "Could not create the ZIP. Try downloading one by one.": "Não foi possível criar o ZIP. Baixe um por um.",
@@ -739,7 +757,10 @@
   "Japan Passport": "Passaporte Japão",
   "China Visa": "Visto China",
   "Square profile photo": "Foto de perfil quadrada",
-  "This PDF has ": "Este PDF tem "
+  "This PDF has ": "Este PDF tem ",
+  "Loading the PDF engine…": "Carregando o motor PDF…",
+  "Processing ": "Processando ",
+  " of ": " de "
  },
  "it": {
   "Could not create the ZIP. Try downloading one by one.": "Impossibile creare lo ZIP. Scarica uno alla volta.",
@@ -845,7 +866,10 @@
   "Japan Passport": "Passaporto Giappone",
   "China Visa": "Visto Cina",
   "Square profile photo": "Foto profilo quadrata",
-  "This PDF has ": "Questo PDF ha "
+  "This PDF has ": "Questo PDF ha ",
+  "Loading the PDF engine…": "Caricamento motore PDF…",
+  "Processing ": "Elaborazione ",
+  " of ": " di "
  },
  "nl": {
   "Could not create the ZIP. Try downloading one by one.": "ZIP maken mislukt. Download een voor een.",
@@ -951,7 +975,10 @@
   "Japan Passport": "Japans paspoort",
   "China Visa": "China-visum",
   "Square profile photo": "Vierkante profielfoto",
-  "This PDF has ": "Dit PDF heeft "
+  "This PDF has ": "Dit PDF heeft ",
+  "Loading the PDF engine…": "PDF-engine laden…",
+  "Processing ": "Verwerken ",
+  " of ": " van "
  },
  "pl": {
   "Could not create the ZIP. Try downloading one by one.": "Nie udało się utworzyć ZIP. Pobierz pojedynczo.",
@@ -1057,7 +1084,10 @@
   "Japan Passport": "Paszport Japonii",
   "China Visa": "Wiza do Chin",
   "Square profile photo": "Kwadratowe zdjęcie profilowe",
-  "This PDF has ": "Ten PDF ma "
+  "This PDF has ": "Ten PDF ma ",
+  "Loading the PDF engine…": "Ładowanie silnika PDF…",
+  "Processing ": "Przetwarzanie ",
+  " of ": " z "
  },
  "ru": {
   "Could not create the ZIP. Try downloading one by one.": "Не удалось создать ZIP. Скачайте по одному.",
@@ -1163,7 +1193,10 @@
   "Japan Passport": "Паспорт Японии",
   "China Visa": "Виза Китая",
   "Square profile photo": "Квадратное фото профиля",
-  "This PDF has ": "В этом PDF "
+  "This PDF has ": "В этом PDF ",
+  "Loading the PDF engine…": "Загрузка движка PDF…",
+  "Processing ": "Обработка ",
+  " of ": " из "
  },
  "ar": {
   "Could not create the ZIP. Try downloading one by one.": "تعذّر إنشاء ZIP. نزّل الملفات واحدًا تلو الآخر.",
@@ -1269,7 +1302,10 @@
   "Japan Passport": "جواز اليابان",
   "China Visa": "تأشيرة الصين",
   "Square profile photo": "صورة مربعة للملف الشخصي",
-  "This PDF has ": "هذا الملف به "
+  "This PDF has ": "هذا الملف به ",
+  "Loading the PDF engine…": "جارٍ تحميل محرك PDF…",
+  "Processing ": "جارٍ المعالجة ",
+  " of ": " من "
  },
  "tr": {
   "Could not create the ZIP. Try downloading one by one.": "ZIP oluşturulamadı. Tek tek indirin.",
@@ -1375,7 +1411,10 @@
   "Japan Passport": "Japonya pasaportu",
   "China Visa": "Çin vizesi",
   "Square profile photo": "Kare profil fotoğrafı",
-  "This PDF has ": "Bu PDF'te "
+  "This PDF has ": "Bu PDF'te ",
+  "Loading the PDF engine…": "PDF motoru yükleniyor…",
+  "Processing ": "İşleniyor ",
+  " of ": " / "
  },
  "vi": {
   "Could not create the ZIP. Try downloading one by one.": "Không thể tạo ZIP. Hãy tải xuống từng tệp.",
@@ -1481,7 +1520,10 @@
   "Japan Passport": "Hộ chiếu Nhật",
   "China Visa": "Thị thực Trung Quốc",
   "Square profile photo": "Ảnh đại diện vuông",
-  "This PDF has ": "PDF này có "
+  "This PDF has ": "PDF này có ",
+  "Loading the PDF engine…": "Đang tải công cụ PDF…",
+  "Processing ": "Đang xử lý ",
+  " of ": " / "
  },
  "id": {
   "Could not create the ZIP. Try downloading one by one.": "Tidak bisa membuat ZIP. Unduh satu per satu.",
@@ -1587,7 +1629,10 @@
   "Japan Passport": "Paspor Jepang",
   "China Visa": "Visa Tiongkok",
   "Square profile photo": "Foto profil persegi",
-  "This PDF has ": "PDF ini memiliki "
+  "This PDF has ": "PDF ini memiliki ",
+  "Loading the PDF engine…": "Memuat mesin PDF…",
+  "Processing ": "Memproses ",
+  " of ": " dari "
  },
  "zh": {
   "Could not create the ZIP. Try downloading one by one.": "无法创建 ZIP。请逐个下载。",
@@ -1693,7 +1738,10 @@
   "Japan Passport": "日本护照",
   "China Visa": "中国签证",
   "Square profile photo": "方形证件照",
-  "This PDF has ": "这个 PDF 有 "
+  "This PDF has ": "这个 PDF 有 ",
+  "Loading the PDF engine…": "正在加载 PDF 引擎…",
+  "Processing ": "正在处理 ",
+  " of ": " / "
  },
  "ja": {
   "Could not create the ZIP. Try downloading one by one.": "ZIP を作成できませんでした。1つずつダウンロードしてください。",
@@ -1799,7 +1847,10 @@
   "Japan Passport": "日本パスポート",
   "China Visa": "中国ビザ",
   "Square profile photo": "正方形の証明写真",
-  "This PDF has ": "この PDF は "
+  "This PDF has ": "この PDF は ",
+  "Loading the PDF engine…": "PDF エンジンを読み込み中…",
+  "Processing ": "処理中 ",
+  " of ": " / "
  },
  "ko": {
   "Could not create the ZIP. Try downloading one by one.": "ZIP을 만들지 못했습니다. 하나씩 다운로드하세요.",
@@ -1905,7 +1956,10 @@
   "Japan Passport": "일본 여권",
   "China Visa": "중국 비자",
   "Square profile photo": "정사각형 프로필 사진",
-  "This PDF has ": "이 PDF에는 "
+  "This PDF has ": "이 PDF에는 ",
+  "Loading the PDF engine…": "PDF 엔진 불러오는 중",
+  "Processing ": "처리 중 ",
+  " of ": " / "
  },
  "th": {
   "Could not create the ZIP. Try downloading one by one.": "สร้าง ZIP ไม่สำเร็จ ดาวน์โหลดทีละไฟล์",
@@ -2011,6 +2065,9 @@
   "Japan Passport": "หนังสือเดินทางญี่ปุ่น",
   "China Visa": "วีซ่าจีน",
   "Square profile photo": "รูปโปรไฟล์สี่เหลี่ยมจัตุรัส",
-  "This PDF has ": "PDF นี้มี "
+  "This PDF has ": "PDF นี้มี ",
+  "Loading the PDF engine…": "กำลังโหลดเอนจิ้น PDF…",
+  "Processing ": "กำลังประมวลผล ",
+  " of ": " จาก "
  }
 }

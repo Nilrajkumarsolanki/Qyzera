@@ -186,7 +186,7 @@
     var chain = Promise.resolve();
     items.forEach(function (it, idx) {
       chain = chain.then(function () {
-        FWT.setStatus(statusEl, 'Converting ' + (idx + 1) + ' of ' + items.length + '\u2026', 'info');
+        FWT.setStatus(statusEl, 'Converting ' + (idx + 1) + ' von ' + items.length + '\u2026', 'info');
         return decodeAny(it.file).then(function (bmp) {
           return bitmapToBlob(bmp, type, type === 'image/jpeg' ? 0.92 : undefined);
         }).then(function (blob) {

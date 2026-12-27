@@ -417,7 +417,7 @@
     var chain = Promise.resolve();
     for (var k = 0; k < count; k++) (function (k) {
       chain = chain.then(function () {
-        FWT.setStatus(orgStatus, 'プレビューを作成中 ' + (k + 1) + ' of ' + count + '\u2026', 'info');
+        FWT.setStatus(orgStatus, 'プレビューを作成中 ' + (k + 1) + ' / ' + count + '\u2026', 'info');
         return pdf.getPage(orgPages[k].index0 + 1).then(function (pg) {
           var base = pg.getViewport({ scale: 1 });
           var s = 130 / Math.max(base.width, base.height);
@@ -438,7 +438,7 @@
     chain.then(function () {
       var left = orgPages.length - count;
       orgHint.textContent = left > 0
-        ? ('先頭の ' + count + ' of ' + orgPages.length + ' pages. Saving works on all ' + orgPages.length + ' ページまで。回転・削除・並べ替えは表示中のページに適用されます。')
+        ? ('先頭の ' + count + ' / ' + orgPages.length + ' pages. Saving works on all ' + orgPages.length + ' ページまで。回転・削除・並べ替えは表示中のページに適用されます。')
         : '';
       FWT.setStatus(orgStatus, '', '');
       orgBtn.disabled = false;
@@ -492,7 +492,7 @@
     }).then(function (bytes) {
       orgBlob = new Blob([bytes], { type: 'application/pdf' });
       var kept = orgPages.filter(function (p) { return !p.deleted; }).length;
-      orgLine.textContent = 'Saved! ' + kept + ' of ' + orgPages.length + ' pages \u00b7 ' + FWT.formatBytes(orgBlob.size);
+      orgLine.textContent = 'Saved! ' + kept + ' / ' + orgPages.length + ' pages \u00b7 ' + FWT.formatBytes(orgBlob.size);
       orgResult.classList.add('show');
       FWT.setStatus(orgStatus, '', '');
     }).catch(function (err) {

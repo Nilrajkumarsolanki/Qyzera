@@ -188,7 +188,7 @@
 
       function page() {
         if (i > pdf.numPages) return Promise.resolve(out);
-        FWT.setStatus(statusEl, 'Rendering pagina ' + i + ' of ' + pdf.numPages + '\u2026', 'info');
+        FWT.setStatus(statusEl, 'Rendering pagina ' + i + ' di ' + pdf.numPages + '\u2026', 'info');
         return pdf.getPage(i).then(function (pg) {
           var vp = pg.getViewport({ scale: q });
           canvas.width = Math.floor(vp.width);

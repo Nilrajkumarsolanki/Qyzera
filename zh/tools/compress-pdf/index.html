@@ -197,7 +197,7 @@
           function attempt(idx, pdf) {
             if (idx >= ladder.length) return Promise.resolve(null);
             var scale = ladder[idx][0], q = ladder[idx][1];
-            FWT.setStatus(statusEl, '正在尝试画质级别 ' + (idx + 1) + ' of ' + ladder.length + '\u2026', 'info');
+            FWT.setStatus(statusEl, '正在尝试画质级别 ' + (idx + 1) + ' / ' + ladder.length + '\u2026', 'info');
             progressEl.style.display = 'block';
             progressEl.value = 0; progressEl.max = pdf.numPages;
 
@@ -225,7 +225,7 @@
                   });
                 });
               }
-              FWT.setStatus(statusEl, '正在压缩页面 ' + i + ' of ' + pdf.numPages + '\u2026', 'info');
+              FWT.setStatus(statusEl, '正在压缩页面 ' + i + ' / ' + pdf.numPages + '\u2026', 'info');
               return pdf.getPage(i).then(function (pg) {
                 var vp1 = pg.getViewport({ scale: 1 });
                 return renderPage(pg, scale, canvas, ctx).then(function (blob) {
