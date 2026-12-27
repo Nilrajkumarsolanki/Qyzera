@@ -181,7 +181,7 @@
     }
     passThrough = false;
 
-    FWT.setStatus(statusEl, 'Loading the PDF engine\u2026', 'info');
+    FWT.setStatus(statusEl, 'Ładowanie silnika PDF…', 'info');
     Promise.all([FWT.loadLib('pdfjs'), FWT.loadLib('pdf-lib')]).then(function (libs) {
       var pdfjsLib = libs[0], PDFLib = libs[1];
       return file.arrayBuffer().then(function (buf) {

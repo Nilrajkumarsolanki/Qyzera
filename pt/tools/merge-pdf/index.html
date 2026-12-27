@@ -223,7 +223,7 @@
     if (mergeFiles.length < 2) return;
     mergeBtn.disabled = true;
     mergeResult.classList.remove('show');
-    FWT.setStatus(mergeStatus, 'Loading the PDF engine\u2026', 'info');
+    FWT.setStatus(mergeStatus, 'Carregando o motor PDF…', 'info');
     FWT.loadLib('pdf-lib').then(function (PDFLib) {
       return PDFLib.PDFDocument.create().then(function (out) {
         var chain = Promise.resolve();
@@ -294,7 +294,7 @@
     if (!ranges.length) { FWT.setStatus(splitStatus, 'Digite as páginas desejadas, como 1-3, 5, 8-10.', 'err'); return; }
     splitBtn.disabled = true;
     splitResult.classList.remove('show');
-    FWT.setStatus(splitStatus, 'Loading the PDF engine\u2026', 'info');
+    FWT.setStatus(splitStatus, 'Carregando o motor PDF…', 'info');
     FWT.loadLib('pdf-lib').then(function (PDFLib) {
       return splitFile.arrayBuffer().then(function (buf) {
         return PDFLib.PDFDocument.load(buf, { ignoreEncryption: false }).then(function (src) {
@@ -460,7 +460,7 @@
     if (!orgFile) return;
     orgBtn.disabled = true;
     orgResult.classList.remove('show');
-    FWT.setStatus(orgStatus, 'Loading the PDF engine\u2026', 'info');
+    FWT.setStatus(orgStatus, 'Carregando o motor PDF…', 'info');
     Promise.all([FWT.loadLib('pdf-lib'), FWT.loadLib('pdfjs')]).then(function (libs) {
       var PDFLib = libs[0], pdfjsLib = libs[1];
       return orgFile.arrayBuffer().then(function (buf) {

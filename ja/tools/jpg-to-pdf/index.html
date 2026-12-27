@@ -227,7 +227,7 @@
     convertBtn.disabled = true;
     clearBtn.disabled = true;
     hideResult();
-    FWT.setStatus(statusEl, 'Loading the PDF engine\u2026', 'info');
+    FWT.setStatus(statusEl, 'PDF エンジンを読み込み中…', 'info');
     progressEl.style.display = 'none';
 
     FWT.loadLib('pdf-lib').then(function (PDFLib) {

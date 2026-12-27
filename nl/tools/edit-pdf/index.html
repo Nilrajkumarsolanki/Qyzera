@@ -408,7 +408,7 @@
   });
 
   function openFile(f) {
-    FWT.setStatus(statusEl, 'Loading the PDF engine\u2026', 'info');
+    FWT.setStatus(statusEl, 'PDF-engine laden…', 'info');
     FWT.loadLib('pdfjs').then(function (pdfjsLib) {
       return f.arrayBuffer().then(function (buf) {
         return pdfjsLib.getDocument({ data: buf }).promise;

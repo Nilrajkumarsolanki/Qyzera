@@ -126,7 +126,7 @@ def _unescape_js(s):
             return chr(int(m.group(1), 16))
         except Exception:
             return m.group(0)
-    return re.sub(r"\\\\u([0-9a-fA-F]{4})", sub, s)
+    return re.sub(r"\\u([0-9a-fA-F]{4})", sub, s)
 
 def _jsesc(s, q):
     s = s.replace("\\", "\\\\")
