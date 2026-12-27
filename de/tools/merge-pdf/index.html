@@ -229,7 +229,7 @@
         var chain = Promise.resolve();
         mergeFiles.forEach(function (f) {
           chain = chain.then(function () {
-            FWT.setStatus(mergeStatus, 'Adding ' + f.name + '\u2026', 'info');
+            FWT.setStatus(mergeStatus, 'Füge hinzu: ' + f.name + '\u2026', 'info');
             return f.arrayBuffer().then(function (buf) {
               return PDFLib.PDFDocument.load(buf, { ignoreEncryption: false }).then(function (src) {
                 return out.copyPages(src, src.getPageIndices()).then(function (pages) {
@@ -258,7 +258,7 @@
   FWT.wireDropzone(dropMerge, { multiple: true, accept: 'application/pdf,.pdf' }, function (files) {
     files.forEach(function (f) { if (/\.pdf$/i.test(f.name) || f.type === 'application/pdf') mergeFiles.push(f); });
     renderMerge();
-    FWT.setStatus(mergeStatus, mergeFiles.length + ' PDF' + (mergeFiles.length === 1 ? '' : 's') + ' added.', 'info');
+    FWT.setStatus(mergeStatus, ((mergeFiles.length > 1) ? '{n} PDFs hinzugefügt.' : '{n} PDF hinzugefügt.').replace('{n}', String(mergeFiles.length)), 'info');
   });
 
   /* ---------- SPLIT ---------- */

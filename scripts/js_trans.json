@@ -106,7 +106,12 @@
   "This PDF has ": "इस PDF में ",
   "Loading the PDF engine…": "PDF इंजन लोड हो रहा है…",
   "Processing ": "प्रोसेसिंग ",
-  " of ": " / "
+  " of ": " / ",
+  "Compressing ": "कम्प्रेस हो रहा है ",
+  "Converting ": "बदला जा रहा है ",
+  "Adding ": "जोड़ा जा रहा है: ",
+  "1 PDF added.": "1 PDF जोड़ी गई.",
+  "2 PDFs added.": "2 PDF जोड़ी गईं."
  },
  "gu": {
   "Could not create the ZIP. Try downloading one by one.": "ZIP બની શકી નથી. એક-એક કરીને ડાઉનલોડ કરો.",
@@ -215,7 +220,12 @@
   "This PDF has ": "આ PDF માં ",
   "Loading the PDF engine…": "PDF એન્જિન લોડ થાય છે…",
   "Processing ": "પ્રોસેસિંગ ",
-  " of ": " / "
+  " of ": " / ",
+  "Compressing ": "કમ્પ્રેસ થાય છે ",
+  "Converting ": "કન્વર્ટ થાય છે ",
+  "Adding ": "ઉમેરાય છે: ",
+  "1 PDF added.": "1 PDF ઉમેરાઈ.",
+  "2 PDFs added.": "2 PDF ઉમેરાયા."
  },
  "bn": {
   "Could not create the ZIP. Try downloading one by one.": "ZIP তৈরি হয়নি. একটি একটি করে ডাউনলোড করুন.",
@@ -324,7 +334,12 @@
   "This PDF has ": "এই PDF-এ ",
   "Loading the PDF engine…": "PDF ইঞ্জিন লোড হচ্ছে…",
   "Processing ": "প্রসেসিং ",
-  " of ": " / "
+  " of ": " / ",
+  "Compressing ": "কমপ্রেস হচ্ছে ",
+  "Converting ": "রূপান্তর হচ্ছে ",
+  "Adding ": "যোগ হচ্ছে: ",
+  "1 PDF added.": "1 PDF যোগ হয়েছে.",
+  "2 PDFs added.": "2 PDF যোগ হয়েছে."
  },
  "es": {
   "Could not create the ZIP. Try downloading one by one.": "No se pudo crear el ZIP. Descarga uno por uno.",
@@ -433,7 +448,12 @@
   "This PDF has ": "Este PDF tiene ",
   "Loading the PDF engine…": "Cargando el motor PDF…",
   "Processing ": "Procesando ",
-  " of ": " de "
+  " of ": " de ",
+  "Compressing ": "Comprimiendo ",
+  "Converting ": "Convirtiendo ",
+  "Adding ": "Añadiendo ",
+  "1 PDF added.": "1 PDF añadido.",
+  "2 PDFs added.": "2 PDF añadidos."
  },
  "fr": {
   "Could not create the ZIP. Try downloading one by one.": "Impossible de créer le ZIP. Téléchargez un par un.",
@@ -542,7 +562,12 @@
   "This PDF has ": "Ce PDF compte ",
   "Loading the PDF engine…": "Chargement du moteur PDF…",
   "Processing ": "Traitement ",
-  " of ": " sur "
+  " of ": " sur ",
+  "Compressing ": "Compression ",
+  "Converting ": "Conversion ",
+  "Adding ": "Ajout de ",
+  "1 PDF added.": "1 PDF ajouté.",
+  "2 PDFs added.": "2 PDF ajoutés."
  },
  "de": {
   "Could not create the ZIP. Try downloading one by one.": "ZIP konnte nicht erstellt werden. Lade einzeln herunter.",
@@ -651,7 +676,12 @@
   "This PDF has ": "Dieses PDF hat ",
   "Loading the PDF engine…": "PDF-Engine wird geladen…",
   "Processing ": "Verarbeite ",
-  " of ": " von "
+  " of ": " von ",
+  "Compressing ": "Komprimiere ",
+  "Converting ": "Konvertiere ",
+  "Adding ": "Füge hinzu: ",
+  "1 PDF added.": "1 PDF hinzugefügt.",
+  "2 PDFs added.": "2 PDFs hinzugefügt."
  },
  "pt": {
   "Could not create the ZIP. Try downloading one by one.": "Não foi possível criar o ZIP. Baixe um por um.",
@@ -760,7 +790,12 @@
   "This PDF has ": "Este PDF tem ",
   "Loading the PDF engine…": "Carregando o motor PDF…",
   "Processing ": "Processando ",
-  " of ": " de "
+  " of ": " de ",
+  "Compressing ": "Comprimindo ",
+  "Converting ": "Convertendo ",
+  "Adding ": "Adicionando ",
+  "1 PDF added.": "1 PDF adicionado.",
+  "2 PDFs added.": "2 PDFs adicionados."
  },
  "it": {
   "Could not create the ZIP. Try downloading one by one.": "Impossibile creare lo ZIP. Scarica uno alla volta.",
@@ -869,7 +904,12 @@
   "This PDF has ": "Questo PDF ha ",
   "Loading the PDF engine…": "Caricamento motore PDF…",
   "Processing ": "Elaborazione ",
-  " of ": " di "
+  " of ": " di ",
+  "Compressing ": "Compressione ",
+  "Converting ": "Conversione ",
+  "Adding ": "Aggiunta di ",
+  "1 PDF added.": "1 PDF aggiunto.",
+  "2 PDFs added.": "2 PDF aggiunti."
  },
  "nl": {
   "Could not create the ZIP. Try downloading one by one.": "ZIP maken mislukt. Download een voor een.",
@@ -978,7 +1018,12 @@
   "This PDF has ": "Dit PDF heeft ",
   "Loading the PDF engine…": "PDF-engine laden…",
   "Processing ": "Verwerken ",
-  " of ": " van "
+  " of ": " van ",
+  "Compressing ": "Comprimeren ",
+  "Converting ": "Converteren ",
+  "Adding ": "Toevoegen: ",
+  "1 PDF added.": "1 PDF toegevoegd.",
+  "2 PDFs added.": "2 PDF’s toegevoegd."
  },
  "pl": {
   "Could not create the ZIP. Try downloading one by one.": "Nie udało się utworzyć ZIP. Pobierz pojedynczo.",
@@ -1087,7 +1132,12 @@
   "This PDF has ": "Ten PDF ma ",
   "Loading the PDF engine…": "Ładowanie silnika PDF…",
   "Processing ": "Przetwarzanie ",
-  " of ": " z "
+  " of ": " z ",
+  "Compressing ": "Kompresowanie ",
+  "Converting ": "Konwertowanie ",
+  "Adding ": "Dodawanie: ",
+  "1 PDF added.": "Dodano 1 PDF.",
+  "2 PDFs added.": "Dodano 2 PDF-y."
  },
  "ru": {
   "Could not create the ZIP. Try downloading one by one.": "Не удалось создать ZIP. Скачайте по одному.",
@@ -1196,7 +1246,12 @@
   "This PDF has ": "В этом PDF ",
   "Loading the PDF engine…": "Загрузка движка PDF…",
   "Processing ": "Обработка ",
-  " of ": " из "
+  " of ": " из ",
+  "Compressing ": "Сжатие ",
+  "Converting ": "Конвертация ",
+  "Adding ": "Добавление: ",
+  "1 PDF added.": "Добавлен 1 PDF.",
+  "2 PDFs added.": "Добавлено 2 PDF."
  },
  "ar": {
   "Could not create the ZIP. Try downloading one by one.": "تعذّر إنشاء ZIP. نزّل الملفات واحدًا تلو الآخر.",
@@ -1305,7 +1360,12 @@
   "This PDF has ": "هذا الملف به ",
   "Loading the PDF engine…": "جارٍ تحميل محرك PDF…",
   "Processing ": "جارٍ المعالجة ",
-  " of ": " من "
+  " of ": " من ",
+  "Compressing ": "جارٍ الضغط ",
+  "Converting ": "جارٍ التحويل ",
+  "Adding ": "جارٍ الإضافة: ",
+  "1 PDF added.": "تمت إضافة 1 PDF.",
+  "2 PDFs added.": "تمت إضافة 2 PDF."
  },
  "tr": {
   "Could not create the ZIP. Try downloading one by one.": "ZIP oluşturulamadı. Tek tek indirin.",
@@ -1414,7 +1474,12 @@
   "This PDF has ": "Bu PDF'te ",
   "Loading the PDF engine…": "PDF motoru yükleniyor…",
   "Processing ": "İşleniyor ",
-  " of ": " / "
+  " of ": " / ",
+  "Compressing ": "Sıkıştırılıyor ",
+  "Converting ": "Dönüştürülüyor ",
+  "Adding ": "Ekleniyor: ",
+  "1 PDF added.": "1 PDF eklendi.",
+  "2 PDFs added.": "2 PDF eklendi."
  },
  "vi": {
   "Could not create the ZIP. Try downloading one by one.": "Không thể tạo ZIP. Hãy tải xuống từng tệp.",
@@ -1523,7 +1588,12 @@
   "This PDF has ": "PDF này có ",
   "Loading the PDF engine…": "Đang tải công cụ PDF…",
   "Processing ": "Đang xử lý ",
-  " of ": " / "
+  " of ": " / ",
+  "Compressing ": "Đang nén ",
+  "Converting ": "Đang chuyển đổi ",
+  "Adding ": "Đang thêm: ",
+  "1 PDF added.": "Đã thêm 1 PDF.",
+  "2 PDFs added.": "Đã thêm 2 PDF."
  },
  "id": {
   "Could not create the ZIP. Try downloading one by one.": "Tidak bisa membuat ZIP. Unduh satu per satu.",
@@ -1632,7 +1702,12 @@
   "This PDF has ": "PDF ini memiliki ",
   "Loading the PDF engine…": "Memuat mesin PDF…",
   "Processing ": "Memproses ",
-  " of ": " dari "
+  " of ": " dari ",
+  "Compressing ": "Mengompres ",
+  "Converting ": "Mengonversi ",
+  "Adding ": "Menambahkan: ",
+  "1 PDF added.": "1 PDF ditambahkan.",
+  "2 PDFs added.": "2 PDF ditambahkan."
  },
  "zh": {
   "Could not create the ZIP. Try downloading one by one.": "无法创建 ZIP。请逐个下载。",
@@ -1741,7 +1816,12 @@
   "This PDF has ": "这个 PDF 有 ",
   "Loading the PDF engine…": "正在加载 PDF 引擎…",
   "Processing ": "正在处理 ",
-  " of ": " / "
+  " of ": " / ",
+  "Compressing ": "正在压缩 ",
+  "Converting ": "正在转换 ",
+  "Adding ": "正在添加: ",
+  "1 PDF added.": "已添加 1 个 PDF。",
+  "2 PDFs added.": "已添加 2 个 PDF。"
  },
  "ja": {
   "Could not create the ZIP. Try downloading one by one.": "ZIP を作成できませんでした。1つずつダウンロードしてください。",
@@ -1850,7 +1930,12 @@
   "This PDF has ": "この PDF は ",
   "Loading the PDF engine…": "PDF エンジンを読み込み中…",
   "Processing ": "処理中 ",
-  " of ": " / "
+  " of ": " / ",
+  "Compressing ": "圧縮中 ",
+  "Converting ": "変換中 ",
+  "Adding ": "追加中: ",
+  "1 PDF added.": "PDFを1つ追加しました。",
+  "2 PDFs added.": "PDFを2つ追加しました。"
  },
  "ko": {
   "Could not create the ZIP. Try downloading one by one.": "ZIP을 만들지 못했습니다. 하나씩 다운로드하세요.",
@@ -1959,7 +2044,12 @@
   "This PDF has ": "이 PDF에는 ",
   "Loading the PDF engine…": "PDF 엔진 불러오는 중",
   "Processing ": "처리 중 ",
-  " of ": " / "
+  " of ": " / ",
+  "Compressing ": "압축 중 ",
+  "Converting ": "변환 중 ",
+  "Adding ": "추가 중: ",
+  "1 PDF added.": "PDF 1개가 추가되었습니다.",
+  "2 PDFs added.": "PDF 2개가 추가되었습니다."
  },
  "th": {
   "Could not create the ZIP. Try downloading one by one.": "สร้าง ZIP ไม่สำเร็จ ดาวน์โหลดทีละไฟล์",
@@ -2068,6 +2158,11 @@
   "This PDF has ": "PDF นี้มี ",
   "Loading the PDF engine…": "กำลังโหลดเอนจิ้น PDF…",
   "Processing ": "กำลังประมวลผล ",
-  " of ": " จาก "
+  " of ": " จาก ",
+  "Compressing ": "กำลังบีบอัด ",
+  "Converting ": "กำลังแปลง ",
+  "Adding ": "กำลังเพิ่ม: ",
+  "1 PDF added.": "เพิ่ม PDF 1 ไฟล์แล้ว",
+  "2 PDFs added.": "เพิ่ม PDF 2 ไฟล์แล้ว"
  }
 }

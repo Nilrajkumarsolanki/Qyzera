@@ -182,6 +182,8 @@ def apply_js(t, lang):
         # dynamic plural expressions first (exact source patterns)
         seg = seg.replace("accepted.length + ' image' + (accepted.length > 1 ? 's' : '') + ' added.'",
                           _pair(lang, "1 image added.", "2 images added.", "accepted.length"))
+        seg = seg.replace("mergeFiles.length + ' PDF' + (mergeFiles.length === 1 ? '' : 's') + ' added.'",
+                          _pair(lang, "1 PDF added.", "2 PDFs added.", "mergeFiles.length"))
         seg = seg.replace("out.length + ' image' + (out.length > 1 ? 's' : '') + ' created.'",
                           _pair(lang, "1 image created.", "2 images created.", "out.length"))
         comp = m["compressed"]
