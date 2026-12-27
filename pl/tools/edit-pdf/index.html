@@ -177,8 +177,8 @@
     toolText.classList.toggle('active', t === 'text');
     toolDraw.classList.toggle('active', t === 'draw');
     hintEl.textContent = t === 'text'
-      ? 'Click on the page where you want to type. Press Enter to place the text.'
-      : 'Draw with your mouse or finger. Each lift of the pen is one stroke you can undo.';
+      ? 'Kliknij stronę, na której chcesz pisać. Naciśnij Enter, aby umieścić tekst.'
+      : 'Rysuj myszką lub palcem. Każde odjęcie pisaka to jedna kreska, którą możesz cofnąć.';
   }
   toolText.addEventListener('click', function () { setTool('text'); });
   toolDraw.addEventListener('click', function () { setTool('draw'); });
@@ -287,7 +287,7 @@
     pageLabel.textContent = curPage + ' / ' + numPages;
     prevBtn.disabled = curPage === 1;
     nextBtn.disabled = curPage === numPages;
-    FWT.setStatus(statusEl, 'Loading page ' + curPage + '\u2026', 'info');
+    FWT.setStatus(statusEl, 'Wczytywanie strony ' + curPage + '\u2026', 'info');
     pdfDoc.getPage(curPage).then(function (pg) {
       var vp = pg.getViewport({ scale: scale });
       base.width = Math.floor(vp.width);
@@ -304,7 +304,7 @@
       redrawOverlay();
       FWT.setStatus(statusEl, '', '');
     }).catch(function () {
-      FWT.setStatus(statusEl, 'Could not render this page.', 'err');
+      FWT.setStatus(statusEl, 'Nie udało się wyświetlić tej strony.', 'err');
     });
   }
 
@@ -313,7 +313,7 @@
 
   saveBtn.addEventListener('click', function () {
     if (!pdfDoc) return;
-    if (!actions.length) { FWT.setStatus(statusEl, 'Add some text or a signature first.', 'err'); return; }
+    if (!actions.length) { FWT.setStatus(statusEl, 'Najpierw dodaj tekst lub podpis.', 'err'); return; }
     saveBtn.disabled = true;
     resultBox.classList.remove('show');
     FWT.setStatus(statusEl, 'Saving\u2026', 'info');
@@ -399,7 +399,7 @@
       resultBox.classList.add('show');
       FWT.setStatus(statusEl, '', '');
     }).catch(function (err) {
-      FWT.setStatus(statusEl, err && err.message ? err.message : 'Could not save this PDF.', 'err');
+      FWT.setStatus(statusEl, err && err.message ? err.message : 'Nie udało się zapisać tego PDF.', 'err');
     }).then(function () { saveBtn.disabled = false; });
   });
 
@@ -420,15 +420,15 @@
       editorEl.style.display = 'block';
       showPage(1);
     }).catch(function (err) {
-      var msg = 'Could not open this PDF.';
-      if (err && err.name === 'PasswordException') msg = 'This PDF is password-protected. Remove the password first, then try again.';
+      var msg = 'Nie udało się otworzyć tego PDF.';
+      if (err && err.name === 'PasswordException') msg = 'Ten PDF jest chroniony hasłem. Najpierw usuń hasło i spróbuj ponownie.';
       FWT.setStatus(statusEl, msg, 'err');
     });
   }
 
   FWT.wireDropzone(drop, { multiple: false, accept: 'application/pdf,.pdf' }, function (files) {
     if (files[0] && (/\.pdf$/i.test(files[0].name) || files[0].type === 'application/pdf')) openFile(files[0]);
-    else FWT.setStatus(statusEl, 'That is not a PDF file. Please add a PDF.', 'err');
+    else FWT.setStatus(statusEl, 'To nie jest plik PDF. Dodaj PDF.', 'err');
   });
 })();
 </script>

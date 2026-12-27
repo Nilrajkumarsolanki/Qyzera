@@ -167,8 +167,8 @@
         b.addEventListener('click', fn);
         return b;
       }
-      row.appendChild(mkBtn('\u2191', 'Move up', function () { swap(idx, -1); }, idx === 0));
-      row.appendChild(mkBtn('\u2193', 'Move down', function () { swap(idx, 1); }, idx === items.length - 1));
+      row.appendChild(mkBtn('\u2191', 'Naikkan', function () { swap(idx, -1); }, idx === 0));
+      row.appendChild(mkBtn('\u2193', 'Turunkan', function () { swap(idx, 1); }, idx === items.length - 1));
       row.appendChild(mkBtn('\u2715', 'Remove', function () { items.splice(idx, 1); render(); }));
 
       listEl.appendChild(row);
@@ -191,10 +191,10 @@
       var isImg = /^image\//.test(f.type) || /\.(jpe?g|png|webp|gif|heic|heif)$/i.test(f.name);
       if (isImg) accepted.push(f);
     });
-    if (!accepted.length) { FWT.setStatus(statusEl, 'No image files found. Please add JPG, PNG or WebP images.', 'err'); return; }
+    if (!accepted.length) { FWT.setStatus(statusEl, 'Tidak ada file gambar. Tambahkan gambar JPG, PNG, atau WebP.', 'err'); return; }
     accepted.forEach(function (f) { items.push({ id: nextId++, file: f }); });
     render();
-    FWT.setStatus(statusEl, accepted.length + ' image' + (accepted.length > 1 ? 's' : '') + ' added.', 'info');
+    FWT.setStatus(statusEl, ((accepted.length > 1) ? '{n} gambar ditambahkan.' : '{n} gambar ditambahkan.').replace('{n}', String(accepted.length)), 'info');
   }
 
   function hideResult() {
@@ -216,7 +216,7 @@
     bmp.close && bmp.close();
     return new Promise(function (resolve, reject) {
       c.toBlob(function (blob) {
-        if (!blob) return reject(new Error('Could not process this image.'));
+        if (!blob) return reject(new Error('Gambar ini tidak bisa diproses.'));
         blob.arrayBuffer().then(resolve, reject);
       }, 'image/jpeg', 0.92);
     });
@@ -289,13 +289,13 @@
           return doc.save({ useObjectStreams: true });
         }).then(function (bytes) {
           outBlob = new Blob([bytes], { type: 'application/pdf' });
-          resultLine.textContent = 'Done! ' + items.length + ' page' + (items.length > 1 ? 's' : '') + ' \u00b7 ' + fmt(outBlob.size);
+          resultLine.textContent = 'Selesai! ' + ((items.length > 1) ? '{n} halaman' : '{n} halaman').replace('{n}', String(items.length)) + ' \u00b7 ' + fmt(outBlob.size);
           resultBox.classList.add('show');
           FWT.setStatus(statusEl, '', '');
         });
       });
     }).catch(function (err) {
-      var msg = (err && err.name) ? ('Could not read "' + err.name + '". Try removing that image and converting again.') : (err && err.message) || 'Something went wrong. Please try again.';
+      var msg = (err && err.name) ? ('Tidak bisa membaca "' + err.name + '". Hapus gambar itu dan coba konversi lagi.') : (err && err.message) || 'Terjadi kesalahan. Coba lagi.';
       FWT.setStatus(statusEl, msg, 'err');
     }).then(function () {
       convertBtn.disabled = items.length === 0;

@@ -144,7 +144,7 @@
       inp.addEventListener('input', oninput);
       return inp;
     }
-    var desc = mk('text', it.desc, 'Description of work', 'text', function () { it.desc = this.value; refresh(); });
+    var desc = mk('text', it.desc, 'Beschrijving van het werk', 'text', function () { it.desc = this.value; refresh(); });
     var qty = mk('number', it.qty, '', 'number', function () { it.qty = parseFloat(this.value) || 0; refresh(); });
     qty.min = '0'; qty.step = 'any';
     var rate = mk('number', it.rate || '', '', 'number', function () { it.rate = parseFloat(this.value) || 0; refresh(); });
@@ -189,7 +189,7 @@
 
   $('pdfBtn').addEventListener('click', function () {
     if (!items.some(function (it) { return (it.desc || '').trim(); })) {
-      FWT.setStatus($('status'), 'Add at least one line item with a description.', 'err');
+      FWT.setStatus($('status'), 'Voeg minstens één regel met omschrijving toe.', 'err');
       return;
     }
     FWT.setStatus($('status'), 'Preparing your invoice PDF\u2026', 'info');
@@ -219,7 +219,7 @@
 
       y += 20;
       doc.setFontSize(10);
-      doc.text('Billed to:', M, y);
+      doc.text('Factureren aan:', M, y);
       doc.setFont('helvetica', 'bold');
       doc.text($('toName').value || '', M, y + 5);
       doc.setFont('helvetica', 'normal');
@@ -227,8 +227,8 @@
       doc.text($('toDetails').value || '', M, y + 10, { maxWidth: 90 });
 
       doc.setFontSize(9.5);
-      doc.text('Invoice date: ' + fmtDate($('invDate').value), W - M, y + 5, { align: 'right' });
-      doc.text('Due date: ' + fmtDate($('dueDate').value), W - M, y + 10, { align: 'right' });
+      doc.text('Factuurdatum: ' + fmtDate($('invDate').value), W - M, y + 5, { align: 'right' });
+      doc.text('Vervaldatum: ' + fmtDate($('dueDate').value), W - M, y + 10, { align: 'right' });
 
       y += 24;
       doc.setDrawColor(30);
@@ -278,17 +278,17 @@
 
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(9.5);
-      if ($('terms').value.trim()) { doc.text('Payment terms: ' + $('terms').value.trim(), M, y); y += 5; }
+      if ($('terms').value.trim()) { doc.text('Betaalvoorwaarden: ' + $('terms').value.trim(), M, y); y += 5; }
       if ($('notes').value.trim()) { doc.text($('notes').value.trim(), M, y, { maxWidth: W - 2 * M }); }
 
       doc.setFontSize(8);
       doc.setTextColor(130);
-      doc.text('Created with ThePixtool (thepixtool.pages.dev) - free invoice generator', M, 288);
+      doc.text('Gemaakt met ThePixtool (thepixtool.pages.dev) - gratis factuurgenerator', M, 288);
 
       doc.save((invNo.replace(/\s+/g, '-')) + '.pdf');
-      FWT.setStatus($('status'), 'Invoice PDF downloaded.', 'ok');
+      FWT.setStatus($('status'), 'Factuur-PDF gedownload.', 'ok');
     }).catch(function () {
-      FWT.setStatus($('status'), 'Could not generate the PDF. Please try again.', 'err');
+      FWT.setStatus($('status'), 'PDF genereren mislukt. Probeer opnieuw.', 'err');
     });
   });
 

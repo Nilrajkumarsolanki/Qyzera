@@ -169,7 +169,7 @@
     ctx.drawImage(bmp, 0, 0);
     bmp.close && bmp.close();
     return new Promise(function (resolve, reject) {
-      c.toBlob(function (b) { b ? resolve(b) : reject(new Error('encode failed')); }, type, q);
+      c.toBlob(function (b) { b ? resolve(b) : reject(new Error('এনকোড ব্যর্থ')); }, type, q);
     });
   }
 
@@ -222,10 +222,10 @@
       });
       var fails = results.length - ok;
       if (ok) {
-        resultLine.textContent = 'Done! ' + ok + ' photo' + (ok > 1 ? 's' : '') + ' converted to ' + ext.toUpperCase() + '.';
+        resultLine.textContent = 'হয়ে গেছে! ' + ((ok > 1) ? '{n}টি ছবি' : '{n}টি ছবি').replace('{n}', String(ok)) + ' এ রূপান্তরিত ' + ext.toUpperCase() + '.';
         resultBox.classList.add('show');
       }
-      FWT.setStatus(statusEl, fails ? (fails + ' file' + (fails > 1 ? 's' : '') + ' could not be converted. They may be corrupted.') : '', fails ? 'err' : '');
+      FWT.setStatus(statusEl, fails ? (fails + ' ' + 'ফাইল' + ' রূপান্তর হয়নি. সেগুলি নষ্ট হতে পারে.') : '', fails ? 'err' : '');
     }).finally(function () {
       convertBtn.disabled = items.length === 0;
       clearBtn.disabled = items.length === 0;
@@ -242,17 +242,17 @@
       results.forEach(function (r) { if (r.blob) z.file(r.name, r.blob); });
       return z.generateAsync({ type: 'blob', compression: 'STORE' });
     }).then(function (b) { FWT.downloadBlob(b, 'thepixtool-converted.zip'); FWT.setStatus(statusEl, '', ''); })
-      .catch(function () { FWT.setStatus(statusEl, 'Could not create the ZIP. Try downloading one by one.', 'err'); })
+      .catch(function () { FWT.setStatus(statusEl, 'ZIP তৈরি হয়নি. একটি একটি করে ডাউনলোড করুন.', 'err'); })
       .then(function () { zipBtn.disabled = false; });
   });
 
   clearBtn.addEventListener('click', function () { items = []; render(); FWT.setStatus(statusEl, '', ''); });
   FWT.wireDropzone(drop, { multiple: true, accept: 'image/*,.heic,.heif,.avif' }, function (files) {
     var imgs = files.filter(function (f) { return /^image\//.test(f.type) || /\.(jpe?g|png|webp|gif|heic|heif|avif)$/i.test(f.name); });
-    if (!imgs.length) { FWT.setStatus(statusEl, 'No image files found.', 'err'); return; }
+    if (!imgs.length) { FWT.setStatus(statusEl, 'কোনও ছবির ফাইল পাওয়া যায়নি.', 'err'); return; }
     if (items.length + imgs.length > MAX_FILES) {
       imgs = imgs.slice(0, MAX_FILES - items.length);
-      FWT.setStatus(statusEl, 'Batch limit is ' + MAX_FILES + ' photos. Extra files were not added — run another batch after this one.', 'info');
+      FWT.setStatus(statusEl, 'ব্যাচের সীমা ' + MAX_FILES + 'টি ছবি. বাকি ফাইল যোগ হয়নি — এরপর আরেকটি ব্যাচ চালান.', 'info');
     }
     imgs.forEach(function (f) { items.push({ file: f }); });
     render();

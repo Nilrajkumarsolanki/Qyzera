@@ -160,7 +160,7 @@
 
   function canvasToBlob(canvas, type, q) {
     return new Promise(function (resolve, reject) {
-      canvas.toBlob(function (b) { b ? resolve(b) : reject(new Error('encode failed')); }, type, q);
+      canvas.toBlob(function (b) { b ? resolve(b) : reject(new Error('codifica non riuscita')); }, type, q);
     });
   }
 
@@ -209,7 +209,7 @@
   convertBtn.addEventListener('click', function () {
     if (!items.length) return;
     var targetKB = getTargetKB();
-    if (!targetKB) { FWT.setStatus(statusEl, 'Enter a custom size between 10 and 20480 KB.', 'err'); return; }
+    if (!targetKB) { FWT.setStatus(statusEl, 'Inserisci una dimensione tra 10 e 20480 KB.', 'err'); return; }
     var targetBytes = targetKB * 1024;
     convertBtn.disabled = true;
     clearBtn.disabled = true;
@@ -250,7 +250,7 @@
         var line = document.createElement('div');
         line.style.cssText = 'font-size:11px;margin-top:6px';
         line.textContent = r.kept
-          ? 'Already under ' + targetKB + ' KB, kept as-is (' + FWT.formatBytes(r.before) + ')'
+          ? 'Già sotto ' + targetKB + ' KB, mantenuto com\'è (' + FWT.formatBytes(r.before) + ')'
           : FWT.formatBytes(r.before) + ' \u2192 ' + FWT.formatBytes(r.after);
         var a = document.createElement('a');
         a.href = r.url; a.download = r.name;
@@ -260,11 +260,11 @@
         thumbsEl.appendChild(t);
       });
       if (okCount) {
-        resultLine.textContent = 'Done! ' + okCount + ' photo' + (okCount > 1 ? 's' : '') + ' compressed \u00b7 ' + FWT.formatBytes(beforeTotal) + ' \u2192 ' + FWT.formatBytes(afterTotal);
+        resultLine.textContent = 'Fatto! ' + ((okCount > 1) ? '{n} foto compresse \\u00b7 ' : '{n} foto compresse \\u00b7 ') + FWT.formatBytes(beforeTotal) + ' \u2192 ' + FWT.formatBytes(afterTotal);
         resultBox.classList.add('show');
       }
       var fails = results.length - okCount;
-      FWT.setStatus(statusEl, fails ? (fails + ' photo' + (fails > 1 ? 's' : '') + ' could not be compressed. Try a higher target for them.') : '', fails ? 'err' : '');
+      FWT.setStatus(statusEl, fails ? (((fails > 1) ? '{n} foto' : '{n} foto').replace('{n}', String(fails)) + ' non sono state compresse. Prova un obiettivo più alto per loro.') : '', fails ? 'err' : '');
     }).finally(function () {
       convertBtn.disabled = items.length === 0;
       clearBtn.disabled = items.length === 0;
@@ -281,17 +281,17 @@
       results.forEach(function (r) { if (r.blob) z.file(r.name, r.blob); });
       return z.generateAsync({ type: 'blob', compression: 'STORE' });
     }).then(function (b) { FWT.downloadBlob(b, 'thepixtool-compressed.zip'); FWT.setStatus(statusEl, '', ''); })
-      .catch(function () { FWT.setStatus(statusEl, 'Could not create the ZIP. Try downloading one by one.', 'err'); })
+      .catch(function () { FWT.setStatus(statusEl, 'Impossibile creare lo ZIP. Scarica uno alla volta.', 'err'); })
       .then(function () { zipBtn.disabled = false; });
   });
 
   clearBtn.addEventListener('click', function () { items = []; render(); FWT.setStatus(statusEl, '', ''); });
   FWT.wireDropzone(drop, { multiple: true, accept: 'image/*' }, function (files) {
     var imgs = files.filter(function (f) { return /^image\//.test(f.type) || /\.(jpe?g|png|webp)$/i.test(f.name); });
-    if (!imgs.length) { FWT.setStatus(statusEl, 'No image files found. Please add JPG or PNG photos.', 'err'); return; }
+    if (!imgs.length) { FWT.setStatus(statusEl, 'Nessun file immagine trovato. Aggiungi foto JPG o PNG.', 'err'); return; }
     imgs.forEach(function (f) { items.push({ file: f }); });
     render();
-    FWT.setStatus(statusEl, imgs.length + (imgs.length === 1 ? ' photo added.' : ' photos added.'), 'info');
+    FWT.setStatus(statusEl, imgs.length + (imgs.length === 1 ? ' foto aggiunta.' : ' foto aggiunte.'), 'info');
   });
 })();
 </script>

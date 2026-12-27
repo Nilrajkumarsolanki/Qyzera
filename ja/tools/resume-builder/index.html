@@ -155,13 +155,13 @@
     var row1 = document.createElement('div'); row1.className = 'row';
     var row2 = document.createElement('div'); row2.className = 'row';
     if (kind === 'exp') {
-      row1.appendChild(field('Job title', 'role', it.role, 'Marketing Manager'));
+      row1.appendChild(field('役職', 'role', it.role, 'Marketing Manager'));
       row1.appendChild(field('Company', 'org', it.org, 'Acme Corp'));
       row2.appendChild(field('From', 'start', it.start, 'Jan 2022'));
       row2.appendChild(field('To', 'end', it.end, 'Present'));
     } else {
       row1.appendChild(field('Degree', 'degree', it.degree, 'B.Tech, Computer Science'));
-      row1.appendChild(field('School / University', 'school', it.school, 'State University'));
+      row1.appendChild(field('学校 / 大学', 'school', it.school, 'State University'));
       row2.appendChild(field('From', 'start', it.start, '2019'));
       row2.appendChild(field('To', 'end', it.end, '2023'));
     }
@@ -213,7 +213,7 @@
     var contact = [$('rLocation').value, $('rEmail').value, $('rPhone').value].filter(Boolean).map(esc).join('  \u00b7  ');
     var skills = $('rSkills').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
     var html = '';
-    html += '<p class="rname">' + (esc($('rName').value) || 'Your Name') + '</p>';
+    html += '<p class="rname">' + (esc($('rName').value) || 'お名前') + '</p>';
     html += '<p class="rtitle">' + esc($('rTitle').value) + '</p>';
     html += '<p class="rcontact">' + contact + '</p>';
     if ($('rSummary').value.trim()) {
@@ -247,9 +247,9 @@
       };
       return html2pdf().set(opt).from(paper).save();
     }).then(function () {
-      FWT.setStatus($('status'), 'Resume PDF downloaded.', 'ok');
+      FWT.setStatus($('status'), '履歴書 PDF をダウンロードしました。', 'ok');
     }).catch(function () {
-      FWT.setStatus($('status'), 'Could not generate the PDF. Please try again.', 'err');
+      FWT.setStatus($('status'), 'PDF を生成できませんでした。もう一度お試しください。', 'err');
     });
   });
 

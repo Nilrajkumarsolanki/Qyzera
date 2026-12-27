@@ -115,15 +115,15 @@
 (function () {
   'use strict';
   var SIZES = [
-    { id: 'us',      name: 'US Passport / Visa',   wmm: 50.8, hmm: 50.8, note: '2 x 2 inch' },
-    { id: 'eu',      name: 'EU / Schengen Visa',   wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'in',      name: 'India Passport / OCI', wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'uk',      name: 'UK Passport',          wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'ca',      name: 'Canada Passport',      wmm: 50,   hmm: 70,   note: '50 x 70 mm' },
-    { id: 'cn',      name: 'China Visa',           wmm: 33,   hmm: 48,   note: '33 x 48 mm' },
-    { id: 'jp',      name: 'Japan Passport',       wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'au',      name: 'Australia Passport',   wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'square',  name: 'Square profile photo', wmm: 35,   hmm: 35,   note: '1 x 1 ratio' }
+    { id: 'us',      name: 'หนังสือเดินทางสหรัฐ / วีซ่า',   wmm: 50.8, hmm: 50.8, note: '2 x 2 inch' },
+    { id: 'eu',      name: 'วีซ่า EU / เชงเกน',   wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
+    { id: 'in',      name: 'หนังสือเดินทางอินเดีย / OCI', wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
+    { id: 'uk',      name: 'หนังสือเดินทางสหราชอาณาจักร',          wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
+    { id: 'ca',      name: 'หนังสือเดินทางแคนาดา',      wmm: 50,   hmm: 70,   note: '50 x 70 mm' },
+    { id: 'cn',      name: 'วีซ่าจีน',           wmm: 33,   hmm: 48,   note: '33 x 48 mm' },
+    { id: 'jp',      name: 'หนังสือเดินทางญี่ปุ่น',       wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
+    { id: 'au',      name: 'หนังสือเดินทางออสเตรเลีย',   wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
+    { id: 'square',  name: 'รูปโปรไฟล์สี่เหลี่ยมจัตุรัส', wmm: 35,   hmm: 35,   note: '1 x 1 ratio' }
   ];
   var DPI = 300;
 
@@ -201,7 +201,7 @@
     ctx.strokeStyle = '#4f46e5';
     ctx.lineWidth = 2;
     ctx.strokeRect(crop.x * k, crop.y * k, crop.w * k, crop.h * k);
-    cropLabel.textContent = 'Output: ' + out.w + ' x ' + out.h + ' px at 300 DPI (' + cur.note + ')';
+    cropLabel.textContent = 'Output: ' + out.w + ' x ' + out.h + ' px ที่ 300 DPI (' + cur.note + ')';
   }
 
   function canvasPos(e) {
@@ -252,7 +252,7 @@
     var c = renderOutput();
     c.toBlob(function (b) {
       FWT.downloadBlob(b, 'thepixtool-' + cur.id + '-photo.jpg');
-      FWT.setStatus(statusEl, cur.name + ' photo downloaded (' + outPixels(cur).w + 'x' + outPixels(cur).h + ' px).', 'ok');
+      FWT.setStatus(statusEl, cur.name + ' รูปที่ดาวน์โหลดแล้ว (' + outPixels(cur).w + 'x' + outPixels(cur).h + ' px).', 'ok');
     }, 'image/jpeg', 0.95);
   });
 
@@ -279,13 +279,13 @@
     }
     sheet.toBlob(function (b) {
       FWT.downloadBlob(b, 'thepixtool-print-sheet-4x6.jpg');
-      FWT.setStatus(statusEl, 'Print sheet downloaded: ' + (cols * rows) + ' copies on a 4x6 inch page.', 'ok');
+      FWT.setStatus(statusEl, 'ดาวน์โหลดแผ่นพิมพ์แล้ว: ' + (cols * rows) + ' ชุด บนหน้า 4x6 นิ้ว', 'ok');
     }, 'image/jpeg', 0.95);
   });
 
   FWT.wireDropzone(drop, { multiple: false, accept: 'image/*' }, function (files) {
     var f = files.find(function (x) { return /^image\//.test(x.type) || /\.(jpe?g|png|webp)$/i.test(x.name); });
-    if (!f) { FWT.setStatus(statusEl, 'Please add a photo.', 'err'); return; }
+    if (!f) { FWT.setStatus(statusEl, 'กรุณาเพิ่มรูป', 'err'); return; }
     createImageBitmap(f).then(function (b) {
       bmp = b;
       controls.style.display = 'block';
@@ -293,7 +293,7 @@
       draw();
       FWT.setStatus(statusEl, '', '');
     }).catch(function () {
-      FWT.setStatus(statusEl, 'Could not read this photo. JPG or PNG works best.', 'err');
+      FWT.setStatus(statusEl, 'อ่านรูปนี้ไม่ได้ JPG หรือ PNG ใช้งานได้ดีที่สุด', 'err');
     });
   });
 

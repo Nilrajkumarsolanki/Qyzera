@@ -194,7 +194,7 @@
 
   genBtn.addEventListener('click', function () {
     var text = payload();
-    if (!text) { FWT.setStatus(statusEl, 'Fill in the details above first.', 'err'); return; }
+    if (!text) { FWT.setStatus(statusEl, 'Compila prima i dati sopra.', 'err'); return; }
     FWT.setStatus(statusEl, 'Generating\u2026', 'info');
     FWT.loadLib('qrcode').then(function (QRCode) {
       var size = parseInt(document.getElementById('qrSize').value, 10);
@@ -214,7 +214,7 @@
         qrBox.textContent = '';
         var im = document.createElement('img');
         im.src = r.url;
-        im.alt = 'Your QR code';
+        im.alt = 'Il tuo codice QR';
         im.style.maxWidth = '220px';
         im.style.width = '100%';
         qrBox.appendChild(im);
@@ -224,10 +224,10 @@
         lastSvg = svg;
         dlPng.disabled = false;
         dlSvg.disabled = false;
-        FWT.setStatus(statusEl, 'QR code ready. Download PNG or SVG.', 'ok');
+        FWT.setStatus(statusEl, 'Codice QR pronto. Scarica PNG o SVG.', 'ok');
       });
     }).catch(function (err) {
-      FWT.setStatus(statusEl, err && err.message ? err.message : 'Could not generate the QR code. Try shorter text.', 'err');
+      FWT.setStatus(statusEl, err && err.message ? err.message : 'Impossibile generare il codice QR. Prova con un testo più breve.', 'err');
     });
   });
 

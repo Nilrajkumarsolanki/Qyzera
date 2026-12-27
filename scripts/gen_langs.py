@@ -117,6 +117,116 @@ def apply_toolui(t, tr, lang):
         out.append(seg)
     return ''.join(out)
 
+
+JS = json.load(open("scripts/js_trans.json", encoding="utf-8"))
+
+def _jsesc(s, q):
+    s = s.replace("\\", "\\\\")
+    if q == "'":
+        s = s.replace("'", "\\'")
+    else:
+        s = s.replace('"', '\\"')
+    return s
+
+def _pair(lang, k1, k2, var):
+    m = JS[lang]
+    P = m[k2].replace("2", "{n}", 1)
+    S = m[k1].replace("1", "{n}", 1)
+    return "((%s > 1) ? '%s' : '%s').replace('{n}', String(%s))" % (var, _jsesc(P, "'"), _jsesc(S, "'"), var)
+
+def _compose(lang, numkey, tail, var):
+    m = JS[lang]
+    P = m[numkey].replace("2", "{n}", 1)
+    P = P + tail
+    return "((%s > 1) ? '%s' : '%s').replace('{n}', String(%s))" % (var, _jsesc(P, "'"), _jsesc(P, "'"), var)
+
+
+AUXNAME={"hi":"आपका नाम","gu":"તમારું નામ","bn":"আপনার নাম","es":"Su nombre","fr":"Votre nom","de":"Ihr Name","pt":"Seu nome","it":"Il tuo nome","nl":"Uw naam","pl":"Twoje imię","ru":"Ваше имя","ar":"اسمك","tr":"Adınız","vi":"Tên của bạn","id":"Nama Anda","zh":"你的名字","ja":"お名前","ko":"이름","th":"ชื่อของคุณ"}
+AUXHAS={"hi":"इस PDF में ","gu":"આ PDF માં ","bn":"এই PDF-এ ","es":"Este PDF tiene ","fr":"Ce PDF compte ","de":"Dieses PDF hat ","pt":"Este PDF tem ","it":"Questo PDF ha ","nl":"Dit PDF heeft ","pl":"Ten PDF ma ","ru":"В этом PDF ","ar":"هذا الملف به ","tr":"Bu PDF'te ","vi":"PDF này có ","id":"PDF ini memiliki ","zh":"这个 PDF 有 ","ja":"この PDF は ","ko":"이 PDF에는 ","th":"PDF นี้มี "}
+AUXPAGES={"hi":" पेज. पेज चुनें, 1 से","gu":" પેજ. પેજ પસંદ કરો, 1 થી","bn":" পৃষ্ঠা. পৃষ্ঠা বাছুন, 1 থেকে","es":" páginas. Elige páginas del 1 al","fr":" pages. Choisissez les pages de 1 à","de":" Seiten. Seiten wählen von 1 bis","pt":" páginas. Escolha páginas de 1 a","it":" pagine. Scegli pagine da 1 a","nl":" pagina's. Kies pagina's van 1 tot","pl":" stron. Wybierz strony od 1 do","ru":" страниц. Выберите страницы с 1 по","ar":" صفحة. اختر الصفحات من 1 إلى","tr":" sayfa. 1 ile","vi":" trang. Chọn trang từ 1 đến","id":" halaman. Pilih halaman dari 1 sampai","zh":" 页。请选择页面，从 1 到","ja":" ページ。ページを選択：1 から","ko":" 페이지. 1부터","th":" หน้า เลือกหน้าจาก 1 ถึง"}
+
+def _auxmap(lang, m):
+    aux = {}
+    def stripnum(k):
+        v = m[k]
+        for p in ("1 ", "2 "):
+            if v.startswith(p):
+                return v[len(p):]
+        return v
+    for base in ("photo", "image"):
+        aux[base + " added."] = stripnum("1 %s added." % base)
+        aux[base + "s added."] = stripnum("2 %ss added." % base)
+    aux["Your Name"] = AUXNAME[lang]
+    aux["pages. Choose pages from 1 to"] = AUXPAGES[lang]
+    aux["This PDF has "] = AUXHAS[lang]
+    return aux
+
+def apply_js(t, lang):
+    m = JS.get(lang)
+    if not m:
+        return t
+    aux = _auxmap(lang, m)
+    parts = re.split(r'(<script.*?</script>)', t, flags=re.S)
+    out = []
+    for i, seg in enumerate(parts):
+        if i % 2 == 0:
+            out.append(seg); continue
+        # dynamic plural expressions first (exact source patterns)
+        seg = seg.replace("accepted.length + ' image' + (accepted.length > 1 ? 's' : '') + ' added.'",
+                          _pair(lang, "1 image added.", "2 images added.", "accepted.length"))
+        seg = seg.replace("out.length + ' image' + (out.length > 1 ? 's' : '') + ' created.'",
+                          _pair(lang, "1 image created.", "2 images created.", "out.length"))
+        comp = m["compressed"]
+        seg = seg.replace("okCount + ' photo' + (okCount > 1 ? 's' : '') + ' compressed \\u00b7 '",
+                          _compose(lang, "2 photos", " " + comp + " \\u00b7 ", "okCount").replace("{n}", "okCount", 1) if False else
+                          "((okCount > 1) ? '%s' : '%s')" % (
+                              _jsesc(m["2 photos"].replace("2", "{n}", 1) + " " + comp + " \\u00b7 ", "'"),
+                              _jsesc(m["1 photo"].replace("1", "{n}", 1) + " " + comp + " \\u00b7 ", "'")))
+        seg = re.sub(re.escape("okCount + ' photo' + (okCount > 1 ? 's' : '') + ' compressed \\u00b7 '"),
+                     "MARKER1", seg)
+        seg = seg.replace("MARKER1", _pair(lang, "1 photo", "2 photos", "okCount") + " + ' " + _jsesc(comp, "'") + " \\u00b7 '")
+        seg = seg.replace("ok + ' photo' + (ok > 1 ? 's' : '') + ' converted to '",
+                          _pair(lang, "1 photo", "2 photos", "ok") + " + ' " + _jsesc(m["converted to"], "'") + " '")
+        seg = seg.replace("fails + ' photo' + (fails > 1 ? 's' : '') + ' could not be compressed. Try a higher target for them.'",
+                          _pair(lang, "1 photo", "2 photos", "fails") + " + '" + _jsesc(m[" could not be compressed. Try a higher target for them."], "'") + "'")
+        seg = seg.replace("fails + ' file' + (fails > 1 ? 's' : '') + ' could not be converted. They may be corrupted.'",
+                          "((fails > 1) ? '{n} ' : '{n} ').replace('{n}', String(fails))".replace("{n} ", "'+fails+' ") if False else
+                          "fails + ' ' + '" + _jsesc(m["file"], "'") + "' + '" + _jsesc(m[" could not be converted. They may be corrupted."], "'") + "'")
+        seg = seg.replace("items.length + ' page' + (items.length > 1 ? 's' : '') + ' \\u00b7 '",
+                          _pair(lang, "1 page", "2 pages", "items.length") + " + ' \\u00b7 '")
+        seg = seg.replace("ranges.length + ' page' + (ranges.length > 1 ? 's' : '') + ' \\u00b7 '",
+                          _pair(lang, "1 page", "2 pages", "ranges.length") + " + ' \\u00b7 '")
+        # literal replacement
+        def lit(mm):
+            q, content = mm.group(1), mm.group(2)
+            if not content or len(content) > 140:
+                return mm.group(0)
+            cands = [content]
+            if content.endswith(" "):
+                cands.append(content[:-1])
+            if content.startswith(" "):
+                cands.append(content[1:])
+            cands.append(content.rstrip() + " ")
+            tr = None
+            for c in cands + [content.strip()]:
+                if tr is None and c in m:
+                    tr = m[c]
+                if tr is None and c in aux:
+                    tr = aux[c]
+                if tr is not None:
+                    if c != content:
+                        if content.endswith(" ") and not tr.endswith(" "):
+                            tr = tr + " "
+                        if content.startswith(" ") and not tr.startswith(" "):
+                            tr = " " + tr
+                    break
+            if not tr:
+                return mm.group(0)
+            return q + _jsesc(tr, q) + q
+        seg = re.sub(r"(['\"])((?:\\.|(?!(?<!\\)\1)[^\n]){1,140}?)\1", lit, seg)
+        out.append(seg)
+    return "".join(out)
+
 def build_tool(lang, tr, tool):
     t=open(f"tools/{tool}/index.html",encoding="utf-8").read()
     c=tr["tools"][tool]
@@ -142,6 +252,7 @@ def build_tool(lang, tr, tool):
         # keep footer etc. safe: replace only details blocks region
         t=t[:m.start(2)]+''.join(blocks)+'\n    '+t[m.start(2):][len(m.group(2)):]
     t=apply_toolui(t, tr, lang)
+    t=apply_js(t, lang)
     t=fix_common(t, tr, lang)
     return t
 

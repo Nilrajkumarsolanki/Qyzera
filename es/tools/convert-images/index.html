@@ -169,7 +169,7 @@
     ctx.drawImage(bmp, 0, 0);
     bmp.close && bmp.close();
     return new Promise(function (resolve, reject) {
-      c.toBlob(function (b) { b ? resolve(b) : reject(new Error('encode failed')); }, type, q);
+      c.toBlob(function (b) { b ? resolve(b) : reject(new Error('fallo de codificación')); }, type, q);
     });
   }
 
@@ -222,10 +222,10 @@
       });
       var fails = results.length - ok;
       if (ok) {
-        resultLine.textContent = 'Done! ' + ok + ' photo' + (ok > 1 ? 's' : '') + ' converted to ' + ext.toUpperCase() + '.';
+        resultLine.textContent = '¡Listo! ' + ((ok > 1) ? '{n} fotos' : '{n} foto').replace('{n}', String(ok)) + ' convertidas a ' + ext.toUpperCase() + '.';
         resultBox.classList.add('show');
       }
-      FWT.setStatus(statusEl, fails ? (fails + ' file' + (fails > 1 ? 's' : '') + ' could not be converted. They may be corrupted.') : '', fails ? 'err' : '');
+      FWT.setStatus(statusEl, fails ? (fails + ' ' + 'archivo' + ' no se pudieron convertir. Pueden estar dañadas.') : '', fails ? 'err' : '');
     }).finally(function () {
       convertBtn.disabled = items.length === 0;
       clearBtn.disabled = items.length === 0;
@@ -242,17 +242,17 @@
       results.forEach(function (r) { if (r.blob) z.file(r.name, r.blob); });
       return z.generateAsync({ type: 'blob', compression: 'STORE' });
     }).then(function (b) { FWT.downloadBlob(b, 'thepixtool-converted.zip'); FWT.setStatus(statusEl, '', ''); })
-      .catch(function () { FWT.setStatus(statusEl, 'Could not create the ZIP. Try downloading one by one.', 'err'); })
+      .catch(function () { FWT.setStatus(statusEl, 'No se pudo crear el ZIP. Descarga uno por uno.', 'err'); })
       .then(function () { zipBtn.disabled = false; });
   });
 
   clearBtn.addEventListener('click', function () { items = []; render(); FWT.setStatus(statusEl, '', ''); });
   FWT.wireDropzone(drop, { multiple: true, accept: 'image/*,.heic,.heif,.avif' }, function (files) {
     var imgs = files.filter(function (f) { return /^image\//.test(f.type) || /\.(jpe?g|png|webp|gif|heic|heif|avif)$/i.test(f.name); });
-    if (!imgs.length) { FWT.setStatus(statusEl, 'No image files found.', 'err'); return; }
+    if (!imgs.length) { FWT.setStatus(statusEl, 'No se encontraron archivos de imagen.', 'err'); return; }
     if (items.length + imgs.length > MAX_FILES) {
       imgs = imgs.slice(0, MAX_FILES - items.length);
-      FWT.setStatus(statusEl, 'Batch limit is ' + MAX_FILES + ' photos. Extra files were not added — run another batch after this one.', 'info');
+      FWT.setStatus(statusEl, 'El límite del lote es de ' + MAX_FILES + ' fotos. Los archivos extra no se añadieron — ejecuta otro lote después.', 'info');
     }
     imgs.forEach(function (f) { items.push({ file: f }); });
     render();

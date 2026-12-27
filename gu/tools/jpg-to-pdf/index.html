@@ -167,8 +167,8 @@
         b.addEventListener('click', fn);
         return b;
       }
-      row.appendChild(mkBtn('\u2191', 'Move up', function () { swap(idx, -1); }, idx === 0));
-      row.appendChild(mkBtn('\u2193', 'Move down', function () { swap(idx, 1); }, idx === items.length - 1));
+      row.appendChild(mkBtn('\u2191', 'ઉપર ખસેડો', function () { swap(idx, -1); }, idx === 0));
+      row.appendChild(mkBtn('\u2193', 'નીચે ખસેડો', function () { swap(idx, 1); }, idx === items.length - 1));
       row.appendChild(mkBtn('\u2715', 'Remove', function () { items.splice(idx, 1); render(); }));
 
       listEl.appendChild(row);
@@ -191,10 +191,10 @@
       var isImg = /^image\//.test(f.type) || /\.(jpe?g|png|webp|gif|heic|heif)$/i.test(f.name);
       if (isImg) accepted.push(f);
     });
-    if (!accepted.length) { FWT.setStatus(statusEl, 'No image files found. Please add JPG, PNG or WebP images.', 'err'); return; }
+    if (!accepted.length) { FWT.setStatus(statusEl, 'કોઈ ઇમેજ ફાઇલ મળી નથી. કૃપા કરીને JPG, PNG કે WebP ઇમેજ ઉમેરો.', 'err'); return; }
     accepted.forEach(function (f) { items.push({ id: nextId++, file: f }); });
     render();
-    FWT.setStatus(statusEl, accepted.length + ' image' + (accepted.length > 1 ? 's' : '') + ' added.', 'info');
+    FWT.setStatus(statusEl, ((accepted.length > 1) ? '{n} ઇમેજ ઉમેરી.' : '{n} ઇમેજ ઉમેરી.').replace('{n}', String(accepted.length)), 'info');
   }
 
   function hideResult() {
@@ -216,7 +216,7 @@
     bmp.close && bmp.close();
     return new Promise(function (resolve, reject) {
       c.toBlob(function (blob) {
-        if (!blob) return reject(new Error('Could not process this image.'));
+        if (!blob) return reject(new Error('આ ઇમેજ પ્રોસેસ કરી શકાઈ નથી.'));
         blob.arrayBuffer().then(resolve, reject);
       }, 'image/jpeg', 0.92);
     });
@@ -289,13 +289,13 @@
           return doc.save({ useObjectStreams: true });
         }).then(function (bytes) {
           outBlob = new Blob([bytes], { type: 'application/pdf' });
-          resultLine.textContent = 'Done! ' + items.length + ' page' + (items.length > 1 ? 's' : '') + ' \u00b7 ' + fmt(outBlob.size);
+          resultLine.textContent = 'થઈ ગયું! ' + ((items.length > 1) ? '{n} પેજ' : '{n} પેજ').replace('{n}', String(items.length)) + ' \u00b7 ' + fmt(outBlob.size);
           resultBox.classList.add('show');
           FWT.setStatus(statusEl, '', '');
         });
       });
     }).catch(function (err) {
-      var msg = (err && err.name) ? ('Could not read "' + err.name + '". Try removing that image and converting again.') : (err && err.message) || 'Something went wrong. Please try again.';
+      var msg = (err && err.name) ? ('વાંચી શકાયું નથી: "' + err.name + '". એ ઇમેજ કાઢીને ફરી બદલવાનો પ્રયત્ન કરો.') : (err && err.message) || 'કંઈક ગડબડ થઈ. કૃપા કરીને ફરી પ્રયત્ન કરો.';
       FWT.setStatus(statusEl, msg, 'err');
     }).then(function () {
       convertBtn.disabled = items.length === 0;

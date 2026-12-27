@@ -172,7 +172,7 @@
     if (file.size <= targetBytes) {
       outBlob = file;
       passThrough = true;
-      resultLine.textContent = 'Your PDF is already under ' + targetKB + ' KB (' + FWT.formatBytes(file.size) + '), so it was kept exactly as-is. Nothing was re-rendered, so no quality was lost.';
+      resultLine.textContent = 'আপনার PDF আগে থেকেই এর চেয়ে ছোট ' + targetKB + ' KB (' + FWT.formatBytes(file.size) + '), তাই যেমন ছিল তেমনই রাখা হয়েছে. কিছুই আবার রেন্ডার হয়নি, মানে কোনও ঘাটতি নেই.';
       resultBox.classList.add('show');
       FWT.setStatus(statusEl, '', '');
       convertBtn.disabled = !file;
@@ -197,7 +197,7 @@
           function attempt(idx, pdf) {
             if (idx >= ladder.length) return Promise.resolve(null);
             var scale = ladder[idx][0], q = ladder[idx][1];
-            FWT.setStatus(statusEl, 'Trying quality level ' + (idx + 1) + ' of ' + ladder.length + '\u2026', 'info');
+            FWT.setStatus(statusEl, 'মানের স্তর চেষ্টা হচ্ছে ' + (idx + 1) + ' of ' + ladder.length + '\u2026', 'info');
             progressEl.style.display = 'block';
             progressEl.value = 0; progressEl.max = pdf.numPages;
 
@@ -225,7 +225,7 @@
                   });
                 });
               }
-              FWT.setStatus(statusEl, 'Compressing page ' + i + ' of ' + pdf.numPages + '\u2026', 'info');
+              FWT.setStatus(statusEl, 'পৃষ্ঠা সংকুচিত হচ্ছে ' + i + ' of ' + pdf.numPages + '\u2026', 'info');
               return pdf.getPage(i).then(function (pg) {
                 var vp1 = pg.getViewport({ scale: 1 });
                 return renderPage(pg, scale, canvas, ctx).then(function (blob) {
@@ -261,11 +261,11 @@
         resultBox.classList.add('show');
         FWT.setStatus(statusEl, '', '');
       } else {
-        FWT.setStatus(statusEl, 'This PDF could not fit under ' + targetKB + ' KB even at the lowest quality. Try a higher target like 100KB or 200KB.', 'err');
+        FWT.setStatus(statusEl, 'এই PDF এতে ফিট করানো যায়নি ' + targetKB + ' KB পর্যন্তও সবচেয়ে কম মানে পৌঁছায়নি. 100KB বা 200KB-এর মতো বেশি টার্গেট চেষ্টা করুন.', 'err');
       }
     }).catch(function (err) {
-      var msg = 'Could not compress this PDF.';
-      if (err && err.name === 'PasswordException') msg = 'This PDF is password-protected. Remove the password first, then try again.';
+      var msg = 'এই PDF সংকুচিত করা যায়নি.';
+      if (err && err.name === 'PasswordException') msg = 'এই PDF পাসওয়ার্ড-সুরক্ষিত. আগে পাসওয়ার্ড সরান, তারপর আবার চেষ্টা করুন.';
       else if (err && err.message) msg = err.message;
       FWT.setStatus(statusEl, msg, 'err');
     }).then(function () {
@@ -285,7 +285,7 @@
   clearBtn.addEventListener('click', function () { file = null; reset(); });
   FWT.wireDropzone(drop, { multiple: false, accept: 'application/pdf,.pdf' }, function (files) {
     if (files[0] && !/\.pdf$/i.test(files[0].name) && files[0].type !== 'application/pdf') {
-      FWT.setStatus(statusEl, 'Please add a PDF file.', 'err');
+      FWT.setStatus(statusEl, 'PDF ফাইল যোগ করুন.', 'err');
       return;
     }
     file = files[0];

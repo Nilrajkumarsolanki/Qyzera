@@ -188,7 +188,7 @@
 
       function page() {
         if (i > pdf.numPages) return Promise.resolve(out);
-        FWT.setStatus(statusEl, 'Rendering page ' + i + ' of ' + pdf.numPages + '\u2026', 'info');
+        FWT.setStatus(statusEl, 'กำลังเรนเดอร์หน้า ' + i + ' of ' + pdf.numPages + '\u2026', 'info');
         return pdf.getPage(i).then(function (pg) {
           var vp = pg.getViewport({ scale: q });
           canvas.width = Math.floor(vp.width);
@@ -199,7 +199,7 @@
           return task.promise.then(function () {
             return new Promise(function (resolve, reject) {
               canvas.toBlob(function (blob) {
-                if (!blob) return reject(new Error('Could not create an image from page ' + i + '.'));
+                if (!blob) return reject(new Error('สร้างรูปจากหน้าไม่สำเร็จ ' + i + '.'));
                 resolve(blob);
               }, type, 0.92);
             });
@@ -229,13 +229,13 @@
           t.appendChild(img); t.appendChild(a);
           thumbsEl.appendChild(t);
         });
-        resultLine.textContent = 'Done! ' + out.length + ' image' + (out.length > 1 ? 's' : '') + ' created.';
+        resultLine.textContent = 'เสร็จแล้ว! ' + ((out.length > 1) ? 'สร้างรูป {n} แล้ว' : 'สร้างรูป {n} แล้ว').replace('{n}', String(out.length));
         resultBox.classList.add('show');
         FWT.setStatus(statusEl, '', '');
       });
     }).catch(function (err) {
-      var msg = 'Could not convert this PDF.';
-      if (err && err.name === 'PasswordException') msg = 'This PDF is password-protected. Remove the password first, then try again.';
+      var msg = 'แปลง PDF นี้ไม่สำเร็จ';
+      if (err && err.name === 'PasswordException') msg = 'PDF นี้มีรหัสผ่านกัน โปรดนำรหัสผ่านออกก่อนแล้วลองอีกครั้ง';
       else if (err && err.message) msg = err.message;
       FWT.setStatus(statusEl, msg, 'err');
     }).then(function () {
@@ -258,14 +258,14 @@
       FWT.downloadBlob(zipBlob, baseName() + '-images.zip');
       FWT.setStatus(statusEl, '', '');
     }).catch(function () {
-      FWT.setStatus(statusEl, 'Could not create the ZIP. Try downloading images one by one.', 'err');
+      FWT.setStatus(statusEl, 'สร้าง ZIP ไม่สำเร็จ ดาวน์โหลดภาพทีละไฟล์', 'err');
     }).then(function () { zipBtn.disabled = false; });
   });
 
   clearBtn.addEventListener('click', function () { file = null; reset(); });
   FWT.wireDropzone(drop, { multiple: false, accept: 'application/pdf,.pdf' }, function (files) {
     if (files[0] && !/\.pdf$/i.test(files[0].name) && files[0].type !== 'application/pdf') {
-      FWT.setStatus(statusEl, 'Please add a PDF file.', 'err');
+      FWT.setStatus(statusEl, 'กรุณาเพิ่มไฟล์ PDF', 'err');
       return;
     }
     file = files[0];

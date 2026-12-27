@@ -167,8 +167,8 @@
         b.addEventListener('click', fn);
         return b;
       }
-      row.appendChild(mkBtn('\u2191', 'Move up', function () { swap(idx, -1); }, idx === 0));
-      row.appendChild(mkBtn('\u2193', 'Move down', function () { swap(idx, 1); }, idx === items.length - 1));
+      row.appendChild(mkBtn('\u2191', 'Omhoog', function () { swap(idx, -1); }, idx === 0));
+      row.appendChild(mkBtn('\u2193', 'Omlaag', function () { swap(idx, 1); }, idx === items.length - 1));
       row.appendChild(mkBtn('\u2715', 'Remove', function () { items.splice(idx, 1); render(); }));
 
       listEl.appendChild(row);
@@ -191,10 +191,10 @@
       var isImg = /^image\//.test(f.type) || /\.(jpe?g|png|webp|gif|heic|heif)$/i.test(f.name);
       if (isImg) accepted.push(f);
     });
-    if (!accepted.length) { FWT.setStatus(statusEl, 'No image files found. Please add JPG, PNG or WebP images.', 'err'); return; }
+    if (!accepted.length) { FWT.setStatus(statusEl, 'Geen afbeeldingsbestanden gevonden. Voeg JPG-, PNG- of WebP-afbeeldingen toe.', 'err'); return; }
     accepted.forEach(function (f) { items.push({ id: nextId++, file: f }); });
     render();
-    FWT.setStatus(statusEl, accepted.length + ' image' + (accepted.length > 1 ? 's' : '') + ' added.', 'info');
+    FWT.setStatus(statusEl, ((accepted.length > 1) ? '{n} afbeeldingen toegevoegd.' : '{n} afbeelding toegevoegd.').replace('{n}', String(accepted.length)), 'info');
   }
 
   function hideResult() {
@@ -216,7 +216,7 @@
     bmp.close && bmp.close();
     return new Promise(function (resolve, reject) {
       c.toBlob(function (blob) {
-        if (!blob) return reject(new Error('Could not process this image.'));
+        if (!blob) return reject(new Error('Deze afbeelding kon niet worden verwerkt.'));
         blob.arrayBuffer().then(resolve, reject);
       }, 'image/jpeg', 0.92);
     });
@@ -289,13 +289,13 @@
           return doc.save({ useObjectStreams: true });
         }).then(function (bytes) {
           outBlob = new Blob([bytes], { type: 'application/pdf' });
-          resultLine.textContent = 'Done! ' + items.length + ' page' + (items.length > 1 ? 's' : '') + ' \u00b7 ' + fmt(outBlob.size);
+          resultLine.textContent = 'Gereed! ' + ((items.length > 1) ? '{n} pagina\'s' : '{n} pagina').replace('{n}', String(items.length)) + ' \u00b7 ' + fmt(outBlob.size);
           resultBox.classList.add('show');
           FWT.setStatus(statusEl, '', '');
         });
       });
     }).catch(function (err) {
-      var msg = (err && err.name) ? ('Could not read "' + err.name + '". Try removing that image and converting again.') : (err && err.message) || 'Something went wrong. Please try again.';
+      var msg = (err && err.name) ? ('Kon niet lezen "' + err.name + '". Verwijder die afbeelding en probeer het opnieuw.') : (err && err.message) || 'Er ging iets mis. Probeer opnieuw.';
       FWT.setStatus(statusEl, msg, 'err');
     }).then(function () {
       convertBtn.disabled = items.length === 0;

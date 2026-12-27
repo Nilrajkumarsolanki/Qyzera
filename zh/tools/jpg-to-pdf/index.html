@@ -167,8 +167,8 @@
         b.addEventListener('click', fn);
         return b;
       }
-      row.appendChild(mkBtn('\u2191', 'Move up', function () { swap(idx, -1); }, idx === 0));
-      row.appendChild(mkBtn('\u2193', 'Move down', function () { swap(idx, 1); }, idx === items.length - 1));
+      row.appendChild(mkBtn('\u2191', '上移', function () { swap(idx, -1); }, idx === 0));
+      row.appendChild(mkBtn('\u2193', '下移', function () { swap(idx, 1); }, idx === items.length - 1));
       row.appendChild(mkBtn('\u2715', 'Remove', function () { items.splice(idx, 1); render(); }));
 
       listEl.appendChild(row);
@@ -191,10 +191,10 @@
       var isImg = /^image\//.test(f.type) || /\.(jpe?g|png|webp|gif|heic|heif)$/i.test(f.name);
       if (isImg) accepted.push(f);
     });
-    if (!accepted.length) { FWT.setStatus(statusEl, 'No image files found. Please add JPG, PNG or WebP images.', 'err'); return; }
+    if (!accepted.length) { FWT.setStatus(statusEl, '未找到图片文件。请添加 JPG、PNG 或 WebP 图片。', 'err'); return; }
     accepted.forEach(function (f) { items.push({ id: nextId++, file: f }); });
     render();
-    FWT.setStatus(statusEl, accepted.length + ' image' + (accepted.length > 1 ? 's' : '') + ' added.', 'info');
+    FWT.setStatus(statusEl, ((accepted.length > 1) ? '已添加 {n} 张图片。' : '已添加 {n} 张图片。').replace('{n}', String(accepted.length)), 'info');
   }
 
   function hideResult() {
@@ -216,7 +216,7 @@
     bmp.close && bmp.close();
     return new Promise(function (resolve, reject) {
       c.toBlob(function (blob) {
-        if (!blob) return reject(new Error('Could not process this image.'));
+        if (!blob) return reject(new Error('无法处理这张图片。'));
         blob.arrayBuffer().then(resolve, reject);
       }, 'image/jpeg', 0.92);
     });
@@ -289,13 +289,13 @@
           return doc.save({ useObjectStreams: true });
         }).then(function (bytes) {
           outBlob = new Blob([bytes], { type: 'application/pdf' });
-          resultLine.textContent = 'Done! ' + items.length + ' page' + (items.length > 1 ? 's' : '') + ' \u00b7 ' + fmt(outBlob.size);
+          resultLine.textContent = '完成！ ' + ((items.length > 1) ? '{n} 页' : '{n} 页').replace('{n}', String(items.length)) + ' \u00b7 ' + fmt(outBlob.size);
           resultBox.classList.add('show');
           FWT.setStatus(statusEl, '', '');
         });
       });
     }).catch(function (err) {
-      var msg = (err && err.name) ? ('Could not read "' + err.name + '". Try removing that image and converting again.') : (err && err.message) || 'Something went wrong. Please try again.';
+      var msg = (err && err.name) ? ('无法读取 “' + err.name + '”。请移除那张图片并重新转换。') : (err && err.message) || '出了点问题。请重试。';
       FWT.setStatus(statusEl, msg, 'err');
     }).then(function () {
       convertBtn.disabled = items.length === 0;

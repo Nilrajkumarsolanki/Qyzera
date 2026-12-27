@@ -169,7 +169,7 @@
     ctx.drawImage(bmp, 0, 0);
     bmp.close && bmp.close();
     return new Promise(function (resolve, reject) {
-      c.toBlob(function (b) { b ? resolve(b) : reject(new Error('encode failed')); }, type, q);
+      c.toBlob(function (b) { b ? resolve(b) : reject(new Error('编码失败')); }, type, q);
     });
   }
 
@@ -222,10 +222,10 @@
       });
       var fails = results.length - ok;
       if (ok) {
-        resultLine.textContent = 'Done! ' + ok + ' photo' + (ok > 1 ? 's' : '') + ' converted to ' + ext.toUpperCase() + '.';
+        resultLine.textContent = '完成！ ' + ((ok > 1) ? '{n} 张照片' : '{n} 张照片').replace('{n}', String(ok)) + ' 已转换为 ' + ext.toUpperCase() + '.';
         resultBox.classList.add('show');
       }
-      FWT.setStatus(statusEl, fails ? (fails + ' file' + (fails > 1 ? 's' : '') + ' could not be converted. They may be corrupted.') : '', fails ? 'err' : '');
+      FWT.setStatus(statusEl, fails ? (fails + ' ' + '文件' + ' 无法转换。文件可能已损坏。') : '', fails ? 'err' : '');
     }).finally(function () {
       convertBtn.disabled = items.length === 0;
       clearBtn.disabled = items.length === 0;
@@ -242,17 +242,17 @@
       results.forEach(function (r) { if (r.blob) z.file(r.name, r.blob); });
       return z.generateAsync({ type: 'blob', compression: 'STORE' });
     }).then(function (b) { FWT.downloadBlob(b, 'thepixtool-converted.zip'); FWT.setStatus(statusEl, '', ''); })
-      .catch(function () { FWT.setStatus(statusEl, 'Could not create the ZIP. Try downloading one by one.', 'err'); })
+      .catch(function () { FWT.setStatus(statusEl, '无法创建 ZIP。请逐个下载。', 'err'); })
       .then(function () { zipBtn.disabled = false; });
   });
 
   clearBtn.addEventListener('click', function () { items = []; render(); FWT.setStatus(statusEl, '', ''); });
   FWT.wireDropzone(drop, { multiple: true, accept: 'image/*,.heic,.heif,.avif' }, function (files) {
     var imgs = files.filter(function (f) { return /^image\//.test(f.type) || /\.(jpe?g|png|webp|gif|heic|heif|avif)$/i.test(f.name); });
-    if (!imgs.length) { FWT.setStatus(statusEl, 'No image files found.', 'err'); return; }
+    if (!imgs.length) { FWT.setStatus(statusEl, '未找到图片文件。', 'err'); return; }
     if (items.length + imgs.length > MAX_FILES) {
       imgs = imgs.slice(0, MAX_FILES - items.length);
-      FWT.setStatus(statusEl, 'Batch limit is ' + MAX_FILES + ' photos. Extra files were not added — run another batch after this one.', 'info');
+      FWT.setStatus(statusEl, '批量上限为 ' + MAX_FILES + ' 张照片。多余的文件没有添加——之后再运行一批。', 'info');
     }
     imgs.forEach(function (f) { items.push({ file: f }); });
     render();

@@ -172,7 +172,7 @@
     if (file.size <= targetBytes) {
       outBlob = file;
       passThrough = true;
-      resultLine.textContent = 'Your PDF is already under ' + targetKB + ' KB (' + FWT.formatBytes(file.size) + '), so it was kept exactly as-is. Nothing was re-rendered, so no quality was lost.';
+      resultLine.textContent = '내 PDF은 이미 다음보다 작습니다: ' + targetKB + ' KB (' + FWT.formatBytes(file.size) + ') 이므로 그대로 두었습니다. 다시 렌더링하지 않았으므로 품질 손실이 없습니다.';
       resultBox.classList.add('show');
       FWT.setStatus(statusEl, '', '');
       convertBtn.disabled = !file;
@@ -197,7 +197,7 @@
           function attempt(idx, pdf) {
             if (idx >= ladder.length) return Promise.resolve(null);
             var scale = ladder[idx][0], q = ladder[idx][1];
-            FWT.setStatus(statusEl, 'Trying quality level ' + (idx + 1) + ' of ' + ladder.length + '\u2026', 'info');
+            FWT.setStatus(statusEl, '품질 수준 시도 중 ' + (idx + 1) + ' of ' + ladder.length + '\u2026', 'info');
             progressEl.style.display = 'block';
             progressEl.value = 0; progressEl.max = pdf.numPages;
 
@@ -225,7 +225,7 @@
                   });
                 });
               }
-              FWT.setStatus(statusEl, 'Compressing page ' + i + ' of ' + pdf.numPages + '\u2026', 'info');
+              FWT.setStatus(statusEl, '페이지 압축 중 ' + i + ' of ' + pdf.numPages + '\u2026', 'info');
               return pdf.getPage(i).then(function (pg) {
                 var vp1 = pg.getViewport({ scale: 1 });
                 return renderPage(pg, scale, canvas, ctx).then(function (blob) {
@@ -261,11 +261,11 @@
         resultBox.classList.add('show');
         FWT.setStatus(statusEl, '', '');
       } else {
-        FWT.setStatus(statusEl, 'This PDF could not fit under ' + targetKB + ' KB even at the lowest quality. Try a higher target like 100KB or 200KB.', 'err');
+        FWT.setStatus(statusEl, '이 PDF은 다음 크기 미만으로 만들지 못했습니다: ' + targetKB + ' KB, 최저 품질에서도요. 100KB나 200KB처럼 더 높은 목표를 시도해 보세요.', 'err');
       }
     }).catch(function (err) {
-      var msg = 'Could not compress this PDF.';
-      if (err && err.name === 'PasswordException') msg = 'This PDF is password-protected. Remove the password first, then try again.';
+      var msg = '이 PDF을 압축하지 못했습니다.';
+      if (err && err.name === 'PasswordException') msg = '이 PDF은 비밀번호로 보호되어 있습니다. 먼저 비밀번호를 제거한 뒤 다시 시도하세요.';
       else if (err && err.message) msg = err.message;
       FWT.setStatus(statusEl, msg, 'err');
     }).then(function () {
@@ -285,7 +285,7 @@
   clearBtn.addEventListener('click', function () { file = null; reset(); });
   FWT.wireDropzone(drop, { multiple: false, accept: 'application/pdf,.pdf' }, function (files) {
     if (files[0] && !/\.pdf$/i.test(files[0].name) && files[0].type !== 'application/pdf') {
-      FWT.setStatus(statusEl, 'Please add a PDF file.', 'err');
+      FWT.setStatus(statusEl, 'PDF 파일을 추가해 주세요.', 'err');
       return;
     }
     file = files[0];

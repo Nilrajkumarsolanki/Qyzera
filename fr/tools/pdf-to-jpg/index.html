@@ -188,7 +188,7 @@
 
       function page() {
         if (i > pdf.numPages) return Promise.resolve(out);
-        FWT.setStatus(statusEl, 'Rendering page ' + i + ' of ' + pdf.numPages + '\u2026', 'info');
+        FWT.setStatus(statusEl, 'Rendu de la page ' + i + ' of ' + pdf.numPages + '\u2026', 'info');
         return pdf.getPage(i).then(function (pg) {
           var vp = pg.getViewport({ scale: q });
           canvas.width = Math.floor(vp.width);
@@ -199,7 +199,7 @@
           return task.promise.then(function () {
             return new Promise(function (resolve, reject) {
               canvas.toBlob(function (blob) {
-                if (!blob) return reject(new Error('Could not create an image from page ' + i + '.'));
+                if (!blob) return reject(new Error('Impossible de créer une image de la page ' + i + '.'));
                 resolve(blob);
               }, type, 0.92);
             });
@@ -229,13 +229,13 @@
           t.appendChild(img); t.appendChild(a);
           thumbsEl.appendChild(t);
         });
-        resultLine.textContent = 'Done! ' + out.length + ' image' + (out.length > 1 ? 's' : '') + ' created.';
+        resultLine.textContent = 'C\'est fait ! ' + ((out.length > 1) ? '{n} images créées.' : '{n} image créée.').replace('{n}', String(out.length));
         resultBox.classList.add('show');
         FWT.setStatus(statusEl, '', '');
       });
     }).catch(function (err) {
-      var msg = 'Could not convert this PDF.';
-      if (err && err.name === 'PasswordException') msg = 'This PDF is password-protected. Remove the password first, then try again.';
+      var msg = 'Impossible de convertir ce PDF.';
+      if (err && err.name === 'PasswordException') msg = 'Ce PDF est protégé par mot de passe. Retirez-le d\'abord, puis réessayez.';
       else if (err && err.message) msg = err.message;
       FWT.setStatus(statusEl, msg, 'err');
     }).then(function () {
@@ -258,14 +258,14 @@
       FWT.downloadBlob(zipBlob, baseName() + '-images.zip');
       FWT.setStatus(statusEl, '', '');
     }).catch(function () {
-      FWT.setStatus(statusEl, 'Could not create the ZIP. Try downloading images one by one.', 'err');
+      FWT.setStatus(statusEl, 'Impossible de créer le ZIP. Téléchargez les images une par une.', 'err');
     }).then(function () { zipBtn.disabled = false; });
   });
 
   clearBtn.addEventListener('click', function () { file = null; reset(); });
   FWT.wireDropzone(drop, { multiple: false, accept: 'application/pdf,.pdf' }, function (files) {
     if (files[0] && !/\.pdf$/i.test(files[0].name) && files[0].type !== 'application/pdf') {
-      FWT.setStatus(statusEl, 'Please add a PDF file.', 'err');
+      FWT.setStatus(statusEl, 'Ajoutez un fichier PDF.', 'err');
       return;
     }
     file = files[0];

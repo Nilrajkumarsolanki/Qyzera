@@ -169,7 +169,7 @@
     ctx.drawImage(bmp, 0, 0);
     bmp.close && bmp.close();
     return new Promise(function (resolve, reject) {
-      c.toBlob(function (b) { b ? resolve(b) : reject(new Error('encode failed')); }, type, q);
+      c.toBlob(function (b) { b ? resolve(b) : reject(new Error('mã hóa thất bại')); }, type, q);
     });
   }
 
@@ -222,10 +222,10 @@
       });
       var fails = results.length - ok;
       if (ok) {
-        resultLine.textContent = 'Done! ' + ok + ' photo' + (ok > 1 ? 's' : '') + ' converted to ' + ext.toUpperCase() + '.';
+        resultLine.textContent = 'Xong! ' + ((ok > 1) ? '{n} ảnh' : '{n} ảnh').replace('{n}', String(ok)) + ' đã chuyển sang ' + ext.toUpperCase() + '.';
         resultBox.classList.add('show');
       }
-      FWT.setStatus(statusEl, fails ? (fails + ' file' + (fails > 1 ? 's' : '') + ' could not be converted. They may be corrupted.') : '', fails ? 'err' : '');
+      FWT.setStatus(statusEl, fails ? (fails + ' ' + 'tệp' + ' không thể chuyển đổi. Có thể chúng bị hỏng.') : '', fails ? 'err' : '');
     }).finally(function () {
       convertBtn.disabled = items.length === 0;
       clearBtn.disabled = items.length === 0;
@@ -242,17 +242,17 @@
       results.forEach(function (r) { if (r.blob) z.file(r.name, r.blob); });
       return z.generateAsync({ type: 'blob', compression: 'STORE' });
     }).then(function (b) { FWT.downloadBlob(b, 'thepixtool-converted.zip'); FWT.setStatus(statusEl, '', ''); })
-      .catch(function () { FWT.setStatus(statusEl, 'Could not create the ZIP. Try downloading one by one.', 'err'); })
+      .catch(function () { FWT.setStatus(statusEl, 'Không thể tạo ZIP. Hãy tải xuống từng tệp.', 'err'); })
       .then(function () { zipBtn.disabled = false; });
   });
 
   clearBtn.addEventListener('click', function () { items = []; render(); FWT.setStatus(statusEl, '', ''); });
   FWT.wireDropzone(drop, { multiple: true, accept: 'image/*,.heic,.heif,.avif' }, function (files) {
     var imgs = files.filter(function (f) { return /^image\//.test(f.type) || /\.(jpe?g|png|webp|gif|heic|heif|avif)$/i.test(f.name); });
-    if (!imgs.length) { FWT.setStatus(statusEl, 'No image files found.', 'err'); return; }
+    if (!imgs.length) { FWT.setStatus(statusEl, 'Không tìm thấy tệp ảnh.', 'err'); return; }
     if (items.length + imgs.length > MAX_FILES) {
       imgs = imgs.slice(0, MAX_FILES - items.length);
-      FWT.setStatus(statusEl, 'Batch limit is ' + MAX_FILES + ' photos. Extra files were not added — run another batch after this one.', 'info');
+      FWT.setStatus(statusEl, 'Giới hạn lô là ' + MAX_FILES + ' ảnh. Các tệp thừa chưa được thêm — chạy lô khác sau đó.', 'info');
     }
     imgs.forEach(function (f) { items.push({ file: f }); });
     render();

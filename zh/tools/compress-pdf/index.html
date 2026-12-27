@@ -172,7 +172,7 @@
     if (file.size <= targetBytes) {
       outBlob = file;
       passThrough = true;
-      resultLine.textContent = 'Your PDF is already under ' + targetKB + ' KB (' + FWT.formatBytes(file.size) + '), so it was kept exactly as-is. Nothing was re-rendered, so no quality was lost.';
+      resultLine.textContent = '你的 PDF 已经小于 ' + targetKB + ' KB (' + FWT.formatBytes(file.size) + ')，因此保持原样。没有重新渲染，画质没有损失。';
       resultBox.classList.add('show');
       FWT.setStatus(statusEl, '', '');
       convertBtn.disabled = !file;
@@ -197,7 +197,7 @@
           function attempt(idx, pdf) {
             if (idx >= ladder.length) return Promise.resolve(null);
             var scale = ladder[idx][0], q = ladder[idx][1];
-            FWT.setStatus(statusEl, 'Trying quality level ' + (idx + 1) + ' of ' + ladder.length + '\u2026', 'info');
+            FWT.setStatus(statusEl, '正在尝试画质级别 ' + (idx + 1) + ' of ' + ladder.length + '\u2026', 'info');
             progressEl.style.display = 'block';
             progressEl.value = 0; progressEl.max = pdf.numPages;
 
@@ -225,7 +225,7 @@
                   });
                 });
               }
-              FWT.setStatus(statusEl, 'Compressing page ' + i + ' of ' + pdf.numPages + '\u2026', 'info');
+              FWT.setStatus(statusEl, '正在压缩页面 ' + i + ' of ' + pdf.numPages + '\u2026', 'info');
               return pdf.getPage(i).then(function (pg) {
                 var vp1 = pg.getViewport({ scale: 1 });
                 return renderPage(pg, scale, canvas, ctx).then(function (blob) {
@@ -261,11 +261,11 @@
         resultBox.classList.add('show');
         FWT.setStatus(statusEl, '', '');
       } else {
-        FWT.setStatus(statusEl, 'This PDF could not fit under ' + targetKB + ' KB even at the lowest quality. Try a higher target like 100KB or 200KB.', 'err');
+        FWT.setStatus(statusEl, '这个 PDF 无法压缩到 ' + targetKB + ' KB，即使最低质量也不行。请试试更高的目标，比如 100KB 或 200KB。', 'err');
       }
     }).catch(function (err) {
-      var msg = 'Could not compress this PDF.';
-      if (err && err.name === 'PasswordException') msg = 'This PDF is password-protected. Remove the password first, then try again.';
+      var msg = '无法压缩这个 PDF。';
+      if (err && err.name === 'PasswordException') msg = '这个 PDF 有密码保护。请先移除密码，再重试。';
       else if (err && err.message) msg = err.message;
       FWT.setStatus(statusEl, msg, 'err');
     }).then(function () {
@@ -285,7 +285,7 @@
   clearBtn.addEventListener('click', function () { file = null; reset(); });
   FWT.wireDropzone(drop, { multiple: false, accept: 'application/pdf,.pdf' }, function (files) {
     if (files[0] && !/\.pdf$/i.test(files[0].name) && files[0].type !== 'application/pdf') {
-      FWT.setStatus(statusEl, 'Please add a PDF file.', 'err');
+      FWT.setStatus(statusEl, '请添加 PDF 文件。', 'err');
       return;
     }
     file = files[0];
