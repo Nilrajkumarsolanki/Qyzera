@@ -52,65 +52,63 @@
   <div class="wrap">
     <div class="tool-panel" style="max-width:none">
       <div class="qr-modes">
-        <button id="mLink" class="active" type="button">Website link</button>
-        <button id="mText" type="button">Text</button>
-        <button id="mWifi" type="button">Wi-Fi</button>
-        <button id="mPhone" type="button">Phone</button>
+        <button id="mLink" class="active" type="button"Website-link/button>
+        <button id="mText" type="button"Tekst/button>
+        <button id="mWifi" type="button"Wifi/button>
+        <button id="mPhone" type="button"Telefoon/button>
       </div>
 
       <div id="pLink" class="qr-mode show">
-        <div class="field" style="max-width:480px"><label>Website URL</label><input type="url" id="linkUrl" placeholder="https://example.com"></div>
+        <div class="field" style="max-width:480px"><labelWebsite-URL/label><input type="url" id="linkUrl" placeholder="https://example.com"></div>
       </div>
       <div id="pText" class="qr-mode">
-        <div class="field" style="max-width:480px"><label>Text</label><textarea id="textContent" rows="3" placeholder="Any text message"></textarea></div>
+        <div class="field" style="max-width:480px"><labelTekst/label><textarea id="textContent" rows="3" placeholder="Any text message"></textarea></div>
       </div>
       <div id="pWifi" class="qr-mode">
         <div class="wifi-fields" style="max-width:480px">
-          <div class="field full"><label>Network name (SSID)</label><input type="text" id="wifiSsid" placeholder="Home WiFi"></div>
-          <div class="field"><label>Password</label><input type="text" id="wifiPass" placeholder="WiFi password"></div>
-          <div class="field"><label>Security</label>
+          <div class="field full"><labelNetwerknaam (SSID)/label><input type="text" id="wifiSsid" placeholder="Home WiFi"></div>
+          <div class="field"><labelWachtwoord/label><input type="text" id="wifiPass" placeholder="WiFi password"></div>
+          <div class="field"><labelBeveiliging/label>
             <select id="wifiSec">
               <option value="WPA" selected>WPA / WPA2 / WPA3</option>
               <option value="WEP">WEP</option>
-              <option value="nopass">Open (no password)</option>
+              <option value="nopass"Openen (geen wachtwoord)/option>
             </select>
           </div>
         </div>
       </div>
       <div id="pPhone" class="qr-mode">
-        <div class="field" style="max-width:480px"><label>Phone number</label><input type="tel" id="phoneNum" placeholder="+1 555 000 1234"></div>
+        <div class="field" style="max-width:480px"><labelTelefoonnummer/label><input type="tel" id="phoneNum" placeholder="+1 555 000 1234"></div>
       </div>
 
       <fieldset class="opts" style="max-width:480px">
         <legend>Instellingen</legend>
         <div class="opt-row">
-          <label>Size
-            <select id="qrSize">
+          <labelMaatselect id="qrSize">
               <option value="512">512 px</option>
               <option value="1024" selected>1024 px</option>
               <option value="2048">2048 px</option>
             </select>
           </label>
-          <label>Color <input type="color" id="qrColor" value="#111827"></label>
-          <label>Background <input type="color" id="qrBg" value="#ffffff"></label>
-          <label>Error correction
-            <select id="qrEcc">
-              <option value="L">Low</option>
-              <option value="M" selected>Medium</option>
-              <option value="Q">Quartile</option>
-              <option value="H">High</option>
+          <labelKleurinput type="color" id="qrColor" value="#111827"></label>
+          <labelAchtergrondinput type="color" id="qrBg" value="#ffffff"></label>
+          <labelFoutcorrectieselect id="qrEcc">
+              <option value="L"Laag/option>
+              <option value="M" selectedMedium/option>
+              <option value="Q"Kwartiel/option>
+              <option value="H"Hoog/option>
             </select>
           </label>
         </div>
       </fieldset>
 
       <div class="qr-out">
-        <div id="qrBox"><span style="color:#98a1ad;font-size:14px">Your QR code appears here</span></div>
+        <div id="qrBox"><span style="color:#98a1ad;font-size:14px"Uw QR-code verschijnt hier/span></div>
         <div>
           <div class="btn-row" style="margin-top:0">
-            <button id="genBtn" class="btn primary" type="button">Generate</button>
-            <button id="dlPng" class="btn" type="button" disabled>Download PNG</button>
-            <button id="dlSvg" class="btn" type="button" disabled>Download SVG</button>
+            <button id="genBtn" class="btn primary" type="button"Genereer/button>
+            <button id="dlPng" class="btn" type="button" disabledPNG downloaden/button>
+            <button id="dlSvg" class="btn" type="button" disabledSVG downloaden/button>
           </div>
           <div id="status" class="status"></div>
         </div>

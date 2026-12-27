@@ -16,7 +16,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"ThePixtool Image Converter","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description": "Convierte fotos HEIC, WebP y AVIF a JPG o PNG estándar dentro de tu navegador. Conversión por lotes de hasta 50 fotos. Gratis, sin subir archivos, sin marca de agua, sin registro."}
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type": "Question", "name": "¿Por qué mi foto HEIC no se abre en el ordenador?", "acceptedAnswer": {"@type": "Answer", "text": "HEIC es el formato de fotos de Apple. Windows, teléfonos Android antiguos y muchas webs no pueden leerlo. Convertir a JPG hace que la foto se abra en cualquier parte."}},{"@type": "Question", "name": "¿Se suben mis fotos a algún sitio?", "acceptedAnswer": {"@type": "Answer", "text": "No. La conversión ocurre por completo dentro de tu navegador. Tus fotos nunca salen de tu dispositivo."}},{"@type": "Question", "name": "¿Convertir reduce la calidad?", "acceptedAnswer": {"@type": "Answer", "text": "JPG mantiene una calidad visual excelente con un tamaño mucho menor. PNG es sin pérdidas, así que los píxeles son idénticos, pero los archivos son más grandes. Elige JPG para compartir, PNG para editar."}},{"@type": "Question", "name": "¿Funciona en mi móvil?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Funciona en navegadores móviles de Android e iPhone, y en escritorio Windows, Mac y Linux. No hace falta instalar ninguna app."}}]} </script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type": "Question", "name": "¿Por qué mi foto HEIC no se abre en el ordenador?", "acceptedAnswer": {"@type": "Answer", "text": "HEIC es el formato de fotos de Apple. Windows, teléfonos Android antiguos y muchas webs no pueden leerlo. Convertirir a JPG hace que la foto se abra en cualquier parte."}},{"@type": "Question", "name": "¿Se suben mis fotos a algún sitio?", "acceptedAnswer": {"@type": "Answer", "text": "No. La conversión ocurre por completo dentro de tu navegador. Tus fotos nunca salen de tu dispositivo."}},{"@type": "Question", "name": "¿Convertir reduce la calidad?", "acceptedAnswer": {"@type": "Answer", "text": "JPG mantiene una calidad visual excelente con un tamaño mucho menor. PNG es sin pérdidas, así que los píxeles son idénticos, pero los archivos son más grandes. Elige JPG para compartir, PNG para editar."}},{"@type": "Question", "name": "¿Funciona en mi móvil?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Funciona en navegadores móviles de Android e iPhone, y en escritorio Windows, Mac y Linux. No hace falta instalar ninguna app."}}]} </script>
 <!-- thepixtool-preload -->
   <link rel="preload" as="script" href="/assets/js/vendor/heic2any.min.js" crossorigin>
   <link rel="preload" as="script" href="/assets/js/vendor/jszip.min.js" crossorigin>
@@ -42,8 +42,8 @@
   <div class="wrap">
     <div class="tool-panel">
       <div id="dropzone" class="dropzone">
-        <div class="big">Add your photos</div>
-        <div class="small">Click to choose files or drag &amp; drop. HEIC, WebP, AVIF, JPG, PNG. Up to 50.</div>
+        <div class="big"Añade tus fotos/div>
+        <div class="small"Haga clic para elegir archivos o arrástrelos y suéltelos. HEIC, WebP, AVIF, JPG, PNG. Hasta 50./div>
       </div>
 
       <div id="fileList" class="file-list"></div>
@@ -51,20 +51,20 @@
       <fieldset class="opts">
         <legend>Ajustes</legend>
         <div class="opt-row">
-          <label><input type="radio" name="fmt" value="jpeg" checked> JPG (smaller)</label>
-          <label><input type="radio" name="fmt" value="png"> PNG (lossless)</label>
+          <label><input type="radio" name="fmt" value="jpeg" checkedJPG (más pequeño)/label>
+          <label><input type="radio" name="fmt" value="png"PNG (sin pérdidas)/label>
         </div>
       </fieldset>
 
       <div class="btn-row">
-        <button id="convertBtn" class="btn primary" disabled>Convert</button>
-        <button id="clearBtn" class="btn" disabled>Clear all</button>
+        <button id="convertBtn" class="btn primary" disabledConvertir/button>
+        <button id="clearBtn" class="btn" disabledBorrar todo/button>
       </div>
       <progress id="progress" value="0" max="100" style="display:none"></progress>
       <div id="status" class="status"></div>
       <div id="resultBox" class="result-box">
         <div class="size-line" id="resultLine"></div>
-        <div class="btn-row"><button id="zipBtn" class="btn primary">Download all as ZIP</button></div>
+        <div class="btn-row"><button id="zipBtn" class="btn primary"Descargar todo como ZIP/button></div>
       </div>
       <div id="thumbs" class="thumb-grid"></div>
     </div>
@@ -73,12 +73,12 @@
 
     <section class="section">
       <h2>Cómo usarlo</h2>
-      <ol class="steps"><li>Añade tus fotos — haz clic en el recuadro de arriba o arrastra y suelta. Hasta 50 a la vez.</li><li>Elige el formato de salida: JPG para archivos más pequeños, PNG para calidad sin pérdidas.</li><li>Pulsa <strong>Convertir</strong>. Descarga las imágenes una a una o todas en ZIP.</li></ol>
+      <ol class="steps"><li>Añade tus fotos — haz clic en el recuadro de arriba o arrastra y suelta. Hasta 50 a la vez.</li><li>Elige el formato de salida: JPG para archivos más pequeños, PNG para calidad sin pérdidas.</li><li>Pulsa <strong>Convertirir</strong>. Descarga las imágenes una a una o todas en ZIP.</li></ol>
     </section>
 
     <section class="section faq">
       <h2>Preguntas frecuentes</h2>
-      <details open><summary>¿Por qué mi foto HEIC no se abre en el ordenador?</summary><p>HEIC es el formato de fotos de Apple. Windows, teléfonos Android antiguos y muchas webs no pueden leerlo. Convertir a JPG hace que la foto se abra en cualquier parte.</p></details><details><summary>¿Se suben mis fotos a algún sitio?</summary><p>No. La conversión ocurre por completo dentro de tu navegador. Tus fotos nunca salen de tu dispositivo.</p></details><details><summary>¿Convertir reduce la calidad?</summary><p>JPG mantiene una calidad visual excelente con un tamaño mucho menor. PNG es sin pérdidas, así que los píxeles son idénticos, pero los archivos son más grandes. Elige JPG para compartir, PNG para editar.</p></details><details><summary>¿Funciona en mi móvil?</summary><p>Sí. Funciona en navegadores móviles de Android e iPhone, y en escritorio Windows, Mac y Linux. No hace falta instalar ninguna app.</p></details>
+      <details open><summary>¿Por qué mi foto HEIC no se abre en el ordenador?</summary><p>HEIC es el formato de fotos de Apple. Windows, teléfonos Android antiguos y muchas webs no pueden leerlo. Convertirir a JPG hace que la foto se abra en cualquier parte.</p></details><details><summary>¿Se suben mis fotos a algún sitio?</summary><p>No. La conversión ocurre por completo dentro de tu navegador. Tus fotos nunca salen de tu dispositivo.</p></details><details><summary>¿Convertir reduce la calidad?</summary><p>JPG mantiene una calidad visual excelente con un tamaño mucho menor. PNG es sin pérdidas, así que los píxeles son idénticos, pero los archivos son más grandes. Elige JPG para compartir, PNG para editar.</p></details><details><summary>¿Funciona en mi móvil?</summary><p>Sí. Funciona en navegadores móviles de Android e iPhone, y en escritorio Windows, Mac y Linux. No hace falta instalar ninguna app.</p></details>
     
 
     <section class="section">

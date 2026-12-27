@@ -42,8 +42,8 @@
   <div class="wrap">
     <div class="tool-panel">
       <div id="dropzone" class="dropzone">
-        <div class="big">Add your photos</div>
-        <div class="small">Click to choose files or drag &amp; drop. HEIC, WebP, AVIF, JPG, PNG. Up to 50.</div>
+        <div class="big"أضف صورك/div>
+        <div class="small"انقر لاختيار الملفات أو السحب والإفلات. HEIC، WebP، AVIF، JPG، PNG. ما يصل إلى 50./div>
       </div>
 
       <div id="fileList" class="file-list"></div>
@@ -51,20 +51,20 @@
       <fieldset class="opts">
         <legend>الإعدادات</legend>
         <div class="opt-row">
-          <label><input type="radio" name="fmt" value="jpeg" checked> JPG (smaller)</label>
-          <label><input type="radio" name="fmt" value="png"> PNG (lossless)</label>
+          <label><input type="radio" name="fmt" value="jpeg" checkedJPG (أصغر)/label>
+          <label><input type="radio" name="fmt" value="png"PNG (بدون فقدان)/label>
         </div>
       </fieldset>
 
       <div class="btn-row">
-        <button id="convertBtn" class="btn primary" disabled>Convert</button>
-        <button id="clearBtn" class="btn" disabled>Clear all</button>
+        <button id="convertBtn" class="btn primary" disabledيتحول/button>
+        <button id="clearBtn" class="btn" disabledمسح الكل/button>
       </div>
       <progress id="progress" value="0" max="100" style="display:none"></progress>
       <div id="status" class="status"></div>
       <div id="resultBox" class="result-box">
         <div class="size-line" id="resultLine"></div>
-        <div class="btn-row"><button id="zipBtn" class="btn primary">Download all as ZIP</button></div>
+        <div class="btn-row"><button id="zipBtn" class="btn primary"قم بتنزيل الكل بصيغة ZIP/button></div>
       </div>
       <div id="thumbs" class="thumb-grid"></div>
     </div>

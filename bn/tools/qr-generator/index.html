@@ -52,65 +52,63 @@
   <div class="wrap">
     <div class="tool-panel" style="max-width:none">
       <div class="qr-modes">
-        <button id="mLink" class="active" type="button">Website link</button>
-        <button id="mText" type="button">Text</button>
-        <button id="mWifi" type="button">Wi-Fi</button>
-        <button id="mPhone" type="button">Phone</button>
+        <button id="mLink" class="active" type="button"ওয়েবসাইটের লিঙ্ক/button>
+        <button id="mText" type="button"পাঠ্য/button>
+        <button id="mWifi" type="button"ওয়াই-ফাই/button>
+        <button id="mPhone" type="button"ফোন/button>
       </div>
 
       <div id="pLink" class="qr-mode show">
-        <div class="field" style="max-width:480px"><label>Website URL</label><input type="url" id="linkUrl" placeholder="https://example.com"></div>
+        <div class="field" style="max-width:480px"><labelওয়েবসাইট URL/label><input type="url" id="linkUrl" placeholder="https://example.com"></div>
       </div>
       <div id="pText" class="qr-mode">
-        <div class="field" style="max-width:480px"><label>Text</label><textarea id="textContent" rows="3" placeholder="Any text message"></textarea></div>
+        <div class="field" style="max-width:480px"><labelপাঠ্য/label><textarea id="textContent" rows="3" placeholder="Any text message"></textarea></div>
       </div>
       <div id="pWifi" class="qr-mode">
         <div class="wifi-fields" style="max-width:480px">
-          <div class="field full"><label>Network name (SSID)</label><input type="text" id="wifiSsid" placeholder="Home WiFi"></div>
-          <div class="field"><label>Password</label><input type="text" id="wifiPass" placeholder="WiFi password"></div>
-          <div class="field"><label>Security</label>
+          <div class="field full"><labelনেটওয়ার্ক নাম (SSID)/label><input type="text" id="wifiSsid" placeholder="Home WiFi"></div>
+          <div class="field"><labelপাসওয়ার্ড/label><input type="text" id="wifiPass" placeholder="WiFi password"></div>
+          <div class="field"><labelনিরাপত্তা/label>
             <select id="wifiSec">
               <option value="WPA" selected>WPA / WPA2 / WPA3</option>
               <option value="WEP">WEP</option>
-              <option value="nopass">Open (no password)</option>
+              <option value="nopass"খুলুন (কোন পাসওয়ার্ড নেই)/option>
             </select>
           </div>
         </div>
       </div>
       <div id="pPhone" class="qr-mode">
-        <div class="field" style="max-width:480px"><label>Phone number</label><input type="tel" id="phoneNum" placeholder="+1 555 000 1234"></div>
+        <div class="field" style="max-width:480px"><labelফোন নম্বর/label><input type="tel" id="phoneNum" placeholder="+1 555 000 1234"></div>
       </div>
 
       <fieldset class="opts" style="max-width:480px">
         <legend>সেটিংস</legend>
         <div class="opt-row">
-          <label>Size
-            <select id="qrSize">
+          <labelআকারselect id="qrSize">
               <option value="512">512 px</option>
               <option value="1024" selected>1024 px</option>
               <option value="2048">2048 px</option>
             </select>
           </label>
-          <label>Color <input type="color" id="qrColor" value="#111827"></label>
-          <label>Background <input type="color" id="qrBg" value="#ffffff"></label>
-          <label>Error correction
-            <select id="qrEcc">
-              <option value="L">Low</option>
-              <option value="M" selected>Medium</option>
-              <option value="Q">Quartile</option>
-              <option value="H">High</option>
+          <labelরঙinput type="color" id="qrColor" value="#111827"></label>
+          <labelপটভূমিinput type="color" id="qrBg" value="#ffffff"></label>
+          <labelত্রুটি সংশোধনselect id="qrEcc">
+              <option value="L"কম/option>
+              <option value="M" selectedমাঝারি/option>
+              <option value="Q"কোয়ার্টাইল/option>
+              <option value="H"উচ্চ/option>
             </select>
           </label>
         </div>
       </fieldset>
 
       <div class="qr-out">
-        <div id="qrBox"><span style="color:#98a1ad;font-size:14px">Your QR code appears here</span></div>
+        <div id="qrBox"><span style="color:#98a1ad;font-size:14px"আপনার QR কোড এখানে প্রদর্শিত হবে/span></div>
         <div>
           <div class="btn-row" style="margin-top:0">
-            <button id="genBtn" class="btn primary" type="button">Generate</button>
-            <button id="dlPng" class="btn" type="button" disabled>Download PNG</button>
-            <button id="dlSvg" class="btn" type="button" disabled>Download SVG</button>
+            <button id="genBtn" class="btn primary" type="button"তৈরি করুন/button>
+            <button id="dlPng" class="btn" type="button" disabledPNG ডাউনলোড করুন/button>
+            <button id="dlSvg" class="btn" type="button" disabledSVG ডাউনলোড করুন/button>
           </div>
           <div id="status" class="status"></div>
         </div>

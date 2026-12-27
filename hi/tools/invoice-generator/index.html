@@ -50,39 +50,39 @@
   <div class="wrap">
     <div class="tool-panel" style="max-width:none">
       <div class="form-grid">
-        <div class="field full"><label>Your business / name</label><input type="text" id="fromName" placeholder="Sharma Design Studio"></div>
-        <div class="field full"><label>Your address / details</label><input type="text" id="fromDetails" placeholder="42 MG Road, Mumbai &#183; hello@studio.com"></div>
-        <div class="field"><label>Bill to (client)</label><input type="text" id="toName" placeholder="Acme Ltd"></div>
-        <div class="field"><label>Client address / details</label><input type="text" id="toDetails" placeholder="10 Park Ave, New York"></div>
-        <div class="field"><label>Invoice number</label><input type="text" id="invNo" placeholder="INV-001"></div>
-        <div class="field"><label>Currency</label>
+        <div class="field full"><labelआपका व्यवसाय/नाम/label><input type="text" id="fromName" placeholder="Sharma Design Studio"></div>
+        <div class="field full"><labelआपका पता/विवरण/label><input type="text" id="fromDetails" placeholder="42 MG Road, Mumbai &#183; hello@studio.com"></div>
+        <div class="field"><label(ग्राहक को) बिल/label><input type="text" id="toName" placeholder="Acme Ltd"></div>
+        <div class="field"><labelग्राहक का पता/विवरण/label><input type="text" id="toDetails" placeholder="10 Park Ave, New York"></div>
+        <div class="field"><labelचालान संख्या/label><input type="text" id="invNo" placeholder="INV-001"></div>
+        <div class="field"><labelमुद्रा/label>
           <select id="currency">
-            <option value="$|USD" selected>$ — US Dollar</option>
-            <option value="€|EUR">€ — Euro</option>
-            <option value="£|GBP">£ — British Pound</option>
-            <option value="₹|INR">₹ — Indian Rupee</option>
-            <option value="AED|AED">AED — UAE Dirham</option>
-            <option value="A$|AUD">A$ — Australian Dollar</option>
-            <option value="C$|CAD">C$ — Canadian Dollar</option>
+            <option value="$|USD" selected$ — अमेरिकी डॉलर/option>
+            <option value="€|EUR"€ — यूरो/option>
+            <option value="£|GBP"£ — ब्रिटिश पाउंड/option>
+            <option value="₹|INR"₹ — भारतीय रुपया/option>
+            <option value="AED|AED"AED — संयुक्त अरब अमीरात दिरहम/option>
+            <option value="A$|AUD"A$ — ऑस्ट्रेलियाई डॉलर/option>
+            <option value="C$|CAD"C$ — कैनेडियन डॉलर/option>
           </select>
         </div>
-        <div class="field"><label>Invoice date</label><input type="date" id="invDate"></div>
-        <div class="field"><label>Due date</label><input type="date" id="dueDate"></div>
-        <div class="field"><label>Tax (%)</label><input type="number" id="taxPct" value="0" min="0" max="99" step="0.1"></div>
-        <div class="field"><label>Payment terms</label><input type="text" id="terms" placeholder="Payment due within 15 days"></div>
+        <div class="field"><labelचालान की तारीख/label><input type="date" id="invDate"></div>
+        <div class="field"><labelनियत तारीख/label><input type="date" id="dueDate"></div>
+        <div class="field"><labelकर (%)/label><input type="number" id="taxPct" value="0" min="0" max="99" step="0.1"></div>
+        <div class="field"><labelभुगतान की शर्तें/label><input type="text" id="terms" placeholder="Payment due within 15 days"></div>
       </div>
 
-      <h4 style="margin:18px 0 8px">Line items <button class="minibtn" id="addItem" type="button">+ Add item</button></h4>
+      <h4 style="margin:18px 0 8px"पंक्ति वस्तुएँbutton class="minibtn" id="addItem" type="button">+ Add item</button></h4>
       <div id="itemsWrap">
-        <div class="inv-line head"><span>Description</span><span>Qty</span><span>Rate</span><span></span></div>
+        <div class="inv-line head"><spanविवरण/span><spanमात्रा/span><spanदर/span><span></span></div>
       </div>
 
       <div class="totals" id="totalsBox"></div>
 
-      <div class="field full" style="margin-top:14px"><label>Notes (printed on invoice)</label><input type="text" id="notes" placeholder="Thank you for your business!"></div>
+      <div class="field full" style="margin-top:14px"><labelनोट्स (चालान पर मुद्रित)/label><input type="text" id="notes" placeholder="Thank you for your business!"></div>
 
       <div class="btn-row">
-        <button id="pdfBtn" class="btn primary" type="button">Download PDF invoice</button>
+        <button id="pdfBtn" class="btn primary" type="button"पीडीएफ चालान डाउनलोड करें/button>
       </div>
       <div id="status" class="status"></div>
     </div>

@@ -92,6 +92,31 @@ def build_home(lang, tr):
     t=fix_common(t, tr, lang)
     return t
 
+
+def apply_toolui(t, tr, lang):
+    import html as H
+    mp = tr.get("toolui") or {}
+    if not mp:
+        return t
+    parts = re.split(r'(<script.*?</script>)', t, flags=re.S)
+    out = []
+    for i, seg in enumerate(parts):
+        if i % 2 == 1:
+            out.append(seg)
+            continue
+        def rep(m):
+            raw = m.group(1)
+            s = H.unescape(raw)
+            s = re.sub(r'\s+', ' ', s).strip()
+            v = mp.get(s)
+            if v:
+                esc = v.replace('&', '&amp;').replace('<', '&lt;')
+                return esc
+            return m.group(0)
+        seg = re.sub(r'>([^<>]+)<', rep, seg)
+        out.append(seg)
+    return ''.join(out)
+
 def build_tool(lang, tr, tool):
     t=open(f"tools/{tool}/index.html",encoding="utf-8").read()
     c=tr["tools"][tool]
@@ -116,6 +141,7 @@ def build_tool(lang, tr, tool):
     if m:
         # keep footer etc. safe: replace only details blocks region
         t=t[:m.start(2)]+''.join(blocks)+'\n    '+t[m.start(2):][len(m.group(2)):]
+    t=apply_toolui(t, tr, lang)
     t=fix_common(t, tr, lang)
     return t
 
