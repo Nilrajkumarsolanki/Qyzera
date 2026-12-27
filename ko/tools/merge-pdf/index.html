@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF 병합, PDF 분할 & 페이지 정리 — 무료 & 프라이빗 | ThePixtool</title>
+<meta name="description" content="여러 PDF 파일을 하나로 병합, 페이지 범위로 PDF 분할, 또는 페이지 삭제·회전·재배치. 업로드 없는, 워터마크 없는, 가입 없는 브라우저 기반 무료 PDF 편집기.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://thepixtool.pages.dev/ko/tools/merge-pdf/"><link rel="alternate" hreflang="en" href="https://thepixtool.pages.dev/"><link rel="alternate" hreflang="ar" href="https://thepixtool.pages.dev/ar/"><link rel="alternate" hreflang="bn" href="https://thepixtool.pages.dev/bn/"><link rel="alternate" hreflang="de" href="https://thepixtool.pages.dev/de/"><link rel="alternate" hreflang="es" href="https://thepixtool.pages.dev/es/"><link rel="alternate" hreflang="fr" href="https://thepixtool.pages.dev/fr/"><link rel="alternate" hreflang="gu" href="https://thepixtool.pages.dev/gu/"><link rel="alternate" hreflang="hi" href="https://thepixtool.pages.dev/hi/"><link rel="alternate" hreflang="id" href="https://thepixtool.pages.dev/id/"><link rel="alternate" hreflang="it" href="https://thepixtool.pages.dev/it/"><link rel="alternate" hreflang="ja" href="https://thepixtool.pages.dev/ja/"><link rel="alternate" hreflang="ko" href="https://thepixtool.pages.dev/ko/"><link rel="alternate" hreflang="nl" href="https://thepixtool.pages.dev/nl/"><link rel="alternate" hreflang="pl" href="https://thepixtool.pages.dev/pl/"><link rel="alternate" hreflang="pt" href="https://thepixtool.pages.dev/pt/"><link rel="alternate" hreflang="ru" href="https://thepixtool.pages.dev/ru/"><link rel="alternate" hreflang="th" href="https://thepixtool.pages.dev/th/"><link rel="alternate" hreflang="tr" href="https://thepixtool.pages.dev/tr/"><link rel="alternate" hreflang="vi" href="https://thepixtool.pages.dev/vi/"><link rel="alternate" hreflang="zh" href="https://thepixtool.pages.dev/zh/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PDF 병합, PDF 분할 & 페이지 정리 — 무료 & 프라이빗 | ThePixtool">
+<meta property="og:description" content="여러 PDF 파일을 하나로 병합, 페이지 범위로 PDF 분할, 또는 페이지 삭제·회전·재배치. 업로드 없는, 워터마크 없는, 가입 없는 브라우저 기반 무료 PDF 편집기.">
+<meta property="og:url" content="https://thepixtool.pages.dev/ko/tools/merge-pdf/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f46e5'/><text x='16' y='22' font-size='18' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'>T</text></svg>">
+<link rel="stylesheet" href="/assets/css/main.css">
+<style>
+.tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.tabs button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.pane{display:none}.pane.show{display:block}
+.page-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;margin-top:14px}
+.page-cell{background:#fafafc;border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;position:relative}
+.page-cell .num{font-size:12px;color:var(--muted);margin-bottom:6px}
+.page-cell img{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
+.page-cell .acts{display:flex;justify-content:center;gap:4px;margin-top:6px}
+.page-cell .acts button{border:none;background:#fff;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:13px;padding:3px 8px}
+.page-cell .acts button:hover{border-color:var(--accent);color:var(--accent)}
+.page-cell.deleted{opacity:.35}
+.page-cell.deleted img{filter:grayscale(1)}
+#organizeHint{font-size:13px;color:var(--muted);margin-top:10px}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ThePixtool Merge, Split & Organize PDF","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description": "여러 PDF 파일을 하나로 병합, 페이지 범위로 PDF 분할, 또는 페이지 삭제·회전·재배치. 업로드 없는, 워터마크 없는, 가입 없는 브라우저 기반 무료 PDF 편집기."}
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type": "Question", "name": "파일이 어딘가로 업로드되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 모든 작업은 브라우저 안에서 이루어집니다. PDF는 기기에서 읽히고, 기기에서 수정되고, 브라우저가 저장합니다."}},{"@type": "Question", "name": "병합하면 품질이 떨어지나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 페이지는 있는 그대로 복사되므로, 텍스트·이미지·스캔 품질이 모두 동일하게 유지됩니다."}},{"@type": "Question", "name": "페이지 범위는 어떻게 쓰나요?", "acceptedAnswer": {"@type": "Answer", "text": "페이지 사이는 쉼표, 범위는 하이픈으로: 1-3, 5, 8-10은 1~3쪽, 5쪽, 8~10쪽을 추출합니다."}},{"@type": "Question", "name": "제 휴대폰에서도 작동하나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. Android와 iPhone 모바일 브라우저, 그리고 Windows, Mac, Linux 데스크톱에서 작동합니다. 앱 설치가 필요 없습니다."}}]} </script>
+<!-- thepixtool-preload -->
+  <link rel="preload" as="script" href="/assets/js/vendor/pdf.min.js" crossorigin>
+  <link rel="preload" as="script" href="/assets/js/vendor/pdf.worker.min.js" crossorigin>
+  <link rel="preload" as="script" href="/assets/js/vendor/pdf-lib.min.js" crossorigin>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/"><span class="mark">T</span>ThePixtool</a>
+    <nav>
+      <a class="nav-link" href="/ko/tools/compress-pdf/">PDF 압축</a>
+      <a class="nav-link" href="/ko/tools/edit-pdf/">PDF 편집</a>
+      <a class="nav-link" href="/ko/">모든 도구</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="tool-hero wrap">
+    <h1>PDF 병합·분할·정리</h1>
+    <p class="sub">PDF를 하나로 합치고, 필요한 페이지만 꺼내거나, 페이지를 삭제·회전·재배치하세요. 무료, 워터마크 없음, 파일은 브라우저를 떠나지 않습니다.</p>
+  </section>
+
+  <div class="wrap">
+    <div class="tool-panel">
+      <div class="tabs" role="tablist">
+        <button id="tabMerge" class="active" type="button">Merge PDFs</button>
+        <button id="tabSplit" type="button">Split / Extract</button>
+        <button id="tabOrganize" type="button">Organize pages</button>
+      </div>
+
+      <div id="paneMerge" class="pane show">
+        <div id="dropMerge" class="dropzone">
+          <div class="big">Add PDF files to merge</div>
+          <div class="small">Click to choose files or drag &amp; drop. Two or more PDFs.</div>
+        </div>
+        <div id="mergeList" class="file-list"></div>
+        <div class="btn-row">
+          <button id="mergeBtn" class="btn primary" disabled>Merge into one PDF</button>
+        </div>
+        <div id="mergeStatus" class="status"></div>
+        <div id="mergeResult" class="result-box">
+          <div class="size-line" id="mergeLine"></div>
+          <div class="btn-row"><button id="mergeDownload" class="btn primary">Download merged PDF</button></div>
+        </div>
+      </div>
+
+      <div id="paneSplit" class="pane">
+        <div id="dropSplit" class="dropzone">
+          <div class="big">Add a PDF to split</div>
+          <div class="small">Click to choose a file or drag &amp; drop. One PDF at a time.</div>
+        </div>
+        <div id="splitList" class="file-list"></div>
+        <fieldset class="opts">
+          <legend>설정</legend>
+          <div class="opt-row">
+            <label>Pages <input type="text" id="splitRanges" placeholder="e.g. 1-3, 5, 8-10" style="width:200px"></label>
+          </div>
+        </fieldset>
+        <div class="btn-row">
+          <button id="splitBtn" class="btn primary" disabled>Extract pages</button>
+        </div>
+        <div id="splitStatus" class="status"></div>
+        <div id="splitResult" class="result-box">
+          <div class="size-line" id="splitLine"></div>
+          <div class="btn-row"><button id="splitDownload" class="btn primary">Download extracted PDF</button></div>
+        </div>
+      </div>
+
+      <div id="paneOrganize" class="pane">
+        <div id="dropOrg" class="dropzone">
+          <div class="big">Add a PDF to organize</div>
+          <div class="small">Click to choose a file or drag &amp; drop. One PDF at a time.</div>
+        </div>
+        <div id="orgList" class="file-list"></div>
+        <div class="page-grid" id="orgGrid"></div>
+        <div id="organizeHint"></div>
+        <div class="btn-row">
+          <button id="orgBtn" class="btn primary" disabled>Save organized PDF</button>
+        </div>
+        <div id="orgStatus" class="status"></div>
+        <div id="orgResult" class="result-box">
+          <div class="size-line" id="orgLine"></div>
+          <div class="btn-row"><button id="orgDownload" class="btn primary">Download PDF</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ad-slot leader" data-ad-slot="tool-mid" aria-hidden="true" style="margin:28px 0"></div>
+
+    <section class="section">
+      <h2>How it works</h2>
+      <ol class="steps"><li><strong>병합:</strong> PDF를 임의 순서로 추가하고, 화살표로 배치한 뒤 하나의 파일로 병합하세요.</li><li><strong>분할/추출:</strong> PDF 하나를 추가하고 1-3, 5, 8-10처럼 페이지 번호를 입력해 해당 페이지를 새 PDF로 옮기세요.</li><li><strong>정리:</strong> 각 페이지를 썸네일로 보고, 삭제하거나 회전한 뒤 정리된 PDF를 저장하세요.</li></ol>
+    </section>
+
+    <section class="section faq">
+      <h2>자주 묻는 질문</h2>
+      <details open><summary>파일이 어딘가로 업로드되나요?</summary><p>아니요. 모든 작업은 브라우저 안에서 이루어집니다. PDF는 기기에서 읽히고, 기기에서 수정되고, 브라우저가 저장합니다.</p></details><details><summary>병합하면 품질이 떨어지나요?</summary><p>아니요. 페이지는 있는 그대로 복사되므로, 텍스트·이미지·스캔 품질이 모두 동일하게 유지됩니다.</p></details><details><summary>페이지 범위는 어떻게 쓰나요?</summary><p>페이지 사이는 쉼표, 범위는 하이픈으로: 1-3, 5, 8-10은 1~3쪽, 5쪽, 8~10쪽을 추출합니다.</p></details><details><summary>제 휴대폰에서도 작동하나요?</summary><p>네. Android와 iPhone 모바일 브라우저, 그리고 Windows, Mac, Linux 데스크톱에서 작동합니다. 앱 설치가 필요 없습니다.</p></details>
+    
+
+    <section class="section">
+      <h2>다른 무료 도구</h2>
+      <div class="related">
+        <a href="/ko/tools/edit-pdf/">PDF 편집</a>
+        <a href="/ko/tools/compress-pdf/">PDF 압축</a>
+        <a href="/ko/tools/jpg-to-pdf/">JPG→PDF</a>
+        <a href="/ko/tools/pdf-to-jpg/">PDF→JPG</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap cols">
+    <div>© 2026 ThePixtool. 모든 도구는 영원히 무료입니다.</div>
+    <div class="related">
+      <a href="/about/">회사 소개</a><a href="/privacy/">개인정보 보호</a><a href="/terms/">약관</a><a href="/contact/">문의</a>
+    </div>
+  </div>
+</footer>
+<script>window.FWT_PRELOAD=['pdfjs','pdf-lib'];</script>
+<script src="/assets/js/app.js"></script>
+
+<script>
+(function () {
+  'use strict';
+  function tab(name) {
+    ['Merge', 'Split', 'Organize'].forEach(function (n) {
+      document.getElementById('tab' + n).classList.toggle('active', n === name);
+      document.getElementById('pane' + n).classList.toggle('show', n === name);
+    });
+  }
+  ['Merge', 'Split', 'Organize'].forEach(function (n) {
+    document.getElementById('tab' + n).addEventListener('click', function () { tab(n); });
+  });
+
+  function parseRanges(text, max) {
+    var out = [];
+    text.split(',').forEach(function (part) {
+      part = part.trim();
+      if (!part) return;
+      var m = part.match(/^(\d+)\s*-\s*(\d+)$/);
+      if (m) {
+        var a = parseInt(m[1], 10), b = parseInt(m[2], 10);
+        if (a > b) { var t = a; a = b; b = t; }
+        for (var i = a; i <= b; i++) out.push(i);
+      } else if (/^\d+$/.test(part)) {
+        out.push(parseInt(part, 10));
+      }
+    });
+    out = out.filter(function (n, i, arr) { return n >= 1 && n <= max && arr.indexOf(n) === i; });
+    return out.sort(function (a, b) { return a - b; });
+  }
+
+  /* ---------- MERGE ---------- */
+  var mergeFiles = [];
+  var mergeBlob = null;
+  var dropMerge = document.getElementById('dropMerge');
+  var mergeList = document.getElementById('mergeList');
+  var mergeBtn = document.getElementById('mergeBtn');
+  var mergeStatus = document.getElementById('mergeStatus');
+  var mergeResult = document.getElementById('mergeResult');
+  var mergeLine = document.getElementById('mergeLine');
+  var mergeDownload = document.getElementById('mergeDownload');
+
+  function renderMerge() {
+    mergeList.textContent = '';
+    mergeFiles.forEach(function (f, idx) {
+      var row = document.createElement('div');
+      row.className = 'file-row';
+      var name = document.createElement('span'); name.className = 'name'; name.textContent = (idx + 1) + '. ' + f.name;
+      var size = document.createElement('span'); size.className = 'size'; size.textContent = FWT.formatBytes(f.size);
+      var up = document.createElement('button'); up.className = 'iconbtn'; up.type = 'button'; up.textContent = '\u2191'; up.disabled = idx === 0;
+      var down = document.createElement('button'); down.className = 'iconbtn'; down.type = 'button'; down.textContent = '\u2193'; down.disabled = idx === mergeFiles.length - 1;
+      var rm = document.createElement('button'); rm.className = 'iconbtn'; rm.type = 'button'; rm.textContent = '\u2715';
+      up.addEventListener('click', function () { var t = mergeFiles[idx - 1]; mergeFiles[idx - 1] = mergeFiles[idx]; mergeFiles[idx] = t; renderMerge(); });
+      down.addEventListener('click', function () { var t = mergeFiles[idx + 1]; mergeFiles[idx + 1] = mergeFiles[idx]; mergeFiles[idx] = t; renderMerge(); });
+      rm.addEventListener('click', function () { mergeFiles.splice(idx, 1); renderMerge(); });
+      row.appendChild(name); row.appendChild(size); row.appendChild(up); row.appendChild(down); row.appendChild(rm);
+      mergeList.appendChild(row);
+    });
+    mergeBtn.disabled = mergeFiles.length < 2;
+    mergeResult.classList.remove('show');
+    mergeBlob = null;
+  }
+
+  mergeBtn.addEventListener('click', function () {
+    if (mergeFiles.length < 2) return;
+    mergeBtn.disabled = true;
+    mergeResult.classList.remove('show');
+    FWT.setStatus(mergeStatus, 'Loading the PDF engine\u2026', 'info');
+    FWT.loadLib('pdf-lib').then(function (PDFLib) {
+      return PDFLib.PDFDocument.create().then(function (out) {
+        var chain = Promise.resolve();
+        mergeFiles.forEach(function (f) {
+          chain = chain.then(function () {
+            FWT.setStatus(mergeStatus, 'Adding ' + f.name + '\u2026', 'info');
+            return f.arrayBuffer().then(function (buf) {
+              return PDFLib.PDFDocument.load(buf, { ignoreEncryption: false }).then(function (src) {
+                return out.copyPages(src, src.getPageIndices()).then(function (pages) {
+                  pages.forEach(function (p) { out.addPage(p); });
+                });
+              });
+            });
+          });
+        });
+        return chain.then(function () { return out.save({ useObjectStreams: true }); });
+      });
+    }).then(function (bytes) {
+      mergeBlob = new Blob([bytes], { type: 'application/pdf' });
+      mergeLine.textContent = 'Merged! ' + mergeFiles.length + ' files \u00b7 ' + FWT.formatBytes(mergeBlob.size);
+      mergeResult.classList.add('show');
+      FWT.setStatus(mergeStatus, '', '');
+    }).catch(function (err) {
+      FWT.setStatus(mergeStatus, err && err.message ? err.message : 'Could not merge these PDFs. Make sure they are not password-protected.', 'err');
+    }).then(function () { mergeBtn.disabled = mergeFiles.length < 2; });
+  });
+
+  mergeDownload.addEventListener('click', function () {
+    if (mergeBlob) FWT.downloadBlob(mergeBlob, 'thepixtool-merged.pdf');
+  });
+
+  FWT.wireDropzone(dropMerge, { multiple: true, accept: 'application/pdf,.pdf' }, function (files) {
+    files.forEach(function (f) { if (/\.pdf$/i.test(f.name) || f.type === 'application/pdf') mergeFiles.push(f); });
+    renderMerge();
+    FWT.setStatus(mergeStatus, mergeFiles.length + ' PDF' + (mergeFiles.length === 1 ? '' : 's') + ' added.', 'info');
+  });
+
+  /* ---------- SPLIT ---------- */
+  var splitFile = null;
+  var splitBlob = null;
+  var dropSplit = document.getElementById('dropSplit');
+  var splitList = document.getElementById('splitList');
+  var splitBtn = document.getElementById('splitBtn');
+  var splitStatus = document.getElementById('splitStatus');
+  var splitResult = document.getElementById('splitResult');
+  var splitLine = document.getElementById('splitLine');
+  var splitDownload = document.getElementById('splitDownload');
+  var splitRangesEl = document.getElementById('splitRanges');
+
+  function renderSplit() {
+    splitList.textContent = '';
+    if (!splitFile) return;
+    var row = document.createElement('div');
+    row.className = 'file-row';
+    var name = document.createElement('span'); name.className = 'name'; name.textContent = splitFile.name;
+    var size = document.createElement('span'); size.className = 'size'; size.textContent = FWT.formatBytes(splitFile.size);
+    var rm = document.createElement('button'); rm.className = 'iconbtn'; rm.type = 'button'; rm.textContent = '\u2715';
+    rm.addEventListener('click', function () { splitFile = null; splitBtn.disabled = true; renderSplit(); });
+    row.appendChild(name); row.appendChild(size); row.appendChild(rm);
+    splitList.appendChild(row);
+  }
+
+  splitRangesEl.addEventListener('input', function () { splitBtn.disabled = !splitFile || !splitRangesEl.value.trim(); });
+
+  splitBtn.addEventListener('click', function () {
+    if (!splitFile) return;
+    var ranges = parseRanges(splitRangesEl.value, 100000);
+    if (!ranges.length) { FWT.setStatus(splitStatus, 'Type the pages you want, like 1-3, 5, 8-10.', 'err'); return; }
+    splitBtn.disabled = true;
+    splitResult.classList.remove('show');
+    FWT.setStatus(splitStatus, 'Loading the PDF engine\u2026', 'info');
+    FWT.loadLib('pdf-lib').then(function (PDFLib) {
+      return splitFile.arrayBuffer().then(function (buf) {
+        return PDFLib.PDFDocument.load(buf, { ignoreEncryption: false }).then(function (src) {
+          var max = src.getPageCount();
+          ranges = parseRanges(splitRangesEl.value, max);
+          if (!ranges.length) throw new Error('This PDF has ' + max + ' pages. Choose pages from 1 to ' + max + '.');
+          return PDFLib.PDFDocument.create().then(function (out) {
+            return out.copyPages(src, ranges.map(function (n) { return n - 1; })).then(function (pages) {
+              pages.forEach(function (p) { out.addPage(p); });
+              return out.save({ useObjectStreams: true });
+            });
+          });
+        });
+      });
+    }).then(function (bytes) {
+      splitBlob = new Blob([bytes], { type: 'application/pdf' });
+      splitLine.textContent = 'Extracted ' + ranges.length + ' page' + (ranges.length > 1 ? 's' : '') + ' \u00b7 ' + FWT.formatBytes(splitBlob.size);
+      splitResult.classList.add('show');
+      FWT.setStatus(splitStatus, '', '');
+    }).catch(function (err) {
+      FWT.setStatus(splitStatus, err && err.message ? err.message : 'Could not read this PDF. Make sure it is not password-protected.', 'err');
+    }).then(function () { splitBtn.disabled = !splitFile || !splitRangesEl.value.trim(); });
+  });
+
+  splitDownload.addEventListener('click', function () {
+    if (splitBlob) FWT.downloadBlob(splitBlob, 'thepixtool-extracted-pages.pdf');
+  });
+
+  FWT.wireDropzone(dropSplit, { multiple: false, accept: 'application/pdf,.pdf' }, function (files) {
+    if (files[0] && (/\.pdf$/i.test(files[0].name) || files[0].type === 'application/pdf')) {
+      splitFile = files[0];
+      splitResult.classList.remove('show');
+      splitBlob = null;
+      renderSplit();
+      FWT.setStatus(splitStatus, '', '');
+    }
+  });
+
+  /* ---------- ORGANIZE ---------- */
+  var orgFile = null;
+  var orgBlob = null;
+  var orgPages = [];    // {index0, rotation, deleted}
+  var dropOrg = document.getElementById('dropOrg');
+  var orgList = document.getElementById('orgList');
+  var orgGrid = document.getElementById('orgGrid');
+  var orgBtn = document.getElementById('orgBtn');
+  var orgStatus = document.getElementById('orgStatus');
+  var orgResult = document.getElementById('orgResult');
+  var orgLine = document.getElementById('orgLine');
+  var orgDownload = document.getElementById('orgDownload');
+  var orgHint = document.getElementById('organizeHint');
+  var MAX_THUMBS = 60;
+
+  var thumbs = [];
+
+  function buildCell(k) {
+    var cell = document.createElement('div');
+    cell.className = 'page-cell' + (orgPages[k].deleted ? ' deleted' : '');
+    cell.dataset.k = k;
+    var num = document.createElement('div');
+    num.className = 'num';
+    num.textContent = 'Page ' + (k + 1);
+    var img = document.createElement('img');
+    img.src = thumbs[k]; img.alt = 'Page ' + (k + 1); img.loading = 'lazy';
+    var acts = document.createElement('div');
+    acts.className = 'acts';
+    function btn(txt, title, fn, dis) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = txt; b.title = title;
+      if (dis) b.disabled = true;
+      b.addEventListener('click', fn);
+      return b;
+    }
+    acts.appendChild(btn('\u25C0', 'Move left', function () { movePage(k, -1); }, k === 0));
+    acts.appendChild(btn('\u25B6', 'Move right', function () { movePage(k, 1); }, k === orgPages.length - 1));
+    acts.appendChild(btn('\u21BA', 'Rotate left', function () {
+      orgPages[k].rotation = (orgPages[k].rotation + 270) % 360;
+      refreshCell(k);
+    }));
+    acts.appendChild(btn('\u21BB', 'Rotate right', function () {
+      orgPages[k].rotation = (orgPages[k].rotation + 90) % 360;
+      refreshCell(k);
+    }));
+    acts.appendChild(btn('\u2715', orgPages[k].deleted ? 'Restore page' : 'Delete page', function () {
+      orgPages[k].deleted = !orgPages[k].deleted;
+      refreshCell(k);
+    }));
+    cell.appendChild(num); cell.appendChild(img); cell.appendChild(acts);
+    return cell;
+  }
+
+  function movePage(k, dir) {
+    var j = k + dir;
+    if (j < 0 || j >= orgGrid.children.length || k >= orgGrid.children.length) return;
+    var t = orgPages[k]; orgPages[k] = orgPages[j]; orgPages[j] = t;
+    var u = thumbs[k]; thumbs[k] = thumbs[j]; thumbs[j] = u;
+    orgGrid.replaceChild(buildCell(k), orgGrid.children[k]);
+    orgGrid.replaceChild(buildCell(j), orgGrid.children[j]);
+  }
+
+  function renderOrg() {
+    orgList.textContent = '';
+    if (!orgFile) return;
+    var row = document.createElement('div');
+    row.className = 'file-row';
+    var name = document.createElement('span'); name.className = 'name'; name.textContent = orgFile.name;
+    var size = document.createElement('span'); size.className = 'size'; size.textContent = FWT.formatBytes(orgFile.size);
+    var rm = document.createElement('button'); rm.className = 'iconbtn'; rm.type = 'button'; rm.textContent = '\u2715';
+    rm.addEventListener('click', function () { orgFile = null; orgPages = []; orgBtn.disabled = true; renderOrg(); });
+    row.appendChild(name); row.appendChild(size); row.appendChild(rm);
+    orgList.appendChild(row);
+  }
+
+  function drawThumbs(pdf) {
+    orgGrid.textContent = '';
+    thumbs = [];
+    var count = Math.min(orgPages.length, MAX_THUMBS);
+    var canvas = document.createElement('canvas');
+    var ctx = canvas.getContext('2d');
+    var chain = Promise.resolve();
+    for (var k = 0; k < count; k++) (function (k) {
+      chain = chain.then(function () {
+        FWT.setStatus(orgStatus, 'Building page previews ' + (k + 1) + ' of ' + count + '\u2026', 'info');
+        return pdf.getPage(orgPages[k].index0 + 1).then(function (pg) {
+          var base = pg.getViewport({ scale: 1 });
+          var s = 130 / Math.max(base.width, base.height);
+          var vp = pg.getViewport({ scale: s, rotation: (base.rotation + orgPages[k].rotation) % 360 });
+          canvas.width = Math.max(1, Math.floor(vp.width));
+          canvas.height = Math.max(1, Math.floor(vp.height));
+          ctx.fillStyle = '#fff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          return pg.render({ canvasContext: ctx, viewport: vp }).promise.then(function () {
+            return new Promise(function (res) { canvas.toBlob(function (b) { res(b); }, 'image/jpeg', 0.7); });
+          }).then(function (b) {
+            thumbs[k] = URL.createObjectURL(b);
+            orgGrid.appendChild(buildCell(k));
+          });
+        });
+      });
+    })(k);
+    chain.then(function () {
+      var left = orgPages.length - count;
+      orgHint.textContent = left > 0
+        ? ('Showing the first ' + count + ' of ' + orgPages.length + ' pages. Saving works on all ' + orgPages.length + ' pages; rotate, delete and reorder apply to what you see.')
+        : '';
+      FWT.setStatus(orgStatus, '', '');
+      orgBtn.disabled = false;
+    }).catch(function () {
+      FWT.setStatus(orgStatus, 'Could not build previews for this PDF.', 'err');
+      orgBtn.disabled = false;
+    });
+  }
+
+  function refreshCell(k) {
+    var cell = orgGrid.querySelector('[data-k="' + k + '"]');
+    if (!cell) return;
+    cell.classList.toggle('deleted', !!orgPages[k].deleted);
+    var btn = cell.querySelector('.acts button:nth-child(5)');
+    if (btn) btn.title = orgPages[k].deleted ? 'Restore page' : 'Delete page';
+  }
+
+  orgBtn.addEventListener('click', function () {
+    if (!orgFile) return;
+    orgBtn.disabled = true;
+    orgResult.classList.remove('show');
+    FWT.setStatus(orgStatus, 'Loading the PDF engine\u2026', 'info');
+    Promise.all([FWT.loadLib('pdf-lib'), FWT.loadLib('pdfjs')]).then(function (libs) {
+      var PDFLib = libs[0], pdfjsLib = libs[1];
+      return orgFile.arrayBuffer().then(function (buf) {
+        var srcLib = PDFLib.PDFDocument.load(buf.slice(0), { ignoreEncryption: false });
+        var pdfPromise = pdfjsLib.getDocument({ data: buf.slice(0) }).promise;
+        return Promise.all([srcLib, pdfPromise]);
+      });
+    }).then(function (rs) {
+      var src = rs[0], PDFLib = null;
+      return FWT.loadLib('pdf-lib').then(function (PL) {
+        var out0 = PL.PDFDocument.create();
+        return out0.then(function (out) {
+          var keep = orgPages.filter(function (p) { return !p.deleted; });
+          if (!keep.length) throw new Error('All pages are deleted. Restore at least one page.');
+          return out.copyPages(src, keep.map(function (p) { return p.index0; })).then(function (pages) {
+            var deg = PL.degrees;
+            pages.forEach(function (pg, i) {
+              var rot = keep[i].rotation;
+              if (rot) {
+                var baseAngle = pg.getRotation().angle || 0;
+                pg.setRotation(deg((baseAngle + rot) % 360));
+              }
+              out.addPage(pg);
+            });
+            return out.save({ useObjectStreams: true });
+          });
+        });
+      });
+    }).then(function (bytes) {
+      orgBlob = new Blob([bytes], { type: 'application/pdf' });
+      var kept = orgPages.filter(function (p) { return !p.deleted; }).length;
+      orgLine.textContent = 'Saved! ' + kept + ' of ' + orgPages.length + ' pages \u00b7 ' + FWT.formatBytes(orgBlob.size);
+      orgResult.classList.add('show');
+      FWT.setStatus(orgStatus, '', '');
+    }).catch(function (err) {
+      FWT.setStatus(orgStatus, err && err.message ? err.message : 'Could not save this PDF.', 'err');
+    }).then(function () { orgBtn.disabled = !orgFile; });
+  });
+
+  orgDownload.addEventListener('click', function () {
+    if (orgBlob) FWT.downloadBlob(orgBlob, 'thepixtool-organized.pdf');
+  });
+
+  FWT.wireDropzone(dropOrg, { multiple: false, accept: 'application/pdf,.pdf' }, function (files) {
+    if (!files[0] || !(/\.pdf$/i.test(files[0].name) || files[0].type === 'application/pdf')) return;
+    orgFile = files[0];
+    orgBlob = null;
+    orgResult.classList.remove('show');
+    orgBtn.disabled = true;
+    orgGrid.textContent = '';
+    renderOrg();
+    FWT.loadLib('pdfjs').then(function (pdfjsLib) {
+      return orgFile.arrayBuffer().then(function (buf) {
+        return pdfjsLib.getDocument({ data: buf }).promise;
+      });
+    }).then(function (pdf) {
+      orgPages = [];
+      for (var i = 0; i < pdf.numPages; i++) orgPages.push({ index0: i, rotation: 0, deleted: false });
+      if (orgPages.length > MAX_THUMBS) {
+        orgHint.textContent = '';
+      }
+      drawThumbs(pdf);
+    }).catch(function () {
+      FWT.setStatus(orgStatus, 'Could not read this PDF. Make sure it is not password-protected.', 'err');
+    });
+  });
+})();
+</script>
+<script id="thepixtool-prefetch">
+(function () {
+  var conn = navigator.connection || {};
+  if (conn.saveData) return;
+  var done = {};
+  function warm(u) {
+    if (done[u]) return; done[u] = 1;
+    try { fetch(u, { credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+  }
+  var links = document.querySelectorAll('a[href]');
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || a.target === '_blank') return;
+      if (!/^(https?:\/\/thepixtool\.pages\.dev\/|\/)/.test(a.href)) return;
+      if (a.href.indexOf('#') !== -1 && a.pathname === location.pathname) return;
+      a.addEventListener('pointerenter', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('touchstart', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('mousedown', function () { warm(a.href); }, { passive: true });
+    })(links[i]);
+  }
+})();
+</script>
+</body>
+</html>

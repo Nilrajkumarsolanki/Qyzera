@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convertisseur JPG en PDF — Gratuit, sans envoi, sans filigrane | ThePixtool</title>
+<meta name="description" content="Convertissez des photos JPG, PNG, WebP et HEIC en un seul PDF dans votre navigateur. Convertisseur JPG en PDF gratuit, sans envoi, sans filigrane ni inscription — vos images ne quittent jamais votre appareil.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://thepixtool.pages.dev/fr/tools/jpg-to-pdf/"><link rel="alternate" hreflang="en" href="https://thepixtool.pages.dev/"><link rel="alternate" hreflang="ar" href="https://thepixtool.pages.dev/ar/"><link rel="alternate" hreflang="bn" href="https://thepixtool.pages.dev/bn/"><link rel="alternate" hreflang="de" href="https://thepixtool.pages.dev/de/"><link rel="alternate" hreflang="es" href="https://thepixtool.pages.dev/es/"><link rel="alternate" hreflang="fr" href="https://thepixtool.pages.dev/fr/"><link rel="alternate" hreflang="gu" href="https://thepixtool.pages.dev/gu/"><link rel="alternate" hreflang="hi" href="https://thepixtool.pages.dev/hi/"><link rel="alternate" hreflang="id" href="https://thepixtool.pages.dev/id/"><link rel="alternate" hreflang="it" href="https://thepixtool.pages.dev/it/"><link rel="alternate" hreflang="ja" href="https://thepixtool.pages.dev/ja/"><link rel="alternate" hreflang="ko" href="https://thepixtool.pages.dev/ko/"><link rel="alternate" hreflang="nl" href="https://thepixtool.pages.dev/nl/"><link rel="alternate" hreflang="pl" href="https://thepixtool.pages.dev/pl/"><link rel="alternate" hreflang="pt" href="https://thepixtool.pages.dev/pt/"><link rel="alternate" hreflang="ru" href="https://thepixtool.pages.dev/ru/"><link rel="alternate" hreflang="th" href="https://thepixtool.pages.dev/th/"><link rel="alternate" hreflang="tr" href="https://thepixtool.pages.dev/tr/"><link rel="alternate" hreflang="vi" href="https://thepixtool.pages.dev/vi/"><link rel="alternate" hreflang="zh" href="https://thepixtool.pages.dev/zh/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Convertisseur JPG en PDF — Gratuit, sans envoi, sans filigrane | ThePixtool">
+<meta property="og:description" content="Convertissez des photos JPG, PNG, WebP et HEIC en un seul PDF dans votre navigateur. Convertisseur JPG en PDF gratuit, sans envoi, sans filigrane ni inscription — vos images ne quittent jamais votre appareil.">
+<meta property="og:url" content="https://thepixtool.pages.dev/fr/tools/jpg-to-pdf/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f46e5'/><text x='16' y='22' font-size='18' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'>T</text></svg>">
+<link rel="stylesheet" href="/assets/css/main.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ThePixtool JPG to PDF Converter","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description": "Convertissez des photos JPG, PNG, WebP et HEIC en un seul PDF dans votre navigateur. Convertisseur JPG en PDF gratuit, sans envoi, sans filigrane ni inscription — vos images ne quittent jamais votre appareil."}
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type": "Question", "name": "Mes images sont-elles envoyées quelque part ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Ce convertisseur fonctionne entièrement dans votre navigateur. Vos photos sont lues depuis votre appareil, assemblées en un PDF sur votre appareil et enregistrées par votre navigateur. Rien n'est envoyé et rien n'est conservé."}},{"@type": "Question", "name": "Quels formats d'image fonctionnent ?", "acceptedAnswer": {"@type": "Answer", "text": "JPG, PNG et WebP se convertissent directement. Les GIF sont convertis à partir de leur première image. Si vos photos sont en HEIC (photos d'iPhone), convertissez-les d'abord avec notre <a href=\"/tools/convert-images/\">convertisseur HEIC en JPG</a> gratuit."}},{"@type": "Question", "name": "Puis-je choisir la page de chaque image ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Chaque image devient une page du PDF et vous pouvez réordonner ou supprimer des images avant la conversion, pour que les pages sortent exactement comme vous le voulez."}},{"@type": "Question", "name": "Ça marche sur mon téléphone ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Ça marche dans les navigateurs mobiles Android et iPhone, et sur Windows, Mac et Linux. Aucune application à installer."}}]} </script>
+<!-- thepixtool-preload -->
+  <link rel="preload" as="script" href="/assets/js/vendor/pdf-lib.min.js" crossorigin>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/"><span class="mark">T</span>ThePixtool</a>
+    <nav>
+      <a class="nav-link" href="/fr/tools/pdf-to-jpg/">PDF en JPG</a>
+      <a class="nav-link" href="/fr/tools/compress-pdf/">Compresser PDF</a>
+      <a class="nav-link" href="/fr/">Tous les outils</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="tool-hero wrap">
+    <h1>Convertisseur JPG en PDF</h1>
+    <p class="sub">Assemblez des images JPG, PNG ou WebP en un PDF propre. Gratuit, sans filigrane, et tout se passe dans votre navigateur — vos photos ne quittent jamais votre appareil.</p>
+  </section>
+
+  <div class="wrap">
+    <div class="tool-panel">
+      <div id="dropzone" class="dropzone">
+        <div class="big">Add your images</div>
+        <div class="small">Click to choose files or drag &amp; drop. JPG, PNG, WebP supported.</div>
+      </div>
+
+      <div id="fileList" class="file-list"></div>
+
+      <fieldset class="opts">
+        <legend>Réglages</legend>
+        <div class="opt-row">
+          <label>Page size
+            <select id="pageSize">
+              <option value="a4" selected>A4</option>
+              <option value="letter">US Letter</option>
+              <option value="fit">Fit to image</option>
+            </select>
+          </label>
+          <label>Orientation
+            <select id="orientation">
+              <option value="auto" selected>Auto (per image)</option>
+              <option value="portrait">Portrait</option>
+              <option value="landscape">Landscape</option>
+            </select>
+          </label>
+          <label>Margin
+            <select id="margin">
+              <option value="none">None</option>
+              <option value="small" selected>Small</option>
+              <option value="normal">Normal</option>
+            </select>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="btn-row">
+        <button id="convertBtn" class="btn primary" disabled>Convert to PDF</button>
+        <button id="clearBtn" class="btn" disabled>Clear all</button>
+      </div>
+      <progress id="progress" value="0" max="100" style="display:none"></progress>
+      <div id="status" class="status"></div>
+      <div id="resultBox" class="result-box">
+        <div class="size-line" id="resultLine"></div>
+        <div class="btn-row"><button id="downloadBtn" class="btn primary">Download PDF</button></div>
+      </div>
+    </div>
+
+    <div class="ad-slot leader" data-ad-slot="tool-mid" aria-hidden="true" style="margin:28px 0"></div>
+
+    <section class="section">
+      <h2>Comment l'utiliser</h2>
+      <ol class="steps"><li>Ajoutez vos images — cliquez sur le cadre ci-dessus ou glissez-déposez. Utilisez les flèches pour ordonner les pages.</li><li>Choisissez le format de page (A4, lettre US ou ajuster à l'image) et la marge souhaitée.</li><li>Cliquez sur <strong>Convertir en PDF</strong>. Votre PDF est créé sur votre appareil et se télécharge aussitôt.</li></ol>
+    </section>
+
+    <section class="section faq">
+      <h2>Questions fréquentes</h2>
+      <details open><summary>Mes images sont-elles envoyées quelque part ?</summary><p>Non. Ce convertisseur fonctionne entièrement dans votre navigateur. Vos photos sont lues depuis votre appareil, assemblées en un PDF sur votre appareil et enregistrées par votre navigateur. Rien n'est envoyé et rien n'est conservé.</p></details><details><summary>Quels formats d'image fonctionnent ?</summary><p>JPG, PNG et WebP se convertissent directement. Les GIF sont convertis à partir de leur première image. Si vos photos sont en HEIC (photos d'iPhone), convertissez-les d'abord avec notre <a href="/fr/tools/convert-images/">Convertir images</a> gratuit.</p></details><details><summary>Puis-je choisir la page de chaque image ?</summary><p>Oui. Chaque image devient une page du PDF et vous pouvez réordonner ou supprimer des images avant la conversion, pour que les pages sortent exactement comme vous le voulez.</p></details><details><summary>Ça marche sur mon téléphone ?</summary><p>Oui. Ça marche dans les navigateurs mobiles Android et iPhone, et sur Windows, Mac et Linux. Aucune application à installer.</p></details>
+    
+
+    <section class="section">
+      <h2>Plus d'outils gratuits</h2>
+      <div class="related">
+        <a href="/fr/tools/pdf-to-jpg/">PDF en JPG</a>
+        <a href="/fr/tools/compress-pdf/">Compresser PDF</a>
+        <a href="/fr/tools/compress-image/">Compresser image</a>
+        <a href="/fr/tools/merge-pdf/">Fusionner PDF</a>
+        <a href="/fr/tools/convert-images/">Convertir images</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap cols">
+    <div>© 2026 ThePixtool. Chaque outil reste gratuit pour toujours.</div>
+    <div class="related">
+      <a href="/about/">À propos</a><a href="/privacy/">Confidentialité</a><a href="/terms/">Conditions</a><a href="/contact/">Contact</a>
+    </div>
+  </div>
+</footer>
+<script>window.FWT_PRELOAD=['pdf-lib'];</script>
+<script src="/assets/js/app.js"></script>
+
+<script>
+(function () {
+  'use strict';
+  var drop = document.getElementById('dropzone');
+  var listEl = document.getElementById('fileList');
+  var convertBtn = document.getElementById('convertBtn');
+  var clearBtn = document.getElementById('clearBtn');
+  var progressEl = document.getElementById('progress');
+  var statusEl = document.getElementById('status');
+  var resultBox = document.getElementById('resultBox');
+  var resultLine = document.getElementById('resultLine');
+  var downloadBtn = document.getElementById('downloadBtn');
+  var pageSizeEl = document.getElementById('pageSize');
+  var orientationEl = document.getElementById('orientation');
+  var marginEl = document.getElementById('margin');
+
+  var items = [];        // {id, file, ok}
+  var nextId = 1;
+  var outBlob = null;
+
+  function fmt(n) { return FWT.formatBytes(n); }
+
+  function render() {
+    listEl.textContent = '';
+    items.forEach(function (it, idx) {
+      var row = document.createElement('div');
+      row.className = 'file-row';
+
+      var name = document.createElement('span');
+      name.className = 'name';
+      name.textContent = (idx + 1) + '. ' + it.file.name;
+      row.appendChild(name);
+
+      var size = document.createElement('span');
+      size.className = 'size';
+      size.textContent = fmt(it.file.size);
+      row.appendChild(size);
+
+      function mkBtn(txt, title, fn, dis) {
+        var b = document.createElement('button');
+        b.className = 'iconbtn';
+        b.type = 'button';
+        b.textContent = txt;
+        b.title = title;
+        b.disabled = !!dis;
+        b.addEventListener('click', fn);
+        return b;
+      }
+      row.appendChild(mkBtn('\u2191', 'Move up', function () { swap(idx, -1); }, idx === 0));
+      row.appendChild(mkBtn('\u2193', 'Move down', function () { swap(idx, 1); }, idx === items.length - 1));
+      row.appendChild(mkBtn('\u2715', 'Remove', function () { items.splice(idx, 1); render(); }));
+
+      listEl.appendChild(row);
+    });
+    convertBtn.disabled = items.length === 0;
+    clearBtn.disabled = items.length === 0;
+    hideResult();
+  }
+
+  function swap(i, dir) {
+    var j = i + dir;
+    if (j < 0 || j >= items.length) return;
+    var t = items[i]; items[i] = items[j]; items[j] = t;
+    render();
+  }
+
+  function addFiles(files) {
+    var accepted = [];
+    files.forEach(function (f) {
+      var isImg = /^image\//.test(f.type) || /\.(jpe?g|png|webp|gif|heic|heif)$/i.test(f.name);
+      if (isImg) accepted.push(f);
+    });
+    if (!accepted.length) { FWT.setStatus(statusEl, 'No image files found. Please add JPG, PNG or WebP images.', 'err'); return; }
+    accepted.forEach(function (f) { items.push({ id: nextId++, file: f }); });
+    render();
+    FWT.setStatus(statusEl, accepted.length + ' image' + (accepted.length > 1 ? 's' : '') + ' added.', 'info');
+  }
+
+  function hideResult() {
+    resultBox.classList.remove('show');
+    outBlob = null;
+  }
+
+  function readAsImage(file) {
+    return createImageBitmap(file);
+  }
+
+  function canvasToJpegBytes(bmp) {
+    var c = document.createElement('canvas');
+    c.width = bmp.width; c.height = bmp.height;
+    var ctx = c.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.drawImage(bmp, 0, 0);
+    bmp.close && bmp.close();
+    return new Promise(function (resolve, reject) {
+      c.toBlob(function (blob) {
+        if (!blob) return reject(new Error('Could not process this image.'));
+        blob.arrayBuffer().then(resolve, reject);
+      }, 'image/jpeg', 0.92);
+    });
+  }
+
+  convertBtn.addEventListener('click', function () {
+    if (!items.length) return;
+    convertBtn.disabled = true;
+    clearBtn.disabled = true;
+    hideResult();
+    FWT.setStatus(statusEl, 'Loading the PDF engine\u2026', 'info');
+    progressEl.style.display = 'none';
+
+    FWT.loadLib('pdf-lib').then(function (PDFLib) {
+      return PDFLib.PDFDocument.create().then(function (doc) {
+        var sizes = { a4: [595.28, 841.89], letter: [612, 792] };
+        var margins = { none: 0, small: 20, normal: 40 };
+        var mode = pageSizeEl.value;
+        var orient = orientationEl.value;
+        var margin = margins[marginEl.value];
+
+        var i = 0;
+        progressEl.style.display = 'block';
+        progressEl.value = 0;
+        progressEl.max = items.length;
+
+        function step() {
+          if (i >= items.length) return Promise.resolve();
+          var it = items[i];
+          var p = (it.file.type === 'image/jpeg' || /\.jpe?g$/i.test(it.file.name))
+            ? Promise.resolve(it.file)
+            : ((it.file.type === 'image/png' || /\.png$/i.test(it.file.name))
+              ? Promise.resolve(it.file)
+              : readAsImage(it.file).then(canvasToJpegBytes).then(function (buf) {
+                  return new File([buf], it.file.name.replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg' });
+                }));
+
+          return p.then(function (usable) {
+            return usable.arrayBuffer().then(function (bytes) {
+              var isJpg = usable.type === 'image/jpeg';
+              var embed = isJpg ? doc.embedJpg(bytes) : doc.embedPng(bytes);
+              return embed.then(function (img) {
+                var imgW = img.width, imgH = img.height;
+                var pw, ph;
+                if (mode === 'fit') {
+                  pw = imgW + margin * 2; ph = imgH + margin * 2;
+                } else {
+                  var base = sizes[mode];
+                  var portrait = orient === 'portrait' || (orient === 'auto' && imgH >= imgW);
+                  pw = portrait ? base[0] : base[1];
+                  ph = portrait ? base[1] : base[0];
+                }
+                var page = doc.addPage([pw, ph]);
+                var boxW = pw - margin * 2, boxH = ph - margin * 2;
+                var scale = Math.min(boxW / imgW, boxH / imgH);
+                var w = imgW * scale, h = imgH * scale;
+                page.drawImage(img, { x: (pw - w) / 2, y: (ph - h) / 2, width: w, height: h });
+                i++;
+                progressEl.value = i;
+                FWT.setStatus(statusEl, 'Processing ' + i + ' of ' + items.length + '\u2026', 'info');
+                return step();
+              });
+            });
+          }).catch(function (err) {
+            throw { index: i + 1, name: it.file.name, cause: err };
+          });
+        }
+
+        return step().then(function () {
+          return doc.save({ useObjectStreams: true });
+        }).then(function (bytes) {
+          outBlob = new Blob([bytes], { type: 'application/pdf' });
+          resultLine.textContent = 'Done! ' + items.length + ' page' + (items.length > 1 ? 's' : '') + ' \u00b7 ' + fmt(outBlob.size);
+          resultBox.classList.add('show');
+          FWT.setStatus(statusEl, '', '');
+        });
+      });
+    }).catch(function (err) {
+      var msg = (err && err.name) ? ('Could not read "' + err.name + '". Try removing that image and converting again.') : (err && err.message) || 'Something went wrong. Please try again.';
+      FWT.setStatus(statusEl, msg, 'err');
+    }).then(function () {
+      convertBtn.disabled = items.length === 0;
+      clearBtn.disabled = items.length === 0;
+    });
+  });
+
+  downloadBtn.addEventListener('click', function () {
+    if (outBlob) FWT.downloadBlob(outBlob, 'thepixtool-images.pdf');
+  });
+
+  clearBtn.addEventListener('click', function () { items = []; render(); FWT.setStatus(statusEl, '', ''); });
+
+  FWT.wireDropzone(drop, { multiple: true, accept: 'image/*' }, addFiles);
+})();
+</script>
+<script id="thepixtool-prefetch">
+(function () {
+  var conn = navigator.connection || {};
+  if (conn.saveData) return;
+  var done = {};
+  function warm(u) {
+    if (done[u]) return; done[u] = 1;
+    try { fetch(u, { credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+  }
+  var links = document.querySelectorAll('a[href]');
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || a.target === '_blank') return;
+      if (!/^(https?:\/\/thepixtool\.pages\.dev\/|\/)/.test(a.href)) return;
+      if (a.href.indexOf('#') !== -1 && a.pathname === location.pathname) return;
+      a.addEventListener('pointerenter', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('touchstart', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('mousedown', function () { warm(a.href); }, { passive: true });
+    })(links[i]);
+  }
+})();
+</script>
+</body>
+</html>

@@ -6,7 +6,7 @@
 <title>PDF एडिट करें — टेक्स्ट जोड़ें और साइन करें | ThePixtool</title>
 <meta name="description" content="PDF पर टेक्स्ट, चेकमार्क और हस्ताक्षर जोड़ें, सीधे ब्राउज़र में। मुफ़्त PDF एडिटर — कोई अपलोड नहीं, कोई वॉटरमार्क नहीं।">
 <meta name="robots" content="index,follow">
-<link rel="canonical" href="https://thepixtool.pages.dev/hi/tools/edit-pdf/"><link rel="alternate" hreflang="en" href="https://thepixtool.pages.dev/"><link rel="alternate" hreflang="hi" href="https://thepixtool.pages.dev/hi/">
+<link rel="canonical" href="https://thepixtool.pages.dev/hi/tools/edit-pdf/"><link rel="alternate" hreflang="en" href="https://thepixtool.pages.dev/"><link rel="alternate" hreflang="ar" href="https://thepixtool.pages.dev/ar/"><link rel="alternate" hreflang="bn" href="https://thepixtool.pages.dev/bn/"><link rel="alternate" hreflang="de" href="https://thepixtool.pages.dev/de/"><link rel="alternate" hreflang="es" href="https://thepixtool.pages.dev/es/"><link rel="alternate" hreflang="fr" href="https://thepixtool.pages.dev/fr/"><link rel="alternate" hreflang="gu" href="https://thepixtool.pages.dev/gu/"><link rel="alternate" hreflang="hi" href="https://thepixtool.pages.dev/hi/"><link rel="alternate" hreflang="id" href="https://thepixtool.pages.dev/id/"><link rel="alternate" hreflang="it" href="https://thepixtool.pages.dev/it/"><link rel="alternate" hreflang="ja" href="https://thepixtool.pages.dev/ja/"><link rel="alternate" hreflang="ko" href="https://thepixtool.pages.dev/ko/"><link rel="alternate" hreflang="nl" href="https://thepixtool.pages.dev/nl/"><link rel="alternate" hreflang="pl" href="https://thepixtool.pages.dev/pl/"><link rel="alternate" hreflang="pt" href="https://thepixtool.pages.dev/pt/"><link rel="alternate" hreflang="ru" href="https://thepixtool.pages.dev/ru/"><link rel="alternate" hreflang="th" href="https://thepixtool.pages.dev/th/"><link rel="alternate" hreflang="tr" href="https://thepixtool.pages.dev/tr/"><link rel="alternate" hreflang="vi" href="https://thepixtool.pages.dev/vi/"><link rel="alternate" hreflang="zh" href="https://thepixtool.pages.dev/zh/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="PDF एडिट करें — टेक्स्ट जोड़ें और साइन करें | ThePixtool">
 <meta property="og:description" content="PDF पर टेक्स्ट, चेकमार्क और हस्ताक्षर जोड़ें, सीधे ब्राउज़र में। मुफ़्त PDF एडिटर — कोई अपलोड नहीं, कोई वॉटरमार्क नहीं।">
@@ -428,6 +428,7 @@
 
   FWT.wireDropzone(drop, { multiple: false, accept: 'application/pdf,.pdf' }, function (files) {
     if (files[0] && (/\.pdf$/i.test(files[0].name) || files[0].type === 'application/pdf')) openFile(files[0]);
+    else FWT.setStatus(statusEl, 'That is not a PDF file. Please add a PDF.', 'err');
   });
 })();
 </script>

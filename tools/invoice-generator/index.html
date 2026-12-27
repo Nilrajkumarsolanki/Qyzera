@@ -198,6 +198,7 @@
   }
 
   ['taxPct'].forEach(function (id) { $(id).addEventListener('input', refresh); });
+  $('currency').addEventListener('change', refresh);
 
   $('pdfBtn').addEventListener('click', function () {
     if (!items.some(function (it) { return (it.desc || '').trim(); })) {

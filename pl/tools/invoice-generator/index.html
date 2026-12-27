@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Darmowy generator faktur — pobieranie PDF, bez rejestracji | ThePixtool</title>
+<meta name="description" content="Stwórz profesjonalną fakturę z czystym układem i pobierz ją jako PDF. Darmowy generator faktur bez rejestracji, bez znaku wodnego — działa w Twojej przeglądarce.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://thepixtool.pages.dev/pl/tools/invoice-generator/"><link rel="alternate" hreflang="en" href="https://thepixtool.pages.dev/"><link rel="alternate" hreflang="ar" href="https://thepixtool.pages.dev/ar/"><link rel="alternate" hreflang="bn" href="https://thepixtool.pages.dev/bn/"><link rel="alternate" hreflang="de" href="https://thepixtool.pages.dev/de/"><link rel="alternate" hreflang="es" href="https://thepixtool.pages.dev/es/"><link rel="alternate" hreflang="fr" href="https://thepixtool.pages.dev/fr/"><link rel="alternate" hreflang="gu" href="https://thepixtool.pages.dev/gu/"><link rel="alternate" hreflang="hi" href="https://thepixtool.pages.dev/hi/"><link rel="alternate" hreflang="id" href="https://thepixtool.pages.dev/id/"><link rel="alternate" hreflang="it" href="https://thepixtool.pages.dev/it/"><link rel="alternate" hreflang="ja" href="https://thepixtool.pages.dev/ja/"><link rel="alternate" hreflang="ko" href="https://thepixtool.pages.dev/ko/"><link rel="alternate" hreflang="nl" href="https://thepixtool.pages.dev/nl/"><link rel="alternate" hreflang="pl" href="https://thepixtool.pages.dev/pl/"><link rel="alternate" hreflang="pt" href="https://thepixtool.pages.dev/pt/"><link rel="alternate" hreflang="ru" href="https://thepixtool.pages.dev/ru/"><link rel="alternate" hreflang="th" href="https://thepixtool.pages.dev/th/"><link rel="alternate" hreflang="tr" href="https://thepixtool.pages.dev/tr/"><link rel="alternate" hreflang="vi" href="https://thepixtool.pages.dev/vi/"><link rel="alternate" hreflang="zh" href="https://thepixtool.pages.dev/zh/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Darmowy generator faktur — pobieranie PDF, bez rejestracji | ThePixtool">
+<meta property="og:description" content="Stwórz profesjonalną fakturę z czystym układem i pobierz ją jako PDF. Darmowy generator faktur bez rejestracji, bez znaku wodnego — działa w Twojej przeglądarce.">
+<meta property="og:url" content="https://thepixtool.pages.dev/pl/tools/invoice-generator/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f46e5'/><text x='16' y='22' font-size='18' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'>T</text></svg>">
+<link rel="stylesheet" href="/assets/css/main.css">
+<style>
+.inv-line{display:grid;grid-template-columns:1fr 70px 100px 34px;gap:8px;margin-bottom:8px;font-size:14px}
+.inv-line.head{font-weight:700;border-bottom:1px solid var(--line);padding-bottom:6px}
+.inv-line input{width:100%;font:inherit;font-size:14px;border:1px solid var(--line);border-radius:8px;padding:8px}
+.totals{margin-top:12px;max-width:320px;margin-left:auto;font-size:14.5px}
+.totals div{display:flex;justify-content:space-between;padding:4px 0}
+.totals .grand{border-top:2px solid var(--ink);font-weight:800;font-size:16px;margin-top:6px;padding-top:8px}
+@media(max-width:600px){.inv-line{grid-template-columns:1fr 54px 84px 30px}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ThePixtool Invoice Generator","applicationCategory":"BusinessApplication","operatingSystem":"Any (browser-based)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description": "Stwórz profesjonalną fakturę z czystym układem i pobierz ją jako PDF. Darmowy generator faktur bez rejestracji, bez znaku wodnego — działa w Twojej przeglądarce."}
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type": "Question", "name": "Czy dane z mojej faktury są gdzieś wysyłane?", "acceptedAnswer": {"@type": "Answer", "text": "Nie. Wszystko zostaje w tej karcie przeglądarki. Nic nie jest wysyłane na serwer, a zamknięcie karty wszystko wymazuje. Pobierz swój PDF, zanim wyjdziesz."}},{"@type": "Question", "name": "Czy wygenerowana faktura jest prawnie ważna?", "acceptedAnswer": {"@type": "Answer", "text": "Jasna faktura z Twoimi danymi, danymi klienta, numerem faktury i datami to standardowa dokumentacja firmowa w większości krajów. Prowadź własne zapisy; lokalne przepisy o podatkach (jak rejestracja VAT) zależą od Twojego kraju."}},{"@type": "Question", "name": "Czy działa na moim telefonie?", "acceptedAnswer": {"@type": "Answer", "text": "Tak. Twórz i pobieraj faktury na Androidzie i iPhonie, a także w przeglądarkach Windows, Mac i Linux."}},{"@type": "Question", "name": "Czy to działa na moim telefonie?", "acceptedAnswer": {"@type": "Answer", "text": "Tak. Działa w przeglądarkach mobilnych na Androidzie i iPhonie oraz na Windows, Mac i Linux. Nie trzeba instalować żadnej aplikacji."}}]} </script>
+<!-- thepixtool-preload -->
+  <link rel="preload" as="script" href="/assets/js/vendor/jspdf.umd.min.js" crossorigin>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/"><span class="mark">T</span>ThePixtool</a>
+    <nav>
+      <a class="nav-link" href="/pl/tools/resume-builder/">Kreator CV</a>
+      <a class="nav-link" href="/pl/tools/qr-generator/">Kod QR</a>
+      <a class="nav-link" href="/pl/">Wszystkie narzędzia</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="tool-hero wrap">
+    <h1>Generator faktur</h1>
+    <p class="sub">Stwórz schludną, profesjonalną fakturę i pobierz ją jako PDF. Darmowe, bez rejestracji, bez znaku wodnego — wszystko zostaje w Twojej przeglądarce.</p>
+  </section>
+
+  <div class="wrap">
+    <div class="tool-panel" style="max-width:none">
+      <div class="form-grid">
+        <div class="field full"><label>Your business / name</label><input type="text" id="fromName" placeholder="Sharma Design Studio"></div>
+        <div class="field full"><label>Your address / details</label><input type="text" id="fromDetails" placeholder="42 MG Road, Mumbai &#183; hello@studio.com"></div>
+        <div class="field"><label>Bill to (client)</label><input type="text" id="toName" placeholder="Acme Ltd"></div>
+        <div class="field"><label>Client address / details</label><input type="text" id="toDetails" placeholder="10 Park Ave, New York"></div>
+        <div class="field"><label>Invoice number</label><input type="text" id="invNo" placeholder="INV-001"></div>
+        <div class="field"><label>Currency</label>
+          <select id="currency">
+            <option value="$|USD" selected>$ — US Dollar</option>
+            <option value="€|EUR">€ — Euro</option>
+            <option value="£|GBP">£ — British Pound</option>
+            <option value="₹|INR">₹ — Indian Rupee</option>
+            <option value="AED|AED">AED — UAE Dirham</option>
+            <option value="A$|AUD">A$ — Australian Dollar</option>
+            <option value="C$|CAD">C$ — Canadian Dollar</option>
+          </select>
+        </div>
+        <div class="field"><label>Invoice date</label><input type="date" id="invDate"></div>
+        <div class="field"><label>Due date</label><input type="date" id="dueDate"></div>
+        <div class="field"><label>Tax (%)</label><input type="number" id="taxPct" value="0" min="0" max="99" step="0.1"></div>
+        <div class="field"><label>Payment terms</label><input type="text" id="terms" placeholder="Payment due within 15 days"></div>
+      </div>
+
+      <h4 style="margin:18px 0 8px">Line items <button class="minibtn" id="addItem" type="button">+ Add item</button></h4>
+      <div id="itemsWrap">
+        <div class="inv-line head"><span>Description</span><span>Qty</span><span>Rate</span><span></span></div>
+      </div>
+
+      <div class="totals" id="totalsBox"></div>
+
+      <div class="field full" style="margin-top:14px"><label>Notes (printed on invoice)</label><input type="text" id="notes" placeholder="Thank you for your business!"></div>
+
+      <div class="btn-row">
+        <button id="pdfBtn" class="btn primary" type="button">Download PDF invoice</button>
+      </div>
+      <div id="status" class="status"></div>
+    </div>
+
+    <div class="ad-slot leader" data-ad-slot="tool-mid" aria-hidden="true" style="margin:28px 0"></div>
+
+    <section class="section">
+      <h2>Jak z tego korzystać</h2>
+      <ol class="steps"><li>Wypełnij swoje dane, klienta, daty i walutę.</li><li>Dodaj każdą pozycję z ilością i ceną. Podatek i sumy liczą się automatycznie.</li><li>Kliknij <strong>Pobierz fakturę PDF</strong>, aby dostać plik gotowy do druku, który możesz wysłać swojemu klientowi.</li></ol>
+    </section>
+
+    <section class="section faq">
+      <h2>Częste pytania</h2>
+      <details open><summary>Czy dane z mojej faktury są gdzieś wysyłane?</summary><p>Nie. Wszystko zostaje w tej karcie przeglądarki. Nic nie jest wysyłane na serwer, a zamknięcie karty wszystko wymazuje. Pobierz swój PDF, zanim wyjdziesz.</p></details><details><summary>Czy wygenerowana faktura jest prawnie ważna?</summary><p>Jasna faktura z Twoimi danymi, danymi klienta, numerem faktury i datami to standardowa dokumentacja firmowa w większości krajów. Prowadź własne zapisy; lokalne przepisy o podatkach (jak rejestracja VAT) zależą od Twojego kraju.</p></details><details><summary>Czy działa na moim telefonie?</summary><p>Tak. Twórz i pobieraj faktury na Androidzie i iPhonie, a także w przeglądarkach Windows, Mac i Linux.</p></details><details><summary>Czy to działa na moim telefonie?</summary><p>Tak. Działa w przeglądarkach mobilnych na Androidzie i iPhonie oraz na Windows, Mac i Linux. Nie trzeba instalować żadnej aplikacji.</p></details>
+    
+
+    <section class="section">
+      <h2>Więcej darmowych narzędzi</h2>
+      <div class="related">
+        <a href="/pl/tools/qr-generator/">Kod QR</a>
+        <a href="/pl/tools/resume-builder/">Kreator CV</a>
+        <a href="/pl/tools/edit-pdf/">Edytuj PDF</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap cols">
+    <div>© 2026 ThePixtool. Każde narzędzie pozostaje darmowe na zawsze.</div>
+    <div class="related">
+      <a href="/about/">O nas</a><a href="/privacy/">Prywatność</a><a href="/terms/">Regulamin</a><a href="/contact/">Kontakt</a>
+    </div>
+  </div>
+</footer>
+<script>window.FWT_PRELOAD=['jspdf'];</script>
+<script src="/assets/js/app.js"></script>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var itemsWrap = $('itemsWrap');
+  var items = [{ desc: '', qty: 1, rate: 0 }];
+
+  function money(n) {
+    var parts = $('currency').value.split('|');
+    var sym = parts[0];
+    return sym + Number(n || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function itemRow(idx) {
+    var it = items[idx];
+    var d = document.createElement('div');
+    d.className = 'inv-line';
+    function mk(cls, val, ph, kind, oninput) {
+      var inp = document.createElement('input');
+      inp.type = kind; inp.value = val; inp.placeholder = ph;
+      inp.addEventListener('input', oninput);
+      return inp;
+    }
+    var desc = mk('text', it.desc, 'Description of work', 'text', function () { it.desc = this.value; refresh(); });
+    var qty = mk('number', it.qty, '', 'number', function () { it.qty = parseFloat(this.value) || 0; refresh(); });
+    qty.min = '0'; qty.step = 'any';
+    var rate = mk('number', it.rate || '', '', 'number', function () { it.rate = parseFloat(this.value) || 0; refresh(); });
+    rate.min = '0'; rate.step = 'any';
+    var rm = document.createElement('button');
+    rm.className = 'iconbtn'; rm.type = 'button'; rm.textContent = '\u2715';
+    rm.addEventListener('click', function () { if (items.length > 1) { items.splice(idx, 1); renderItems(); } });
+    d.appendChild(desc); d.appendChild(qty); d.appendChild(rate); d.appendChild(rm);
+    return d;
+  }
+
+  function renderItems() {
+    itemsWrap.textContent = '';
+    var head = document.createElement('div');
+    head.className = 'inv-line head';
+    head.innerHTML = '<span>Description</span><span>Qty</span><span>Rate</span><span></span>';
+    itemsWrap.appendChild(head);
+    items.forEach(function (_, i) { itemsWrap.appendChild(itemRow(i)); });
+    refresh();
+  }
+
+  $('addItem').addEventListener('click', function () { items.push({ desc: '', qty: 1, rate: 0 }); renderItems(); });
+
+  function calc() {
+    var sub = 0;
+    items.forEach(function (it) { sub += (it.qty || 0) * (it.rate || 0); });
+    var pct = parseFloat($('taxPct').value) || 0;
+    var tax = sub * pct / 100;
+    return { sub: sub, tax: tax, total: sub + tax };
+  }
+
+  function refresh() {
+    var c = calc();
+    $('totalsBox').innerHTML =
+      '<div><span>Subtotal</span><strong>' + money(c.sub) + '</strong></div>' +
+      '<div><span>Tax (' + ($('taxPct').value || 0) + '%)</span><strong>' + money(c.tax) + '</strong></div>' +
+      '<div class="grand"><span>Total</span><span>' + money(c.total) + '</span></div>';
+  }
+
+  ['taxPct'].forEach(function (id) { $(id).addEventListener('input', refresh); });
+  $('currency').addEventListener('change', refresh);
+
+  $('pdfBtn').addEventListener('click', function () {
+    if (!items.some(function (it) { return (it.desc || '').trim(); })) {
+      FWT.setStatus($('status'), 'Add at least one line item with a description.', 'err');
+      return;
+    }
+    FWT.setStatus($('status'), 'Preparing your invoice PDF\u2026', 'info');
+    FWT.loadLib('jspdf').then(function (jspdf) {
+      var jsPDF = jspdf.jsPDF;
+      var doc = new jsPDF({ unit: 'mm', format: 'a4' });
+      var W = 210, M = 18, y = 20;
+      var c = calc();
+      var invNo = $('invNo').value.trim() || 'INV-001';
+      var fmtDate = function (v) {
+        if (!v) return '';
+        var p = v.split('-');
+        return p[2] + '/' + p[1] + '/' + p[0];
+      };
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(18);
+      doc.text('INVOICE', W - M, y, { align: 'right' });
+      doc.setFontSize(11);
+      doc.text(invNo, W - M, y + 7, { align: 'right' });
+
+      doc.setFontSize(13);
+      doc.text($('fromName').value || '', M, y);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9.5);
+      doc.text($('fromDetails').value || '', M, y + 5, { maxWidth: 90 });
+
+      y += 20;
+      doc.setFontSize(10);
+      doc.text('Billed to:', M, y);
+      doc.setFont('helvetica', 'bold');
+      doc.text($('toName').value || '', M, y + 5);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9.5);
+      doc.text($('toDetails').value || '', M, y + 10, { maxWidth: 90 });
+
+      doc.setFontSize(9.5);
+      doc.text('Invoice date: ' + fmtDate($('invDate').value), W - M, y + 5, { align: 'right' });
+      doc.text('Due date: ' + fmtDate($('dueDate').value), W - M, y + 10, { align: 'right' });
+
+      y += 24;
+      doc.setDrawColor(30);
+      doc.setLineWidth(0.5);
+      doc.line(M, y, W - M, y);
+      y += 7;
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(9.5);
+      doc.text('Description', M + 1, y);
+      doc.text('Qty', 118, y, { align: 'right' });
+      doc.text('Rate', 148, y, { align: 'right' });
+      doc.text('Amount', W - M, y, { align: 'right' });
+      y += 2;
+      doc.line(M, y, W - M, y);
+      y += 6;
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(10);
+      items.forEach(function (it) {
+        if (!(it.desc || '').trim()) return;
+        if (y > 262) { doc.addPage(); y = 20; }
+        var amt = (it.qty || 0) * (it.rate || 0);
+        var lines = doc.splitTextToSize(it.desc, 82);
+        doc.text(lines, M + 1, y);
+        doc.text(String(it.qty || 0), 118, y, { align: 'right' });
+        doc.text(money(it.rate), 148, y, { align: 'right' });
+        doc.text(money(amt), W - M, y, { align: 'right' });
+        y += Math.max(6, lines.length * 4.6) + 1;
+      });
+
+      doc.line(120, y, W - M, y);
+      y += 6;
+      doc.text('Subtotal', 148, y, { align: 'right' });
+      doc.text(money(c.sub), W - M, y, { align: 'right' });
+      y += 6;
+      doc.text('Tax (' + ($('taxPct').value || 0) + '%)', 148, y, { align: 'right' });
+      doc.text(money(c.tax), W - M, y, { align: 'right' });
+      y += 3;
+      doc.line(120, y, W - M, y);
+      y += 6;
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(11);
+      doc.text('Total', 148, y, { align: 'right' });
+      doc.text(money(c.total), W - M, y, { align: 'right' });
+      y += 10;
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9.5);
+      if ($('terms').value.trim()) { doc.text('Payment terms: ' + $('terms').value.trim(), M, y); y += 5; }
+      if ($('notes').value.trim()) { doc.text($('notes').value.trim(), M, y, { maxWidth: W - 2 * M }); }
+
+      doc.setFontSize(8);
+      doc.setTextColor(130);
+      doc.text('Created with ThePixtool (thepixtool.pages.dev) - free invoice generator', M, 288);
+
+      doc.save((invNo.replace(/\s+/g, '-')) + '.pdf');
+      FWT.setStatus($('status'), 'Invoice PDF downloaded.', 'ok');
+    }).catch(function () {
+      FWT.setStatus($('status'), 'Could not generate the PDF. Please try again.', 'err');
+    });
+  });
+
+  var today = new Date();
+  var iso = today.toISOString().slice(0, 10);
+  $('invDate').value = iso;
+  var due = new Date(today.getTime() + 15 * 86400000);
+  $('dueDate').value = due.toISOString().slice(0, 10);
+  renderItems();
+})();
+</script>
+<script id="thepixtool-prefetch">
+(function () {
+  var conn = navigator.connection || {};
+  if (conn.saveData) return;
+  var done = {};
+  function warm(u) {
+    if (done[u]) return; done[u] = 1;
+    try { fetch(u, { credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+  }
+  var links = document.querySelectorAll('a[href]');
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || a.target === '_blank') return;
+      if (!/^(https?:\/\/thepixtool\.pages\.dev\/|\/)/.test(a.href)) return;
+      if (a.href.indexOf('#') !== -1 && a.pathname === location.pathname) return;
+      a.addEventListener('pointerenter', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('touchstart', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('mousedown', function () { warm(a.href); }, { passive: true });
+    })(links[i]);
+  }
+})();
+</script>
+</body>
+</html>

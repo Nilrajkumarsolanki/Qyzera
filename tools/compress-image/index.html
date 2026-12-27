@@ -143,7 +143,10 @@
 
   function getTargetKB() {
     var v = document.querySelector('input[name=target]:checked').value;
-    return v === 'custom' ? Math.max(10, parseFloat(customKB.value) || 300) : parseFloat(v);
+    if (v !== 'custom') return parseFloat(v);
+    var n = parseFloat(customKB.value);
+    if (!n || n < 10 || n > 20480) return null;
+    return n;
   }
 
   function render() {
@@ -221,6 +224,7 @@
   convertBtn.addEventListener('click', function () {
     if (!items.length) return;
     var targetKB = getTargetKB();
+    if (!targetKB) { FWT.setStatus(statusEl, 'Enter a custom size between 10 and 20480 KB.', 'err'); return; }
     var targetBytes = targetKB * 1024;
     convertBtn.disabled = true;
     clearBtn.disabled = true;
@@ -302,6 +306,7 @@
     if (!imgs.length) { FWT.setStatus(statusEl, 'No image files found. Please add JPG or PNG photos.', 'err'); return; }
     imgs.forEach(function (f) { items.push({ file: f }); });
     render();
+    FWT.setStatus(statusEl, imgs.length + (imgs.length === 1 ? ' photo added.' : ' photos added.'), 'info');
   });
 })();
 </script>

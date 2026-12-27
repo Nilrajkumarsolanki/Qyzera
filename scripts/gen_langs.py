@@ -2,7 +2,7 @@ import json, re, os
 
 BASE="https://thepixtool.pages.dev"
 TOOLS=["jpg-to-pdf","pdf-to-jpg","compress-pdf","compress-image","merge-pdf","edit-pdf","passport-photo","convert-images","resume-builder","qr-generator","invoice-generator"]
-LANGS=["hi"]  # languages with tr_{lang}.json ready
+LANGS=["ar","bn","de","es","fr","gu","hi","id","it","ja","ko","nl","pl","pt","ru","th","tr","vi","zh"]
 
 def load(lang):
     return json.load(open(f"scripts/tr_{lang}.json"))
@@ -119,11 +119,12 @@ def build_tool(lang, tr, tool):
     t=fix_common(t, tr, lang)
     return t
 
-os.makedirs(f"{LANGS[0]}/tools", exist_ok=True)
-tr=load(LANGS[0])
-open(f"{LANGS[0]}/index.html","w",encoding="utf-8").write(build_home(LANGS[0],tr))
-print("home built")
-for tool in TOOLS:
-    os.makedirs(f"{LANGS[0]}/tools/{tool}", exist_ok=True)
-    open(f"{LANGS[0]}/tools/{tool}/index.html","w",encoding="utf-8").write(build_tool(LANGS[0],tr,tool))
-print("tools built")
+for lang in LANGS:
+    os.makedirs(f"{lang}/tools", exist_ok=True)
+    tr=load(lang)
+    open(f"{lang}/index.html","w",encoding="utf-8").write(build_home(lang,tr))
+    for tool in TOOLS:
+        os.makedirs(f"{lang}/tools/{tool}", exist_ok=True)
+        open(f"{lang}/tools/{tool}/index.html","w",encoding="utf-8").write(build_tool(lang,tr,tool))
+    print(lang,"built")
+print("ALL LANGS DONE")

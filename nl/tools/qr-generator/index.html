@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gratis QR-codegenerator — PNG & SVG, geen vervaldatum, geen aanmelding | ThePixtool</title>
+<meta name="description" content="Maak QR-codes voor links, tekst, wifi en telefoonnummers. Gratis QR-codegenerator met PNG- en SVG-download, geen vervaldatum, geen watermerk, geen aanmelding.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://thepixtool.pages.dev/nl/tools/qr-generator/"><link rel="alternate" hreflang="en" href="https://thepixtool.pages.dev/"><link rel="alternate" hreflang="ar" href="https://thepixtool.pages.dev/ar/"><link rel="alternate" hreflang="bn" href="https://thepixtool.pages.dev/bn/"><link rel="alternate" hreflang="de" href="https://thepixtool.pages.dev/de/"><link rel="alternate" hreflang="es" href="https://thepixtool.pages.dev/es/"><link rel="alternate" hreflang="fr" href="https://thepixtool.pages.dev/fr/"><link rel="alternate" hreflang="gu" href="https://thepixtool.pages.dev/gu/"><link rel="alternate" hreflang="hi" href="https://thepixtool.pages.dev/hi/"><link rel="alternate" hreflang="id" href="https://thepixtool.pages.dev/id/"><link rel="alternate" hreflang="it" href="https://thepixtool.pages.dev/it/"><link rel="alternate" hreflang="ja" href="https://thepixtool.pages.dev/ja/"><link rel="alternate" hreflang="ko" href="https://thepixtool.pages.dev/ko/"><link rel="alternate" hreflang="nl" href="https://thepixtool.pages.dev/nl/"><link rel="alternate" hreflang="pl" href="https://thepixtool.pages.dev/pl/"><link rel="alternate" hreflang="pt" href="https://thepixtool.pages.dev/pt/"><link rel="alternate" hreflang="ru" href="https://thepixtool.pages.dev/ru/"><link rel="alternate" hreflang="th" href="https://thepixtool.pages.dev/th/"><link rel="alternate" hreflang="tr" href="https://thepixtool.pages.dev/tr/"><link rel="alternate" hreflang="vi" href="https://thepixtool.pages.dev/vi/"><link rel="alternate" hreflang="zh" href="https://thepixtool.pages.dev/zh/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gratis QR-codegenerator — PNG & SVG, geen vervaldatum, geen aanmelding | ThePixtool">
+<meta property="og:description" content="Maak QR-codes voor links, tekst, wifi en telefoonnummers. Gratis QR-codegenerator met PNG- en SVG-download, geen vervaldatum, geen watermerk, geen aanmelding.">
+<meta property="og:url" content="https://thepixtool.pages.dev/nl/tools/qr-generator/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f46e5'/><text x='16' y='22' font-size='18' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'>T</text></svg>">
+<link rel="stylesheet" href="/assets/css/main.css">
+<style>
+.qr-modes{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.qr-modes button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.qr-modes button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.qr-mode{display:none}.qr-mode.show{display:block}
+.qr-out{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start;margin-top:16px}
+#qrBox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;align-items:center;justify-content:center;min-width:240px;min-height:240px}
+.wifi-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wifi-fields .full{grid-column:1/-1}
+@media(max-width:600px){.wifi-fields{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ThePixtool QR Code Generator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description": "Maak QR-codes voor links, tekst, wifi en telefoonnummers. Gratis QR-codegenerator met PNG- en SVG-download, geen vervaldatum, geen watermerk, geen aanmelding."}
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type": "Question", "name": "Zijn deze QR-codes echt permanent?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. De QR-code codeert je inhoud direct, dus die blijft voor altijd werken. Geen account, geen tracking-doorverwijzing, geen maandelijks bedrag dat hem later zou kunnen uitschakelen."}},{"@type": "Question", "name": "Kan ik de QR-code groot afdrukken?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Download de SVG voor posters en bewegwijzering; die blijft bij elke grootte scherp. De PNG's van 1024 en 2048 pixels doen het ook prima voor menu's, flyers en visitekaartjes."}},{"@type": "Question", "name": "Hoe werkt de wifi-QR-code?", "acceptedAnswer": {"@type": "Answer", "text": "Door te scannen krijg je het aanbod om met je wifi-netwerk te verbinden, met het wachtwoord al ingevuld, zodat gasten het nooit intypen. Deel hem alleen met mensen die je vertrouwt, want iedereen die hem scant kan het netwerk binnen."}},{"@type": "Question", "name": "Werkt het op mijn telefoon?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Het werkt in de mobiele browsers van Android en iPhone, en op Windows-, Mac- en Linux-desktops. Geen app nodig."}}]} </script>
+<!-- thepixtool-preload -->
+  <link rel="preload" as="script" href="/assets/js/vendor/qrcode.min.js" crossorigin>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/"><span class="mark">T</span>ThePixtool</a>
+    <nav>
+      <a class="nav-link" href="/nl/tools/resume-builder/">CV-maker</a>
+      <a class="nav-link" href="/nl/tools/invoice-generator/">Facturen</a>
+      <a class="nav-link" href="/nl/">Alle tools</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="tool-hero wrap">
+    <h1>QR-codegenerator</h1>
+    <p class="sub">Maak een permanente QR-code voor een link, tekst, wifi of telefoonnummer. Gratis download als hoogwaardige PNG en SVG, geen vervaldatum, geen watermerk, geen aanmelding.</p>
+  </section>
+
+  <div class="wrap">
+    <div class="tool-panel" style="max-width:none">
+      <div class="qr-modes">
+        <button id="mLink" class="active" type="button">Website link</button>
+        <button id="mText" type="button">Text</button>
+        <button id="mWifi" type="button">Wi-Fi</button>
+        <button id="mPhone" type="button">Phone</button>
+      </div>
+
+      <div id="pLink" class="qr-mode show">
+        <div class="field" style="max-width:480px"><label>Website URL</label><input type="url" id="linkUrl" placeholder="https://example.com"></div>
+      </div>
+      <div id="pText" class="qr-mode">
+        <div class="field" style="max-width:480px"><label>Text</label><textarea id="textContent" rows="3" placeholder="Any text message"></textarea></div>
+      </div>
+      <div id="pWifi" class="qr-mode">
+        <div class="wifi-fields" style="max-width:480px">
+          <div class="field full"><label>Network name (SSID)</label><input type="text" id="wifiSsid" placeholder="Home WiFi"></div>
+          <div class="field"><label>Password</label><input type="text" id="wifiPass" placeholder="WiFi password"></div>
+          <div class="field"><label>Security</label>
+            <select id="wifiSec">
+              <option value="WPA" selected>WPA / WPA2 / WPA3</option>
+              <option value="WEP">WEP</option>
+              <option value="nopass">Open (no password)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div id="pPhone" class="qr-mode">
+        <div class="field" style="max-width:480px"><label>Phone number</label><input type="tel" id="phoneNum" placeholder="+1 555 000 1234"></div>
+      </div>
+
+      <fieldset class="opts" style="max-width:480px">
+        <legend>Instellingen</legend>
+        <div class="opt-row">
+          <label>Size
+            <select id="qrSize">
+              <option value="512">512 px</option>
+              <option value="1024" selected>1024 px</option>
+              <option value="2048">2048 px</option>
+            </select>
+          </label>
+          <label>Color <input type="color" id="qrColor" value="#111827"></label>
+          <label>Background <input type="color" id="qrBg" value="#ffffff"></label>
+          <label>Error correction
+            <select id="qrEcc">
+              <option value="L">Low</option>
+              <option value="M" selected>Medium</option>
+              <option value="Q">Quartile</option>
+              <option value="H">High</option>
+            </select>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="qr-out">
+        <div id="qrBox"><span style="color:#98a1ad;font-size:14px">Your QR code appears here</span></div>
+        <div>
+          <div class="btn-row" style="margin-top:0">
+            <button id="genBtn" class="btn primary" type="button">Generate</button>
+            <button id="dlPng" class="btn" type="button" disabled>Download PNG</button>
+            <button id="dlSvg" class="btn" type="button" disabled>Download SVG</button>
+          </div>
+          <div id="status" class="status"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ad-slot leader" data-ad-slot="tool-mid" aria-hidden="true" style="margin:28px 0"></div>
+
+    <section class="section">
+      <h2>Hoe gebruik je het</h2>
+      <ol class="steps"><li>Kies wat de QR-code moet doen: een website openen, tekst tonen, met wifi verbinden of een nummer bellen.</li><li>Vul de gegevens in en kies de grootte en kleuren die je wilt.</li><li>Klik op <strong>Genereren</strong> en download de PNG voor schermen of de SVG voor print.</li></ol>
+    </section>
+
+    <section class="section faq">
+      <h2>Veelgestelde vragen</h2>
+      <details open><summary>Zijn deze QR-codes echt permanent?</summary><p>Ja. De QR-code codeert je inhoud direct, dus die blijft voor altijd werken. Geen account, geen tracking-doorverwijzing, geen maandelijks bedrag dat hem later zou kunnen uitschakelen.</p></details><details><summary>Kan ik de QR-code groot afdrukken?</summary><p>Ja. Download de SVG voor posters en bewegwijzering; die blijft bij elke grootte scherp. De PNG's van 1024 en 2048 pixels doen het ook prima voor menu's, flyers en visitekaartjes.</p></details><details><summary>Hoe werkt de wifi-QR-code?</summary><p>Door te scannen krijg je het aanbod om met je wifi-netwerk te verbinden, met het wachtwoord al ingevuld, zodat gasten het nooit intypen. Deel hem alleen met mensen die je vertrouwt, want iedereen die hem scant kan het netwerk binnen.</p></details><details><summary>Werkt het op mijn telefoon?</summary><p>Ja. Het werkt in de mobiele browsers van Android en iPhone, en op Windows-, Mac- en Linux-desktops. Geen app nodig.</p></details>
+    
+
+    <section class="section">
+      <h2>Meer gratis tools</h2>
+      <div class="related">
+        <a href="/nl/tools/invoice-generator/">Facturen</a>
+        <a href="/nl/tools/resume-builder/">CV-maker</a>
+        <a href="/nl/tools/jpg-to-pdf/">JPG naar PDF</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap cols">
+    <div>© 2026 ThePixtool. Elke tool blijft voor altijd gratis.</div>
+    <div class="related">
+      <a href="/about/">Over ons</a><a href="/privacy/">Privacy</a><a href="/terms/">Voorwaarden</a><a href="/contact/">Contact</a>
+    </div>
+  </div>
+</footer>
+<script>window.FWT_PRELOAD=['qrcode'];</script>
+<script src="/assets/js/app.js"></script>
+
+<script>
+(function () {
+  'use strict';
+  var MODES = ['Link', 'Text', 'Wifi', 'Phone'];
+  var curMode = 'Link';
+  MODES.forEach(function (m) {
+    document.getElementById('m' + m).addEventListener('click', function () {
+      curMode = m;
+      MODES.forEach(function (mm) {
+        document.getElementById('m' + mm).classList.toggle('active', mm === m);
+        document.getElementById('p' + mm).classList.toggle('show', mm === m);
+      });
+    });
+  });
+
+  var genBtn = document.getElementById('genBtn');
+  var dlPng = document.getElementById('dlPng');
+  var dlSvg = document.getElementById('dlSvg');
+  var qrBox = document.getElementById('qrBox');
+  var statusEl = document.getElementById('status');
+
+  var lastPng = null, lastSvg = null;
+
+  function payload() {
+    var esc = function (s) { return s.replace(/([\\;,:"])/g, '\\$1'); };
+    switch (curMode) {
+      case 'Link': return document.getElementById('linkUrl').value.trim();
+      case 'Text': return document.getElementById('textContent').value;
+      case 'Wifi': {
+        var ssid = document.getElementById('wifiSsid').value.trim();
+        var pass = document.getElementById('wifiPass').value;
+        var sec = document.getElementById('wifiSec').value;
+        if (!ssid) return null;
+        return 'WIFI:T:' + sec + ';S:' + esc(ssid) + (sec === 'nopass' ? ';' : ';P:' + esc(pass) + ';;;');
+      }
+      case 'Phone': {
+        var n = document.getElementById('phoneNum').value.trim();
+        return n ? ('tel:' + n) : null;
+      }
+    }
+    return null;
+  }
+
+  genBtn.addEventListener('click', function () {
+    var text = payload();
+    if (!text) { FWT.setStatus(statusEl, 'Fill in the details above first.', 'err'); return; }
+    FWT.setStatus(statusEl, 'Generating\u2026', 'info');
+    FWT.loadLib('qrcode').then(function (QRCode) {
+      var size = parseInt(document.getElementById('qrSize').value, 10);
+      var opts = {
+        errorCorrectionLevel: document.getElementById('qrEcc').value,
+        color: { dark: document.getElementById('qrColor').value, light: document.getElementById('qrBg').value },
+        width: size,
+        margin: 2
+      };
+      return QRCode.toDataURL(text, opts).then(function (url) {
+        return new Promise(function (res) {
+          var img = new Image();
+          img.onload = function () { res({ url: url, img: img }); };
+          img.src = url;
+        });
+      }).then(function (r) {
+        qrBox.textContent = '';
+        var im = document.createElement('img');
+        im.src = r.url;
+        im.alt = 'Your QR code';
+        im.style.maxWidth = '220px';
+        im.style.width = '100%';
+        qrBox.appendChild(im);
+        lastPng = r.url;
+        return QRCode.toString(text, Object.assign({}, opts, { type: 'svg' }));
+      }).then(function (svg) {
+        lastSvg = svg;
+        dlPng.disabled = false;
+        dlSvg.disabled = false;
+        FWT.setStatus(statusEl, 'QR code ready. Download PNG or SVG.', 'ok');
+      });
+    }).catch(function (err) {
+      FWT.setStatus(statusEl, err && err.message ? err.message : 'Could not generate the QR code. Try shorter text.', 'err');
+    });
+  });
+
+  dlPng.addEventListener('click', function () {
+    if (!lastPng) return;
+    var a = document.createElement('a');
+    a.href = lastPng;
+    a.download = 'thepixtool-qr-' + document.getElementById('qrSize').value + '.png';
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+
+  dlSvg.addEventListener('click', function () {
+    if (!lastSvg) return;
+    FWT.downloadBlob(new Blob([lastSvg], { type: 'image/svg+xml' }), 'thepixtool-qr.svg');
+  });
+})();
+</script>
+<script id="thepixtool-prefetch">
+(function () {
+  var conn = navigator.connection || {};
+  if (conn.saveData) return;
+  var done = {};
+  function warm(u) {
+    if (done[u]) return; done[u] = 1;
+    try { fetch(u, { credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+  }
+  var links = document.querySelectorAll('a[href]');
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || a.target === '_blank') return;
+      if (!/^(https?:\/\/thepixtool\.pages\.dev\/|\/)/.test(a.href)) return;
+      if (a.href.indexOf('#') !== -1 && a.pathname === location.pathname) return;
+      a.addEventListener('pointerenter', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('touchstart', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('mousedown', function () { warm(a.href); }, { passive: true });
+    })(links[i]);
+  }
+})();
+</script>
+</body>
+</html>

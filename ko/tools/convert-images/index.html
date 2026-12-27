@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HEIC·WebP·AVIF를 JPG 또는 PNG로 변환 — 무료 & 프라이빗 | ThePixtool</title>
+<meta name="description" content="HEIC·WebP·AVIF 사진을 브라우저 안에서 바로 표준 JPG 또는 PNG로 변환하세요. 최대 50장 일괄 변환. 무료, 업로드 없음, 워터마크 없음, 가입 없음.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://thepixtool.pages.dev/ko/tools/convert-images/"><link rel="alternate" hreflang="en" href="https://thepixtool.pages.dev/"><link rel="alternate" hreflang="ar" href="https://thepixtool.pages.dev/ar/"><link rel="alternate" hreflang="bn" href="https://thepixtool.pages.dev/bn/"><link rel="alternate" hreflang="de" href="https://thepixtool.pages.dev/de/"><link rel="alternate" hreflang="es" href="https://thepixtool.pages.dev/es/"><link rel="alternate" hreflang="fr" href="https://thepixtool.pages.dev/fr/"><link rel="alternate" hreflang="gu" href="https://thepixtool.pages.dev/gu/"><link rel="alternate" hreflang="hi" href="https://thepixtool.pages.dev/hi/"><link rel="alternate" hreflang="id" href="https://thepixtool.pages.dev/id/"><link rel="alternate" hreflang="it" href="https://thepixtool.pages.dev/it/"><link rel="alternate" hreflang="ja" href="https://thepixtool.pages.dev/ja/"><link rel="alternate" hreflang="ko" href="https://thepixtool.pages.dev/ko/"><link rel="alternate" hreflang="nl" href="https://thepixtool.pages.dev/nl/"><link rel="alternate" hreflang="pl" href="https://thepixtool.pages.dev/pl/"><link rel="alternate" hreflang="pt" href="https://thepixtool.pages.dev/pt/"><link rel="alternate" hreflang="ru" href="https://thepixtool.pages.dev/ru/"><link rel="alternate" hreflang="th" href="https://thepixtool.pages.dev/th/"><link rel="alternate" hreflang="tr" href="https://thepixtool.pages.dev/tr/"><link rel="alternate" hreflang="vi" href="https://thepixtool.pages.dev/vi/"><link rel="alternate" hreflang="zh" href="https://thepixtool.pages.dev/zh/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HEIC·WebP·AVIF를 JPG 또는 PNG로 변환 — 무료 & 프라이빗 | ThePixtool">
+<meta property="og:description" content="HEIC·WebP·AVIF 사진을 브라우저 안에서 바로 표준 JPG 또는 PNG로 변환하세요. 최대 50장 일괄 변환. 무료, 업로드 없음, 워터마크 없음, 가입 없음.">
+<meta property="og:url" content="https://thepixtool.pages.dev/ko/tools/convert-images/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f46e5'/><text x='16' y='22' font-size='18' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'>T</text></svg>">
+<link rel="stylesheet" href="/assets/css/main.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ThePixtool Image Converter","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description": "HEIC·WebP·AVIF 사진을 브라우저 안에서 바로 표준 JPG 또는 PNG로 변환하세요. 최대 50장 일괄 변환. 무료, 업로드 없음, 워터마크 없음, 가입 없음."}
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type": "Question", "name": "HEIC 사진이 컴퓨터에서 안 열리는 이유는?", "acceptedAnswer": {"@type": "Answer", "text": "HEIC는 Apple의 사진 형식입니다. Windows, 구형 Android, 많은 웹사이트가 읽지 못합니다. JPG로 변환하면 어디서든 열립니다."}},{"@type": "Question", "name": "사진이 어딘가로 업로드되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 변환은 전적으로 브라우저 안에서 이루어집니다. 사진은 기기를 떠나지 않습니다."}},{"@type": "Question", "name": "변환하면 품질이 떨어지나요?", "acceptedAnswer": {"@type": "Answer", "text": "JPG는 훨씬 작은 크기로 우수한 화질을 유지합니다. PNG는 무손실이라 픽셀이 동일하지만 파일이 더 큽니다. 공유에는 JPG, 편집에는 PNG."}},{"@type": "Question", "name": "제 휴대폰에서도 작동하나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. Android와 iPhone 모바일 브라우저, 그리고 Windows, Mac, Linux 데스크톱에서 작동합니다. 앱 설치가 필요 없습니다."}}]} </script>
+<!-- thepixtool-preload -->
+  <link rel="preload" as="script" href="/assets/js/vendor/heic2any.min.js" crossorigin>
+  <link rel="preload" as="script" href="/assets/js/vendor/jszip.min.js" crossorigin>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/"><span class="mark">T</span>ThePixtool</a>
+    <nav>
+      <a class="nav-link" href="/ko/tools/jpg-to-pdf/">JPG→PDF</a>
+      <a class="nav-link" href="/ko/tools/compress-image/">이미지 압축</a>
+      <a class="nav-link" href="/ko/">모든 도구</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="tool-hero wrap">
+    <h1>이미지를 JPG 또는 PNG로 변환</h1>
+    <p class="sub">iPhone의 HEIC 사진, WebP·AVIF 파일을 어디서나 열리는 표준 JPG나 PNG로 바꿉니다. 최대 50장까지 일괄 처리, 모두 브라우저 안에서 — 아무것도 업로드되지 않습니다.</p>
+  </section>
+
+  <div class="wrap">
+    <div class="tool-panel">
+      <div id="dropzone" class="dropzone">
+        <div class="big">Add your photos</div>
+        <div class="small">Click to choose files or drag &amp; drop. HEIC, WebP, AVIF, JPG, PNG. Up to 50.</div>
+      </div>
+
+      <div id="fileList" class="file-list"></div>
+
+      <fieldset class="opts">
+        <legend>설정</legend>
+        <div class="opt-row">
+          <label><input type="radio" name="fmt" value="jpeg" checked> JPG (smaller)</label>
+          <label><input type="radio" name="fmt" value="png"> PNG (lossless)</label>
+        </div>
+      </fieldset>
+
+      <div class="btn-row">
+        <button id="convertBtn" class="btn primary" disabled>Convert</button>
+        <button id="clearBtn" class="btn" disabled>Clear all</button>
+      </div>
+      <progress id="progress" value="0" max="100" style="display:none"></progress>
+      <div id="status" class="status"></div>
+      <div id="resultBox" class="result-box">
+        <div class="size-line" id="resultLine"></div>
+        <div class="btn-row"><button id="zipBtn" class="btn primary">Download all as ZIP</button></div>
+      </div>
+      <div id="thumbs" class="thumb-grid"></div>
+    </div>
+
+    <div class="ad-slot leader" data-ad-slot="tool-mid" aria-hidden="true" style="margin:28px 0"></div>
+
+    <section class="section">
+      <h2>사용 방법</h2>
+      <ol class="steps"><li>사진을 추가 — 위의 상자를 클릭하거나 끌어다 놓으세요. 한 번에 최대 50장.</li><li>출력 형식을 선택: 작은 파일에는 JPG, 무손실 품질에는 PNG.</li><li><strong>변환</strong>을 클릭하세요. 이미지를 하나씩 또는 ZIP으로 모두 다운로드하세요.</li></ol>
+    </section>
+
+    <section class="section faq">
+      <h2>자주 묻는 질문</h2>
+      <details open><summary>HEIC 사진이 컴퓨터에서 안 열리는 이유는?</summary><p>HEIC는 Apple의 사진 형식입니다. Windows, 구형 Android, 많은 웹사이트가 읽지 못합니다. JPG로 변환하면 어디서든 열립니다.</p></details><details><summary>사진이 어딘가로 업로드되나요?</summary><p>아니요. 변환은 전적으로 브라우저 안에서 이루어집니다. 사진은 기기를 떠나지 않습니다.</p></details><details><summary>변환하면 품질이 떨어지나요?</summary><p>JPG는 훨씬 작은 크기로 우수한 화질을 유지합니다. PNG는 무손실이라 픽셀이 동일하지만 파일이 더 큽니다. 공유에는 JPG, 편집에는 PNG.</p></details><details><summary>제 휴대폰에서도 작동하나요?</summary><p>네. Android와 iPhone 모바일 브라우저, 그리고 Windows, Mac, Linux 데스크톱에서 작동합니다. 앱 설치가 필요 없습니다.</p></details>
+    
+
+    <section class="section">
+      <h2>다른 무료 도구</h2>
+      <div class="related">
+        <a href="/ko/tools/compress-image/">이미지 압축</a>
+        <a href="/ko/tools/jpg-to-pdf/">JPG→PDF</a>
+        <a href="/ko/tools/passport-photo/">여권 사진</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap cols">
+    <div>© 2026 ThePixtool. 모든 도구는 영원히 무료입니다.</div>
+    <div class="related">
+      <a href="/about/">회사 소개</a><a href="/privacy/">개인정보 보호</a><a href="/terms/">약관</a><a href="/contact/">문의</a>
+    </div>
+  </div>
+</footer>
+<script>window.FWT_PRELOAD=['heic2any','jszip'];</script>
+<script src="/assets/js/app.js"></script>
+
+<script>
+(function () {
+  'use strict';
+  var MAX_FILES = 50;
+  var drop = document.getElementById('dropzone');
+  var listEl = document.getElementById('fileList');
+  var convertBtn = document.getElementById('convertBtn');
+  var clearBtn = document.getElementById('clearBtn');
+  var progressEl = document.getElementById('progress');
+  var statusEl = document.getElementById('status');
+  var resultBox = document.getElementById('resultBox');
+  var resultLine = document.getElementById('resultLine');
+  var zipBtn = document.getElementById('zipBtn');
+  var thumbsEl = document.getElementById('thumbs');
+
+  var items = [];
+  var results = [];
+
+  function isHeic(f) { return /\.(heic|heif)$/i.test(f.name) || /heic|heif/i.test(f.type); }
+
+  function render() {
+    listEl.textContent = '';
+    items.forEach(function (it, idx) {
+      var row = document.createElement('div');
+      row.className = 'file-row';
+      var name = document.createElement('span'); name.className = 'name'; name.textContent = it.file.name;
+      var size = document.createElement('span'); size.className = 'size'; size.textContent = FWT.formatBytes(it.file.size);
+      var rm = document.createElement('button'); rm.className = 'iconbtn'; rm.type = 'button'; rm.textContent = '\u2715';
+      rm.addEventListener('click', function () { items.splice(idx, 1); render(); });
+      row.appendChild(name); row.appendChild(size); row.appendChild(rm);
+      listEl.appendChild(row);
+    });
+    convertBtn.disabled = items.length === 0;
+    clearBtn.disabled = items.length === 0;
+    hideResults();
+  }
+
+  function hideResults() {
+    results.forEach(function (r) { if (r.url) URL.revokeObjectURL(r.url); });
+    results = [];
+    thumbsEl.textContent = '';
+    resultBox.classList.remove('show');
+  }
+
+  function decodeAny(file) {
+    if (isHeic(file)) {
+      return FWT.loadLib('heic2any').then(function (heic2any) {
+        return file.arrayBuffer().then(function (buf) {
+          return heic2any({ buffer: buf, toType: 'image/jpeg', quality: 0.92 });
+        });
+      }).then(function (out) {
+        var blob = Array.isArray(out) ? out[0] : out;
+        return createImageBitmap(blob);
+      });
+    }
+    return createImageBitmap(file);
+  }
+
+  function bitmapToBlob(bmp, type, q) {
+    var c = document.createElement('canvas');
+    c.width = bmp.width; c.height = bmp.height;
+    var ctx = c.getContext('2d');
+    if (type === 'image/jpeg') { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height); }
+    ctx.drawImage(bmp, 0, 0);
+    bmp.close && bmp.close();
+    return new Promise(function (resolve, reject) {
+      c.toBlob(function (b) { b ? resolve(b) : reject(new Error('encode failed')); }, type, q);
+    });
+  }
+
+  convertBtn.addEventListener('click', function () {
+    if (!items.length) return;
+    var type = document.querySelector('input[name=fmt]:checked').value === 'png' ? 'image/png' : 'image/jpeg';
+    var ext = type === 'image/png' ? 'png' : 'jpg';
+    convertBtn.disabled = true;
+    clearBtn.disabled = true;
+    hideResults();
+    progressEl.style.display = 'block';
+    progressEl.value = 0; progressEl.max = items.length;
+
+    var chain = Promise.resolve();
+    items.forEach(function (it, idx) {
+      chain = chain.then(function () {
+        FWT.setStatus(statusEl, 'Converting ' + (idx + 1) + ' of ' + items.length + '\u2026', 'info');
+        return decodeAny(it.file).then(function (bmp) {
+          return bitmapToBlob(bmp, type, type === 'image/jpeg' ? 0.92 : undefined);
+        }).then(function (blob) {
+          var outName = it.file.name.replace(/\.[^.]+$/, '') + '.' + ext;
+          results.push({ name: outName, blob: blob });
+          progressEl.value = idx + 1;
+        }).catch(function () {
+          results.push({ name: it.file.name, blob: null });
+        });
+      });
+    });
+
+    chain.then(function () {
+      thumbsEl.textContent = '';
+      var ok = 0;
+      results.forEach(function (r) {
+        if (!r.blob) return;
+        ok++;
+        r.url = URL.createObjectURL(r.blob);
+        var t = document.createElement('div');
+        t.className = 'thumb';
+        var img = document.createElement('img');
+        img.src = r.url; img.alt = r.name; img.loading = 'lazy';
+        var line = document.createElement('div');
+        line.style.cssText = 'font-size:11px;margin-top:6px';
+        line.textContent = FWT.formatBytes(r.blob.size);
+        var a = document.createElement('a');
+        a.href = r.url; a.download = r.name;
+        a.textContent = 'Download';
+        a.style.cssText = 'display:block;font-size:12px';
+        t.appendChild(img); t.appendChild(line); t.appendChild(a);
+        thumbsEl.appendChild(t);
+      });
+      var fails = results.length - ok;
+      if (ok) {
+        resultLine.textContent = 'Done! ' + ok + ' photo' + (ok > 1 ? 's' : '') + ' converted to ' + ext.toUpperCase() + '.';
+        resultBox.classList.add('show');
+      }
+      FWT.setStatus(statusEl, fails ? (fails + ' file' + (fails > 1 ? 's' : '') + ' could not be converted. They may be corrupted.') : '', fails ? 'err' : '');
+    }).finally(function () {
+      convertBtn.disabled = items.length === 0;
+      clearBtn.disabled = items.length === 0;
+      progressEl.style.display = 'none';
+    });
+  });
+
+  zipBtn.addEventListener('click', function () {
+    if (!results.length) return;
+    zipBtn.disabled = true;
+    FWT.setStatus(statusEl, 'Packing the ZIP\u2026', 'info');
+    FWT.loadLib('jszip').then(function (JSZip) {
+      var z = new JSZip();
+      results.forEach(function (r) { if (r.blob) z.file(r.name, r.blob); });
+      return z.generateAsync({ type: 'blob', compression: 'STORE' });
+    }).then(function (b) { FWT.downloadBlob(b, 'thepixtool-converted.zip'); FWT.setStatus(statusEl, '', ''); })
+      .catch(function () { FWT.setStatus(statusEl, 'Could not create the ZIP. Try downloading one by one.', 'err'); })
+      .then(function () { zipBtn.disabled = false; });
+  });
+
+  clearBtn.addEventListener('click', function () { items = []; render(); FWT.setStatus(statusEl, '', ''); });
+  FWT.wireDropzone(drop, { multiple: true, accept: 'image/*,.heic,.heif,.avif' }, function (files) {
+    var imgs = files.filter(function (f) { return /^image\//.test(f.type) || /\.(jpe?g|png|webp|gif|heic|heif|avif)$/i.test(f.name); });
+    if (!imgs.length) { FWT.setStatus(statusEl, 'No image files found.', 'err'); return; }
+    if (items.length + imgs.length > MAX_FILES) {
+      imgs = imgs.slice(0, MAX_FILES - items.length);
+      FWT.setStatus(statusEl, 'Batch limit is ' + MAX_FILES + ' photos. Extra files were not added — run another batch after this one.', 'info');
+    }
+    imgs.forEach(function (f) { items.push({ file: f }); });
+    render();
+  });
+})();
+</script>
+<script id="thepixtool-prefetch">
+(function () {
+  var conn = navigator.connection || {};
+  if (conn.saveData) return;
+  var done = {};
+  function warm(u) {
+    if (done[u]) return; done[u] = 1;
+    try { fetch(u, { credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+  }
+  var links = document.querySelectorAll('a[href]');
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || a.target === '_blank') return;
+      if (!/^(https?:\/\/thepixtool\.pages\.dev\/|\/)/.test(a.href)) return;
+      if (a.href.indexOf('#') !== -1 && a.pathname === location.pathname) return;
+      a.addEventListener('pointerenter', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('touchstart', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('mousedown', function () { warm(a.href); }, { passive: true });
+    })(links[i]);
+  }
+})();
+</script>
+</body>
+</html>

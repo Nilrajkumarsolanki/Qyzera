@@ -6,7 +6,7 @@
 <title>PDF मर्ज करें, स्प्लिट करें और पेज व्यवस्थित करें | ThePixtool</title>
 <meta name="description" content="कई PDF को एक में जोड़ें, पेज निकालें या क्रम बदलें — सीधे ब्राउज़र में। मुफ़्त PDF मर्जर और स्प्लिटर, कोई अपलोड नहीं।">
 <meta name="robots" content="index,follow">
-<link rel="canonical" href="https://thepixtool.pages.dev/hi/tools/merge-pdf/"><link rel="alternate" hreflang="en" href="https://thepixtool.pages.dev/"><link rel="alternate" hreflang="hi" href="https://thepixtool.pages.dev/hi/">
+<link rel="canonical" href="https://thepixtool.pages.dev/hi/tools/merge-pdf/"><link rel="alternate" hreflang="en" href="https://thepixtool.pages.dev/"><link rel="alternate" hreflang="ar" href="https://thepixtool.pages.dev/ar/"><link rel="alternate" hreflang="bn" href="https://thepixtool.pages.dev/bn/"><link rel="alternate" hreflang="de" href="https://thepixtool.pages.dev/de/"><link rel="alternate" hreflang="es" href="https://thepixtool.pages.dev/es/"><link rel="alternate" hreflang="fr" href="https://thepixtool.pages.dev/fr/"><link rel="alternate" hreflang="gu" href="https://thepixtool.pages.dev/gu/"><link rel="alternate" hreflang="hi" href="https://thepixtool.pages.dev/hi/"><link rel="alternate" hreflang="id" href="https://thepixtool.pages.dev/id/"><link rel="alternate" hreflang="it" href="https://thepixtool.pages.dev/it/"><link rel="alternate" hreflang="ja" href="https://thepixtool.pages.dev/ja/"><link rel="alternate" hreflang="ko" href="https://thepixtool.pages.dev/ko/"><link rel="alternate" hreflang="nl" href="https://thepixtool.pages.dev/nl/"><link rel="alternate" hreflang="pl" href="https://thepixtool.pages.dev/pl/"><link rel="alternate" hreflang="pt" href="https://thepixtool.pages.dev/pt/"><link rel="alternate" hreflang="ru" href="https://thepixtool.pages.dev/ru/"><link rel="alternate" hreflang="th" href="https://thepixtool.pages.dev/th/"><link rel="alternate" hreflang="tr" href="https://thepixtool.pages.dev/tr/"><link rel="alternate" hreflang="vi" href="https://thepixtool.pages.dev/vi/"><link rel="alternate" hreflang="zh" href="https://thepixtool.pages.dev/zh/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="PDF मर्ज करें, स्प्लिट करें और पेज व्यवस्थित करें | ThePixtool">
 <meta property="og:description" content="कई PDF को एक में जोड़ें, पेज निकालें या क्रम बदलें — सीधे ब्राउज़र में। मुफ़्त PDF मर्जर और स्प्लिटर, कोई अपलोड नहीं।">
@@ -348,6 +348,53 @@
   var orgHint = document.getElementById('organizeHint');
   var MAX_THUMBS = 60;
 
+  var thumbs = [];
+
+  function buildCell(k) {
+    var cell = document.createElement('div');
+    cell.className = 'page-cell' + (orgPages[k].deleted ? ' deleted' : '');
+    cell.dataset.k = k;
+    var num = document.createElement('div');
+    num.className = 'num';
+    num.textContent = 'Page ' + (k + 1);
+    var img = document.createElement('img');
+    img.src = thumbs[k]; img.alt = 'Page ' + (k + 1); img.loading = 'lazy';
+    var acts = document.createElement('div');
+    acts.className = 'acts';
+    function btn(txt, title, fn, dis) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = txt; b.title = title;
+      if (dis) b.disabled = true;
+      b.addEventListener('click', fn);
+      return b;
+    }
+    acts.appendChild(btn('\u25C0', 'Move left', function () { movePage(k, -1); }, k === 0));
+    acts.appendChild(btn('\u25B6', 'Move right', function () { movePage(k, 1); }, k === orgPages.length - 1));
+    acts.appendChild(btn('\u21BA', 'Rotate left', function () {
+      orgPages[k].rotation = (orgPages[k].rotation + 270) % 360;
+      refreshCell(k);
+    }));
+    acts.appendChild(btn('\u21BB', 'Rotate right', function () {
+      orgPages[k].rotation = (orgPages[k].rotation + 90) % 360;
+      refreshCell(k);
+    }));
+    acts.appendChild(btn('\u2715', orgPages[k].deleted ? 'Restore page' : 'Delete page', function () {
+      orgPages[k].deleted = !orgPages[k].deleted;
+      refreshCell(k);
+    }));
+    cell.appendChild(num); cell.appendChild(img); cell.appendChild(acts);
+    return cell;
+  }
+
+  function movePage(k, dir) {
+    var j = k + dir;
+    if (j < 0 || j >= orgGrid.children.length || k >= orgGrid.children.length) return;
+    var t = orgPages[k]; orgPages[k] = orgPages[j]; orgPages[j] = t;
+    var u = thumbs[k]; thumbs[k] = thumbs[j]; thumbs[j] = u;
+    orgGrid.replaceChild(buildCell(k), orgGrid.children[k]);
+    orgGrid.replaceChild(buildCell(j), orgGrid.children[j]);
+  }
+
   function renderOrg() {
     orgList.textContent = '';
     if (!orgFile) return;
@@ -363,6 +410,7 @@
 
   function drawThumbs(pdf) {
     orgGrid.textContent = '';
+    thumbs = [];
     var count = Math.min(orgPages.length, MAX_THUMBS);
     var canvas = document.createElement('canvas');
     var ctx = canvas.getContext('2d');
@@ -381,37 +429,8 @@
           return pg.render({ canvasContext: ctx, viewport: vp }).promise.then(function () {
             return new Promise(function (res) { canvas.toBlob(function (b) { res(b); }, 'image/jpeg', 0.7); });
           }).then(function (b) {
-            var url = URL.createObjectURL(b);
-            var cell = document.createElement('div');
-            cell.className = 'page-cell' + (orgPages[k].deleted ? ' deleted' : '');
-            cell.dataset.k = k;
-            var num = document.createElement('div');
-            num.className = 'num';
-            num.textContent = 'Page ' + (k + 1);
-            var img = document.createElement('img');
-            img.src = url; img.alt = 'Page ' + (k + 1); img.loading = 'lazy';
-            var acts = document.createElement('div');
-            acts.className = 'acts';
-            function btn(txt, title, fn) {
-              var b = document.createElement('button');
-              b.type = 'button'; b.textContent = txt; b.title = title;
-              b.addEventListener('click', fn);
-              return b;
-            }
-            acts.appendChild(btn('\u21BA', 'Rotate left', function () {
-              orgPages[k].rotation = (orgPages[k].rotation + 270) % 360;
-              refreshCell(k);
-            }));
-            acts.appendChild(btn('\u21BB', 'Rotate right', function () {
-              orgPages[k].rotation = (orgPages[k].rotation + 90) % 360;
-              refreshCell(k);
-            }));
-            acts.appendChild(btn('\u2715', orgPages[k].deleted ? 'Restore page' : 'Delete page', function () {
-              orgPages[k].deleted = !orgPages[k].deleted;
-              refreshCell(k);
-            }));
-            cell.appendChild(num); cell.appendChild(img); cell.appendChild(acts);
-            orgGrid.appendChild(cell);
+            thumbs[k] = URL.createObjectURL(b);
+            orgGrid.appendChild(buildCell(k));
           });
         });
       });
@@ -419,7 +438,7 @@
     chain.then(function () {
       var left = orgPages.length - count;
       orgHint.textContent = left > 0
-        ? ('Showing the first ' + count + ' of ' + orgPages.length + ' pages. Saving works on all ' + orgPages.length + ' pages; rotate and delete apply to what you see.')
+        ? ('Showing the first ' + count + ' of ' + orgPages.length + ' pages. Saving works on all ' + orgPages.length + ' pages; rotate, delete and reorder apply to what you see.')
         : '';
       FWT.setStatus(orgStatus, '', '');
       orgBtn.disabled = false;
@@ -433,7 +452,7 @@
     var cell = orgGrid.querySelector('[data-k="' + k + '"]');
     if (!cell) return;
     cell.classList.toggle('deleted', !!orgPages[k].deleted);
-    var btn = cell.querySelector('.acts button:nth-child(3)');
+    var btn = cell.querySelector('.acts button:nth-child(5)');
     if (btn) btn.title = orgPages[k].deleted ? 'Restore page' : 'Delete page';
   }
 

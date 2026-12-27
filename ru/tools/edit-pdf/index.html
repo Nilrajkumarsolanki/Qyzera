@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Редактировать PDF онлайн — добавить текст и подпись, бесплатно и приватно | ThePixtool</title>
+<meta name="description" content="Редактируйте PDF в браузере: добавляйте текст в любое место страницы, выделяйте и рисуйте свою электронную подпись. Бесплатный редактор PDF без загрузки файлов, без водяных знаков, без регистрации.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://thepixtool.pages.dev/ru/tools/edit-pdf/"><link rel="alternate" hreflang="en" href="https://thepixtool.pages.dev/"><link rel="alternate" hreflang="ar" href="https://thepixtool.pages.dev/ar/"><link rel="alternate" hreflang="bn" href="https://thepixtool.pages.dev/bn/"><link rel="alternate" hreflang="de" href="https://thepixtool.pages.dev/de/"><link rel="alternate" hreflang="es" href="https://thepixtool.pages.dev/es/"><link rel="alternate" hreflang="fr" href="https://thepixtool.pages.dev/fr/"><link rel="alternate" hreflang="gu" href="https://thepixtool.pages.dev/gu/"><link rel="alternate" hreflang="hi" href="https://thepixtool.pages.dev/hi/"><link rel="alternate" hreflang="id" href="https://thepixtool.pages.dev/id/"><link rel="alternate" hreflang="it" href="https://thepixtool.pages.dev/it/"><link rel="alternate" hreflang="ja" href="https://thepixtool.pages.dev/ja/"><link rel="alternate" hreflang="ko" href="https://thepixtool.pages.dev/ko/"><link rel="alternate" hreflang="nl" href="https://thepixtool.pages.dev/nl/"><link rel="alternate" hreflang="pl" href="https://thepixtool.pages.dev/pl/"><link rel="alternate" hreflang="pt" href="https://thepixtool.pages.dev/pt/"><link rel="alternate" hreflang="ru" href="https://thepixtool.pages.dev/ru/"><link rel="alternate" hreflang="th" href="https://thepixtool.pages.dev/th/"><link rel="alternate" hreflang="tr" href="https://thepixtool.pages.dev/tr/"><link rel="alternate" hreflang="vi" href="https://thepixtool.pages.dev/vi/"><link rel="alternate" hreflang="zh" href="https://thepixtool.pages.dev/zh/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Редактировать PDF онлайн — добавить текст и подпись, бесплатно и приватно | ThePixtool">
+<meta property="og:description" content="Редактируйте PDF в браузере: добавляйте текст в любое место страницы, выделяйте и рисуйте свою электронную подпись. Бесплатный редактор PDF без загрузки файлов, без водяных знаков, без регистрации.">
+<meta property="og:url" content="https://thepixtool.pages.dev/ru/tools/edit-pdf/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f46e5'/><text x='16' y='22' font-size='18' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'>T</text></svg>">
+<link rel="stylesheet" href="/assets/css/main.css">
+<style>
+.editor-wrap{max-width:860px;margin:0 auto}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.toolbar .tool{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.toolbar .tool.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.toolbar select{font:inherit;font-size:14px;border:1px solid var(--line);border-radius:10px;padding:8px}
+.stage{position:relative;border:1px solid var(--line);border-radius:12px;overflow:auto;background:#e9eaee;text-align:center;max-height:70vh}
+.stage canvas{display:block;margin:0 auto;max-width:100%;height:auto}
+#overlay{position:absolute;left:0;top:0;cursor:crosshair}
+.pagenav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px;font-weight:600}
+.pagenav button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;cursor:pointer;font:inherit;font-weight:600}
+.pagenav button:disabled{opacity:.4;cursor:not-allowed}
+#textEntry{position:absolute;display:none;z-index:5}
+#textEntry input{font:inherit;font-size:15px;padding:7px;border:2px solid var(--accent);border-radius:8px;width:220px}
+.hintline{font-size:13.5px;color:var(--muted);margin-top:10px}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ThePixtool PDF Editor","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description": "Редактируйте PDF в браузере: добавляйте текст в любое место страницы, выделяйте и рисуйте свою электронную подпись. Бесплатный редактор PDF без загрузки файлов, без водяных знаков, без регистрации."}
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type": "Question", "name": "Мой PDF куда-то загружается?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Редактор работает полностью в вашем браузере. Ваш PDF читается с устройства, редактируется на устройстве и сохраняется браузером."}},{"@type": "Question", "name": "Могу ли я писать внутри имеющегося текста PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Этот редактор добавляет новый текст, выделения и подписи поверх ваших страниц. Он не переписывает слова, уже напечатанные в PDF."}},{"@type": "Question", "name": "Моя подпись будет юридически действительна?", "acceptedAnswer": {"@type": "Answer", "text": "Подпись, нарисованная электронно, широко принимается для повседневных документов: форм, соглашений, счетов. Для документов, где закон требует нотариальную или заверенную подпись, следуйте требованиям вашего ведомства."}},{"@type": "Question", "name": "Работает ли это на моём телефоне?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Работает в мобильных браузерах Android и iPhone, а также на Windows, Mac и Linux. Устанавливать приложение не нужно."}}]} </script>
+<!-- thepixtool-preload -->
+  <link rel="preload" as="script" href="/assets/js/vendor/pdf.min.js" crossorigin>
+  <link rel="preload" as="script" href="/assets/js/vendor/pdf.worker.min.js" crossorigin>
+  <link rel="preload" as="script" href="/assets/js/vendor/pdf-lib.min.js" crossorigin>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/"><span class="mark">T</span>ThePixtool</a>
+    <nav>
+      <a class="nav-link" href="/ru/tools/merge-pdf/">Объединить PDF</a>
+      <a class="nav-link" href="/ru/tools/compress-pdf/">Сжать PDF</a>
+      <a class="nav-link" href="/ru/">Все инструменты</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="tool-hero wrap">
+    <h1>Редактировать PDF — добавить текст и подписаться</h1>
+    <p class="sub">Пишите на любой странице, выделяйте строки и рисуйте свою электронную подпись. Бесплатно, без водяных знаков, и ваш PDF никогда не покидает браузер.</p>
+  </section>
+
+  <div class="wrap">
+    <div class="tool-panel editor-wrap">
+      <div id="dropzone" class="dropzone">
+        <div class="big">Add your PDF</div>
+        <div class="small">Click to choose a file or drag &amp; drop. One PDF at a time.</div>
+      </div>
+      <div id="editor" style="display:none">
+        <div class="toolbar">
+          <button class="tool" id="toolText" type="button">Add text</button>
+          <button class="tool" id="toolDraw" type="button">Draw / Sign</button>
+          <button class="tool" id="toolErase" type="button" title="Remove the last text or stroke">Undo</button>
+          <select id="fontSize" title="Text size">
+            <option value="14">Small text</option>
+            <option value="20" selected>Medium text</option>
+            <option value="30">Large text</option>
+          </select>
+          <select id="penColor" title="Ink color">
+            <option value="#111827" selected>Black ink</option>
+            <option value="#1d4ed8">Blue ink</option>
+            <option value="#dc2626">Red ink</option>
+          </select>
+        </div>
+        <div class="stage" id="stage">
+          <canvas id="base"></canvas>
+          <canvas id="overlay"></canvas>
+          <div id="textEntry"><input id="textInput" type="text" placeholder="Type and press Enter"></div>
+        </div>
+        <div class="pagenav">
+          <button id="prevPage" type="button">&larr; Previous</button>
+          <span id="pageLabel">1 / 1</span>
+          <button id="nextPage" type="button">Next &rarr;</button>
+        </div>
+        <div class="hintline" id="hint">Choose Add text or Draw above, then click on the page.</div>
+        <div class="btn-row">
+          <button id="saveBtn" class="btn primary" type="button">Save edited PDF</button>
+        </div>
+        <div id="status" class="status"></div>
+        <div id="resultBox" class="result-box">
+          <div class="size-line" id="resultLine"></div>
+          <div class="btn-row"><button id="downloadBtn" class="btn primary">Download PDF</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ad-slot leader" data-ad-slot="tool-mid" aria-hidden="true" style="margin:28px 0"></div>
+
+    <section class="section">
+      <h2>Как это использовать</h2>
+      <ol class="steps"><li>Добавьте свой PDF — нажмите на рамку выше или перетащите файл.</li><li>Выберите <strong>Добавить текст</strong> или <strong>Рисовать / Подписать</strong>, затем кликните или рисуйте на странице. Между страницами переходите стрелками.</li><li>Нажмите <strong>Сохранить отредактированный PDF</strong>. Готовый файл сразу скачивается.</li></ol>
+    </section>
+
+    <section class="section faq">
+      <h2>Частые вопросы</h2>
+      <details open><summary>Мой PDF куда-то загружается?</summary><p>Нет. Редактор работает полностью в вашем браузере. Ваш PDF читается с устройства, редактируется на устройстве и сохраняется браузером.</p></details><details><summary>Могу ли я писать внутри имеющегося текста PDF?</summary><p>Этот редактор добавляет новый текст, выделения и подписи поверх ваших страниц. Он не переписывает слова, уже напечатанные в PDF.</p></details><details><summary>Моя подпись будет юридически действительна?</summary><p>Подпись, нарисованная электронно, широко принимается для повседневных документов: форм, соглашений, счетов. Для документов, где закон требует нотариальную или заверенную подпись, следуйте требованиям вашего ведомства.</p></details><details><summary>Работает ли это на моём телефоне?</summary><p>Да. Работает в мобильных браузерах Android и iPhone, а также на Windows, Mac и Linux. Устанавливать приложение не нужно.</p></details>
+    
+
+    <section class="section">
+      <h2>Другие бесплатные инструменты</h2>
+      <div class="related">
+        <a href="/ru/tools/merge-pdf/">Объединить PDF</a>
+        <a href="/ru/tools/compress-pdf/">Сжать PDF</a>
+        <a href="/ru/tools/jpg-to-pdf/">JPG в PDF</a>
+        <a href="/ru/tools/invoice-generator/">Счета</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap cols">
+    <div>© 2026 ThePixtool. Каждый инструмент остаётся бесплатным навсегда.</div>
+    <div class="related">
+      <a href="/about/">О нас</a><a href="/privacy/">Конфиденциальность</a><a href="/terms/">Условия</a><a href="/contact/">Контакты</a>
+    </div>
+  </div>
+</footer>
+<script>window.FWT_PRELOAD=['pdfjs','pdf-lib'];</script>
+<script src="/assets/js/app.js"></script>
+
+<script>
+(function () {
+  'use strict';
+  var drop = document.getElementById('dropzone');
+  var editorEl = document.getElementById('editor');
+  var stage = document.getElementById('stage');
+  var base = document.getElementById('base');
+  var overlay = document.getElementById('overlay');
+  var bctx = base.getContext('2d');
+  var octx = overlay.getContext('2d');
+  var textEntry = document.getElementById('textEntry');
+  var textInput = document.getElementById('textInput');
+  var toolText = document.getElementById('toolText');
+  var toolDraw = document.getElementById('toolDraw');
+  var toolErase = document.getElementById('toolErase');
+  var fontSizeEl = document.getElementById('fontSize');
+  var penColorEl = document.getElementById('penColor');
+  var prevBtn = document.getElementById('prevPage');
+  var nextBtn = document.getElementById('nextPage');
+  var pageLabel = document.getElementById('pageLabel');
+  var hintEl = document.getElementById('hint');
+  var saveBtn = document.getElementById('saveBtn');
+  var statusEl = document.getElementById('status');
+  var resultBox = document.getElementById('resultBox');
+  var resultLine = document.getElementById('resultLine');
+  var downloadBtn = document.getElementById('downloadBtn');
+
+  var pdfDoc = null;
+  var numPages = 0;
+  var curPage = 1;
+  var tool = 'text';            // 'text' | 'draw'
+  var scale = 1.5;
+  var vpSize = null;
+  var actions = [];             // {page, type:'text'|'stroke', ...}
+  var curStroke = null;
+  var outBlob = null;
+
+  function setTool(t) {
+    tool = t;
+    toolText.classList.toggle('active', t === 'text');
+    toolDraw.classList.toggle('active', t === 'draw');
+    hintEl.textContent = t === 'text'
+      ? 'Click on the page where you want to type. Press Enter to place the text.'
+      : 'Draw with your mouse or finger. Each lift of the pen is one stroke you can undo.';
+  }
+  toolText.addEventListener('click', function () { setTool('text'); });
+  toolDraw.addEventListener('click', function () { setTool('draw'); });
+
+  toolErase.addEventListener('click', function () {
+    if (!actions.length) return;
+    // remove the last action on the current page, else the global last
+    for (var i = actions.length - 1; i >= 0; i--) {
+      if (actions[i].page === curPage) { actions.splice(i, 1); redrawOverlay(); return; }
+    }
+    actions.pop();
+    redrawOverlay();
+  });
+
+  function overlayPos(e) {
+    var r = overlay.getBoundingClientRect();
+    var p = e.touches ? e.touches[0] : e;
+    return { x: (p.clientX - r.left) * (overlay.width / r.width), y: (p.clientY - r.top) * (overlay.height / r.height) };
+  }
+
+  overlay.addEventListener('pointerdown', function (e) {
+    if (!pdfDoc) return;
+    e.preventDefault();
+    if (tool === 'text') {
+      var pos = overlayPos(e);
+      var r = overlay.getBoundingClientRect();
+      textEntry.style.display = 'block';
+      textEntry.style.left = (pos.x * r.width / overlay.width - 4) + 'px';
+      textEntry.style.top = (pos.y * r.height / overlay.height - 22) + 'px';
+      textInput.value = '';
+      textInput.focus();
+      textEntry.dataset.x = pos.x;
+      textEntry.dataset.y = pos.y;
+    } else {
+      var p = overlayPos(e);
+      curStroke = { page: curPage, type: 'stroke', color: penColorEl.value, width: 2.5 * scale, pts: [p] };
+      overlay.setPointerCapture && overlay.setPointerCapture(e.pointerId);
+    }
+  });
+
+  overlay.addEventListener('pointermove', function (e) {
+    if (!curStroke) return;
+    e.preventDefault();
+    curStroke.pts.push(overlayPos(e));
+    paintStroke(octx, curStroke);
+  });
+
+  function endStroke() {
+    if (!curStroke) return;
+    if (curStroke.pts.length > 1) actions.push(curStroke);
+    curStroke = null;
+  }
+  overlay.addEventListener('pointerup', endStroke);
+  overlay.addEventListener('pointercancel', endStroke);
+  overlay.addEventListener('pointerleave', endStroke);
+
+  overlay.addEventListener('click', function (e) {
+    if (tool !== 'text' || textEntry.style.display === 'block') return;
+    /* handled in pointerdown */
+  });
+
+  textInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      var txt = textInput.value.trim();
+      if (txt) {
+        actions.push({ page: curPage, type: 'text', x: +textEntry.dataset.x, y: +textEntry.dataset.y, text: txt, size: parseFloat(fontSizeEl.value) * scale, color: penColorEl.value });
+        redrawOverlay();
+      }
+      textEntry.style.display = 'none';
+    } else if (e.key === 'Escape') {
+      textEntry.style.display = 'none';
+    }
+  });
+  textInput.addEventListener('blur', function () { textEntry.style.display = 'none'; });
+
+  function paintStroke(ctx, s) {
+    if (s.pts.length < 2) return;
+    ctx.strokeStyle = s.color;
+    ctx.lineWidth = s.width;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(s.pts[0].x, s.pts[0].y);
+    for (var i = 1; i < s.pts.length; i++) ctx.lineTo(s.pts[i].x, s.pts[i].y);
+    ctx.stroke();
+  }
+
+  function redrawOverlay() {
+    octx.clearRect(0, 0, overlay.width, overlay.height);
+    actions.forEach(function (a) {
+      if (a.page !== curPage) return;
+      if (a.type === 'stroke') paintStroke(octx, a);
+      else {
+        octx.fillStyle = a.color;
+        octx.font = a.size + 'px -apple-system, Segoe UI, Arial, sans-serif';
+        octx.textBaseline = 'middle';
+        octx.fillText(a.text, a.x, a.y);
+      }
+    });
+    if (curStroke) paintStroke(octx, curStroke);
+  }
+
+  function showPage(n) {
+    curPage = Math.min(Math.max(1, n), numPages);
+    pageLabel.textContent = curPage + ' / ' + numPages;
+    prevBtn.disabled = curPage === 1;
+    nextBtn.disabled = curPage === numPages;
+    FWT.setStatus(statusEl, 'Loading page ' + curPage + '\u2026', 'info');
+    pdfDoc.getPage(curPage).then(function (pg) {
+      var vp = pg.getViewport({ scale: scale });
+      base.width = Math.floor(vp.width);
+      base.height = Math.floor(vp.height);
+      overlay.width = base.width;
+      overlay.height = base.height;
+      overlay.style.width = base.style.width = vp.width + 'px';
+      overlay.style.height = base.style.height = vp.height + 'px';
+      vpSize = { w: vp.width, h: vp.height };
+      bctx.fillStyle = '#fff';
+      bctx.fillRect(0, 0, base.width, base.height);
+      return pg.render({ canvasContext: bctx, viewport: vp }).promise;
+    }).then(function () {
+      redrawOverlay();
+      FWT.setStatus(statusEl, '', '');
+    }).catch(function () {
+      FWT.setStatus(statusEl, 'Could not render this page.', 'err');
+    });
+  }
+
+  prevBtn.addEventListener('click', function () { showPage(curPage - 1); });
+  nextBtn.addEventListener('click', function () { showPage(curPage + 1); });
+
+  saveBtn.addEventListener('click', function () {
+    if (!pdfDoc) return;
+    if (!actions.length) { FWT.setStatus(statusEl, 'Add some text or a signature first.', 'err'); return; }
+    saveBtn.disabled = true;
+    resultBox.classList.remove('show');
+    FWT.setStatus(statusEl, 'Saving\u2026', 'info');
+    Promise.all([FWT.loadLib('pdf-lib'), FWT.loadLib('pdfjs')]).then(function () {
+      return pdfDoc.cleanup && pdfDoc.cleanup();
+    }).then(function () {
+      return FWT.loadLib('pdf-lib').then(function (PDFLib) {
+        return pdfDoc.getData().then(function (data) {
+          return PDFLib.PDFDocument.load(data, { ignoreEncryption: false }).then(function (doc) {
+            var pages = doc.getPages();
+            // rasterize every page that has edits; copy original otherwise
+            var byPage = {};
+            actions.forEach(function (a) { (byPage[a.page] = byPage[a.page] || []).push(a); });
+            var editedPages = Object.keys(byPage).map(Number);
+
+            var canvas = document.createElement('canvas');
+            var ctx = canvas.getContext('2d');
+            var chain = Promise.resolve();
+            var composites = {};   // pageNum -> jpeg bytes
+
+            editedPages.forEach(function (pn) {
+              chain = chain.then(function () {
+                return pdfDoc.getPage(pn).then(function (pg) {
+                  var vp = pg.getViewport({ scale: 2 });
+                  canvas.width = Math.floor(vp.width);
+                  canvas.height = Math.floor(vp.height);
+                  ctx.fillStyle = '#fff';
+                  ctx.fillRect(0, 0, canvas.width, canvas.height);
+                  return pg.render({ canvasContext: ctx, viewport: vp }).promise.then(function () {
+                    var k = 2 / scale;
+                    ctx.save();
+                    ctx.scale(k, k);
+                    (byPage[pn] || []).forEach(function (a) {
+                      if (a.type === 'stroke') paintStroke(ctx, a);
+                      else {
+                        ctx.fillStyle = a.color;
+                        ctx.font = a.size + 'px -apple-system, Segoe UI, Arial, sans-serif';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillText(a.text, a.x, a.y);
+                      }
+                    });
+                    ctx.restore();
+                    return new Promise(function (res) {
+                      canvas.toBlob(function (b) { b.arrayBuffer().then(res); }, 'image/jpeg', 0.9);
+                    });
+                  }).then(function (ab) {
+                    composites[pn] = { bytes: ab, w: canvas.width, h: canvas.height };
+                  });
+                });
+              });
+            });
+
+            return chain.then(function () {
+              // Rebuild: for edited pages replace with composite; else copy original page.
+              return PDFLib.PDFDocument.create().then(function (out) {
+                return out.copyPages(doc, doc.getPageIndices()).then(function (copied) {
+                  var embeds = [];
+                  Object.keys(composites).forEach(function (pn) {
+                    embeds.push(out.embedJpg(composites[pn].bytes).then(function (img) { return { pn: +pn, img: img }; }));
+                  });
+                  return Promise.all(embeds).then(function (imgs) {
+                    var map = {};
+                    imgs.forEach(function (o) { map[o.pn] = o.img; });
+                    copied.forEach(function (pg, i) {
+                      var pn = i + 1;
+                      if (map[pn]) {
+                        var c = composites[pn];
+                        pg.drawImage(map[pn], { x: 0, y: 0, width: pg.getWidth(), height: pg.getHeight() });
+                      }
+                      out.addPage(pg);
+                    });
+                    return out.save({ useObjectStreams: true });
+                  });
+                });
+              });
+            });
+          });
+        });
+      });
+    }).then(function (bytes) {
+      outBlob = new Blob([bytes], { type: 'application/pdf' });
+      resultLine.textContent = 'Saved! ' + FWT.formatBytes(outBlob.size);
+      resultBox.classList.add('show');
+      FWT.setStatus(statusEl, '', '');
+    }).catch(function (err) {
+      FWT.setStatus(statusEl, err && err.message ? err.message : 'Could not save this PDF.', 'err');
+    }).then(function () { saveBtn.disabled = false; });
+  });
+
+  downloadBtn.addEventListener('click', function () {
+    if (outBlob) FWT.downloadBlob(outBlob, 'thepixtool-edited.pdf');
+  });
+
+  function openFile(f) {
+    FWT.setStatus(statusEl, 'Loading the PDF engine\u2026', 'info');
+    FWT.loadLib('pdfjs').then(function (pdfjsLib) {
+      return f.arrayBuffer().then(function (buf) {
+        return pdfjsLib.getDocument({ data: buf }).promise;
+      });
+    }).then(function (pdf) {
+      pdfDoc = pdf;
+      numPages = pdf.numPages;
+      actions = [];
+      editorEl.style.display = 'block';
+      showPage(1);
+    }).catch(function (err) {
+      var msg = 'Could not open this PDF.';
+      if (err && err.name === 'PasswordException') msg = 'This PDF is password-protected. Remove the password first, then try again.';
+      FWT.setStatus(statusEl, msg, 'err');
+    });
+  }
+
+  FWT.wireDropzone(drop, { multiple: false, accept: 'application/pdf,.pdf' }, function (files) {
+    if (files[0] && (/\.pdf$/i.test(files[0].name) || files[0].type === 'application/pdf')) openFile(files[0]);
+    else FWT.setStatus(statusEl, 'That is not a PDF file. Please add a PDF.', 'err');
+  });
+})();
+</script>
+<script id="thepixtool-prefetch">
+(function () {
+  var conn = navigator.connection || {};
+  if (conn.saveData) return;
+  var done = {};
+  function warm(u) {
+    if (done[u]) return; done[u] = 1;
+    try { fetch(u, { credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+  }
+  var links = document.querySelectorAll('a[href]');
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || a.target === '_blank') return;
+      if (!/^(https?:\/\/thepixtool\.pages\.dev\/|\/)/.test(a.href)) return;
+      if (a.href.indexOf('#') !== -1 && a.pathname === location.pathname) return;
+      a.addEventListener('pointerenter', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('touchstart', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('mousedown', function () { warm(a.href); }, { passive: true });
+    })(links[i]);
+  }
+})();
+</script>
+</body>
+</html>

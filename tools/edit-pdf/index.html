@@ -442,6 +442,7 @@
 
   FWT.wireDropzone(drop, { multiple: false, accept: 'application/pdf,.pdf' }, function (files) {
     if (files[0] && (/\.pdf$/i.test(files[0].name) || files[0].type === 'application/pdf')) openFile(files[0]);
+    else FWT.setStatus(statusEl, 'That is not a PDF file. Please add a PDF.', 'err');
   });
 })();
 </script>
