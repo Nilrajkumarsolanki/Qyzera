@@ -114,3 +114,10 @@ select:focus,input:focus,textarea:focus{outline:2px solid #c7d2fe;outline-offset
   .ad-slot{min-height:100px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* language bar */
+.lang-bar{background:#fff;border-bottom:1px solid var(--line);padding:7px 0;font-size:13.5px}
+.langbar-in{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.langbar-in label{color:var(--muted);font-weight:600}
+.langbar-in select{padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font:inherit;color:var(--ink)}
+[dir="rtl"] .langbar-in{flex-direction:row}

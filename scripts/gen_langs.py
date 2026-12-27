@@ -7,16 +7,18 @@ LANGS=["ar","bn","de","es","fr","gu","hi","id","it","ja","ko","nl","pl","pt","ru
 def load(lang):
     return json.load(open(f"scripts/tr_{lang}.json"))
 
-def head_fix(t, lang, canonical, title, desc):
-    t=t.replace('<html lang="en">', f'<html lang="{lang}">')
+def head_fix(t, lang, canonical, title, desc, path=""):
+    dirattr=' dir="rtl"' if lang=='ar' else ''
+    t=t.replace('<html lang="en">', f'<html lang="{lang}"{dirattr}>')
     t=re.sub(r"<title>.*?</title>", f"<title>{title}</title>", t, flags=re.S)
     t=re.sub(r'<meta name="description" content="[^"]*"', f'<meta name="description" content="{desc}"', t)
     t=re.sub(r'<link rel="canonical" href="[^"]*"', f'<link rel="canonical" href="{canonical}"', t)
     t=re.sub(r'property="og:url" content="[^"]*"', f'property="og:url" content="{canonical}"', t)
     t=re.sub(r'property="og:title" content="[^"]*"', f'property="og:title" content="{title}"', t)
     t=re.sub(r'property="og:description" content="[^"]*"', f'property="og:description" content="{desc}"', t)
-    alts=f'<link rel="alternate" hreflang="en" href="{BASE}/">' + "".join(
-        f'<link rel="alternate" hreflang="{l}" href="{BASE}/{l}/">' for l in LANGS)
+    t=re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\s*', '', t)
+    alts=f'<link rel="alternate" hreflang="x-default" href="{BASE}{path}"><link rel="alternate" hreflang="en" href="{BASE}{path}">' + "".join(
+        f'<link rel="alternate" hreflang="{l}" href="{BASE}/{l}{path}">' for l in LANGS)
     t=re.sub(r'(<link rel="canonical" href="[^"]*">)', r'\1'+alts, t, count=1)
     return t
 
@@ -64,9 +66,28 @@ def fix_common(t, tr, lang):
         t=re.sub(r'(<div>)&copy; 2026 ThePixtool\.[^<]*(</div>)', lambda m: m.group(1)+tr["footer_line"]+m.group(2), t)
     return t
 
+
+NATIVENAME={"en":"English","hi":"हिन्दी","gu":"ગુજરાતી","bn":"বাংলা","es":"Español","fr":"Français","de":"Deutsch","pt":"Português","it":"Italiano","nl":"Nederlands","pl":"Polski","ru":"Русский","ar":"العربية","tr":"Türkçe","vi":"Tiếng Việt","id":"Bahasa Indonesia","zh":"中文","ja":"日本語","ko":"한국어","th":"ไทย"}
+LANGWORD={"en":"Language","hi":"भाषा","gu":"ભાષા","bn":"ভাষা","es":"Idioma","fr":"Langue","de":"Sprache","pt":"Idioma","it":"Lingua","nl":"Taal","pl":"Język","ru":"Язык","ar":"اللغة","tr":"Dil","vi":"Ngôn ngữ","id":"Bahasa","zh":"语言","ja":"言語","ko":"언어","th":"ภาษา"}
+ALL_LANGS=["en"]+LANGS
+
+def lang_switch(t, lang, path):
+    t=re.sub(r'<div class="lang-bar">.*?</select></div></div>\s*', '', t, flags=re.S)
+    opts=[]
+    for l in ALL_LANGS:
+        url = path if l=="en" else "/%s%s"%(l,path)
+        sel = ' selected' if l==lang else ''
+        opts.append(f'<option value="{url}"{sel}>{NATIVENAME[l]}</option>')
+    block=('<div class="lang-bar"><div class="wrap langbar-in">'
+           f'<label for="langsel">🌐 {LANGWORD[lang]}</label>'
+           '<select id="langsel" onchange="if(this.value)location.href=this.value" aria-label="%s">'
+           '%s</select></div></div>' % (LANGWORD[lang], "".join(opts)))
+    t=t.replace('</header>', '</header>\n'+block, 1)
+    return t
+
 def build_home(lang, tr):
     t=open("index.html",encoding="utf-8").read()
-    t=head_fix(t, lang, f"{BASE}/{lang}/", tr["home_title"], tr["home_desc"])
+    t=head_fix(t, lang, f"{BASE}/{lang}/", tr["home_title"], tr["home_desc"], path="/")
     qa=[(tr["faq_is_free_q"],tr["faq_is_free_a"]),(tr["faq_upload_q"],tr["faq_upload_a"]),(tr["faq_account_q"],tr["faq_account_a"]),(tr["faq_size_q"],tr["faq_size_a"])]
     t=fix_website_ld(t, lang, tr)
     t=replace_faq_ld(t, qa)
@@ -90,6 +111,7 @@ def build_home(lang, tr):
     m=re.search(r'(<section class="section wrap faq">\s*<h2>.*?</h2>\s*)(.*?)(</section>)', t, re.S)
     if m: t=t[:m.start(2)]+allb+t[m.start(2):][len(m.group(2)):]
     t=fix_common(t, tr, lang)
+    t=lang_switch(t, lang, "/")
     return t
 
 
@@ -241,7 +263,7 @@ def apply_js(t, lang):
 def build_tool(lang, tr, tool):
     t=open(f"tools/{tool}/index.html",encoding="utf-8").read()
     c=tr["tools"][tool]
-    t=head_fix(t, lang, f"{BASE}/{lang}/tools/{tool}/", c["title"], c["desc"])
+    t=head_fix(t, lang, f"{BASE}/{lang}/tools/{tool}/", c["title"], c["desc"], path=f"/tools/{tool}/")
     t=fix_website_ld(t, lang, tr)
     t=sd_desc(t, c["desc"])
     qa=[(c["q1"],c["a1"]),(c["q2"],c["a2"]),(c["q3"],c["a3"]),(tr["faq_mobile_q"],tr["faq_mobile_a"])]
@@ -265,6 +287,7 @@ def build_tool(lang, tr, tool):
     t=apply_toolui(t, tr, lang)
     t=apply_js(t, lang)
     t=fix_common(t, tr, lang)
+    t=lang_switch(t, lang, f"/tools/{tool}/")
     return t
 
 for lang in LANGS:
