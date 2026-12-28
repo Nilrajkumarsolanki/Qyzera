@@ -71,7 +71,7 @@
    "steps": [
     "添加您的图片 — 点击上方方框或拖放。用箭头调整页面顺序。",
     "选择页面大小(A4、US Letter 或随图片)和您想要的页边距。",
-    "点击 <strong>转换为 PDF</strong>。PDF 在您的设备上生成并立即下载。"
+    "点击 <strong>转换为 PDF</strong>。PDF 在您的设备上生成，然后点击下载。"
    ]
   },
   "pdf-to-jpg": {
@@ -105,7 +105,7 @@
    "steps": [
     "添加您的 PDF — 点击上方方框或拖放文件。",
     "选择表格或门户要求的大小上限:50KB、100KB、200KB、500KB、1MB 或 2MB。",
-    "点击 <strong>压缩 PDF</strong>。您将获得符合目标的最清晰版本,立即下载。"
+    "点击 <strong>压缩 PDF</strong>。您将获得符合目标的最清晰版本，然后点击下载。"
    ]
   },
   "compress-image": {
@@ -156,7 +156,7 @@
    "steps": [
     "添加您的 PDF — 点击上方方框或拖放文件。",
     "选择 <strong>添加文字</strong> 或 <strong>绘制/签名</strong>,然后在页面上点击或绘制。用箭头切换页面。",
-    "点击 <strong>保存已编辑的 PDF</strong>。完成的文件立即下载。"
+    "点击 <strong>保存已编辑的 PDF</strong>，然后点击下载。"
    ]
   },
   "passport-photo": {
@@ -333,19 +333,19 @@
   "Invoice number": "发票号码",
   "JPG (smaller)": "JPG（较小）",
   "Job title": "职称",
-  "Landscape": "景观",
+  "Landscape": "横向",
   "Large text": "大文字",
   "Line items": "行项目",
   "Live preview — exactly what your PDF will look like.": "实时预览 — 正是您的 PDF 的外观。",
   "Low": "低的",
-  "Margin": "利润",
+  "Margin": "页边距",
   "Max": "最大限度",
   "Medium": "中等的",
   "Medium text": "中等文字",
   "Merge PDFs": "合并 PDF",
   "Merge into one PDF": "合并为一个 PDF",
   "Network name (SSID)": "网络名称 (SSID)",
-  "None": "没有任何",
+  "None": "无",
   "Normal": "普通的",
   "Notes (printed on invoice)": "备注（打印在发票上）",
   "Open (no password)": "打开（无密码）",
@@ -360,7 +360,7 @@
   "Payment terms": "付款条件",
   "Phone": "电话",
   "Phone number": "电话号码",
-  "Portrait": "肖像",
+  "Portrait": "纵向",
   "Professional summary": "专业总结",
   "Qty": "数量",
   "Quality": "质量",

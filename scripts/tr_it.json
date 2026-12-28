@@ -71,7 +71,7 @@
    "steps": [
     "Aggiungi le tue immagini — clicca sul riquadro qui sopra o trascinale. Usa le frecce per ordinare le pagine.",
     "Scegli il formato pagina (A4, lettera USA o adatta all'immagine) e il margine che vuoi.",
-    "Clicca su <strong>Convertirei in PDF</strong>. Il tuo PDF viene creato sul tuo dispositivo e si scarica subito."
+    "Clicca su <strong>Converti in PDF</strong>. Il tuo PDF viene creato sul tuo dispositivo, poi clicca su Scarica."
    ]
   },
   "pdf-to-jpg": {
@@ -105,7 +105,7 @@
    "steps": [
     "Aggiungi il tuo PDF — clicca sul riquadro qui sopra o trascina il file.",
     "Scegli il limite di dimensione richiesto dal tuo modulo o portale: 50KB, 100KB, 200KB, 500KB, 1MB o 2MB.",
-    "Clicca su <strong>Comprimi PDF</strong>. Ottieni la versione più nitida che entra sotto l'obiettivo, scaricata subito."
+    "Clicca su <strong>Comprimi PDF</strong>. Ottieni la versione più nitida che entra sotto l'obiettivo, poi clicca su Scarica."
    ]
   },
   "compress-image": {
@@ -144,19 +144,19 @@
   },
   "edit-pdf": {
    "title": "Modificare PDF online — Aggiungere testo e firma elettronica, gratis e privato | ThePixtool",
-   "desc": "Modifica un PDF nel tuo browser: aggiungi testo in qualsiasi punto della pagina, evidenzia e disegna la tua firma elettronica. Editor di PDF gratuito, nessun upload, nessun watermark, nessuna registrazione.",
+   "desc": "Modifica un PDF nel tuo browser: aggiungi testo in qualsiasi punto della pagina e disegna la tua firma elettronica. Editor di PDF gratuito, nessun upload, nessun watermark, nessuna registrazione.",
    "h1": "Modifica PDF — aggiungi testo e firma",
-   "sub": "Scrivi su qualsiasi pagina, evidenzia righe e disegna la tua firma elettronica. Gratis, nessun watermark, e il tuo PDF non lascia mai il browser.",
+   "sub": "Scrivi su qualsiasi pagina e disegna la tua firma elettronica. Gratis, nessun watermark, e il tuo PDF non lascia mai il browser.",
    "q1": "Il mio PDF viene caricato da qualche parte?",
    "a1": "No. L'editor funziona interamente nel tuo browser. Il tuo PDF viene letto dal tuo dispositivo, modificato sul tuo dispositivo e salvato dal browser.",
    "q2": "Posso scrivere nel testo esistente del PDF?",
-   "a2": "Questo editor aggiunge nuovo testo, evidenziazioni e firme sopra le tue pagine. Non riscrive le parole già stampate nel PDF.",
+   "a2": "Questo editor aggiunge nuovo testo e firme sopra le tue pagine. Non riscrive le parole già stampate nel PDF.",
    "q3": "La mia firma sarà valida legalmente?",
    "a3": "Una firma disegnata elettronicamente è ampiamente accettata per documenti quotidiani come moduli, accordi e fatture. Per i documenti che richiedono legalmente una firma notarile o certificata, segui i requisiti della tua autorità.",
    "steps": [
     "Aggiungi il tuo PDF — clicca sul riquadro qui sopra o trascina il file.",
     "Scegli <strong>Aggiungi testo</strong> o <strong>Disegna / Firma</strong>, poi clicca o disegna sulla pagina. Passa da una pagina all'altra con le frecce.",
-    "Clicca su <strong>Salva PDF modificato</strong>. Il tuo file finito si scarica subito."
+    "Clicca su <strong>Salva PDF modificato</strong>, poi clicca su Scarica."
    ]
   },
   "passport-photo": {
@@ -333,7 +333,7 @@
   "Invoice number": "Numero della fattura",
   "JPG (smaller)": "JPG (più piccolo)",
   "Job title": "Titolo di lavoro",
-  "Landscape": "Paesaggio",
+  "Landscape": "Orizzontale",
   "Large text": "Testo di grandi dimensioni",
   "Line items": "Elementi pubblicitari",
   "Live preview — exactly what your PDF will look like.": "Anteprima dal vivo: esattamente come apparirà il tuo PDF.",
@@ -360,7 +360,7 @@
   "Payment terms": "Termini di pagamento",
   "Phone": "Telefono",
   "Phone number": "Numero di telefono",
-  "Portrait": "Ritratto",
+  "Portrait": "Verticale",
   "Professional summary": "Riepilogo professionale",
   "Qty": "Qtà",
   "Quality": "Qualità",

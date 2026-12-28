@@ -36,7 +36,7 @@
    "steps": [
     "Adicione as suas imagens — clique na caixa acima ou arraste e largue. Use as setas para ordenar as páginas.",
     "Escolha o tamanho da página (A4, carta dos EUA ou ajustar à imagem) e a margem que quiser.",
-    "Clique em <strong>Converterer para PDF</strong>. O seu PDF é gerado no seu dispositivo e descarregado de imediato."
+    "Clique em <strong>Converter para PDF</strong>. O seu PDF é gerado no seu dispositivo e depois clique em Descarregar."
    ]
   },
   "pdf-to-jpg": {
@@ -70,7 +70,7 @@
    "steps": [
     "Adicione o seu PDF — clique na caixa acima ou arraste e largue o ficheiro.",
     "Escolha o limite de tamanho que o seu formulário ou portal pede: 50KB, 100KB, 200KB, 500KB, 1MB ou 2MB.",
-    "Clique em <strong>Comprimir PDF</strong>. Recebe a versão mais nítida que cabe abaixo do alvo e descarrega de imediato."
+    "Clique em <strong>Comprimir PDF</strong>. Recebe a versão mais nítida que cabe abaixo do alvo e depois clique em Descarregar."
    ]
   },
   "compress-image": {
@@ -121,7 +121,7 @@
    "steps": [
     "Adicione o seu PDF — clique na caixa acima ou arraste e largue o ficheiro.",
     "Escolha <strong>Adicionar texto</strong> ou <strong>Desenhar / Assinar</strong> e clique ou desenhe na página. Mude de página com as setas.",
-    "Clique em <strong>Guardar PDF editado</strong>. O seu ficheiro final descarrega de imediato."
+    "Clique em <strong>Guardar PDF editado</strong> e depois clique em Descarregar."
    ]
   },
   "passport-photo": {

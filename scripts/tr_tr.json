@@ -71,7 +71,7 @@
    "steps": [
     "Görsellerinizi ekleyin — yukarıdaki kutuya tıklayın ya da sürükleyip bırakın. Sayfa sırası için okları kullanın.",
     "Sayfa boyutunu (A4, US Letter veya görsele göre) ve istediğiniz kenar boşluğunu seçin.",
-    "<strong>PDF'ye dönüştür</strong> düğmesine tıklayın. PDF'niz cihazınızda oluşturulur ve hemen indirilir."
+    "<strong>PDF'ye dönüştür</strong> düğmesine tıklayın. PDF'niz cihazınızda oluşturulur, sonra İndir'e tıklayın."
    ]
   },
   "pdf-to-jpg": {
@@ -105,7 +105,7 @@
    "steps": [
     "PDF'nizi ekleyin — yukarıdaki kutuya tıklayın ya da dosyayı sürükleyip bırakın.",
     "Formunuzun veya portalınızın istediği boyut sınırını seçin: 50KB, 100KB, 200KB, 500KB, 1MB veya 2MB.",
-    "<strong>PDF sıkıştır</strong> düğmesine tıklayın. Hedefinizin altına sığan en keskin sürümü alırsınız ve anında indirilir."
+    "<strong>PDF sıkıştır</strong> düğmesine tıklayın. Hedefinizin altına sığan en keskin sürümü alırsınız, sonra İndir'e tıklayın."
    ]
   },
   "compress-image": {
@@ -144,19 +144,19 @@
   },
   "edit-pdf": {
    "title": "PDF'yi çevrimiçi düzenle — metin ve e-imza ekle, ücretsiz ve gizli | ThePixtool",
-   "desc": "PDF'nizi tarayıcınızda düzenleyin: sayfanın herhangi bir yerine metin ekleyin, vurgulayın ve e-imzanızı çizin. Ücretsiz PDF düzenleyici: yükleme yok, filigran yok, kayıt yok.",
+   "desc": "PDF'nizi tarayıcınızda düzenleyin: sayfanın herhangi bir yerine metin ekleyin ve e-imzanızı çizin. Ücretsiz PDF düzenleyici: yükleme yok, filigran yok, kayıt yok.",
    "h1": "PDF düzenle — metin ekle ve imzala",
-   "sub": "Herhangi bir sayfaya yazın, satırları vurgulayın ve e-imzanızı çizin. Ücretsiz, filigran yok, PDF'niz tarayıcınızdan asla çıkmaz.",
+   "sub": "Herhangi bir sayfaya yazın ve e-imzanızı çizin. Ücretsiz, filigran yok, PDF'niz tarayıcınızdan asla çıkmaz.",
    "q1": "PDF'im bir yere yükleniyor mu?",
    "a1": "Hayır. Düzenleyici tamamen tarayıcınızda çalışır. PDF'niz cihazınızdan okunur, cihazınızda düzenlenir ve tarayıcınız tarafından kaydedilir.",
    "q2": "PDF'deki mevcut metnin içine yazabilir miyim?",
-   "a2": "Bu düzenleyici sayfalarınızın üzerine yeni metin, vurgular ve imzalar ekler. PDF'de zaten basılı olan kelimeleri yeniden yazmaz.",
+   "a2": "Bu düzenleyici sayfalarınızın üzerine yeni metin ve imzalar ekler. PDF'de zaten basılı olan kelimeleri yeniden yazmaz.",
    "q3": "İmzam hukuken geçerli olur mu?",
    "a3": "Elektronik olarak çizilmiş bir imza, formlar, sözleşmeler ve faturalar gibi günlük belgeler için yaygın kabul görür. Yasal olarak noter onaylı veya sertifikalı imza gerektiren belgeler için yetkilinizin kurallarına uyun.",
    "steps": [
     "PDF'nizi ekleyin — yukarıdaki kutuya tıklayın ya da dosyayı sürükleyip bırakın.",
     "<strong>Metin ekle</strong> veya <strong>Çiz / İmzala</strong>'yı seçin, sonra sayfaya tıklayın ya da çizin. Sayfalar arasında oklarla geçin.",
-    "<strong>Düzenlenmiş PDF'yi kaydet</strong> düğmesine tıklayın. Hazır dosyanız hemen indirilir."
+    "<strong>Düzenlenmiş PDF'yi kaydet</strong> düğmesine tıklayın, sonra İndir'e tıklayın."
    ]
   },
   "passport-photo": {
@@ -333,19 +333,19 @@
   "Invoice number": "Fatura numarası",
   "JPG (smaller)": "JPG (daha küçük)",
   "Job title": "İş unvanı",
-  "Landscape": "Manzara",
+  "Landscape": "Yatay",
   "Large text": "Büyük metin",
   "Line items": "Satır öğeleri",
   "Live preview — exactly what your PDF will look like.": "Canlı önizleme — PDF'nizin tam olarak nasıl görüneceği.",
   "Low": "Düşük",
-  "Margin": "Marj",
+  "Margin": "Kenar boşluğu",
   "Max": "Maksimum",
   "Medium": "Orta",
   "Medium text": "Orta metin",
   "Merge PDFs": "PDF'leri birleştir",
   "Merge into one PDF": "Tek bir PDF'de birleştir",
   "Network name (SSID)": "Ağ adı (SSID)",
-  "None": "Hiçbiri",
+  "None": "Yok",
   "Normal": "Normal",
   "Notes (printed on invoice)": "Notlar (faturaya basılmıştır)",
   "Open (no password)": "Aç (şifre yok)",
@@ -360,7 +360,7 @@
   "Payment terms": "Ödeme koşulları",
   "Phone": "Telefon",
   "Phone number": "Telefon numarası",
-  "Portrait": "Portre",
+  "Portrait": "Dikey",
   "Professional summary": "Profesyonel özet",
   "Qty": "Adet",
   "Quality": "Kalite",

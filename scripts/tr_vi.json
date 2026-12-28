@@ -71,7 +71,7 @@
    "steps": [
     "Thêm ảnh của bạn — nhấp vào khung phía trên hoặc kéo và thả. Dùng mũi tên để sắp thứ tự trang.",
     "Chọn khổ trang (A4, US Letter hoặc vừa theo ảnh) và lề bạn muốn.",
-    "Nhấp <strong>Chuyển sang PDF</strong>. PDF của bạn được tạo trên thiết bị và tải về ngay lập tức."
+    "Nhấp <strong>Chuyển sang PDF</strong>. PDF của bạn được tạo trên thiết bị, sau đó nhấp vào Tải xuống."
    ]
   },
   "pdf-to-jpg": {
@@ -105,7 +105,7 @@
    "steps": [
     "Thêm PDF của bạn — nhấp vào khung phía trên hoặc kéo và thả tệp vào.",
     "Chọn giới hạn kích thước mà mẫu đơn hoặc cổng yêu cầu: 50KB, 100KB, 200KB, 500KB, 1MB hoặc 2MB.",
-    "Nhấp <strong>Nén PDF</strong>. Bạn nhận được phiên bản sắc nhất vừa dưới mức cần đạt, tải về ngay."
+    "Nhấp <strong>Nén PDF</strong>. Bạn nhận được phiên bản sắc nhất vừa dưới mức cần đạt, sau đó nhấp vào Tải xuống."
    ]
   },
   "compress-image": {
@@ -156,7 +156,7 @@
    "steps": [
     "Thêm PDF của bạn — nhấp vào khung phía trên hoặc kéo và thả tệp vào.",
     "Chọn <strong>Thêm chữ</strong> hoặc <strong>Vẽ / Ký tên</strong>, rồi nhấp hoặc vẽ lên trang. Chuyển trang bằng mũi tên.",
-    "Nhấp <strong>Lưu PDF đã sửa</strong>. Tệp hoàn chỉnh của bạn tải về ngay."
+    "Nhấp <strong>Lưu PDF đã sửa</strong>, sau đó nhấp vào Tải xuống."
    ]
   },
   "passport-photo": {
@@ -333,7 +333,7 @@
   "Invoice number": "Số hóa đơn",
   "JPG (smaller)": "JPG (nhỏ hơn)",
   "Job title": "Chức danh",
-  "Landscape": "Phong cảnh",
+  "Landscape": "Ngang",
   "Large text": "Văn bản lớn",
   "Line items": "Mục hàng",
   "Live preview — exactly what your PDF will look like.": "Xem trước trực tiếp - chính xác bản PDF của bạn sẽ trông như thế nào.",
@@ -360,7 +360,7 @@
   "Payment terms": "điều khoản thanh toán",
   "Phone": "Điện thoại",
   "Phone number": "Số điện thoại",
-  "Portrait": "Chân dung",
+  "Portrait": "Dọc",
   "Professional summary": "Tóm tắt chuyên môn",
   "Qty": "Số lượng",
   "Quality": "Chất lượng",

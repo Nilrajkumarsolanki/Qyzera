@@ -65,13 +65,13 @@
    "q1": "Apakah gambar saya diunggah ke mana pun?",
    "a1": "Tidak. Konverter ini berjalan sepenuhnya di dalam browser Anda. Foto Anda dibaca dari perangkat Anda, dirangkai menjadi PDF di perangkat Anda, dan disimpan oleh browser Anda. Tidak ada yang diunggah dan tidak ada yang disimpan.",
    "q2": "Format gambar apa yang didukung?",
-   "a2": "JPG, PNG, dan WebP dikonversi langsung. GIF dikonversi memakai kader pertamanya. Jika foto Anda HEIC (foto iPhone), konversi dulu dengan <a href=\"/tools/convert-images/\">konverter HEIC ke JPG</a> gratis kami.",
+   "a2": "JPG, PNG, dan WebP dikonversi langsung. GIF dikonversi memakai frame pertamanya. Jika foto Anda HEIC (foto iPhone), konversi dulu dengan <a href=\"/tools/convert-images/\">konverter HEIC ke JPG</a> gratis kami.",
    "q3": "Bisakah saya memilih di halaman mana setiap gambar berada?",
    "a3": "Bisa. Setiap gambar menjadi satu halaman PDF, dan Anda bisa mengurutkan ulang atau menghapus gambar sebelum dikonversi, agar halamannya keluar persis seperti yang Anda mau.",
    "steps": [
     "Tambahkan gambar Anda — klik kotak di atas atau seret dan lepas. Gunakan panah untuk mengatur urutan halaman.",
     "Pilih ukuran halaman (A4, US Letter, atau menyesuaikan gambar) dan margin yang Anda inginkan.",
-    "Klik <strong>Konversi ke PDF</strong>. PDF Anda dibuat di perangkat Anda dan langsung terunduh."
+    "Klik <strong>Konversi ke PDF</strong>. PDF Anda dibuat di perangkat Anda, lalu klik Unduh."
    ]
   },
   "pdf-to-jpg": {
@@ -105,7 +105,7 @@
    "steps": [
     "Tambahkan PDF Anda — klik kotak di atas atau seret dan lepas berkasnya.",
     "Pilih batas ukuran yang diminta formulir atau portal Anda: 50KB, 100KB, 200KB, 500KB, 1MB, atau 2MB.",
-    "Klik <strong>Kompres PDF</strong>. Anda mendapatkan versi paling tajam yang muat di bawah target, dan langsung terunduh."
+    "Klik <strong>Kompres PDF</strong>. Anda mendapatkan versi paling tajam yang muat di bawah target, lalu klik Unduh."
    ]
   },
   "compress-image": {
@@ -156,7 +156,7 @@
    "steps": [
     "Tambahkan PDF Anda — klik kotak di atas atau seret dan lepas berkasnya.",
     "Pilih <strong>Tambahkan teks</strong> atau <strong>Gambar / Tanda tangani</strong>, lalu klik atau gambar di halaman. Pindah halaman dengan panah.",
-    "Klik <strong>Simpan PDF hasil editan</strong>. Berkas jadi Anda langsung terunduh."
+    "Klik <strong>Simpan PDF hasil editan</strong>, lalu klik Unduh."
    ]
   },
   "passport-photo": {
@@ -338,7 +338,7 @@
   "Line items": "Item baris",
   "Live preview — exactly what your PDF will look like.": "Pratinjau langsung — persis seperti apa tampilan PDF Anda.",
   "Low": "Rendah",
-  "Margin": "Batas",
+  "Margin": "Margin",
   "Max": "Maks",
   "Medium": "Sedang",
   "Medium text": "Teks sedang",

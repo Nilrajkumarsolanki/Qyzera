@@ -71,7 +71,7 @@
    "steps": [
     "Dodaj swoje obrazy — kliknij pole powyżej lub przeciągnij je. Strzałkami ustaw kolejność stron.",
     "Wybierz format strony (A4, US Letter lub dopasuj do obrazu) i margines, jaki chcesz.",
-    "Kliknij <strong>Konwertuj na PDF</strong>. Twój PDF powstaje na Twoim urządzeniu i od razu się pobiera."
+    "Kliknij <strong>Konwertuj na PDF</strong>. Twój PDF powstaje na Twoim urządzeniu, a następnie kliknij Pobierz."
    ]
   },
   "pdf-to-jpg": {
@@ -105,7 +105,7 @@
    "steps": [
     "Dodaj swój PDF — kliknij pole powyżej lub przeciągnij plik.",
     "Wybierz limit rozmiaru wymagany przez Twój formularz lub portal: 50 KB, 100 KB, 200 KB, 500 KB, 1 MB lub 2 MB.",
-    "Kliknij <strong>Kompresuj PDF</strong>. Dostajesz najostrożniejszą wersję mieszczącą się pod Twoim celem, pobieraną natychmiast."
+    "Kliknij <strong>Kompresuj PDF</strong>. Dostajesz najbardziej wyraźną wersję mieszczącą się pod Twoim celem, a następnie kliknij Pobierz."
    ]
   },
   "compress-image": {
@@ -156,7 +156,7 @@
    "steps": [
     "Dodaj swój PDF — kliknij pole powyżej lub przeciągnij plik.",
     "Wybierz <strong>Dodaj tekst</strong> lub <strong>Rysuj / Podpisz</strong>, a potem klikaj lub rysuj na stronie. Między stronami przechodź strzałkami.",
-    "Kliknij <strong>Zapisz edytowany PDF</strong>. Twój gotowy plik pobiera się natychmiast."
+    "Kliknij <strong>Zapisz edytowany PDF</strong>, a następnie kliknij Pobierz."
    ]
   },
   "passport-photo": {
@@ -333,7 +333,7 @@
   "Invoice number": "Numer faktury",
   "JPG (smaller)": "JPG (mniejszy)",
   "Job title": "Tytuł pracy",
-  "Landscape": "Krajobraz",
+  "Landscape": "Poziomo",
   "Large text": "Duży tekst",
   "Line items": "Elementy zamówienia",
   "Live preview — exactly what your PDF will look like.": "Podgląd na żywo — dokładnie, jak będzie wyglądał Twój plik PDF.",
@@ -345,7 +345,7 @@
   "Merge PDFs": "Scal pliki PDF",
   "Merge into one PDF": "Połącz w jeden plik PDF",
   "Network name (SSID)": "Nazwa sieci (SSID)",
-  "None": "Nic",
+  "None": "Brak",
   "Normal": "Normalna",
   "Notes (printed on invoice)": "Uwagi (wydrukowane na fakturze)",
   "Open (no password)": "Otwórz (bez hasła)",
@@ -360,7 +360,7 @@
   "Payment terms": "Warunki płatności",
   "Phone": "Telefon",
   "Phone number": "Numer telefonu",
-  "Portrait": "Portret",
+  "Portrait": "Pionowo",
   "Professional summary": "Podsumowanie zawodowe",
   "Qty": "Ilość",
   "Quality": "Jakość",

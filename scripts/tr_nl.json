@@ -71,7 +71,7 @@
    "steps": [
     "Voeg je afbeeldingen toe — klik op het vak hierboven of sleep ze erin. Gebruik de pijlen om de pagina's te ordenen.",
     "Kies het paginaformaat (A4, US Letter of passend bij de afbeelding) en de gewenste marge.",
-    "Klik op <strong>Overzetteneren naar PDF</strong>. Je pdf wordt op je apparaat gemaakt en direct gedownload."
+    "Klik op <strong>Converteren naar PDF</strong>. Je pdf wordt op je apparaat gemaakt, klik daarna op Downloaden."
    ]
   },
   "pdf-to-jpg": {
@@ -105,7 +105,7 @@
    "steps": [
     "Voeg je pdf toe — klik op het vak hierboven of sleep het bestand erin.",
     "Kies de groottelimiet die je formulier of portaal vraagt: 50KB, 100KB, 200KB, 500KB, 1MB of 2MB.",
-    "Klik op <strong>PDF comprimeren</strong>. Je krijgt de scherpste versie die onder je doel past, direct gedownload."
+    "Klik op <strong>PDF comprimeren</strong>. Je krijgt de scherpste versie die onder je doel past, klik daarna op Downloaden."
    ]
   },
   "compress-image": {
@@ -144,9 +144,9 @@
   },
   "edit-pdf": {
    "title": "PDF online bewerken — Tekst & e-handtekening toevoegen, gratis & privé | ThePixtool",
-   "desc": "Bewerk een pdf in je browser: voeg overal op de pagina tekst toe, markeer en teken je e-handtekening. Gratis pdf-editor zonder upload, zonder watermerk, zonder aanmelding.",
+   "desc": "Bewerk een pdf in je browser: voeg overal op de pagina tekst toe en teken je e-handtekening. Gratis pdf-editor zonder upload, zonder watermerk, zonder aanmelding.",
    "h1": "PDF bewerken — tekst toevoegen & ondertekenen",
-   "sub": "Schrijf op elke pagina, markeer regels en teken je e-handtekening. Gratis, geen watermerk, en je pdf verlaat je browser nooit.",
+   "sub": "Schrijf op elke pagina en teken je e-handtekening. Gratis, geen watermerk, en je pdf verlaat je browser nooit.",
    "q1": "Wordt mijn pdf ergens geüpload?",
    "a1": "Nee. De editor werkt volledig in je browser. Je pdf wordt van je apparaat gelezen, op je apparaat bewerkt en door je browser opgeslagen.",
    "q2": "Kan ik in de bestaande tekst van de pdf typen?",
@@ -156,7 +156,7 @@
    "steps": [
     "Voeg je pdf toe — klik op het vak hierboven of sleep het bestand erin.",
     "Kies <strong>Tekst toevoegen</strong> of <strong>Tekenen / Ondertekenen</strong> en klik of teken op de pagina. Wissel van pagina met de pijlen.",
-    "Klik op <strong>Bewerkte pdf opslaan</strong>. Je gereed bestand wordt direct gedownload."
+    "Klik op <strong>Bewerkte pdf opslaan</strong>, klik daarna op Downloaden."
    ]
   },
   "passport-photo": {

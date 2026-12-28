@@ -71,7 +71,7 @@
    "steps": [
     "이미지를 추가 — 위의 상자를 클릭하거나 끌어다 놓으세요. 화살표로 페이지 순서를 정하세요.",
     "페이지 크기(A4, US Letter 또는 이미지에 맞춤)와 원하는 여백을 선택하세요.",
-    "<strong>PDF로 변환</strong>을 클릭하세요. PDF가 기기에서 만들어지고 바로 다운로드됩니다."
+    "<strong>PDF로 변환</strong>을 클릭하세요. PDF가 기기에서 만들어지면 다운로드를 클릭하세요."
    ]
   },
   "pdf-to-jpg": {
@@ -105,7 +105,7 @@
    "steps": [
     "PDF를 추가 — 위의 상자를 클릭하거나 파일을 끌어다 놓으세요.",
     "서류나 포털이 요구하는 크기 한도를 선택: 50KB, 100KB, 200KB, 500KB, 1MB, 2MB.",
-    "<strong>PDF 압축</strong>을 클릭하세요. 목표 아래에 맞는 가장 선명한 버전을 바로 다운로드받습니다."
+    "<strong>PDF 압축</strong>을 클릭하세요. 목표 아래에 맞는 가장 선명한 버전이 만들어지면 다운로드를 클릭하세요."
    ]
   },
   "compress-image": {
@@ -156,7 +156,7 @@
    "steps": [
     "PDF를 추가 — 위의 상자를 클릭하거나 파일을 끌어다 놓으세요.",
     "<strong>텍스트 추가</strong> 또는 <strong>그리기/서명</strong>을 선택하고, 페이지를 클릭하거나 그리세요. 화살표로 페이지를 이동합니다.",
-    "<strong>수정된 PDF 저장</strong>을 클릭하세요. 완성된 파일이 바로 다운로드됩니다."
+    "<strong>수정된 PDF 저장</strong>을 클릭한 후 다운로드를 클릭하세요."
    ]
   },
   "passport-photo": {
@@ -333,12 +333,12 @@
   "Invoice number": "송장 번호",
   "JPG (smaller)": "JPG(작음)",
   "Job title": "직위",
-  "Landscape": "풍경",
+  "Landscape": "가로",
   "Large text": "큰 텍스트",
   "Line items": "광고항목",
   "Live preview — exactly what your PDF will look like.": "실시간 미리보기 — PDF가 정확히 어떻게 보이는지.",
   "Low": "낮은",
-  "Margin": "여유",
+  "Margin": "여백",
   "Max": "맥스",
   "Medium": "중간",
   "Medium text": "중간 텍스트",
@@ -360,7 +360,7 @@
   "Payment terms": "지불 조건",
   "Phone": "핸드폰",
   "Phone number": "전화 번호",
-  "Portrait": "초상화",
+  "Portrait": "세로",
   "Professional summary": "전문 요약",
   "Qty": "수량",
   "Quality": "품질",

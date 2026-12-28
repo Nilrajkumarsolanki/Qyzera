@@ -71,7 +71,7 @@
    "steps": [
     "Fügen Sie Ihre Bilder hinzu — klicken Sie auf das Feld oben oder ziehen Sie sie hinein. Mit den Pfeilen ordnen Sie die Seiten.",
     "Wählen Sie das Seitenformat (A4, US Letter oder an Bild anpassen) und den gewünschten Rand.",
-    "Klicken Sie auf <strong>Zu PDF konvertieren</strong>. Ihr PDF wird auf Ihrem Gerät erstellt und sofort heruntergeladen."
+    "Klicken Sie auf <strong>Zu PDF konvertieren</strong>. Ihr PDF wird auf Ihrem Gerät erstellt, klicken Sie dann auf Herunterladen."
    ]
   },
   "pdf-to-jpg": {
@@ -105,7 +105,7 @@
    "steps": [
     "Fügen Sie Ihr PDF hinzu — klicken Sie auf das Feld oben oder ziehen Sie die Datei hinein.",
     "Wählen Sie das Größenlimit, das Ihr Formular oder Portal verlangt: 50KB, 100KB, 200KB, 500KB, 1MB oder 2MB.",
-    "Klicken Sie auf <strong>PDF komprimieren</strong>. Sie erhalten die schärfste Version unter Ihrem Ziel, sofort heruntergeladen."
+    "Klicken Sie auf <strong>PDF komprimieren</strong>. Sie erhalten die schärfste Version unter Ihrem Ziel, klicken Sie dann auf Herunterladen."
    ]
   },
   "compress-image": {
@@ -156,7 +156,7 @@
    "steps": [
     "Fügen Sie Ihr PDF hinzu — klicken Sie auf das Feld oben oder ziehen Sie die Datei hinein.",
     "Wählen Sie <strong>Text hinzufügen</strong> oder <strong>Zeichnen / Signieren</strong> und klicken oder zeichnen Sie auf der Seite. Wechseln Sie mit den Pfeilen die Seite.",
-    "Klicken Sie auf <strong>Bearbeitetes PDF speichern</strong>. Ihre fertige Datei wird sofort heruntergeladen."
+    "Klicken Sie auf <strong>Bearbeitetes PDF speichern</strong>, klicken Sie dann auf Herunterladen."
    ]
   },
   "passport-photo": {
@@ -338,14 +338,14 @@
   "Line items": "Werbebuchungen",
   "Live preview — exactly what your PDF will look like.": "Live-Vorschau – genau so, wie Ihr PDF aussehen wird.",
   "Low": "Niedrig",
-  "Margin": "Marge",
+  "Margin": "Rand",
   "Max": "Max",
   "Medium": "Medium",
   "Medium text": "Mittlerer Text",
   "Merge PDFs": "PDFs zusammenführen",
   "Merge into one PDF": "In ein PDF zusammenführen",
   "Network name (SSID)": "Netzwerkname (SSID)",
-  "None": "Keiner",
+  "None": "Keine",
   "Normal": "Normal",
   "Notes (printed on invoice)": "Notizen (auf Rechnung gedruckt)",
   "Open (no password)": "Öffnen (kein Passwort)",

@@ -100,12 +100,13 @@ def build_home(lang, tr):
     for tool in order:
         nm=tr["tool_names"][tool]; de=tr["card_desc"][tool]
         t=re.sub(r'(<a class="card" href="/tools/%s/">.*?<h3>).*?(</h3>\s*<p>).*?(</p>)'%tool, lambda m,a=nm,b=de: m.group(1)+a+m.group(2)+b+m.group(3), t, flags=re.S)
-    t=t.replace('<span class="cta">Open tool &rarr;</span>', f'<span class="cta">{tr["cta_open"]} &rarr;</span>')
+    arr='&larr;' if lang in ('ar','he','fa','ur') else '&rarr;'
+    t=t.replace('<span class="cta">Open tool &rarr;</span>', f'<span class="cta">{tr["cta_open"]} {arr}</span>')
     t=t.replace('<h2>Why ThePixtool is different</h2>', f'<h2>{tr["why_h"]}</h2>')
     t=re.sub(r'<p class="lead">.*?</p>', f'<p class="lead">{tr["why_lead"]}</p>', t, count=1, flags=re.S)
     ws=''.join(f'<li>{s}</li>' for s in tr["why_steps"])
     t=re.sub(r'(<h2>[^<]*ThePixtool[^<]*</h2>\s*<p class="lead">.*?</p>\s*<ol class="steps">).*?(</ol>)', lambda m: m.group(1)+ws+m.group(2), t, count=1, flags=re.S)
-    t=t.replace('<h2>Frequently asked questions</h2>', f'<h2>{tr.get("faq_h","FAQ")}</h2>')
+    t=t.replace('<h2>Frequently asked questions</h2>', f'<h2>{tr["ui"]["faq_h"]}</h2>')
     blocks=[f'<details open><summary>{q}</summary><p>{a}</p></details>' for q,a in qa[:1]]+[f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in qa[1:]]
     allb=''.join(blocks)
     m=re.search(r'(<section class="section wrap faq">\s*<h2>.*?</h2>\s*)(.*?)(</section>)', t, re.S)
