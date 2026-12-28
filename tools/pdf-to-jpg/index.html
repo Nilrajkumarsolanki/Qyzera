@@ -223,6 +223,7 @@
           }).then(function (blob) {
             var ext = formatEl.value === 'png' ? 'png' : 'jpg';
             out.push({ blob: blob, name: baseName() + '-page-' + i + '.' + ext });
+            canvas.width = 0; canvas.height = 0;
             i++;
             progressEl.value = i - 1;
             return page();

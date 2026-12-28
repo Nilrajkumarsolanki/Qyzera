@@ -71,6 +71,13 @@
     document.body.appendChild(a);
     a.click();
     a.remove();
+    // iOS Safari and in-app browsers sometimes ignore a.download; open the
+    // file in a new tab so the user can use "Save to Files" instead.
+    if (/iP(hone|ad|od)/.test(navigator.userAgent)) {
+      setTimeout(function () { try { window.open(url, '_blank'); } catch (e) {} }, 400);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+      return;
+    }
     setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
   }
 
