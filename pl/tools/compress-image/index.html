@@ -259,7 +259,7 @@
         thumbsEl.appendChild(t);
       });
       if (okCount) {
-        resultLine.textContent = 'Gotowe! ' + ((okCount > 1) ? '{n} zdjęcia skompresowano · ' : '{n} zdjęcie skompresowano · ').replace('{n}', String(okCount)) + FWT.formatBytes(beforeTotal) + ' \u2192 ' + FWT.formatBytes(afterTotal);
+        resultLine.textContent = 'Gotowe! ' + ((okCount > 1) ? ((okCount % 10 >= 2 && okCount % 10 <= 4 && (okCount % 100 < 12 || okCount % 100 > 14)) ? '{n} zdjęcia skompresowano · ' : '{n} zdjęć skompresowano · ') : '{n} zdjęcie skompresowano · ').replace('{n}', String(okCount)) + FWT.formatBytes(beforeTotal) + ' \u2192 ' + FWT.formatBytes(afterTotal);
         resultBox.classList.add('show');
       }
       var fails = results.length - okCount;

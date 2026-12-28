@@ -207,6 +207,51 @@ def _auxmap(lang, m):
     aux["This PDF has "] = AUXHAS[lang]
     return aux
 
+
+# --- grammar pass: singular/plural agreement fixes (applied to every generated script) ---
+GRAMMAR_FIXES = [
+    ("((okCount > 1) ? '{n} फ़ोटो कंप्रेस की गई · ' : '{n} फ़ोटो कंप्रेस की गईं · ')",
+     "((okCount > 1) ? '{n} फ़ोटो कंप्रेस की गईं · ' : '{n} फ़ोटो कंप्रेस की गई · ')"),
+    ("'{n} foto comprimidas · '", "'{n} foto comprimida · '"),
+    ("'{n} photo compressées · '", "'{n} photo compressée · '"),
+    ("'{n} foto compresse · ' : '{n} foto compresse · '", "'{n} foto compresse · ' : '{n} foto compressa · '"),
+    ("'{n} фото сжато · ' : '{n} фото сжато · '", "'{n} фото сжаты · ' : '{n} фото сжато · '"),
+    ("'{n} ફોટો કોમ્પ્રેસ કરેલા · '", "'{n} ફોટો કોમ્પ્રેસ કરેલો · '"),
+    ("((okCount > 1) ? '{n} zdjęcia skompresowano · ' : '{n} zdjęcie skompresowano · ')",
+     "((okCount > 1) ? ((okCount % 10 >= 2 && okCount % 10 <= 4 && (okCount % 100 < 12 || okCount % 100 > 14)) ? '{n} zdjęcia skompresowano · ' : '{n} zdjęć skompresowano · ') : '{n} zdjęcie skompresowano · ')"),
+    ("((okCount > 1) ? 'صورتان مضغوطة · ' : 'صورة واحدة مضغوطة · ')",
+     "((okCount === 2) ? 'صورتان مضغوطة · ' : ((okCount >= 3 && okCount <= 10) ? '{n} صور مضغوطة · ' : ((okCount > 10) ? '{n} صورة مضغوطة · ' : 'صورة واحدة مضغوطة · ')))"),
+    ("+ ' конвертировано в '", "+ ((ok > 1) ? ' конвертированы в ' : ' конвертировано в ')"),
+    ("((ok > 1) ? '{n} zdjęcia' : '{n} zdjęcie')",
+     "((ok > 1) ? ((ok % 10 >= 2 && ok % 10 <= 4 && (ok % 100 < 12 || ok % 100 > 14)) ? '{n} zdjęcia' : '{n} zdjęć') : '{n} zdjęcie')"),
+    ("((ok > 1) ? 'صورتان' : 'صورة واحدة')",
+     "((ok === 2) ? 'صورتان' : ((ok >= 3 && ok <= 10) ? '{n} صور' : ((ok > 10) ? '{n} صورة' : 'صورة واحدة')))"),
+    ("((items.length > 1) ? '{n} страницы' : '{n} страница')",
+     "((items.length > 1) ? ((items.length % 10 >= 2 && items.length % 10 <= 4 && (items.length % 100 < 12 || items.length % 100 > 14)) ? '{n} страницы' : '{n} страниц') : '{n} страница')"),
+    ("((items.length > 1) ? '{n} strony' : '{n} strona')",
+     "((items.length > 1) ? ((items.length % 10 >= 2 && items.length % 10 <= 4 && (items.length % 100 < 12 || items.length % 100 > 14)) ? '{n} strony' : '{n} stron') : '{n} strona')"),
+    ("((items.length > 1) ? 'صفحتان' : 'صفحة واحدة')",
+     "((items.length === 2) ? 'صفحتان' : ((items.length >= 3 && items.length <= 10) ? '{n} صفحات' : ((items.length > 10) ? '{n} صفحة' : 'صفحة واحدة')))"),
+    ("((ranges.length > 1) ? '{n} страницы' : '{n} страница')",
+     "((ranges.length > 1) ? ((ranges.length % 10 >= 2 && ranges.length % 10 <= 4 && (ranges.length % 100 < 12 || ranges.length % 100 > 14)) ? '{n} страницы' : '{n} страниц') : '{n} страница')"),
+    ("((ranges.length > 1) ? '{n} strony' : '{n} strona')",
+     "((ranges.length > 1) ? ((ranges.length % 10 >= 2 && ranges.length % 10 <= 4 && (ranges.length % 100 < 12 || ranges.length % 100 > 14)) ? '{n} strony' : '{n} stron') : '{n} strona')"),
+    ("((ranges.length > 1) ? 'صفحتان' : 'صفحة واحدة')",
+     "((ranges.length === 2) ? 'صفحتان' : ((ranges.length >= 3 && ranges.length <= 10) ? '{n} صفحات' : ((ranges.length > 10) ? '{n} صفحة' : 'صفحة واحدة')))"),
+    ("((out.length > 1) ? '{n} изображения созданы.' : '{n} изображение создано.')",
+     "((out.length > 1) ? ((out.length % 10 >= 2 && out.length % 10 <= 4 && (out.length % 100 < 12 || out.length % 100 > 14)) ? '{n} изображения созданы.' : '{n} изображений создано.') : '{n} изображение создано.')"),
+    ("((out.length > 1) ? '{n} obrazy utworzone.' : '{n} obraz utworzony.')",
+     "((out.length > 1) ? ((out.length % 10 >= 2 && out.length % 10 <= 4 && (out.length % 100 < 12 || out.length % 100 > 14)) ? '{n} obrazy utworzone.' : '{n} obrazów utworzonych.') : '{n} obraz utworzony.')"),
+    ("((out.length > 1) ? 'أُنشئت صورتان.' : 'أُنشئت صورة واحدة.')",
+     "((out.length === 2) ? 'أُنشئت صورتان.' : ((out.length >= 3 && out.length <= 10) ? 'أُنشئت ' + String(out.length) + ' صور.' : ((out.length > 10) ? 'أُنشئت ' + String(out.length) + ' صورة.' : 'أُنشئت صورة واحدة.')))"),
+]
+
+def apply_grammar_fixes(seg):
+    for old, new in GRAMMAR_FIXES:
+        seg = seg.replace(old, new)
+    return seg
+
+
 def apply_js(t, lang):
     m = JS.get(lang)
     if not m:
@@ -230,7 +275,7 @@ def apply_js(t, lang):
                               _jsesc(m["2 photos"].replace("2", "{n}", 1) + " " + comp + " · ", "'"),
                               _jsesc(m["1 photo"].replace("1", "{n}", 1) + " " + comp + " · ", "'")))
         if lang == 'hi':
-            seg = seg.replace("'{n} फ़ोटो कंप्रेस की गईं · ' : '{n} फ़ोटो कंप्रेस की गईं · '", "'{n} फ़ोटो कंप्रेस की गई · ' : '{n} फ़ोटो कंप्रेस की गईं · '")
+            seg = seg.replace("'{n} फ़ोटो कंप्रेस की गईं · ' : '{n} फ़ोटो कंप्रेस की गईं · '", "'{n} फ़ोटो कंप्रेस की गईं · ' : '{n} फ़ोटो कंप्रेस की गई · '")
         seg = re.sub(re.escape("okCount + ' photo' + (okCount > 1 ? 's' : '') + ' compressed \\u00b7 '"),
                      "MARKER1", seg)
         seg = seg.replace("MARKER1", _pair(lang, "1 photo", "2 photos", "okCount") + " + ' " + _jsesc(comp, "'") + " \\u00b7 '")
@@ -249,6 +294,7 @@ def apply_js(t, lang):
                           _pair(lang, "1 page", "2 pages", "items.length") + " + ' \\u00b7 '")
         seg = seg.replace("ranges.length + ' page' + (ranges.length > 1 ? 's' : '') + ' \\u00b7 '",
                           _pair(lang, "1 page", "2 pages", "ranges.length") + " + ' \\u00b7 '")
+        seg = apply_grammar_fixes(seg)
         # literal replacement
         def lit(mm):
             q, content = mm.group(1), mm.group(2)

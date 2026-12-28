@@ -221,7 +221,7 @@
       });
       var fails = results.length - ok;
       if (ok) {
-        resultLine.textContent = 'Gotowe! ' + ((ok > 1) ? '{n} zdjęcia' : '{n} zdjęcie').replace('{n}', String(ok)) + ' przekonwertowano na ' + ext.toUpperCase() + '.';
+        resultLine.textContent = 'Gotowe! ' + ((ok > 1) ? ((ok % 10 >= 2 && ok % 10 <= 4 && (ok % 100 < 12 || ok % 100 > 14)) ? '{n} zdjęcia' : '{n} zdjęć') : '{n} zdjęcie').replace('{n}', String(ok)) + ' przekonwertowano na ' + ext.toUpperCase() + '.';
         resultBox.classList.add('show');
       }
       FWT.setStatus(statusEl, fails ? (fails + ' ' + 'plik' + ' nie udało się przekonwertować. Mogą być uszkodzone.') : '', fails ? 'err' : '');

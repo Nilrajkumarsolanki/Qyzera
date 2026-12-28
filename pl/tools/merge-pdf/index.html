@@ -310,7 +310,7 @@
       });
     }).then(function (bytes) {
       splitBlob = new Blob([bytes], { type: 'application/pdf' });
-      splitLine.textContent = 'Wyodrębniono ' + ((ranges.length > 1) ? '{n} strony' : '{n} strona').replace('{n}', String(ranges.length)) + ' \u00b7 ' + FWT.formatBytes(splitBlob.size);
+      splitLine.textContent = 'Wyodrębniono ' + ((ranges.length > 1) ? ((ranges.length % 10 >= 2 && ranges.length % 10 <= 4 && (ranges.length % 100 < 12 || ranges.length % 100 > 14)) ? '{n} strony' : '{n} stron') : '{n} strona').replace('{n}', String(ranges.length)) + ' \u00b7 ' + FWT.formatBytes(splitBlob.size);
       splitResult.classList.add('show');
       FWT.setStatus(splitStatus, '', '');
     }).catch(function (err) {

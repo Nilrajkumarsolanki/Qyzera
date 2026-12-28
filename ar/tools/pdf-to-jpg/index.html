@@ -229,7 +229,7 @@
           t.appendChild(img); t.appendChild(a);
           thumbsEl.appendChild(t);
         });
-        resultLine.textContent = 'تم! ' + ((out.length > 1) ? 'أُنشئت صورتان.' : 'أُنشئت صورة واحدة.').replace('{n}', String(out.length));
+        resultLine.textContent = 'تم! ' + ((out.length === 2) ? 'أُنشئت صورتان.' : ((out.length >= 3 && out.length <= 10) ? 'أُنشئت ' + String(out.length) + ' صور.' : ((out.length > 10) ? 'أُنشئت ' + String(out.length) + ' صورة.' : 'أُنشئت صورة واحدة.'))).replace('{n}', String(out.length));
         resultBox.classList.add('show');
         FWT.setStatus(statusEl, '', '');
       });

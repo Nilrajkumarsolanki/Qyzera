@@ -229,7 +229,7 @@
           t.appendChild(img); t.appendChild(a);
           thumbsEl.appendChild(t);
         });
-        resultLine.textContent = 'Gotowe! ' + ((out.length > 1) ? '{n} obrazy utworzone.' : '{n} obraz utworzony.').replace('{n}', String(out.length));
+        resultLine.textContent = 'Gotowe! ' + ((out.length > 1) ? ((out.length % 10 >= 2 && out.length % 10 <= 4 && (out.length % 100 < 12 || out.length % 100 > 14)) ? '{n} obrazy utworzone.' : '{n} obrazów utworzonych.') : '{n} obraz utworzony.').replace('{n}', String(out.length));
         resultBox.classList.add('show');
         FWT.setStatus(statusEl, '', '');
       });

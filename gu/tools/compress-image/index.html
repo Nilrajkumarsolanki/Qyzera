@@ -259,7 +259,7 @@
         thumbsEl.appendChild(t);
       });
       if (okCount) {
-        resultLine.textContent = 'થઈ ગયું! ' + ((okCount > 1) ? '{n} ફોટા કોમ્પ્રેસ કરેલા · ' : '{n} ફોટો કોમ્પ્રેસ કરેલા · ').replace('{n}', String(okCount)) + FWT.formatBytes(beforeTotal) + ' \u2192 ' + FWT.formatBytes(afterTotal);
+        resultLine.textContent = 'થઈ ગયું! ' + ((okCount > 1) ? '{n} ફોટા કોમ્પ્રેસ કરેલા · ' : '{n} ફોટો કોમ્પ્રેસ કરેલો · ').replace('{n}', String(okCount)) + FWT.formatBytes(beforeTotal) + ' \u2192 ' + FWT.formatBytes(afterTotal);
         resultBox.classList.add('show');
       }
       var fails = results.length - okCount;

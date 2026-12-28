@@ -310,7 +310,7 @@
       });
     }).then(function (bytes) {
       splitBlob = new Blob([bytes], { type: 'application/pdf' });
-      splitLine.textContent = 'مستخرجة ' + ((ranges.length > 1) ? 'صفحتان' : 'صفحة واحدة').replace('{n}', String(ranges.length)) + ' \u00b7 ' + FWT.formatBytes(splitBlob.size);
+      splitLine.textContent = 'مستخرجة ' + ((ranges.length === 2) ? 'صفحتان' : ((ranges.length >= 3 && ranges.length <= 10) ? '{n} صفحات' : ((ranges.length > 10) ? '{n} صفحة' : 'صفحة واحدة'))).replace('{n}', String(ranges.length)) + ' \u00b7 ' + FWT.formatBytes(splitBlob.size);
       splitResult.classList.add('show');
       FWT.setStatus(splitStatus, '', '');
     }).catch(function (err) {

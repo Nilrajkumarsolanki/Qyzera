@@ -221,7 +221,7 @@
       });
       var fails = results.length - ok;
       if (ok) {
-        resultLine.textContent = 'Готово! ' + ((ok > 1) ? '{n} фото' : '{n} фото').replace('{n}', String(ok)) + ' конвертировано в ' + ext.toUpperCase() + '.';
+        resultLine.textContent = 'Готово! ' + ((ok > 1) ? '{n} фото' : '{n} фото').replace('{n}', String(ok)) + ((ok > 1) ? ' конвертированы в ' : ' конвертировано в ') + ext.toUpperCase() + '.';
         resultBox.classList.add('show');
       }
       FWT.setStatus(statusEl, fails ? (fails + ' ' + 'файл' + ' не удалось конвертировать. Возможно, они повреждены.') : '', fails ? 'err' : '');

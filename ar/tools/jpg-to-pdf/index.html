@@ -293,7 +293,7 @@
           return doc.save({ useObjectStreams: true });
         }).then(function (bytes) {
           outBlob = new Blob([bytes], { type: 'application/pdf' });
-          resultLine.textContent = 'تم! ' + ((items.length > 1) ? 'صفحتان' : 'صفحة واحدة').replace('{n}', String(items.length)) + ' \u00b7 ' + fmt(outBlob.size);
+          resultLine.textContent = 'تم! ' + ((items.length === 2) ? 'صفحتان' : ((items.length >= 3 && items.length <= 10) ? '{n} صفحات' : ((items.length > 10) ? '{n} صفحة' : 'صفحة واحدة'))).replace('{n}', String(items.length)) + ' \u00b7 ' + fmt(outBlob.size);
           resultBox.classList.add('show');
           FWT.setStatus(statusEl, '', '');
         });

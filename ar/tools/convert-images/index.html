@@ -221,7 +221,7 @@
       });
       var fails = results.length - ok;
       if (ok) {
-        resultLine.textContent = 'تم! ' + ((ok > 1) ? 'صورتان' : 'صورة واحدة').replace('{n}', String(ok)) + ' حُوّلت إلى ' + ext.toUpperCase() + '.';
+        resultLine.textContent = 'تم! ' + ((ok === 2) ? 'صورتان' : ((ok >= 3 && ok <= 10) ? '{n} صور' : ((ok > 10) ? '{n} صورة' : 'صورة واحدة'))).replace('{n}', String(ok)) + ' حُوّلت إلى ' + ext.toUpperCase() + '.';
         resultBox.classList.add('show');
       }
       FWT.setStatus(statusEl, fails ? (fails + ' ' + 'ملف' + ' تعذّر تحويلها. قد تكون تالفة.') : '', fails ? 'err' : '');

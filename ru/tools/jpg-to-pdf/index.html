@@ -293,7 +293,7 @@
           return doc.save({ useObjectStreams: true });
         }).then(function (bytes) {
           outBlob = new Blob([bytes], { type: 'application/pdf' });
-          resultLine.textContent = 'Готово! ' + ((items.length > 1) ? '{n} страницы' : '{n} страница').replace('{n}', String(items.length)) + ' \u00b7 ' + fmt(outBlob.size);
+          resultLine.textContent = 'Готово! ' + ((items.length > 1) ? ((items.length % 10 >= 2 && items.length % 10 <= 4 && (items.length % 100 < 12 || items.length % 100 > 14)) ? '{n} страницы' : '{n} страниц') : '{n} страница').replace('{n}', String(items.length)) + ' \u00b7 ' + fmt(outBlob.size);
           resultBox.classList.add('show');
           FWT.setStatus(statusEl, '', '');
         });
