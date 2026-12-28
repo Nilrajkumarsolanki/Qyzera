@@ -1,0 +1,12 @@
+
+deploy*.zip
+*-upload.zip
+orgtest*.pdf
+bigtest*.pdf
+testimg*
+comp.pdf
+orig.pdf
+j2p.pdf
+p2j*.zip
+cimg*.zip
+*.local
