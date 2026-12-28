@@ -235,17 +235,47 @@
 
   $('pdfBtn').addEventListener('click', function () {
     FWT.setStatus($('status'), 'Preparing your PDF\u2026', 'info');
-    FWT.loadLib('html2pdf').then(function () {
-      var paper = $('resumePaper');
-      var opt = {
+    var paper = $('resumePaper');
+    var fname = ($('rName').value.trim() || 'resume').replace(/\s+/g, '-').toLowerCase() + '-resume.pdf';
+    function canvasIsBlank(cv) {
+      try {
+        var ctx = cv.getContext('2d');
+        var d = ctx.getImageData(0, 0, cv.width, cv.height).data;
+        var total = cv.width * cv.height;
+        var step = Math.max(1, Math.floor(total / 5000));
+        for (var p = 0; p < total; p += step) {
+          var q = p * 4;
+          if (d[q] !== 255 || d[q + 1] !== 255 || d[q + 2] !== 255) return false;
+        }
+        return true;
+      } catch (e) { return false; }
+    }
+    function runWorker(extra) {
+      var hc = { scale: 2, useCORS: true, backgroundColor: '#ffffff', scrollX: 0, scrollY: 0,
+                 windowWidth: document.documentElement.clientWidth, windowHeight: document.documentElement.clientHeight };
+      if (extra) { for (var k in extra) hc[k] = extra[k]; }
+      return html2pdf().set({
         margin: [10, 10, 10, 10],
-        filename: ($('rName').value.trim() || 'resume').replace(/\s+/g, '-').toLowerCase() + '-resume.pdf',
+        filename: fname,
         image: { type: 'jpeg', quality: 0.98 },
-        html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
+        html2canvas: hc,
         jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
         pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
-      };
-      return html2pdf().set(opt).from(paper).save();
+      }).from(paper).toCanvas();
+    }
+    function finish(w) {
+      return w.toPdf().get('pdf').then(function (pdf) { pdf.save(fname); });
+    }
+    FWT.loadLib('html2pdf').then(function () {
+    return runWorker(null).then(function () {
+      var cv = this.prop.canvas;
+      if (cv && !canvasIsBlank(cv)) return finish(this);
+      return runWorker({ windowWidth: undefined, windowHeight: undefined }).then(function () {
+        var cv2 = this.prop.canvas;
+        if (cv2 && !canvasIsBlank(cv2)) return finish(this);
+        throw new Error('blank render');
+      });
+    });
     }).then(function () {
       FWT.setStatus($('status'), 'રિઝ્યૂમે PDF ડાઉનલોડ થઈ.', 'ok');
     }).catch(function () {

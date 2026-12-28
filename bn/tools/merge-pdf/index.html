@@ -358,6 +358,7 @@
     num.textContent = 'Page ' + (k + 1);
     var img = document.createElement('img');
     img.src = thumbs[k]; img.alt = 'Page ' + (k + 1); img.loading = 'lazy';
+    img.onerror = function () { img.onerror = null; img.src = placeholderThumb(k); };
     var acts = document.createElement('div');
     acts.className = 'acts';
     function btn(txt, title, fn, dis) {
@@ -407,12 +408,22 @@
     orgList.appendChild(row);
   }
 
+
+  function placeholderThumb(k) {
+    var c = document.createElement('canvas');
+    c.width = 92; c.height = 120;
+    var x = c.getContext('2d');
+    x.fillStyle = '#eef0f4'; x.fillRect(0, 0, c.width, c.height);
+    x.fillStyle = '#9aa2b1'; x.font = '12px sans-serif'; x.textAlign = 'center';
+    x.fillText('Page ' + (k + 1), c.width / 2, c.height / 2);
+    return c.toDataURL('image/png');
+  }
+
   function drawThumbs(pdf) {
     orgGrid.textContent = '';
     thumbs = [];
     var count = Math.min(orgPages.length, MAX_THUMBS);
-    var canvas = document.createElement('canvas');
-    var ctx = canvas.getContext('2d');
+    var failed = 0;
     var chain = Promise.resolve();
     for (var k = 0; k < count; k++) (function (k) {
       chain = chain.then(function () {
@@ -421,16 +432,27 @@
           var base = pg.getViewport({ scale: 1 });
           var s = 130 / Math.max(base.width, base.height);
           var vp = pg.getViewport({ scale: s, rotation: (base.rotation + orgPages[k].rotation) % 360 });
+          var canvas = document.createElement('canvas');
           canvas.width = Math.max(1, Math.floor(vp.width));
           canvas.height = Math.max(1, Math.floor(vp.height));
+          var ctx = canvas.getContext('2d');
           ctx.fillStyle = '#fff';
           ctx.fillRect(0, 0, canvas.width, canvas.height);
           return pg.render({ canvasContext: ctx, viewport: vp }).promise.then(function () {
-            return new Promise(function (res) { canvas.toBlob(function (b) { res(b); }, 'image/jpeg', 0.7); });
+            return new Promise(function (res) {
+              try {
+                if (canvas.toBlob) canvas.toBlob(function (b) { res(b); }, 'image/jpeg', 0.7);
+                else res(null);
+              } catch (e) { res(null); }
+            });
           }).then(function (b) {
-            thumbs[k] = URL.createObjectURL(b);
+            thumbs[k] = b ? URL.createObjectURL(b) : canvas.toDataURL('image/jpeg', 0.7);
             orgGrid.appendChild(buildCell(k));
           });
+        }).catch(function () {
+          failed++;
+          thumbs[k] = placeholderThumb(k);
+          orgGrid.appendChild(buildCell(k));
         });
       });
     })(k);
@@ -439,10 +461,11 @@
       orgHint.textContent = left > 0
         ? ('প্রথম ' + count + ' / ' + orgPages.length + ' pages. Saving works on all ' + orgPages.length + ' পৃষ্ঠা পর্যন্ত; ঘোরানো, মোছা ও ক্রম যা দেখা যাচ্ছে তার উপরেই প্রযোজ্য.')
         : '';
-      FWT.setStatus(orgStatus, '', '');
-      orgBtn.disabled = false;
-    }).catch(function () {
-      FWT.setStatus(orgStatus, 'এই PDF-এর প্রিভিউ তৈরি হয়নি.', 'err');
+      if (failed === count && count > 0) {
+        FWT.setStatus(orgStatus, 'এই PDF-এর প্রিভিউ তৈরি হয়নি.', 'err');
+      } else {
+        FWT.setStatus(orgStatus, '', '');
+      }
       orgBtn.disabled = false;
     });
   }
