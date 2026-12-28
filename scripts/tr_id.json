@@ -12,9 +12,9 @@
  "badge4": "100% privat",
  "section_popular": "Alat yang paling sering dipakai",
  "cta_open": "Buka alat",
- "footer_copy": "© 2026 ZentraFile.",
- "faq_is_free_q": "Apakah ZentraFile benar-benar gratis?",
- "faq_is_free_a": "Ya. Setiap alat di ZentraFile sepenuhnya gratis, tanpa batas, tanpa pendaftaran, dan tanpa watermark. Situs ini didukung oleh iklan.",
+ "footer_copy": "© 2026 ThePixtool.",
+ "faq_is_free_q": "Apakah ThePixtool benar-benar gratis?",
+ "faq_is_free_a": "Ya. Setiap alat di ThePixtool sepenuhnya gratis, tanpa batas, tanpa pendaftaran, dan tanpa watermark. Situs ini didukung oleh iklan.",
  "faq_upload_q": "Apakah berkas saya diunggah ke server?",
  "faq_upload_a": "Tidak. Semua alat berjalan sepenuhnya di dalam browser Anda. Berkas Anda diproses di perangkat Anda sendiri dan tidak pernah diunggah ke mana pun.",
  "faq_account_q": "Apakah saya perlu membuat akun?",
@@ -31,10 +31,10 @@
   "browse": "Lihat semua alat",
   "open_tool": "Buka alat"
  },
- "home_title": "ZentraFile — Alat online 100% gratis: PDF, gambar, CV, QR, dan faktur",
- "home_desc": "ZentraFile adalah pusat alat online 100% gratis. Konversi JPG ke PDF, kompres PDF ke 50KB atau 100KB, gabungkan dan edit PDF, buat CV, kode QR, dan faktur — tanpa login, tanpa watermark, tanpa unggahan. Semuanya di browser Anda.",
- "why_h": "Mengapa ZentraFile berbeda",
- "why_lead": "Sebagian besar situs alat gratis membatasi Anda dua atau tiga tugas per hari, mencap watermark pada berkas Anda, atau meminta Anda mendaftar sebelum bisa mengunduh apa pun. ZentraFile tidak melakukan hal itu.",
+ "home_title": "ThePixtool — Alat online 100% gratis: PDF, gambar, CV, QR, dan faktur",
+ "home_desc": "ThePixtool adalah pusat alat online 100% gratis. Konversi JPG ke PDF, kompres PDF ke 50KB atau 100KB, gabungkan dan edit PDF, buat CV, kode QR, dan faktur — tanpa login, tanpa watermark, tanpa unggahan. Semuanya di browser Anda.",
+ "why_h": "Mengapa ThePixtool berbeda",
+ "why_lead": "Sebagian besar situs alat gratis membatasi Anda dua atau tiga tugas per hari, mencap watermark pada berkas Anda, atau meminta Anda mendaftar sebelum bisa mengunduh apa pun. ThePixtool tidak melakukan hal itu.",
  "why_steps": [
   "Setiap alat gratis — tanpa batas harian, tanpa watermark, tanpa pendaftaran.",
   "Berkas diproses di dalam browser Anda sendiri; tidak pernah diunggah ke server.",
@@ -55,10 +55,10 @@
  },
  "faq_mobile_q": "Apakah ini berjalan di ponsel saya?",
  "faq_mobile_a": "Ya. Berjalan di browser seluler Android dan iPhone, serta desktop Windows, Mac, dan Linux. Tidak perlu memasang aplikasi.",
- "footer_line": "© 2026 ZentraFile. Setiap alat tetap gratis selamanya.",
+ "footer_line": "© 2026 ThePixtool. Setiap alat tetap gratis selamanya.",
  "tools": {
   "jpg-to-pdf": {
-   "title": "Konverter JPG ke PDF — Gratis, tanpa unggah, tanpa watermark | ZentraFile",
+   "title": "Konverter JPG ke PDF — Gratis, tanpa unggah, tanpa watermark | ThePixtool",
    "desc": "Konversi foto JPG, PNG, WebP, dan HEIC menjadi satu PDF di browser Anda. Konverter JPG ke PDF gratis, tanpa unggah, tanpa watermark, tanpa pendaftaran — gambar Anda tidak pernah keluar dari perangkat.",
    "h1": "Konverter JPG ke PDF",
    "sub": "Gabungkan gambar JPG, PNG, atau WebP menjadi satu PDF yang rapi. Gratis, tanpa watermark, dan semuanya terjadi di dalam browser Anda — foto Anda tidak pernah keluar dari perangkat.",
@@ -75,7 +75,7 @@
    ]
   },
   "pdf-to-jpg": {
-   "title": "Konverter PDF ke JPG — Gratis, privat, tanpa watermark | ZentraFile",
+   "title": "Konverter PDF ke JPG — Gratis, privat, tanpa watermark | ThePixtool",
    "desc": "Konversi halaman PDF menjadi gambar JPG atau PNG langsung di browser Anda. Konverter PDF ke JPG gratis, tanpa unggah, tanpa watermark, tanpa pendaftaran. Unduh per halaman atau semuanya sebagai ZIP.",
    "h1": "Konverter PDF ke JPG",
    "sub": "Ubah setiap halaman PDF menjadi gambar JPG atau PNG berkualitas baik. Gratis, tanpa watermark, dan PDF Anda tidak pernah keluar dari perangkat — semuanya terjadi di dalam browser.",
@@ -92,7 +92,7 @@
    ]
   },
   "compress-pdf": {
-   "title": "Kompres PDF ke 50KB, 100KB, atau 2MB — Gratis & privat | ZentraFile",
+   "title": "Kompres PDF ke 50KB, 100KB, atau 2MB — Gratis & privat | ThePixtool",
    "desc": "Kompres PDF ke ukuran yang tepat: 50KB, 100KB, 200KB, 500KB, 1MB, atau 2MB. Kompresor PDF gratis, tanpa unggah, tanpa watermark, tanpa pendaftaran — berkas diproses di dalam browser Anda.",
    "h1": "Kompres PDF ke ukuran yang tepat",
    "sub": "Butuh PDF di bawah 50KB untuk formulir pemerintah, 100KB untuk portal visa, atau 2MB untuk kotak unggahan? Pilih target, tambahkan berkasnya, dan kompresor menuruni tingkat kualitas hingga muat. Semuanya berjalan di browser Anda.",
@@ -109,7 +109,7 @@
    ]
   },
   "compress-image": {
-   "title": "Kompres gambar ke 50KB, 100KB, atau ukuran apa pun — Gratis & privat | ZentraFile",
+   "title": "Kompres gambar ke 50KB, 100KB, atau ukuran apa pun — Gratis & privat | ThePixtool",
    "desc": "Kompres foto JPG dan PNG ke ukuran target dalam KB. Kompresor gambar gratis, tanpa unggah, tanpa watermark, tanpa pendaftaran — foto diproses di dalam browser Anda.",
    "h1": "Kompres gambar ke ukuran target",
    "sub": "Perkecil foto JPG dan PNG ke 50KB, 100KB, 200KB, atau target apa pun yang Anda tetapkan. Gratis, tanpa watermark, dan foto Anda tidak pernah keluar dari perangkat — semuanya terjadi di dalam browser.",
@@ -126,7 +126,7 @@
    ]
   },
   "merge-pdf": {
-   "title": "Gabungkan PDF, pisahkan PDF & atur halaman — Gratis & privat | ZentraFile",
+   "title": "Gabungkan PDF, pisahkan PDF & atur halaman — Gratis & privat | ThePixtool",
    "desc": "Gabungkan beberapa berkas PDF menjadi satu, pisahkan PDF berdasarkan rentang halaman, atau hapus, putar, dan susun ulang halaman. Editor PDF gratis berbasis browser, tanpa unggah, tanpa watermark, tanpa pendaftaran.",
    "h1": "Gabungkan, pisahkan & atur PDF",
    "sub": "Gabungkan PDF menjadi satu, ambil halaman yang Anda perlukan, atau hapus, putar, dan susun ulang halaman. Gratis, tanpa watermark, dan berkas Anda tidak pernah keluar dari browser.",
@@ -143,7 +143,7 @@
    ]
   },
   "edit-pdf": {
-   "title": "Edit PDF online — Tambahkan teks & tanda tangan elektronik, gratis & privat | ZentraFile",
+   "title": "Edit PDF online — Tambahkan teks & tanda tangan elektronik, gratis & privat | ThePixtool",
    "desc": "Edit PDF di browser Anda: tambahkan teks di titik mana pun pada halaman, beri sorotan, dan gambar tanda tangan elektronik Anda. Editor PDF gratis, tanpa unggah, tanpa watermark, tanpa pendaftaran.",
    "h1": "Edit PDF — tambahkan teks & tanda tangani",
    "sub": "Tulis di halaman mana pun, sorot baris, dan gambar tanda tangan elektronik Anda. Gratis, tanpa watermark, dan PDF Anda tidak pernah keluar dari browser.",
@@ -160,7 +160,7 @@
    ]
   },
   "passport-photo": {
-   "title": "Pengubah ukuran foto paspor — Gratis, tanpa unggah | ZentraFile",
+   "title": "Pengubah ukuran foto paspor — Gratis, tanpa unggah | ThePixtool",
    "desc": "Ubah ukuran foto apa pun ke ukuran paspor, visa, dan kartu identitas: AS 2x2 inci, UE 35x45mm, India 35x45mm, dan lainnya. Gratis dengan lembar cetak yang bisa diunduh, tanpa unggah, tanpa watermark, tanpa pendaftaran.",
    "h1": "Pengubah ukuran foto paspor dan visa",
    "sub": "Potong foto apa pun ke ukuran resmi paspor, visa, dan kartu identitas — dengan dimensi piksel persis yang diminta formulir online, plus lembar siap cetak. Gratis, privat, tanpa watermark.",
@@ -177,7 +177,7 @@
    ]
   },
   "convert-images": {
-   "title": "Konversi HEIC, WebP & AVIF ke JPG atau PNG — Gratis & privat | ZentraFile",
+   "title": "Konversi HEIC, WebP & AVIF ke JPG atau PNG — Gratis & privat | ThePixtool",
    "desc": "Konversi foto HEIC, WebP, dan AVIF ke JPG atau PNG standar langsung di browser Anda. Konversi batch hingga 50 foto. Gratis, tanpa unggah, tanpa watermark, tanpa pendaftaran.",
    "h1": "Konversi gambar ke JPG atau PNG",
    "sub": "Ubah foto HEIC iPhone, berkas WebP, dan AVIF menjadi JPG atau PNG standar yang terbuka di mana saja. Batch hingga 50 foto, semuanya di dalam browser Anda — tidak ada yang diunggah.",
@@ -194,7 +194,7 @@
    ]
   },
   "resume-builder": {
-   "title": "Pembuat CV gratis — Tanpa paywall, tanpa pendaftaran | ZentraFile",
+   "title": "Pembuat CV gratis — Tanpa paywall, tanpa pendaftaran | ThePixtool",
    "desc": "Buat CV yang rapi dan profesional secara gratis. Isi formulirnya, lihat CV Anda secara langsung, dan unduh PDF. Tanpa paywall, tanpa watermark, tanpa pendaftaran — tidak ada yang keluar dari browser Anda.",
    "h1": "Pembuat CV gratis",
    "sub": "Isi data Anda, lihat CV Anda terbentuk dengan sendirinya, dan unduh PDF yang rapi. Sepenuhnya gratis — tanpa paywall saat mengunduh, tanpa watermark, tanpa pendaftaran. Semuanya tetap di browser Anda.",
@@ -211,7 +211,7 @@
    ]
   },
   "qr-generator": {
-   "title": "Generator kode QR gratis — PNG & SVG, tanpa kedaluwarsa, tanpa pendaftaran | ZentraFile",
+   "title": "Generator kode QR gratis — PNG & SVG, tanpa kedaluwarsa, tanpa pendaftaran | ThePixtool",
    "desc": "Buat kode QR untuk tautan, teks, Wi-Fi, dan nomor telepon. Generator kode QR gratis dengan unduhan PNG dan SVG, tanpa kedaluwarsa, tanpa watermark, tanpa pendaftaran.",
    "h1": "Generator kode QR",
    "sub": "Buat kode QR permanen untuk tautan, teks, Wi-Fi, atau nomor telepon. Unduhan gratis dalam PNG dan SVG resolusi tinggi, tanpa kedaluwarsa, tanpa watermark, tanpa pendaftaran.",
@@ -228,7 +228,7 @@
    ]
   },
   "invoice-generator": {
-   "title": "Generator faktur gratis — Unduhan PDF, tanpa pendaftaran | ZentraFile",
+   "title": "Generator faktur gratis — Unduhan PDF, tanpa pendaftaran | ThePixtool",
    "desc": "Buat faktur profesional dengan tata letak bersih dan unduh sebagai PDF. Generator faktur gratis, tanpa pendaftaran, tanpa watermark — berjalan di browser Anda.",
    "h1": "Generator faktur",
    "sub": "Buat faktur yang rapi dan profesional lalu unduh sebagai PDF. Gratis, tanpa pendaftaran, tanpa watermark — semuanya tetap di browser Anda.",

@@ -12,9 +12,9 @@
  "badge4": "Riêng tư 100%",
  "section_popular": "Những công cụ được dùng nhiều nhất",
  "cta_open": "Mở công cụ",
- "footer_copy": "© 2026 ZentraFile.",
- "faq_is_free_q": "ZentraFile có thực sự miễn phí không?",
- "faq_is_free_a": "Có. Mọi công cụ trên ZentraFile đều hoàn toàn miễn phí, không giới hạn, không đăng ký, không chữ ký mờ. Trang web được nuôi bằng quảng cáo.",
+ "footer_copy": "© 2026 ThePixtool.",
+ "faq_is_free_q": "ThePixtool có thực sự miễn phí không?",
+ "faq_is_free_a": "Có. Mọi công cụ trên ThePixtool đều hoàn toàn miễn phí, không giới hạn, không đăng ký, không chữ ký mờ. Trang web được nuôi bằng quảng cáo.",
  "faq_upload_q": "Tệp của tôi có được tải lên máy chủ nào không?",
  "faq_upload_a": "Không. Tất cả công cụ chạy hoàn toàn trong trình duyệt của bạn. Tệp của bạn được xử lý ngay trên thiết bị của bạn và không bao giờ được tải lên đâu cả.",
  "faq_account_q": "Tôi có cần tạo tài khoản không?",
@@ -31,10 +31,10 @@
   "browse": "Xem tất cả công cụ",
   "open_tool": "Mở công cụ"
  },
- "home_title": "ZentraFile — Công cụ trực tuyến miễn phí 100%: PDF, ảnh, CV, QR và hóa đơn",
- "home_desc": "ZentraFile là trung tâm công cụ trực tuyến miễn phí 100%. Chuyển JPG sang PDF, nén PDF xuống 50KB hoặc 100KB, gộp và chỉnh PDF, tạo CV, mã QR và hóa đơn — không đăng nhập, không chữ ký mờ, không tải lên. Tất cả trong trình duyệt của bạn.",
- "why_h": "Vì sao ZentraFile khác biệt",
- "why_lead": "Hầu hết các trang công cụ miễn phí giới hạn bạn hai ba việc mỗi ngày, đóng dấu chữ ký mờ lên tệp của bạn hoặc bắt đăng ký trước khi tải gì về. ZentraFile không làm điều nào trong số đó.",
+ "home_title": "ThePixtool — Công cụ trực tuyến miễn phí 100%: PDF, ảnh, CV, QR và hóa đơn",
+ "home_desc": "ThePixtool là trung tâm công cụ trực tuyến miễn phí 100%. Chuyển JPG sang PDF, nén PDF xuống 50KB hoặc 100KB, gộp và chỉnh PDF, tạo CV, mã QR và hóa đơn — không đăng nhập, không chữ ký mờ, không tải lên. Tất cả trong trình duyệt của bạn.",
+ "why_h": "Vì sao ThePixtool khác biệt",
+ "why_lead": "Hầu hết các trang công cụ miễn phí giới hạn bạn hai ba việc mỗi ngày, đóng dấu chữ ký mờ lên tệp của bạn hoặc bắt đăng ký trước khi tải gì về. ThePixtool không làm điều nào trong số đó.",
  "why_steps": [
   "Mỗi công cụ đều miễn phí — không giới hạn hằng ngày, không chữ ký mờ, không đăng ký.",
   "Tệp được xử lý ngay trong trình duyệt của bạn; không bao giờ được tải lên máy chủ.",
@@ -55,10 +55,10 @@
  },
  "faq_mobile_q": "Nó chạy trên điện thoại của tôi không?",
  "faq_mobile_a": "Có. Chạy trên trình duyệt di động Android và iPhone, cũng như trên Windows, Mac và Linux. Không cần cài ứng dụng nào.",
- "footer_line": "© 2026 ZentraFile. Mọi công cụ luôn miễn phí mãi mãi.",
+ "footer_line": "© 2026 ThePixtool. Mọi công cụ luôn miễn phí mãi mãi.",
  "tools": {
   "jpg-to-pdf": {
-   "title": "Chuyển JPG sang PDF — Miễn phí, không tải lên, không chữ ký mờ | ZentraFile",
+   "title": "Chuyển JPG sang PDF — Miễn phí, không tải lên, không chữ ký mờ | ThePixtool",
    "desc": "Chuyển ảnh JPG, PNG, WebP và HEIC thành một tệp PDF ngay trong trình duyệt. Công cụ chuyển JPG sang PDF miễn phí, không tải lên, không chữ ký mờ, không đăng ký — ảnh của bạn không bao giờ rời khỏi thiết bị.",
    "h1": "Công cụ chuyển JPG sang PDF",
    "sub": "Gộp ảnh JPG, PNG hoặc WebP thành một tệp PDF sạch sẽ. Miễn phí, không chữ ký mờ, và tất cả diễn ra ngay trong trình duyệt — ảnh của bạn không bao giờ rời khỏi thiết bị.",
@@ -75,7 +75,7 @@
    ]
   },
   "pdf-to-jpg": {
-   "title": "Chuyển PDF sang JPG — Miễn phí, riêng tư, không chữ ký mờ | ZentraFile",
+   "title": "Chuyển PDF sang JPG — Miễn phí, riêng tư, không chữ ký mờ | ThePixtool",
    "desc": "Chuyển các trang PDF thành ảnh JPG hoặc PNG ngay trong trình duyệt. Công cụ chuyển PDF sang JPG miễn phí, không tải lên, không chữ ký mờ, không đăng ký. Tải từng trang hoặc tất cả trong ZIP.",
    "h1": "Công cụ chuyển PDF sang JPG",
    "sub": "Biến mỗi trang PDF thành ảnh JPG hoặc PNG chất lượng tốt. Miễn phí, không chữ ký mờ, và PDF của bạn không bao giờ rời khỏi thiết bị — tất cả diễn ra trong trình duyệt.",
@@ -92,7 +92,7 @@
    ]
   },
   "compress-pdf": {
-   "title": "Nén PDF về 50KB, 100KB hoặc 2MB — Miễn phí & riêng tư | ZentraFile",
+   "title": "Nén PDF về 50KB, 100KB hoặc 2MB — Miễn phí & riêng tư | ThePixtool",
    "desc": "Nén PDF về kích thước chính xác: 50KB, 100KB, 200KB, 500KB, 1MB hoặc 2MB. Công cụ nén PDF miễn phí, không tải lên, không chữ ký mờ, không đăng ký — tệp được xử lý trong trình duyệt của bạn.",
    "h1": "Nén PDF về kích thước chính xác",
    "sub": "Cần PDF dưới 50KB cho mẫu đơn nhà nước, 100KB cho cổng thị thực, hay 2MB cho ô tải lên? Chọn mức cần đạt, thêm tệp, và bộ nén sẽ đi qua các mức chất lượng cho đến khi vừa. Tất cả chạy trong trình duyệt của bạn.",
@@ -109,7 +109,7 @@
    ]
   },
   "compress-image": {
-   "title": "Nén ảnh về 50KB, 100KB hoặc kích thước tùy ý — Miễn phí & riêng tư | ZentraFile",
+   "title": "Nén ảnh về 50KB, 100KB hoặc kích thước tùy ý — Miễn phí & riêng tư | ThePixtool",
    "desc": "Nén ảnh JPG và PNG về kích thước mục tiêu tính bằng KB. Công cụ nén ảnh miễn phí, không tải lên, không chữ ký mờ, không đăng ký — ảnh được xử lý trong trình duyệt của bạn.",
    "h1": "Nén ảnh về kích thước mục tiêu",
    "sub": "Thu nhỏ ảnh JPG và PNG về 50KB, 100KB, 200KB hoặc mức bất kỳ bạn đặt. Miễn phí, không chữ ký mờ, và ảnh của bạn không bao giờ rời khỏi thiết bị — tất cả diễn ra trong trình duyệt.",
@@ -126,7 +126,7 @@
    ]
   },
   "merge-pdf": {
-   "title": "Gộp PDF, chia PDF & sắp xếp trang — Miễn phí & riêng tư | ZentraFile",
+   "title": "Gộp PDF, chia PDF & sắp xếp trang — Miễn phí & riêng tư | ThePixtool",
    "desc": "Gộp nhiều tệp PDF thành một, chia PDF theo dải trang, hoặc xóa, xoay và sắp lại các trang. Trình chỉnh sửa PDF miễn phí trên trình duyệt, không tải lên, không chữ ký mờ, không đăng ký.",
    "h1": "Gộp, chia & sắp xếp PDF",
    "sub": "Kết hợp các PDF thành một, lấy ra những trang bạn cần, hoặc xóa, xoay và sắp lại trang. Miễn phí, không chữ ký mờ, và tệp của bạn không bao giờ rời khỏi trình duyệt.",
@@ -143,7 +143,7 @@
    ]
   },
   "edit-pdf": {
-   "title": "Sửa PDF trực tuyến — Thêm chữ & ký điện tử, miễn phí & riêng tư | ZentraFile",
+   "title": "Sửa PDF trực tuyến — Thêm chữ & ký điện tử, miễn phí & riêng tư | ThePixtool",
    "desc": "Sửa PDF trong trình duyệt của bạn: thêm chữ ở bất kỳ đâu trên trang, tô sáng và vẽ chữ ký điện tử của bạn. Trình sửa PDF miễn phí, không tải lên, không chữ ký mờ, không đăng ký.",
    "h1": "Sửa PDF — thêm chữ & ký tên",
    "sub": "Viết lên bất kỳ trang nào, tô sáng các dòng và vẽ chữ ký điện tử của bạn. Miễn phí, không chữ ký mờ, và PDF của bạn không bao giờ rời khỏi trình duyệt.",
@@ -160,7 +160,7 @@
    ]
   },
   "passport-photo": {
-   "title": "Đổi kích thước ảnh hộ chiếu — Miễn phí, không tải lên | ZentraFile",
+   "title": "Đổi kích thước ảnh hộ chiếu — Miễn phí, không tải lên | ThePixtool",
    "desc": "Đổi kích thước ảnh sang chuẩn hộ chiếu, thị thực và giấy tờ: Mỹ 2x2 inch, EU 35x45mm, Ấn Độ 35x45mm và hơn nữa. Miễn phí kèm tờ in tải về, không tải lên, không chữ ký mờ, không đăng ký.",
    "h1": "Công cụ đổi kích thước ảnh hộ chiếu và thị thực",
    "sub": "Cắt ảnh bất kỳ theo chuẩn chính thức của hộ chiếu, thị thực và giấy tờ — với kích thước pixel chính xác mà các mẫu đơn trực tuyến yêu cầu, kèm tờ in sẵn sàng. Miễn phí, riêng tư, không chữ ký mờ.",
@@ -177,7 +177,7 @@
    ]
   },
   "convert-images": {
-   "title": "Chuyển HEIC, WebP & AVIF sang JPG hoặc PNG — Miễn phí & riêng tư | ZentraFile",
+   "title": "Chuyển HEIC, WebP & AVIF sang JPG hoặc PNG — Miễn phí & riêng tư | ThePixtool",
    "desc": "Chuyển ảnh HEIC, WebP và AVIF thành JPG hoặc PNG chuẩn ngay trong trình duyệt. Chuyển theo lô đến 50 ảnh. Miễn phí, không tải lên, không chữ ký mờ, không đăng ký.",
    "h1": "Chuyển ảnh sang JPG hoặc PNG",
    "sub": "Biến ảnh HEIC của iPhone, tệp WebP và AVIF thành JPG hoặc PNG chuẩn mở được ở khắp nơi. Lô đến 50 ảnh, tất cả trong trình duyệt của bạn — không có gì được tải lên.",
@@ -194,7 +194,7 @@
    ]
   },
   "resume-builder": {
-   "title": "Tạo CV miễn phí — Không tường thu phí, không đăng ký | ZentraFile",
+   "title": "Tạo CV miễn phí — Không tường thu phí, không đăng ký | ThePixtool",
    "desc": "Tạo CV sạch, chuyên nghiệp miễn phí. Điền mẫu, xem CV của bạn trực tiếp, tải PDF. Không tường thu phí, không chữ ký mờ, không đăng ký — không gì rời khỏi trình duyệt của bạn.",
    "h1": "Tạo CV miễn phí",
    "sub": "Điền thông tin của bạn, nhìn CV tự hình thành và tải một tệp PDF sạch. Hoàn toàn miễn phí — không tường thu phí lúc tải, không chữ ký mờ, không đăng ký. Tất cả nằm trong trình duyệt của bạn.",
@@ -211,7 +211,7 @@
    ]
   },
   "qr-generator": {
-   "title": "Tạo mã QR miễn phí — PNG & SVG, không hết hạn, không đăng ký | ZentraFile",
+   "title": "Tạo mã QR miễn phí — PNG & SVG, không hết hạn, không đăng ký | ThePixtool",
    "desc": "Tạo mã QR cho liên kết, chữ, Wi-Fi và số điện thoại. Công cụ tạo mã QR miễn phí tải về PNG và SVG, không hết hạn, không chữ ký mờ, không đăng ký.",
    "h1": "Tạo mã QR",
    "sub": "Tạo mã QR vĩnh viễn cho liên kết, chữ, Wi-Fi hoặc số điện thoại. Tải miễn phí PNG và SVG độ phân giải cao, không hết hạn, không chữ ký mờ, không đăng ký.",
@@ -228,7 +228,7 @@
    ]
   },
   "invoice-generator": {
-   "title": "Tạo hóa đơn miễn phí — Tải PDF, không đăng ký | ZentraFile",
+   "title": "Tạo hóa đơn miễn phí — Tải PDF, không đăng ký | ThePixtool",
    "desc": "Tạo hóa đơn chuyên nghiệp với bố cục gọn gàng và tải về dạng PDF. Công cụ tạo hóa đơn miễn phí, không đăng ký, không chữ ký mờ — chạy trong trình duyệt của bạn.",
    "h1": "Tạo hóa đơn",
    "sub": "Tạo hóa đơn sạch, chuyên nghiệp và tải về dạng PDF. Miễn phí, không đăng ký, không chữ ký mờ — tất cả nằm trong trình duyệt của bạn.",

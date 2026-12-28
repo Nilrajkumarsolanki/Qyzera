@@ -12,9 +12,9 @@
  "badge4": "100% privat",
  "section_popular": "Die meistgenutzten Tools",
  "cta_open": "Tool öffnen",
- "footer_copy": "© 2026 ZentraFile.",
- "faq_is_free_q": "Ist ZentraFile wirklich kostenlos?",
- "faq_is_free_a": "Ja. Alle Tools auf ZentraFile sind völlig kostenlos, ohne Limits, ohne Anmeldung und ohne Wasserzeichen. Die Seite wird durch Werbung finanziert.",
+ "footer_copy": "© 2026 ThePixtool.",
+ "faq_is_free_q": "Ist ThePixtool wirklich kostenlos?",
+ "faq_is_free_a": "Ja. Alle Tools auf ThePixtool sind völlig kostenlos, ohne Limits, ohne Anmeldung und ohne Wasserzeichen. Die Seite wird durch Werbung finanziert.",
  "faq_upload_q": "Werden meine Dateien auf einen Server hochgeladen?",
  "faq_upload_a": "Nein. Alle Tools laufen vollständig in Ihrem Browser. Ihre Dateien werden auf Ihrem eigenen Gerät verarbeitet und nirgendwo hochgeladen.",
  "faq_account_q": "Muss ich ein Konto anlegen?",
@@ -31,10 +31,10 @@
   "browse": "Alle Tools ansehen",
   "open_tool": "Tool öffnen"
  },
- "home_title": "ZentraFile — 100% kostenlose Online-Tools: PDF, Bilder, Lebenslauf, QR und Rechnungen",
- "home_desc": "ZentraFile ist ein Hub für 100% kostenlose Online-Tools. JPG zu PDF konvertieren, PDFs auf 50KB oder 100KB komprimieren, PDFs zusammenfügen und bearbeiten, Lebensläufe erstellen, QR-Codes und Rechnungen — kein Login, kein Wasserzeichen, kein Upload. Alles in Ihrem Browser.",
- "why_h": "Warum ZentraFile anders ist",
- "why_lead": "Die meisten kostenlosen Tool-Websites beschränken Sie auf zwei oder drei Aufgaben pro Tag, stempeln Wasserzeichen auf Ihre Dateien oder verlangen eine Anmeldung, bevor Sie etwas herunterladen können. ZentraFile tut nichts davon.",
+ "home_title": "ThePixtool — 100% kostenlose Online-Tools: PDF, Bilder, Lebenslauf, QR und Rechnungen",
+ "home_desc": "ThePixtool ist ein Hub für 100% kostenlose Online-Tools. JPG zu PDF konvertieren, PDFs auf 50KB oder 100KB komprimieren, PDFs zusammenfügen und bearbeiten, Lebensläufe erstellen, QR-Codes und Rechnungen — kein Login, kein Wasserzeichen, kein Upload. Alles in Ihrem Browser.",
+ "why_h": "Warum ThePixtool anders ist",
+ "why_lead": "Die meisten kostenlosen Tool-Websites beschränken Sie auf zwei oder drei Aufgaben pro Tag, stempeln Wasserzeichen auf Ihre Dateien oder verlangen eine Anmeldung, bevor Sie etwas herunterladen können. ThePixtool tut nichts davon.",
  "why_steps": [
   "Jedes Tool ist kostenlos — ohne Tageslimit, ohne Wasserzeichen, ohne Anmeldung.",
   "Dateien werden in Ihrem eigenen Browser verarbeitet und nie auf einen Server hochgeladen.",
@@ -55,10 +55,10 @@
  },
  "faq_mobile_q": "Funktioniert das auf meinem Handy?",
  "faq_mobile_a": "Ja. Es läuft in den mobilen Browsern von Android und iPhone sowie auf Windows-, Mac- und Linux-Desktops. Keine App-Installation nötig.",
- "footer_line": "© 2026 ZentraFile. Jedes Tool bleibt für immer kostenlos.",
+ "footer_line": "© 2026 ThePixtool. Jedes Tool bleibt für immer kostenlos.",
  "tools": {
   "jpg-to-pdf": {
-   "title": "JPG zu PDF Konverter — Kostenlos, kein Upload, kein Wasserzeichen | ZentraFile",
+   "title": "JPG zu PDF Konverter — Kostenlos, kein Upload, kein Wasserzeichen | ThePixtool",
    "desc": "Wandeln Sie JPG-, PNG-, WebP- und HEIC-Fotos in einem einzigen PDF in Ihrem Browser um. Kostenloser JPG zu PDF Konverter ohne Upload, ohne Wasserzeichen, ohne Anmeldung — Ihre Bilder verlassen Ihr Gerät nie.",
    "h1": "JPG zu PDF Konverter",
    "sub": "Fügen Sie JPG-, PNG- oder WebP-Bilder zu einem sauberen PDF zusammen. Kostenlos, ohne Wasserzeichen, und alles passiert in Ihrem Browser — Ihre Fotos verlassen Ihr Gerät nie.",
@@ -75,7 +75,7 @@
    ]
   },
   "pdf-to-jpg": {
-   "title": "PDF zu JPG Konverter — Kostenlos, privat, ohne Wasserzeichen | ZentraFile",
+   "title": "PDF zu JPG Konverter — Kostenlos, privat, ohne Wasserzeichen | ThePixtool",
    "desc": "Wandeln Sie PDF-Seiten in JPG- oder PNG-Bilder direkt in Ihrem Browser um. Kostenloser PDF zu JPG Konverter ohne Upload, ohne Wasserzeichen, ohne Anmeldung. Seiten einzeln oder alle als ZIP herunterladen.",
    "h1": "PDF zu JPG Konverter",
    "sub": "Machen Sie aus jeder PDF-Seite ein JPG- oder PNG-Bild. Kostenlos, ohne Wasserzeichen, und Ihr PDF verlässt Ihr Gerät nie — alles passiert in Ihrem Browser.",
@@ -92,7 +92,7 @@
    ]
   },
   "compress-pdf": {
-   "title": "PDF auf 50KB, 100KB oder 2MB komprimieren — Kostenlos & privat | ZentraFile",
+   "title": "PDF auf 50KB, 100KB oder 2MB komprimieren — Kostenlos & privat | ThePixtool",
    "desc": "Komprimieren Sie ein PDF auf eine exakte Größe: 50KB, 100KB, 200KB, 500KB, 1MB oder 2MB. Kostenloser PDF-Kompressor ohne Upload, ohne Wasserzeichen, ohne Anmeldung — Dateien werden in Ihrem Browser verarbeitet.",
    "h1": "PDF auf eine exakte Größe komprimieren",
    "sub": "Brauchen Sie ein PDF unter 50KB für ein Behördenformular, 100KB für ein Visa-Portal oder 2MB für ein Upload-Feld? Wählen Sie das Ziel, fügen Sie die Datei hinzu, und der Kompressor arbeitet die Qualitätsstufen herunter, bis es passt. Alles läuft in Ihrem Browser.",
@@ -109,7 +109,7 @@
    ]
   },
   "compress-image": {
-   "title": "Bild auf 50KB, 100KB oder jede Größe komprimieren — Kostenlos & privat | ZentraFile",
+   "title": "Bild auf 50KB, 100KB oder jede Größe komprimieren — Kostenlos & privat | ThePixtool",
    "desc": "Komprimieren Sie JPG- und PNG-Fotos auf eine Zielgröße in KB. Kostenloser Bildkompressor ohne Upload, ohne Wasserzeichen, ohne Anmeldung — Fotos werden in Ihrem Browser verarbeitet.",
    "h1": "Bilder auf eine Zielgröße komprimieren",
    "sub": "Verkleinern Sie JPG- und PNG-Fotos auf 50KB, 100KB, 200KB oder jedes Ziel, das Sie setzen. Kostenlos, ohne Wasserzeichen, und Ihre Fotos verlassen Ihr Gerät nie — alles passiert in Ihrem Browser.",
@@ -126,7 +126,7 @@
    ]
   },
   "merge-pdf": {
-   "title": "PDF zusammenfügen, PDF teilen & Seiten ordnen — Kostenlos & privat | ZentraFile",
+   "title": "PDF zusammenfügen, PDF teilen & Seiten ordnen — Kostenlos & privat | ThePixtool",
    "desc": "Fügen Sie mehrere PDF-Dateien zu einer zusammen, teilen Sie ein PDF nach Seitenbereichen oder löschen, drehen und sortieren Sie Seiten. Kostenloser PDF-Editor im Browser, ohne Upload, ohne Wasserzeichen, ohne Anmeldung.",
    "h1": "PDF zusammenfügen, teilen & ordnen",
    "sub": "Führen Sie PDFs zu einer Datei zusammen, holen Sie die Seiten heraus, die Sie brauchen, oder löschen, drehen und sortieren Sie Seiten. Kostenlos, ohne Wasserzeichen, und Ihre Dateien verlassen Ihren Browser nie.",
@@ -143,7 +143,7 @@
    ]
   },
   "edit-pdf": {
-   "title": "PDF online bearbeiten — Text & E-Signatur hinzufügen, kostenlos & privat | ZentraFile",
+   "title": "PDF online bearbeiten — Text & E-Signatur hinzufügen, kostenlos & privat | ThePixtool",
    "desc": "Bearbeiten Sie ein PDF in Ihrem Browser: fügen Sie Text an jeder Stelle der Seite hinzu, markieren Sie und zeichnen Sie Ihre E-Signatur. Kostenloser PDF-Editor ohne Upload, ohne Wasserzeichen, ohne Anmeldung.",
    "h1": "PDF bearbeiten — Text hinzufügen & unterschreiben",
    "sub": "Schreiben Sie auf jede Seite, markieren Sie Zeilen und zeichnen Sie Ihre E-Signatur. Kostenlos, ohne Wasserzeichen, und Ihr PDF verlässt Ihren Browser nie.",
@@ -160,7 +160,7 @@
    ]
   },
   "passport-photo": {
-   "title": "Passfoto zuschneiden & skalieren — Kostenlos, kein Upload | ZentraFile",
+   "title": "Passfoto zuschneiden & skalieren — Kostenlos, kein Upload | ThePixtool",
    "desc": "Skalieren Sie jedes Foto auf Pass-, Visa- und Ausweisformate: USA 2x2 Zoll, EU 35x45 mm, Indien 35x45 mm und mehr. Kostenlos mit Druckbogen-Download, ohne Upload, ohne Wasserzeichen, ohne Anmeldung.",
    "h1": "Pass- und Visafoto-Zuschneider",
    "sub": "Schneiden Sie jedes Foto auf offizielle Pass-, Visa- und Ausweisformate zu — mit den exakten Pixelmaßen, die Online-Formulare verlangen, und einem druckfertigen Bogen. Kostenlos, privat, ohne Wasserzeichen.",
@@ -177,7 +177,7 @@
    ]
   },
   "convert-images": {
-   "title": "HEIC, WebP & AVIF in JPG oder PNG umwandeln — Kostenlos & privat | ZentraFile",
+   "title": "HEIC, WebP & AVIF in JPG oder PNG umwandeln — Kostenlos & privat | ThePixtool",
    "desc": "Wandeln Sie HEIC-, WebP- und AVIF-Fotos direkt in Ihrem Browser in Standard-JPG oder PNG um. Stapelverarbeitung bis zu 50 Fotos. Kostenlos, ohne Upload, ohne Wasserzeichen, ohne Anmeldung.",
    "h1": "Bilder in JPG oder PNG umwandeln",
    "sub": "Machen Sie aus iPhone-HEIC-Fotos, WebP- und AVIF-Dateien Standard-JPG oder PNG, das überall geöffnet wird. Stapel bis zu 50 Fotos, alles in Ihrem Browser — nichts wird hochgeladen.",
@@ -194,7 +194,7 @@
    ]
   },
   "resume-builder": {
-   "title": "Kostenloser Lebenslauf-Ersteller — Keine Paywall, keine Anmeldung | ZentraFile",
+   "title": "Kostenloser Lebenslauf-Ersteller — Keine Paywall, keine Anmeldung | ThePixtool",
    "desc": "Erstellen Sie kostenlos einen sauberen, professionellen Lebenslauf. Formular ausfüllen, den Lebenslauf live sehen, als PDF herunterladen. Keine Paywall, kein Wasserzeichen, keine Anmeldung — nichts verlässt Ihren Browser.",
    "h1": "Kostenloser Lebenslauf-Ersteller",
    "sub": "Füllen Sie Ihre Daten aus, sehen Sie zu, wie sich Ihr Lebenslauf von selbst aufbaut, und laden Sie ein sauberes PDF herunter. Völlig kostenlos — keine Paywall beim Download, kein Wasserzeichen, keine Anmeldung. Alles bleibt in Ihrem Browser.",
@@ -211,7 +211,7 @@
    ]
   },
   "qr-generator": {
-   "title": "Kostenloser QR-Code-Generator — PNG & SVG, kein Ablaufdatum, keine Anmeldung | ZentraFile",
+   "title": "Kostenloser QR-Code-Generator — PNG & SVG, kein Ablaufdatum, keine Anmeldung | ThePixtool",
    "desc": "Erstellen Sie QR-Codes für Links, Text, WLAN und Telefonnummern. Kostenloser QR-Code-Generator mit PNG- und SVG-Download, ohne Ablaufdatum, ohne Wasserzeichen, ohne Anmeldung.",
    "h1": "QR-Code-Generator",
    "sub": "Erstellen Sie einen dauerhaften QR-Code für einen Link, Text, WLAN oder eine Telefonnummer. Kostenloser Download als hochauflösendes PNG und SVG, ohne Ablaufdatum, ohne Wasserzeichen, ohne Anmeldung.",
@@ -228,7 +228,7 @@
    ]
   },
   "invoice-generator": {
-   "title": "Kostenloser Rechnungsgenerator — PDF-Download, keine Anmeldung | ZentraFile",
+   "title": "Kostenloser Rechnungsgenerator — PDF-Download, keine Anmeldung | ThePixtool",
    "desc": "Erstellen Sie eine professionelle Rechnung mit sauberem Layout und laden Sie sie als PDF herunter. Kostenloser Rechnungsgenerator ohne Anmeldung, ohne Wasserzeichen — läuft in Ihrem Browser.",
    "h1": "Rechnungsgenerator",
    "sub": "Erstellen Sie eine saubere, professionelle Rechnung und laden Sie sie als PDF herunter. Kostenlos, ohne Anmeldung, ohne Wasserzeichen — alles bleibt in Ihrem Browser.",
