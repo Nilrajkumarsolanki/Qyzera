@@ -7,7 +7,7 @@ Run from repo root: python3 scripts/gen_usecase.py
 """
 import json, os, re, html
 
-BASE = "https://thepixtool.pages.dev"
+BASE = "https://zentrafile.pages.dev"
 
 def faq_ld(qa):
     ents = ",".join(
@@ -19,7 +19,7 @@ def crumb_ld(tool_name, tool_slug, h1, url):
     return json.dumps({
         "@context": "https://schema.org", "@type": "BreadcrumbList",
         "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "ThePixtool", "item": BASE + "/"},
+            {"@type": "ListItem", "position": 1, "name": "ZentraFile", "item": BASE + "/"},
             {"@type": "ListItem", "position": 2, "name": tool_name, "item": "%s/tools/%s/" % (BASE, tool_slug)},
             {"@type": "ListItem", "position": 3, "name": h1, "item": url},
         ]})
@@ -28,7 +28,7 @@ PAGES = [
  # --- compress-pdf ---
  dict(tool="compress-pdf", slug="compress-pdf-to-100kb", parent="PDF Compressor",
   preset='var r=document.querySelector(\'input[name="target"][value="100"]\');if(r)r.checked=true;',
-  title="Compress PDF to 100KB - Free & Private | ThePixtool",
+  title="Compress PDF to 100KB - Free & Private | ZentraFile",
   h1="Compress PDF to 100KB",
   sub="Visa portals, job application forms and university upload boxes often cap PDFs at 100KB. The 100KB target is already selected below: add your file, press Compress, and the tool works down through quality levels until it fits. Everything runs in your browser, nothing is uploaded.",
   appd="Compress any PDF to under 100KB right in your browser. Free, no upload, no watermark, no sign-up.",
@@ -40,7 +40,7 @@ PAGES = [
          "Yes. It runs in any mobile browser on Android and iPhone, and on Windows, Mac and Linux. There is nothing to install and your file never leaves your device.")]),
  dict(tool="compress-pdf", slug="compress-pdf-to-200kb", parent="PDF Compressor",
   preset='var r=document.querySelector(\'input[name="target"][value="200"]\');if(r)r.checked=true;',
-  title="Compress PDF to 200KB - Free & Private | ThePixtool",
+  title="Compress PDF to 200KB - Free & Private | ZentraFile",
   h1="Compress PDF to 200KB",
   sub="200KB is the limit many online forms put on uploads. This page opens the compressor with 200KB already chosen: add your PDF, press Compress, and it finds the best-looking version that fits under the limit. Nothing is uploaded anywhere.",
   appd="Compress any PDF to under 200KB in your browser. Free, private, no upload and no sign-up.",
@@ -52,7 +52,7 @@ PAGES = [
          "If the file is already small, you get it back as it is. If a huge photo-heavy PDF still will not fit, the tool tells you the smallest size it could reach instead of guessing.")]),
  dict(tool="compress-pdf", slug="compress-pdf-to-1mb", parent="PDF Compressor",
   preset='var r=document.querySelector(\'input[name="target"][value="1024"]\');if(r)r.checked=true;',
-  title="Compress PDF to 1MB - Free & Private | ThePixtool",
+  title="Compress PDF to 1MB - Free & Private | ZentraFile",
   h1="Compress PDF to 1MB",
   sub="Email attachments and many application portals accept up to 1MB. This page opens the compressor with the 1MB target pre-selected: add your file, press Compress, and get the best quality that fits under 1MB. It all happens in your browser.",
   appd="Shrink any PDF to under 1MB in your browser. Free, private, no upload, no watermark.",
@@ -66,7 +66,7 @@ PAGES = [
  # --- compress-image ---
  dict(tool="compress-image", slug="compress-jpg-to-20kb", parent="Image Compressor",
   preset='var r=document.querySelector(\'input[name="target"][value="custom"]\');if(r)r.checked=true;var k=document.getElementById("customKB");if(k)k.value="20";',
-  title="Compress JPG to 20KB - Free & Private | ThePixtool",
+  title="Compress JPG to 20KB - Free & Private | ZentraFile",
   h1="Compress JPG to 20KB",
   sub="Government forms and exam portals often ask for a photo under 20KB. This page opens the image compressor with a 20KB target already set: add your JPG, press Compress, and download a photo that fits. The image never leaves your device.",
   appd="Compress any JPG to 20KB or smaller in your browser. Free, no upload, no watermark.",
@@ -78,7 +78,7 @@ PAGES = [
          "Yes. The full compressor lets you pick 50KB, 100KB, 200KB, 500KB, 1MB, 2MB or any custom size. This page just starts you at 20KB because that is the size most often asked for.")]),
  dict(tool="compress-image", slug="compress-image-to-50kb", parent="Image Compressor",
   preset='var r=document.querySelector(\'input[name="target"][value="50"]\');if(r)r.checked=true;',
-  title="Compress Image to 50KB - Free & Private | ThePixtool",
+  title="Compress Image to 50KB - Free & Private | ZentraFile",
   h1="Compress Image to 50KB",
   sub="Signature files, profile photos and form uploads often must stay under 50KB. The 50KB target is already chosen here: drop in your image, press Compress, and download a file that fits. Nothing is uploaded to any server.",
   appd="Compress any image to under 50KB in your browser. Free, private, no sign-up.",
@@ -90,7 +90,7 @@ PAGES = [
          "No. Compression happens entirely inside your browser, on your own device. The file is read locally and saved back locally.")]),
  dict(tool="compress-image", slug="compress-image-to-100kb", parent="Image Compressor",
   preset='var r=document.querySelector(\'input[name="target"][value="100"]\');if(r)r.checked=true;',
-  title="Compress Image to 100KB - Free & Private | ThePixtool",
+  title="Compress Image to 100KB - Free & Private | ZentraFile",
   h1="Compress Image to 100KB",
   sub="100KB is the most common upload cap on forms, portals and profile pages. This page opens the compressor with 100KB pre-selected: add your image, press Compress, and get the best-looking file that fits. Everything runs locally in your browser.",
   appd="Compress any image to under 100KB in your browser. Free, private, no upload.",
@@ -104,7 +104,7 @@ PAGES = [
  # --- passport-photo ---
  dict(tool="passport-photo", slug="us-passport-photo", parent="Passport Photo Maker",
   preset='var r=document.querySelector(\'input[name="psize"][value="us"]\');if(r)r.checked=true;',
-  title="US Passport Photo 2x2 - Make It Free Online | ThePixtool",
+  title="US Passport Photo 2x2 - Make It Free Online | ZentraFile",
   h1="US passport photo, 2 x 2 inch",
   sub="The US passport and visa photo standard is 2 x 2 inches (51 x 51 mm) on a plain white background. The size is pre-selected on this page: add your photo, position your face in the frame, and download a printable sheet. Nothing is uploaded.",
   appd="Make a 2x2 inch US passport or visa photo in your browser. Free, no upload, printable sheet.",
@@ -116,7 +116,7 @@ PAGES = [
          "Correct. Your photo is processed entirely inside your browser. It is never sent to any server, which is also why the tool is completely free.")]),
  dict(tool="passport-photo", slug="india-passport-photo", parent="Passport Photo Maker",
   preset='var r=document.querySelector(\'input[name="psize"][value="in"]\');if(r)r.checked=true;',
-  title="India Passport Photo 35x45mm - Free Online | ThePixtool",
+  title="India Passport Photo 35x45mm - Free Online | ZentraFile",
   h1="India passport photo, 35 x 45 mm",
   sub="Indian passport, OCI and most visa applications need a 35 x 45 mm photo on a white background. That size is already selected below: add your picture, line up your face, and download a print-ready sheet. Everything runs on your own device.",
   appd="Create a 35x45mm India passport or OCI photo online, free, private, printable sheet.",
@@ -128,7 +128,7 @@ PAGES = [
          "Download the 4x6 sheet, send it to any printer or photo shop, and cut out the copies. Standard photo paper at 300 DPI gives passport-quality results.")]),
  dict(tool="passport-photo", slug="eu-visa-photo", parent="Passport Photo Maker",
   preset='var r=document.querySelector(\'input[name="psize"][value="eu"]\');if(r)r.checked=true;',
-  title="Schengen Visa Photo 35x45mm - Free Online | ThePixtool",
+  title="Schengen Visa Photo 35x45mm - Free Online | ZentraFile",
   h1="Schengen / EU visa photo, 35 x 45 mm",
   sub="Schengen and most European visas require a 35 x 45 mm photo with the head centred and a light background. The size is pre-selected on this page: add your photo, adjust the crop, and download a printable sheet. Nothing leaves your device.",
   appd="Make a 35x45mm Schengen or EU visa photo in your browser. Free, private, printable.",
@@ -142,7 +142,7 @@ PAGES = [
  # --- jpg-to-pdf ---
  dict(tool="jpg-to-pdf", slug="jpg-to-pdf-letter", parent="JPG to PDF",
   preset='var s=document.getElementById("pageSize");if(s)s.value="letter";',
-  title="JPG to PDF in US Letter Size - Free & Private | ThePixtool",
+  title="JPG to PDF in US Letter Size - Free & Private | ZentraFile",
   h1="JPG to PDF, US Letter size",
   sub="US offices, schools and agencies expect Letter (8.5 x 11 inch) pages. This page opens the converter with Letter already selected: add your JPGs in order, press Convert, and download one Letter-size PDF. Your images stay on your device.",
   appd="Convert JPG images into a US Letter-size PDF in your browser. Free, no upload.",
@@ -154,7 +154,7 @@ PAGES = [
          "There is no fixed limit. You can reorder the list before converting, and everything is processed locally, so the practical limit is your device's memory.")]),
  dict(tool="jpg-to-pdf", slug="jpg-to-pdf-without-margins", parent="JPG to PDF",
   preset='var s=document.getElementById("margin");if(s)s.value="none";',
-  title="JPG to PDF Without Margins - Full-bleed Pages | ThePixtool",
+  title="JPG to PDF Without Margins - Full-bleed Pages | ZentraFile",
   h1="JPG to PDF without margins",
   sub="Want your images to fill the whole page edge to edge? This page opens the converter with margins already set to None: add your JPGs, press Convert, and download a PDF where every image goes borderless. Nothing is uploaded anywhere.",
   appd="Convert JPGs to a borderless, full-bleed PDF in your browser. Free, private, no sign-up.",
@@ -168,7 +168,7 @@ PAGES = [
  # --- qr-generator ---
  dict(tool="qr-generator", slug="wifi-qr-code-generator", parent="QR Code Generator",
   preset='var b=document.getElementById("mWifi");if(b)b.click();',
-  title="WiFi QR Code Generator - Free & Printable | ThePixtool",
+  title="WiFi QR Code Generator - Free & Printable | ZentraFile",
   h1="Wi-Fi QR code generator",
   sub="Turn your network name and password into a QR code guests can scan to connect, no typing the password. The Wi-Fi mode is already open on this page: fill in your network name and password, generate, and download the code as PNG or SVG.",
   appd="Create a Wi-Fi QR code guests can scan to join your network. Free, no sign-up, PNG or SVG.",
@@ -180,7 +180,7 @@ PAGES = [
          "Of course. The QR code is a convenience, not a replacement: guests who prefer typing can still use the password normally.")]),
  dict(tool="qr-generator", slug="qr-code-for-website", parent="QR Code Generator",
   preset='/* website-link mode is the default */',
-  title="QR Code for a Website Link - Free & No Sign-up | ThePixtool",
+  title="QR Code for a Website Link - Free & No Sign-up | ZentraFile",
   h1="QR code for a website link",
   sub="Paste any web address and download a clean, high-resolution QR code that opens it when scanned. Great for menus, posters, business cards and product packaging. Generate and download right in your browser, nothing is uploaded.",
   appd="Turn any website URL into a high-resolution QR code. Free, no sign-up, PNG or SVG download.",
@@ -194,7 +194,7 @@ PAGES = [
  # --- convert-images ---
  dict(tool="convert-images", slug="convert-jpg-to-png", parent="Image Converter",
   preset='var r=document.querySelector(\'input[name="fmt"][value="png"]\');if(r)r.checked=true;',
-  title="Convert JPG to PNG - Free & Private | ThePixtool",
+  title="Convert JPG to PNG - Free & Private | ZentraFile",
   h1="Convert JPG to PNG",
   sub="Need a PNG from your JPGs, for transparency support or a platform that asks for it? This page opens the converter with PNG already selected: drop in your JPGs, press Convert, and download them as PNGs. Files never leave your device.",
   appd="Convert JPG images to PNG format in your browser. Free, private, batch-friendly.",
@@ -206,7 +206,7 @@ PAGES = [
          "Yes. Add all of them, and they are converted in one pass and offered for download together. Everything happens locally in your browser.")]),
  dict(tool="convert-images", slug="convert-png-to-jpg", parent="Image Converter",
   preset='var r=document.querySelector(\'input[name="fmt"][value="jpeg"]\');if(r)r.checked=true;',
-  title="Convert PNG to JPG - Free & Private | ThePixtool",
+  title="Convert PNG to JPG - Free & Private | ZentraFile",
   h1="Convert PNG to JPG",
   sub="Forms and upload boxes that reject PNG or demand small files want JPG. This page opens the converter with JPG already selected: drop in your PNGs, press Convert, and download lightweight JPGs. Your images never leave your device.",
   appd="Convert PNG images to JPG in your browser. Free, private, smaller files instantly.",

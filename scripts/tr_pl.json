@@ -12,9 +12,9 @@
  "badge4": "100% prywatne",
  "section_popular": "Najczęściej używane narzędzia",
  "cta_open": "Otwórz narzędzie",
- "footer_copy": "© 2026 ThePixtool.",
- "faq_is_free_q": "Czy ThePixtool jest naprawdę darmowe?",
- "faq_is_free_a": "Tak. Każde narzędzie w ThePixtool jest całkowicie darmowe, bez limitów, bez rejestracji i bez znaku wodnego. Strona utrzymuje się z reklam.",
+ "footer_copy": "© 2026 ZentraFile.",
+ "faq_is_free_q": "Czy ZentraFile jest naprawdę darmowe?",
+ "faq_is_free_a": "Tak. Każde narzędzie w ZentraFile jest całkowicie darmowe, bez limitów, bez rejestracji i bez znaku wodnego. Strona utrzymuje się z reklam.",
  "faq_upload_q": "Czy moje pliki są wysyłane na serwer?",
  "faq_upload_a": "Nie. Wszystkie narzędzia działają w całości w Twojej przeglądarce. Twoje pliki są przetwarzane na Twoim własnym urządzeniu i nigdy nie są nigdzie wysyłane.",
  "faq_account_q": "Czy muszę utworzyć konto?",
@@ -31,10 +31,10 @@
   "browse": "Zobacz wszystkie narzędzia",
   "open_tool": "Otwórz narzędzie"
  },
- "home_title": "ThePixtool — 100% darmowe narzędzia online: PDF, obrazy, CV, QR i faktury",
- "home_desc": "ThePixtool to centrum 100% darmowych narzędzi online. Konwertuj JPG na PDF, kompresuj PDF do 50 KB lub 100 KB, łącz i edytuj PDF, twórz CV, kody QR i faktury — bez logowania, bez znaku wodnego, bez wysyłania. Wszystko w Twojej przeglądarce.",
- "why_h": "Dlaczego ThePixtool jest inne",
- "why_lead": "Większość darmowych serwisów z narzędziami ogranicza Cię do dwóch lub trzech zadań dziennie, nakłada znak wodny na Twoje pliki albo każe się zarejestrować przed pobraniem czegokolwiek. ThePixtool nie robi nic z tych rzeczy.",
+ "home_title": "ZentraFile — 100% darmowe narzędzia online: PDF, obrazy, CV, QR i faktury",
+ "home_desc": "ZentraFile to centrum 100% darmowych narzędzi online. Konwertuj JPG na PDF, kompresuj PDF do 50 KB lub 100 KB, łącz i edytuj PDF, twórz CV, kody QR i faktury — bez logowania, bez znaku wodnego, bez wysyłania. Wszystko w Twojej przeglądarce.",
+ "why_h": "Dlaczego ZentraFile jest inne",
+ "why_lead": "Większość darmowych serwisów z narzędziami ogranicza Cię do dwóch lub trzech zadań dziennie, nakłada znak wodny na Twoje pliki albo każe się zarejestrować przed pobraniem czegokolwiek. ZentraFile nie robi nic z tych rzeczy.",
  "why_steps": [
   "Każde narzędzie jest darmowe — bez dziennego limitu, bez znaku wodnego, bez rejestracji.",
   "Pliki są przetwarzane w Twojej własnej przeglądarce i nigdy nie są wysyłane na serwer.",
@@ -55,10 +55,10 @@
  },
  "faq_mobile_q": "Czy to działa na moim telefonie?",
  "faq_mobile_a": "Tak. Działa w przeglądarkach mobilnych na Androidzie i iPhonie oraz na Windows, Mac i Linux. Nie trzeba instalować żadnej aplikacji.",
- "footer_line": "© 2026 ThePixtool. Każde narzędzie pozostaje darmowe na zawsze.",
+ "footer_line": "© 2026 ZentraFile. Każde narzędzie pozostaje darmowe na zawsze.",
  "tools": {
   "jpg-to-pdf": {
-   "title": "Konwerter JPG na PDF — darmowy, bez wysyłania, bez znaku wodnego | ThePixtool",
+   "title": "Konwerter JPG na PDF — darmowy, bez wysyłania, bez znaku wodnego | ZentraFile",
    "desc": "Konwertuj zdjęcia JPG, PNG, WebP i HEIC na jeden PDF w swojej przeglądarce. Darmowy konwerter JPG na PDF bez wysyłania, bez znaku wodnego, bez rejestracji — Twoje obrazy nigdy nie opuszczają urządzenia.",
    "h1": "Konwerter JPG na PDF",
    "sub": "Połącz obrazy JPG, PNG lub WebP w jeden schludny PDF. Darmowe, bez znaku wodnego, a wszystko dzieje się w Twojej przeglądarce — Twoje zdjęcia nigdy nie opuszczają urządzenia.",
@@ -75,7 +75,7 @@
    ]
   },
   "pdf-to-jpg": {
-   "title": "Konwerter PDF na JPG — darmowy, prywatny, bez znaku wodnego | ThePixtool",
+   "title": "Konwerter PDF na JPG — darmowy, prywatny, bez znaku wodnego | ZentraFile",
    "desc": "Konwertuj strony PDF na obrazy JPG lub PNG wprost w swojej przeglądarce. Darmowy konwerter PDF na JPG bez wysyłania, bez znaku wodnego, bez rejestracji. Pobierz strona po stronie albo wszystko w ZIP.",
    "h1": "Konwerter PDF na JPG",
    "sub": "Zamień każdą stronę PDF na obraz JPG lub PNG w dobrej jakości. Darmowe, bez znaku wodnego, a Twój PDF nigdy nie opuszcza urządzenia — wszystko dzieje się w przeglądarce.",
@@ -92,7 +92,7 @@
    ]
   },
   "compress-pdf": {
-   "title": "Skompresuj PDF do 50 KB, 100 KB lub 2 MB — darmowe i prywatne | ThePixtool",
+   "title": "Skompresuj PDF do 50 KB, 100 KB lub 2 MB — darmowe i prywatne | ZentraFile",
    "desc": "Kompresuj PDF do dokładnego rozmiaru: 50 KB, 100 KB, 200 KB, 500 KB, 1 MB lub 2 MB. Darmowy kompresor PDF bez wysyłania, bez znaku wodnego, bez rejestracji — pliki są przetwarzane w Twojej przeglądarce.",
    "h1": "Skompresuj PDF do dokładnego rozmiaru",
    "sub": "Potrzebujesz PDF poniżej 50 KB do formularza urzędowego, 100 KB do portalu wizowego albo 2 MB do pola wysyłania? Wybierz cel, dodaj plik, a kompresor schodzi po poziomach jakości, aż się zmieści. Wszystko działa w Twojej przeglądarce.",
@@ -109,7 +109,7 @@
    ]
   },
   "compress-image": {
-   "title": "Skompresuj obraz do 50 KB, 100 KB lub dowolnego rozmiaru — darmowe i prywatne | ThePixtool",
+   "title": "Skompresuj obraz do 50 KB, 100 KB lub dowolnego rozmiaru — darmowe i prywatne | ZentraFile",
    "desc": "Kompresuj zdjęcia JPG i PNG do docelowego rozmiaru w KB. Darmowy kompresor obrazów bez wysyłania, bez znaku wodnego, bez rejestracji — zdjęcia są przetwarzane w Twojej przeglądarce.",
    "h1": "Kompresuj obrazy do docelowego rozmiaru",
    "sub": "Zmniejszaj zdjęcia JPG i PNG do 50 KB, 100 KB, 200 KB lub dowolnego celu, który ustawisz. Darmowe, bez znaku wodnego, a Twoje zdjęcia nigdy nie opuszczają urządzenia — wszystko dzieje się w przeglądarce.",
@@ -126,7 +126,7 @@
    ]
   },
   "merge-pdf": {
-   "title": "Łączenie PDF, dzielenie PDF i porządkowanie stron — darmowe i prywatne | ThePixtool",
+   "title": "Łączenie PDF, dzielenie PDF i porządkowanie stron — darmowe i prywatne | ZentraFile",
    "desc": "Łącz wiele plików PDF w jeden, dziel PDF według zakresów stron albo usuwaj, obracaj i zmieniaj kolejność stron. Darmowy edytor PDF w przeglądarce, bez wysyłania, bez znaku wodnego, bez rejestracji.",
    "h1": "Łącz, dziel i porządkuj PDF",
    "sub": "Połącz PDF-y w jeden, wyjmij strony, których potrzebujesz, albo usuwaj, obracaj i zmieniaj kolejność stron. Darmowe, bez znaku wodnego, a Twoje pliki nigdy nie opuszczają przeglądarki.",
@@ -143,7 +143,7 @@
    ]
   },
   "edit-pdf": {
-   "title": "Edytuj PDF online — dodaj tekst i podpis elektroniczny, darmowe i prywatne | ThePixtool",
+   "title": "Edytuj PDF online — dodaj tekst i podpis elektroniczny, darmowe i prywatne | ZentraFile",
    "desc": "Edytuj PDF w swojej przeglądarce: dodawaj tekst w dowolnym miejscu strony, wyróżniaj i narysuj swój podpis elektroniczny. Darmowy edytor PDF bez wysyłania, bez znaku wodnego, bez rejestracji.",
    "h1": "Edytuj PDF — dodaj tekst i podpisz",
    "sub": "Pisz na dowolnej stronie, wyróżniaj linie i narysuj swój podpis elektroniczny. Darmowe, bez znaku wodnego, a Twój PDF nigdy nie opuszcza przeglądarki.",
@@ -160,7 +160,7 @@
    ]
   },
   "passport-photo": {
-   "title": "Zmiana rozmiaru zdjęcia do paszportu — darmowe, bez wysyłania | ThePixtool",
+   "title": "Zmiana rozmiaru zdjęcia do paszportu — darmowe, bez wysyłania | ZentraFile",
    "desc": "Zmień rozmiar dowolnego zdjęcia na formaty paszportowe, wizowe i dowodowe: USA 2x2 cala, UE 35x45 mm, Indie 35x45 mm i inne. Darmowe z arkuszem do druku do pobrania, bez wysyłania, bez znaku wodnego, bez rejestracji.",
    "h1": "Zmiana rozmiaru zdjęć do paszportu i wizy",
    "sub": "Przytnij dowolne zdjęcie do oficjalnych formatów paszportu, wizy i dokumentów — z dokładnymi wymiarami w pikselach, o które pytają formularze online, i arkuszem gotowym do druku. Darmowe, prywatne, bez znaku wodnego.",
@@ -177,7 +177,7 @@
    ]
   },
   "convert-images": {
-   "title": "Konwertuj HEIC, WebP i AVIF na JPG lub PNG — darmowe i prywatne | ThePixtool",
+   "title": "Konwertuj HEIC, WebP i AVIF na JPG lub PNG — darmowe i prywatne | ZentraFile",
    "desc": "Konwertuj zdjęcia HEIC, WebP i AVIF na standardowe JPG lub PNG wprost w swojej przeglądarce. Konwersja wsadowa do 50 zdjęć. Darmowe, bez wysyłania, bez znaku wodnego, bez rejestracji.",
    "h1": "Konwertuj obrazy na JPG lub PNG",
    "sub": "Zamień zdjęcia HEIC z iPhone'a, pliki WebP i AVIF na standardowe JPG lub PNG, które otwiera się wszędzie. Wsadowe do 50 zdjęć, wszystko w Twojej przeglądarce — nic nie jest wysyłane.",
@@ -194,7 +194,7 @@
    ]
   },
   "resume-builder": {
-   "title": "Darmowy kreator CV — bez paywalla, bez rejestracji | ThePixtool",
+   "title": "Darmowy kreator CV — bez paywalla, bez rejestracji | ZentraFile",
    "desc": "Stwórz schludne, profesjonalne CV za darmo. Wypełnij formularz, patrz, jak Twoje CV rośnie na żywo, i pobierz PDF. Bez paywalla, bez znaku wodnego, bez rejestracji — nic nie opuszcza Twojej przeglądarki.",
    "h1": "Darmowy kreator CV",
    "sub": "Wypełnij swoje dane, patrz, jak Twoje CV buduje się samo, i pobierz schludny PDF. Całkowicie darmowe — bez paywalla przy pobieraniu, bez znaku wodnego, bez rejestracji. Wszystko zostaje w Twojej przeglądarce.",
@@ -211,7 +211,7 @@
    ]
   },
   "qr-generator": {
-   "title": "Darmowy generator kodów QR — PNG i SVG, bez wygasania, bez rejestracji | ThePixtool",
+   "title": "Darmowy generator kodów QR — PNG i SVG, bez wygasania, bez rejestracji | ZentraFile",
    "desc": "Twórz kody QR dla linków, tekstu, Wi-Fi i numerów telefonu. Darmowy generator kodów QR z pobieraniem PNG i SVG, bez wygasania, bez znaku wodnego, bez rejestracji.",
    "h1": "Generator kodów QR",
    "sub": "Stwórz trwały kod QR dla linku, tekstu, Wi-Fi lub numeru telefonu. Darmowe pobieranie w wysokiej rozdzielczości PNG i SVG, bez wygasania, bez znaku wodnego, bez rejestracji.",
@@ -228,7 +228,7 @@
    ]
   },
   "invoice-generator": {
-   "title": "Darmowy generator faktur — pobieranie PDF, bez rejestracji | ThePixtool",
+   "title": "Darmowy generator faktur — pobieranie PDF, bez rejestracji | ZentraFile",
    "desc": "Stwórz profesjonalną fakturę z czystym układem i pobierz ją jako PDF. Darmowy generator faktur bez rejestracji, bez znaku wodnego — działa w Twojej przeglądarce.",
    "h1": "Generator faktur",
    "sub": "Stwórz schludną, profesjonalną fakturę i pobierz ją jako PDF. Darmowe, bez rejestracji, bez znaku wodnego — wszystko zostaje w Twojej przeglądarce.",

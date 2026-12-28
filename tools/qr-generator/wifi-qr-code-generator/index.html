@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WiFi QR Code Generator - Free &amp; Printable | ThePixtool</title>
+<title>WiFi QR Code Generator - Free &amp; Printable | ZentraFile</title>
 <meta name="description" content="Turn your network name and password into a QR code guests can scan to connect, no typing the password. The Wi-Fi mode is already open on this page: fill in">
 <meta name="robots" content="index,follow">
-<link rel="canonical" href="https://thepixtool.pages.dev/tools/qr-generator/wifi-qr-code-generator/">
+<link rel="canonical" href="https://zentrafile.pages.dev/tools/qr-generator/wifi-qr-code-generator/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="WiFi QR Code Generator - Free &amp; Printable">
 <meta property="og:description" content="Turn your network name and password into a QR code guests can scan to connect, no typing the password. The Wi-Fi mode is already open on this page: fill in">
-<meta property="og:url" content="https://thepixtool.pages.dev/tools/qr-generator/wifi-qr-code-generator/">
+<meta property="og:url" content="https://zentrafile.pages.dev/tools/qr-generator/wifi-qr-code-generator/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f46e5'/><text x='16' y='22' font-size='18' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'>T</text></svg>">
 <link rel="stylesheet" href="/assets/css/main.css">
 <style>
@@ -25,21 +25,21 @@
 @media(max-width:600px){.wifi-fields{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ThePixtool QR Code Generator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Create a Wi-Fi QR code guests can scan to join your network. Free, no sign-up, PNG or SVG.""}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ZentraFile QR Code Generator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Create a Wi-Fi QR code guests can scan to join your network. Free, no sign-up, PNG or SVG.""}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does a Wi-Fi QR code work?","acceptedAnswer":{"@type":"Answer","text":"It encodes your network name, password and security type in the standard format phones understand. When someone scans it with their camera, the phone offers to join that network with the password already filled in."}},{"@type":"Question","name":"Is it safe to share my password this way?","acceptedAnswer":{"@type":"Answer","text":"The password is inside the code, so anyone who scans it can join. That is exactly what you want for guests and cafe tables, but do not print it where strangers pass by your home network."}},{"@type":"Question","name":"Can guests without the password type it instead?","acceptedAnswer":{"@type":"Answer","text":"Of course. The QR code is a convenience, not a replacement: guests who prefer typing can still use the password normally."}}]}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ThePixtool", "item": "https://thepixtool.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "QR Code Generator", "item": "https://thepixtool.pages.dev/tools/qr-generator/"}, {"@type": "ListItem", "position": 3, "name": "Wi-Fi QR code generator", "item": "https://thepixtool.pages.dev/tools/qr-generator/wifi-qr-code-generator/"}]}
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ZentraFile", "item": "https://zentrafile.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "QR Code Generator", "item": "https://zentrafile.pages.dev/tools/qr-generator/"}, {"@type": "ListItem", "position": 3, "name": "Wi-Fi QR code generator", "item": "https://zentrafile.pages.dev/tools/qr-generator/wifi-qr-code-generator/"}]}
 </script>
-<!-- thepixtool-preload -->
+<!-- zentrafile-preload -->
   <link rel="preload" as="script" href="/assets/js/vendor/qrcode.min.js" crossorigin>
 </head>
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a class="logo" href="/"><span class="mark">T</span>ThePixtool</a>
+    <a class="logo" href="/"><span class="mark">Z</span>ZentraFile</a>
     <nav>
       <a class="nav-link" href="/tools/resume-builder/">Resume Builder</a>
       <a class="nav-link" href="/tools/invoice-generator/">Invoice Generator</a>
@@ -155,7 +155,7 @@
 
 <footer class="site-footer">
   <div class="wrap cols">
-    <div>&copy; 2026 ThePixtool. All tools free forever.</div>
+    <div>&copy; 2026 ZentraFile. All tools free forever.</div>
     <div class="related">
       <a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a>
     </div>
@@ -250,17 +250,17 @@
     if (!lastPng) return;
     var a = document.createElement('a');
     a.href = lastPng;
-    a.download = 'thepixtool-qr-' + document.getElementById('qrSize').value + '.png';
+    a.download = 'zentrafile-qr-' + document.getElementById('qrSize').value + '.png';
     document.body.appendChild(a); a.click(); a.remove();
   });
 
   dlSvg.addEventListener('click', function () {
     if (!lastSvg) return;
-    FWT.downloadBlob(new Blob([lastSvg], { type: 'image/svg+xml' }), 'thepixtool-qr.svg');
+    FWT.downloadBlob(new Blob([lastSvg], { type: 'image/svg+xml' }), 'zentrafile-qr.svg');
   });
 })();
 </script>
-<script id="thepixtool-prefetch">
+<script id="zentrafile-prefetch">
 (function () {
   var conn = navigator.connection || {};
   if (conn.saveData) return;
@@ -274,7 +274,7 @@
     (function (a) {
       var href = a.getAttribute('href') || '';
       if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || a.target === '_blank') return;
-      if (!/^(https?:\/\/thepixtool\.pages\.dev\/|\/)/.test(a.href)) return;
+      if (!/^(https?:\/\/zentrafile\.pages\.dev\/|\/)/.test(a.href)) return;
       if (a.href.indexOf('#') !== -1 && a.pathname === location.pathname) return;
       a.addEventListener('pointerenter', function () { warm(a.href); }, { passive: true });
       a.addEventListener('touchstart', function () { warm(a.href); }, { passive: true });

@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>QR Code for a Website Link - Free &amp; No Sign-up | ThePixtool</title>
+<title>QR Code for a Website Link - Free &amp; No Sign-up | ZentraFile</title>
 <meta name="description" content="Paste any web address and download a clean, high-resolution QR code that opens it when scanned. Great for menus, posters, business cards and product packag">
 <meta name="robots" content="index,follow">
-<link rel="canonical" href="https://thepixtool.pages.dev/tools/qr-generator/qr-code-for-website/">
+<link rel="canonical" href="https://zentrafile.pages.dev/tools/qr-generator/qr-code-for-website/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="QR Code for a Website Link - Free &amp; No Sign-up">
 <meta property="og:description" content="Paste any web address and download a clean, high-resolution QR code that opens it when scanned. Great for menus, posters, business cards and product packag">
-<meta property="og:url" content="https://thepixtool.pages.dev/tools/qr-generator/qr-code-for-website/">
+<meta property="og:url" content="https://zentrafile.pages.dev/tools/qr-generator/qr-code-for-website/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f46e5'/><text x='16' y='22' font-size='18' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'>T</text></svg>">
 <link rel="stylesheet" href="/assets/css/main.css">
 <style>
@@ -25,21 +25,21 @@
 @media(max-width:600px){.wifi-fields{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ThePixtool QR Code Generator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Turn any website URL into a high-resolution QR code. Free, no sign-up, PNG or SVG download.""}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ZentraFile QR Code Generator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Turn any website URL into a high-resolution QR code. Free, no sign-up, PNG or SVG download.""}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the QR code expire?","acceptedAnswer":{"@type":"Answer","text":"No. A plain link QR code never expires and never stops working, because the address is stored inside the code itself. There is no account and no redirect service in the middle."}},{"@type":"Question","name":"What size should I print it?","acceptedAnswer":{"@type":"Answer","text":"Rule of thumb: the code should be at least 1/10th of the scanning distance. On a business card 2 cm is plenty; on a poster, go bigger. Download the SVG for perfectly sharp printing at any size."}},{"@type":"Question","name":"Can I change the colours?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pick a dark code colour and a light background, keep the contrast strong, and the code stays easy to scan."}}]}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ThePixtool", "item": "https://thepixtool.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "QR Code Generator", "item": "https://thepixtool.pages.dev/tools/qr-generator/"}, {"@type": "ListItem", "position": 3, "name": "QR code for a website link", "item": "https://thepixtool.pages.dev/tools/qr-generator/qr-code-for-website/"}]}
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ZentraFile", "item": "https://zentrafile.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "QR Code Generator", "item": "https://zentrafile.pages.dev/tools/qr-generator/"}, {"@type": "ListItem", "position": 3, "name": "QR code for a website link", "item": "https://zentrafile.pages.dev/tools/qr-generator/qr-code-for-website/"}]}
 </script>
-<!-- thepixtool-preload -->
+<!-- zentrafile-preload -->
   <link rel="preload" as="script" href="/assets/js/vendor/qrcode.min.js" crossorigin>
 </head>
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a class="logo" href="/"><span class="mark">T</span>ThePixtool</a>
+    <a class="logo" href="/"><span class="mark">Z</span>ZentraFile</a>
     <nav>
       <a class="nav-link" href="/tools/resume-builder/">Resume Builder</a>
       <a class="nav-link" href="/tools/invoice-generator/">Invoice Generator</a>
@@ -155,7 +155,7 @@
 
 <footer class="site-footer">
   <div class="wrap cols">
-    <div>&copy; 2026 ThePixtool. All tools free forever.</div>
+    <div>&copy; 2026 ZentraFile. All tools free forever.</div>
     <div class="related">
       <a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a>
     </div>
@@ -250,17 +250,17 @@
     if (!lastPng) return;
     var a = document.createElement('a');
     a.href = lastPng;
-    a.download = 'thepixtool-qr-' + document.getElementById('qrSize').value + '.png';
+    a.download = 'zentrafile-qr-' + document.getElementById('qrSize').value + '.png';
     document.body.appendChild(a); a.click(); a.remove();
   });
 
   dlSvg.addEventListener('click', function () {
     if (!lastSvg) return;
-    FWT.downloadBlob(new Blob([lastSvg], { type: 'image/svg+xml' }), 'thepixtool-qr.svg');
+    FWT.downloadBlob(new Blob([lastSvg], { type: 'image/svg+xml' }), 'zentrafile-qr.svg');
   });
 })();
 </script>
-<script id="thepixtool-prefetch">
+<script id="zentrafile-prefetch">
 (function () {
   var conn = navigator.connection || {};
   if (conn.saveData) return;
@@ -274,7 +274,7 @@
     (function (a) {
       var href = a.getAttribute('href') || '';
       if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || a.target === '_blank') return;
-      if (!/^(https?:\/\/thepixtool\.pages\.dev\/|\/)/.test(a.href)) return;
+      if (!/^(https?:\/\/zentrafile\.pages\.dev\/|\/)/.test(a.href)) return;
       if (a.href.indexOf('#') !== -1 && a.pathname === location.pathname) return;
       a.addEventListener('pointerenter', function () { warm(a.href); }, { passive: true });
       a.addEventListener('touchstart', function () { warm(a.href); }, { passive: true });

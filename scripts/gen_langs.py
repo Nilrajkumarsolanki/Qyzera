@@ -1,6 +1,6 @@
 import json, re, os
 
-BASE="https://thepixtool.pages.dev"
+BASE="https://zentrafile.pages.dev"
 TOOLS=["jpg-to-pdf","pdf-to-jpg","compress-pdf","compress-image","merge-pdf","edit-pdf","passport-photo","convert-images","resume-builder","qr-generator","invoice-generator"]
 LANGS=["ar","bn","de","es","fr","gu","hi","id","it","ja","ko","nl","pl","pt","ru","th","tr","vi","zh"]
 
@@ -30,7 +30,7 @@ def faq_ld(qa_list):
 
 def fix_website_ld(t, lang, tr):
     t=t.replace('"inLanguage":"en"', '"inLanguage":"%s"'%lang)
-    t=re.sub(r'("name":"ThePixtool","url":")https://thepixtool\.pages\.dev/(")', lambda m: m.group(1)+BASE+"/"+lang+"/"+m.group(2), t)
+    t=re.sub(r'("name":"ZentraFile","url":")https://zentrafile\.pages\.dev/(")', lambda m: m.group(1)+BASE+"/"+lang+"/"+m.group(2), t)
     if "home_desc" in tr:
         def rep(m): return '"description": '+json.dumps(tr["home_desc"], ensure_ascii=False)
         t=re.sub(r'"description":\s*"(?:[^"\\]|\\.)*"', rep, t, count=1)
@@ -63,7 +63,7 @@ def fix_common(t, tr, lang):
         t=re.sub(r'(<a class="nav-link" href="%s">)[^<]*(</a>)'%href, lambda m, k=key: m.group(1)+tr.get(k,"") +m.group(2), t)
         t=re.sub(r'(<a href="%s">)[^<]*(</a>)'%href, lambda m, k=key: m.group(1)+tr.get(k,"") +m.group(2), t)
     if "footer_line" in tr:
-        t=re.sub(r'(<div>)&copy; 2026 ThePixtool\.[^<]*(</div>)', lambda m: m.group(1)+tr["footer_line"]+m.group(2), t)
+        t=re.sub(r'(<div>)&copy; 2026 ZentraFile\.[^<]*(</div>)', lambda m: m.group(1)+tr["footer_line"]+m.group(2), t)
     return t
 
 
@@ -102,10 +102,10 @@ def build_home(lang, tr):
         t=re.sub(r'(<a class="card" href="/tools/%s/">.*?<h3>).*?(</h3>\s*<p>).*?(</p>)'%tool, lambda m,a=nm,b=de: m.group(1)+a+m.group(2)+b+m.group(3), t, flags=re.S)
     arr='&larr;' if lang in ('ar','he','fa','ur') else '&rarr;'
     t=t.replace('<span class="cta">Open tool &rarr;</span>', f'<span class="cta">{tr["cta_open"]} {arr}</span>')
-    t=t.replace('<h2>Why ThePixtool is different</h2>', f'<h2>{tr["why_h"]}</h2>')
+    t=t.replace('<h2>Why ZentraFile is different</h2>', f'<h2>{tr["why_h"]}</h2>')
     t=re.sub(r'<p class="lead">.*?</p>', f'<p class="lead">{tr["why_lead"]}</p>', t, count=1, flags=re.S)
     ws=''.join(f'<li>{s}</li>' for s in tr["why_steps"])
-    t=re.sub(r'(<h2>[^<]*ThePixtool[^<]*</h2>\s*<p class="lead">.*?</p>\s*<ol class="steps">).*?(</ol>)', lambda m: m.group(1)+ws+m.group(2), t, count=1, flags=re.S)
+    t=re.sub(r'(<h2>[^<]*ZentraFile[^<]*</h2>\s*<p class="lead">.*?</p>\s*<ol class="steps">).*?(</ol>)', lambda m: m.group(1)+ws+m.group(2), t, count=1, flags=re.S)
     t=t.replace('<h2>Frequently asked questions</h2>', f'<h2>{tr["ui"]["faq_h"]}</h2>')
     blocks=[f'<details open><summary>{q}</summary><p>{a}</p></details>' for q,a in qa[:1]]+[f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in qa[1:]]
     allb=''.join(blocks)

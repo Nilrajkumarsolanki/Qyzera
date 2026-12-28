@@ -12,9 +12,9 @@
  "badge4": "100% privado",
  "section_popular": "As ferramentas mais usadas",
  "cta_open": "Abrir ferramenta",
- "footer_copy": "© 2026 ThePixtool.",
- "faq_is_free_q": "O ThePixtool é mesmo gratuito?",
- "faq_is_free_a": "Sim. Todas as ferramentas do ThePixtool são totalmente gratuitas, sem limites, sem registo e sem marca de água. O site é mantido por anúncios.",
+ "footer_copy": "© 2026 ZentraFile.",
+ "faq_is_free_q": "O ZentraFile é mesmo gratuito?",
+ "faq_is_free_a": "Sim. Todas as ferramentas do ZentraFile são totalmente gratuitas, sem limites, sem registo e sem marca de água. O site é mantido por anúncios.",
  "faq_upload_q": "Os meus ficheiros são enviados para algum servidor?",
  "faq_upload_a": "Não. Todas as ferramentas funcionam por completo dentro do seu navegador. Os seus ficheiros são processados no seu próprio dispositivo e nunca são enviados para lado nenhum.",
  "faq_account_q": "Preciso de criar uma conta?",
@@ -23,7 +23,7 @@
  "faq_size_a": "Ficheiros até cerca de 50 MB funcionam sem problemas na maioria dos navegadores. Como o processamento acontece no seu dispositivo, ficheiros muito grandes dependem da memória do seu dispositivo.",
  "tools": {
   "jpg-to-pdf": {
-   "title": "Conversor JPG para PDF — Grátis, sem envio, sem marca de água | ThePixtool",
+   "title": "Conversor JPG para PDF — Grátis, sem envio, sem marca de água | ZentraFile",
    "desc": "Convertera fotos JPG, PNG, WebP e HEIC num único PDF dentro do seu navegador. Conversor de JPG para PDF grátis, sem envio, sem marca de água e sem registo — as suas imagens nunca saem do seu dispositivo.",
    "h1": "Conversor de JPG para PDF",
    "sub": "Junte imagens JPG, PNG ou WebP num PDF limpo. Grátis, sem marca de água, e tudo acontece dentro do seu navegador — as suas fotos nunca saem do seu dispositivo.",
@@ -40,7 +40,7 @@
    ]
   },
   "pdf-to-jpg": {
-   "title": "Conversor PDF para JPG — Grátis, privado, sem marca de água | ThePixtool",
+   "title": "Conversor PDF para JPG — Grátis, privado, sem marca de água | ZentraFile",
    "desc": "Convertera páginas de PDF em imagens JPG ou PNG dentro do seu navegador. Conversor de PDF para JPG grátis, sem envio, sem marca de água, sem registo. Descarregue página a página ou tudo em ZIP.",
    "h1": "Conversor de PDF para JPG",
    "sub": "Transforme cada página de um PDF numa imagem JPG ou PNG com boa qualidade. Grátis, sem marca de água, e o seu PDF nunca sai do seu dispositivo — tudo acontece dentro do seu navegador.",
@@ -57,7 +57,7 @@
    ]
   },
   "compress-pdf": {
-   "title": "Comprimir PDF para 50KB, 100KB ou 2MB — Grátis e privado | ThePixtool",
+   "title": "Comprimir PDF para 50KB, 100KB ou 2MB — Grátis e privado | ZentraFile",
    "desc": "Comprima um PDF para um tamanho exato: 50KB, 100KB, 200KB, 500KB, 1MB ou 2MB. Compressor de PDF grátis, sem envio, sem marca de água, sem registo — os ficheiros são processados dentro do seu navegador.",
    "h1": "Comprimir PDF para um tamanho exato",
    "sub": "Precisa de um PDF abaixo de 50KB para um formulário oficial, 100KB para um portal de vistos ou 2MB para um envio? Escolha o alvo, adicione o ficheiro e o compressor desce pelos níveis de qualidade até caber. Tudo funciona no seu navegador.",
@@ -74,7 +74,7 @@
    ]
   },
   "compress-image": {
-   "title": "Comprimir imagem para 50KB, 100KB ou qualquer tamanho — Grátis e privado | ThePixtool",
+   "title": "Comprimir imagem para 50KB, 100KB ou qualquer tamanho — Grátis e privado | ZentraFile",
    "desc": "Comprima fotos JPG e PNG para um tamanho-alvo em KB. Compressor de imagens grátis, sem envio, sem marca de água, sem registo — as fotos são processadas dentro do seu navegador.",
    "h1": "Comprimir imagens para um tamanho-alvo",
    "sub": "Reduza fotos JPG e PNG para 50KB, 100KB, 200KB ou qualquer alvo que definir. Grátis, sem marca de água, e as suas fotos nunca saem do seu dispositivo — tudo acontece dentro do seu navegador.",
@@ -91,7 +91,7 @@
    ]
   },
   "merge-pdf": {
-   "title": "Juntar PDF, dividir PDF e organizar páginas — Grátis e privado | ThePixtool",
+   "title": "Juntar PDF, dividir PDF e organizar páginas — Grátis e privado | ZentraFile",
    "desc": "Junte ficheiros PDF num só, divida um PDF por intervalos de páginas, ou apague, rode e reordene páginas. Editor de PDF gratuito no navegador, sem envio, sem marca de água, sem registo.",
    "h1": "Juntar, dividir e organizar PDF",
    "sub": "Combine PDFs num só, retire as páginas de que precisa, ou apague, rode e reordene páginas. Grátis, sem marca de água, e os seus ficheiros nunca saem do seu navegador.",
@@ -108,7 +108,7 @@
    ]
   },
   "edit-pdf": {
-   "title": "Editar PDF online — Adicionar texto e assinatura eletrónica, grátis e privado | ThePixtool",
+   "title": "Editar PDF online — Adicionar texto e assinatura eletrónica, grátis e privado | ZentraFile",
    "desc": "Edite um PDF no seu navegador: adicione texto em qualquer ponto da página, destaque e desenhe a sua assinatura eletrónica. Editor de PDF grátis, sem envio, sem marca de água, sem registo.",
    "h1": "Editar PDF — adicionar texto e assinar",
    "sub": "Escreva em qualquer página, destaque linhas e desenhe a sua assinatura eletrónica. Grátis, sem marca de água, e o seu PDF nunca sai do seu navegador.",
@@ -125,7 +125,7 @@
    ]
   },
   "passport-photo": {
-   "title": "Redimensionar foto de passaporte — Grátis, sem envio | ThePixtool",
+   "title": "Redimensionar foto de passaporte — Grátis, sem envio | ZentraFile",
    "desc": "Redimensione qualquer foto para tamanhos de passaporte, visto e identificação: EUA 2x2 polegadas, UE 35x45mm, Índia 35x45mm e mais. Grátis com folha de impressão para descarregar, sem envio, sem marca de água, sem registo.",
    "h1": "Redimensionador de fotos de passaporte e visto",
    "sub": "Recorte qualquer foto para os tamanhos oficiais de passaporte, visto e identificação — com as dimensões exatas em píxeis que os formulários online pedem e uma folha pronta a imprimir. Grátis, privado, sem marca de água.",
@@ -142,7 +142,7 @@
    ]
   },
   "convert-images": {
-   "title": "Converter HEIC, WebP e AVIF para JPG ou PNG — Grátis e privado | ThePixtool",
+   "title": "Converter HEIC, WebP e AVIF para JPG ou PNG — Grátis e privado | ZentraFile",
    "desc": "Convertera fotos HEIC, WebP e AVIF para JPG ou PNG padrão dentro do seu navegador. Conversão em lote de até 50 fotos. Grátis, sem envio, sem marca de água, sem registo.",
    "h1": "Converter imagens para JPG ou PNG",
    "sub": "Transforme fotos HEIC de iPhone, ficheiros WebP e AVIF em JPG ou PNG padrão que abre em qualquer lado. Lotes de até 50 fotos, tudo dentro do seu navegador — nada é enviado.",
@@ -159,7 +159,7 @@
    ]
   },
   "resume-builder": {
-   "title": "Criador de currículo grátis — Sem muro de pagamento, sem registo | ThePixtool",
+   "title": "Criador de currículo grátis — Sem muro de pagamento, sem registo | ZentraFile",
    "desc": "Crie um currículo limpo e profissional gratuitamente. Preencha o formulário, veja o seu currículo em direto e descarregue um PDF. Sem muro de pagamento, sem marca de água, sem registo — nada sai do seu navegador.",
    "h1": "Criador de currículo gratuito",
    "sub": "Preencha os seus dados, veja o seu currículo construir-se sozinho e descarregue um PDF limpo. Totalmente grátis — sem muro de pagamento ao descarregar, sem marca de água, sem registo. Tudo fica no seu navegador.",
@@ -176,7 +176,7 @@
    ]
   },
   "qr-generator": {
-   "title": "Gerador de códigos QR grátis — PNG e SVG, sem expiração, sem registo | ThePixtool",
+   "title": "Gerador de códigos QR grátis — PNG e SVG, sem expiração, sem registo | ZentraFile",
    "desc": "Crie códigos QR para links, texto, Wi-Fi e números de telefone. Gerador de códigos QR grátis com download em PNG e SVG, sem expiração, sem marca de água, sem registo.",
    "h1": "Gerador de códigos QR",
    "sub": "Crie um código QR permanente para um link, texto, Wi-Fi ou número de telefone. Download gratuito em PNG e SVG de alta resolução, sem expiração, sem marca de água, sem registo.",
@@ -193,7 +193,7 @@
    ]
   },
   "invoice-generator": {
-   "title": "Gerador de faturas grátis — Download em PDF, sem registo | ThePixtool",
+   "title": "Gerador de faturas grátis — Download em PDF, sem registo | ZentraFile",
    "desc": "Crie uma fatura profissional com um design limpo e descarregue-a em PDF. Gerador de faturas grátis, sem registo, sem marca de água — funciona no seu navegador.",
    "h1": "Gerador de faturas",
    "sub": "Crie uma fatura limpa e profissional e descarregue-a em PDF. Grátis, sem registo, sem marca de água — tudo fica no seu navegador.",
@@ -246,10 +246,10 @@
   "browse": "Ver todas as ferramentas",
   "open_tool": "Abrir ferramenta"
  },
- "home_title": "ThePixtool — Ferramentas online 100% gratuitas: PDF, imagens, currículo, QR e faturas",
- "home_desc": "O ThePixtool é um centro de ferramentas online 100% gratuito. Converta JPG em PDF, comprima PDF para 50KB ou 100KB, junte e edite PDF, crie currículos, códigos QR e faturas — sem registo, sem marca de água, sem envios. Tudo no seu navegador.",
- "why_h": "Porque é que o ThePixtool é diferente",
- "why_lead": "A maioria dos sites de ferramentas gratuitas limita-o a duas ou três tarefas por dia, põe marcas de água nos seus ficheiros ou pede registo antes de descarregar. O ThePixtool não faz nada disso.",
+ "home_title": "ZentraFile — Ferramentas online 100% gratuitas: PDF, imagens, currículo, QR e faturas",
+ "home_desc": "O ZentraFile é um centro de ferramentas online 100% gratuito. Converta JPG em PDF, comprima PDF para 50KB ou 100KB, junte e edite PDF, crie currículos, códigos QR e faturas — sem registo, sem marca de água, sem envios. Tudo no seu navegador.",
+ "why_h": "Porque é que o ZentraFile é diferente",
+ "why_lead": "A maioria dos sites de ferramentas gratuitas limita-o a duas ou três tarefas por dia, põe marcas de água nos seus ficheiros ou pede registo antes de descarregar. O ZentraFile não faz nada disso.",
  "why_steps": [
   "Cada ferramenta é gratuita — sem limite diário, sem marca de água, sem registo.",
   "Os ficheiros são processados dentro do seu próprio navegador; nunca são enviados para um servidor.",
@@ -270,7 +270,7 @@
  },
  "faq_mobile_q": "Funciona no meu telemóvel?",
  "faq_mobile_a": "Sim. Funciona em navegadores móveis de Android e iPhone, e em Windows, Mac e Linux de computador. Não é preciso instalar nenhuma aplicação.",
- "footer_line": "© 2026 ThePixtool. Cada ferramenta é gratuita para sempre.",
+ "footer_line": "© 2026 ZentraFile. Cada ferramenta é gratuita para sempre.",
  "toolui": {
   "Add PDF files to merge": "Adicione arquivos PDF para mesclar",
   "Add a PDF to organize": "Adicione um PDF para organizar",
