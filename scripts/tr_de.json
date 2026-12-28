@@ -155,7 +155,7 @@
    "a3": "Eine elektronisch gezeichnete Signatur wird für alltägliche Dokumente wie Formulare, Vereinbarungen und Rechnungen weithin akzeptiert. Bei Dokumenten, die rechtlich eine notariell beglaubigte Signatur verlangen, folgen Sie den Vorgaben Ihrer Behörde.",
    "steps": [
     "Fügen Sie Ihr PDF hinzu — klicken Sie auf das Feld oben oder ziehen Sie die Datei hinein.",
-    "Wählen Sie <strong>Text hinzufügen</strong> oder <strong>Zeichnen / Signieren</strong> und klicken oder zeichnen Sie auf der Seite. Wechseln Sie mit den Pfeilen die Seite.",
+    "Wählen Sie Text hinzufügen, Hervorheben oder Zeichnen / Unterschreiben, und klicken oder ziehen Sie dann auf der Seite.",
     "Klicken Sie auf <strong>Bearbeitetes PDF speichern</strong>, klicken Sie dann auf Herunterladen."
    ]
   },
@@ -288,7 +288,6 @@
   "Bill to (client)": "Rechnung an (Kunde)",
   "Black ink": "Schwarze Tinte",
   "Blue ink": "Blaue Tinte",
-  "Choose Add text or Draw above, then click on the page.": "Wählen Sie oben „Text hinzufügen“ oder „Zeichnen“ und klicken Sie dann auf die Seite.",
   "City, country": "Stadt, Land",
   "Clear all": "Alles löschen",
   "Clear": "Klar",
@@ -409,6 +408,8 @@
   "PNG (lossless)": "PNG (verlustfrei)",
   "How it works": "Wie es funktioniert",
   "+ Add": "+ Hinzufügen",
-  "+ Add item": "+ Position hinzufügen"
+  "+ Add item": "+ Position hinzufügen",
+  "Choose Add text, Highlight or Draw above, then click on the page.": "Wählen Sie oben Text hinzufügen, Hervorheben oder Zeichnen und klicken Sie dann auf die Seite.",
+  "Highlight": "Hervorheben"
  }
 }

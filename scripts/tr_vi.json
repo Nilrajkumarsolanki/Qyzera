@@ -155,7 +155,7 @@
    "a3": "Chữ ký vẽ điện tử được chấp nhận rộng rãi cho các tài liệu hằng ngày như mẫu đơn, thỏa thuận và hóa đơn. Với tài liệu luật bắt buộc chữ ký công chứng hoặc chứng thực, hãy theo yêu cầu của cơ quan của bạn.",
    "steps": [
     "Thêm PDF của bạn — nhấp vào khung phía trên hoặc kéo và thả tệp vào.",
-    "Chọn <strong>Thêm chữ</strong> hoặc <strong>Vẽ / Ký tên</strong>, rồi nhấp hoặc vẽ lên trang. Chuyển trang bằng mũi tên.",
+    "Chọn Thêm chữ, Đánh dấu hoặc Vẽ / Ký, rồi nhấp hoặc kéo trên trang.",
     "Nhấp <strong>Lưu PDF đã sửa</strong>, sau đó nhấp vào Tải xuống."
    ]
   },
@@ -288,7 +288,6 @@
   "Bill to (client)": "Lập hóa đơn cho (khách hàng)",
   "Black ink": "Mực đen",
   "Blue ink": "Mực xanh",
-  "Choose Add text or Draw above, then click on the page.": "Chọn Thêm văn bản hoặc Vẽ ở trên, sau đó bấm vào trang.",
   "City, country": "Thành phố, đất nước",
   "Clear all": "Xóa tất cả",
   "Clear": "Thông thoáng",
@@ -409,6 +408,8 @@
   "PNG (lossless)": "PNG (không mất dữ liệu)",
   "How it works": "Nó hoạt động như thế nào",
   "+ Add": "+ Thêm",
-  "+ Add item": "+ Thêm mục"
+  "+ Add item": "+ Thêm mục",
+  "Choose Add text, Highlight or Draw above, then click on the page.": "Chọn Thêm chữ, Đánh dấu hoặc Vẽ ở trên, rồi nhấp vào trang.",
+  "Highlight": "Đánh dấu"
  }
 }

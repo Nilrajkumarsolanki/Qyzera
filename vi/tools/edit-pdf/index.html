@@ -65,6 +65,7 @@
         <div class="toolbar">
           <button class="tool" id="toolText" type="button">Thêm văn bản</button>
           <button class="tool" id="toolDraw" type="button">Vẽ/Ký tên</button>
+          <button class="tool" id="toolHighlight" type="button">Đánh dấu</button>
           <button class="tool" id="toolErase" type="button" title="Remove the last text or stroke">Hoàn tác</button>
           <select id="fontSize" title="Text size">
             <option value="14">Văn bản nhỏ</option>
@@ -87,7 +88,7 @@
           <span id="pageLabel">1 / 1</span>
           <button id="nextPage" type="button">Tiếp theo →</button>
         </div>
-        <div class="hintline" id="hint">Chọn Thêm văn bản hoặc Vẽ ở trên, sau đó bấm vào trang.</div>
+        <div class="hintline" id="hint">Chọn Thêm chữ, Đánh dấu hoặc Vẽ ở trên, rồi nhấp vào trang.</div>
         <div class="btn-row">
           <button id="saveBtn" class="btn primary" type="button">Lưu bản PDF đã chỉnh sửa</button>
         </div>
@@ -103,7 +104,7 @@
 
     <section class="section">
       <h2>Cách sử dụng</h2>
-      <ol class="steps"><li>Thêm PDF của bạn — nhấp vào khung phía trên hoặc kéo và thả tệp vào.</li><li>Chọn <strong>Thêm chữ</strong> hoặc <strong>Vẽ / Ký tên</strong>, rồi nhấp hoặc vẽ lên trang. Chuyển trang bằng mũi tên.</li><li>Nhấp <strong>Lưu PDF đã sửa</strong>, sau đó nhấp vào Tải xuống.</li></ol>
+      <ol class="steps"><li>Thêm PDF của bạn — nhấp vào khung phía trên hoặc kéo và thả tệp vào.</li><li>Chọn Thêm chữ, Đánh dấu hoặc Vẽ / Ký, rồi nhấp hoặc kéo trên trang.</li><li>Nhấp <strong>Lưu PDF đã sửa</strong>, sau đó nhấp vào Tải xuống.</li></ol>
     </section>
 
     <section class="section faq">
@@ -148,6 +149,7 @@
   var textInput = document.getElementById('textInput');
   var toolText = document.getElementById('toolText');
   var toolDraw = document.getElementById('toolDraw');
+  var toolHighlight = document.getElementById('toolHighlight');
   var toolErase = document.getElementById('toolErase');
   var fontSizeEl = document.getElementById('fontSize');
   var penColorEl = document.getElementById('penColor');
@@ -164,23 +166,28 @@
   var pdfDoc = null;
   var numPages = 0;
   var curPage = 1;
-  var tool = 'text';            // 'text' | 'draw'
+  var tool = 'text';            // 'text' | 'draw' | 'highlight'
   var scale = 1.5;
   var vpSize = null;
   var actions = [];             // {page, type:'text'|'stroke', ...}
   var curStroke = null;
+  var curRect = null;
   var outBlob = null;
 
   function setTool(t) {
     tool = t;
     toolText.classList.toggle('active', t === 'text');
     toolDraw.classList.toggle('active', t === 'draw');
+    toolHighlight.classList.toggle('active', t === 'highlight');
     hintEl.textContent = t === 'text'
       ? 'Bấm vào trang bạn muốn viết. Nhấn Enter để đặt chữ.'
-      : 'Vẽ bằng chuột hoặc ngón tay. Mỗi lần nhấc bút là một nét bạn có thể hoàn tác.';
+      : (t === 'highlight'
+        ? 'Kéo để vẽ vùng tô vàng lên phần chữ bạn muốn đánh dấu.'
+        : 'Vẽ bằng chuột hoặc ngón tay. Mỗi lần nhấc bút là một nét bạn có thể hoàn tác.');
   }
   toolText.addEventListener('click', function () { setTool('text'); });
   toolDraw.addEventListener('click', function () { setTool('draw'); });
+  toolHighlight.addEventListener('click', function () { setTool('highlight'); });
 
   toolErase.addEventListener('click', function () {
     if (!actions.length) return;
@@ -211,21 +218,39 @@
       textInput.focus();
       textEntry.dataset.x = pos.x;
       textEntry.dataset.y = pos.y;
+    } else if (tool === 'highlight') {
+      var ph = overlayPos(e);
+      curRect = { page: curPage, type: 'rect', color: 'rgba(255,235,59,0.4)', x: ph.x, y: ph.y, w: 0, h: 0 };
+      overlay.setPointerCapture && overlay.setPointerCapture(e.pointerId);
     } else {
-      var p = overlayPos(e);
-      curStroke = { page: curPage, type: 'stroke', color: penColorEl.value, width: 2.5 * scale, pts: [p] };
+      var ps = overlayPos(e);
+      curStroke = { page: curPage, type: 'stroke', color: penColorEl.value, width: 2.5 * scale, pts: [ps] };
       overlay.setPointerCapture && overlay.setPointerCapture(e.pointerId);
     }
   });
 
   overlay.addEventListener('pointermove', function (e) {
-    if (!curStroke) return;
+    if (!curStroke && !curRect) return;
     e.preventDefault();
+    if (curRect) {
+      var pr = overlayPos(e);
+      curRect.w = Math.max(0, pr.x - curRect.x);
+      curRect.h = Math.max(0, pr.y - curRect.y);
+      redrawOverlay();
+      paintRect(octx, curRect);
+      return;
+    }
     curStroke.pts.push(overlayPos(e));
     paintStroke(octx, curStroke);
   });
 
   function endStroke() {
+    if (curRect) {
+      if (curRect.w > 3 && curRect.h > 3) actions.push(curRect);
+      curRect = null;
+      redrawOverlay();
+      return;
+    }
     if (!curStroke) return;
     if (curStroke.pts.length > 1) actions.push(curStroke);
     curStroke = null;
@@ -266,11 +291,17 @@
     ctx.stroke();
   }
 
+  function paintRect(ctx, r) {
+    ctx.fillStyle = r.color;
+    ctx.fillRect(r.x, r.y, r.w, r.h);
+  }
+
   function redrawOverlay() {
     octx.clearRect(0, 0, overlay.width, overlay.height);
     actions.forEach(function (a) {
       if (a.page !== curPage) return;
       if (a.type === 'stroke') paintStroke(octx, a);
+      else if (a.type === 'rect') paintRect(octx, a);
       else {
         octx.fillStyle = a.color;
         octx.font = a.size + 'px -apple-system, Segoe UI, Arial, sans-serif';
@@ -347,6 +378,7 @@
                     ctx.scale(k, k);
                     (byPage[pn] || []).forEach(function (a) {
                       if (a.type === 'stroke') paintStroke(ctx, a);
+                      else if (a.type === 'rect') paintRect(ctx, a);
                       else {
                         ctx.fillStyle = a.color;
                         ctx.font = a.size + 'px -apple-system, Segoe UI, Arial, sans-serif';
@@ -454,6 +486,6 @@
   }
 })();
 </script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Sửa PDF — thêm chữ & ký tên", "step": [{"@type": "HowToStep", "text": "Thêm PDF của bạn — nhấp vào khung phía trên hoặc kéo và thả tệp vào."}, {"@type": "HowToStep", "text": "Chọn Thêm chữ hoặc Vẽ / Ký tên, rồi nhấp hoặc vẽ lên trang. Chuyển trang bằng mũi tên."}, {"@type": "HowToStep", "text": "Nhấp Lưu PDF đã sửa, sau đó nhấp vào Tải xuống."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Sửa PDF — thêm chữ & ký tên", "step": [{"@type": "HowToStep", "text": "Thêm PDF của bạn — nhấp vào khung phía trên hoặc kéo và thả tệp vào."}, {"@type": "HowToStep", "text": "Chọn Thêm chữ, Đánh dấu hoặc Vẽ / Ký, rồi nhấp hoặc kéo trên trang."}, {"@type": "HowToStep", "text": "Nhấp Lưu PDF đã sửa, sau đó nhấp vào Tải xuống."}]}</script>
 </body>
 </html>

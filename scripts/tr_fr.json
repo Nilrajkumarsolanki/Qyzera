@@ -120,7 +120,7 @@
    "a3": "Une signature dessinée électroniquement est largement acceptée pour les documents courants comme les formulaires, accords et factures. Pour les documents exigeant légalement une signature notariée ou certifiée, suivez les exigences de votre autorité.",
    "steps": [
     "Ajoutez votre PDF — cliquez sur le cadre ci-dessus ou glissez-déposez le fichier.",
-    "Choisissez <strong>Ajouter du texte</strong> ou <strong>Dessiner / Signer</strong>, puis cliquez ou dessinez sur la page. Passez de page en page avec les flèches.",
+    "Choisissez Ajouter du texte, Surligner ou Dessiner / Signer, puis cliquez ou faites glisser sur la page.",
     "Cliquez sur <strong>Enregistrer le PDF modifié</strong>, puis cliquez sur Télécharger."
    ]
   },
@@ -288,7 +288,6 @@
   "Bill to (client)": "Facturer à (client)",
   "Black ink": "Encre noire",
   "Blue ink": "Encre bleue",
-  "Choose Add text or Draw above, then click on the page.": "Choisissez Ajouter du texte ou Dessiner ci-dessus, puis cliquez sur la page.",
   "City, country": "Ville, pays",
   "Clear all": "Tout effacer",
   "Clear": "Clair",
@@ -409,6 +408,8 @@
   "PNG (lossless)": "PNG (sans perte)",
   "How it works": "Comment ça marche",
   "+ Add": "+ Ajouter",
-  "+ Add item": "+ Ajouter un article"
+  "+ Add item": "+ Ajouter un article",
+  "Choose Add text, Highlight or Draw above, then click on the page.": "Choisissez Ajouter du texte, Surligner ou Dessiner ci-dessus, puis cliquez sur la page.",
+  "Highlight": "Surligner"
  }
 }

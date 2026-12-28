@@ -155,7 +155,7 @@
    "a3": "电子绘制的签名在表单、协议和账单等日常文档中被广泛接受。对于法律要求公证或认证签名的文件,请遵循您所在机构的要求。",
    "steps": [
     "添加您的 PDF — 点击上方方框或拖放文件。",
-    "选择 <strong>添加文字</strong> 或 <strong>绘制/签名</strong>,然后在页面上点击或绘制。用箭头切换页面。",
+    "选择添加文字、高亮或绘制 / 签名，然后在页面上点击或拖动。",
     "点击 <strong>保存已编辑的 PDF</strong>，然后点击下载。"
    ]
   },
@@ -288,7 +288,6 @@
   "Bill to (client)": "账单给（客户）",
   "Black ink": "黑色墨水",
   "Blue ink": "蓝色墨水",
-  "Choose Add text or Draw above, then click on the page.": "选择上面的“添加文本”或“绘图”，然后单击页面。",
   "City, country": "城市、国家",
   "Clear all": "全部清除",
   "Clear": "清除",
@@ -409,6 +408,8 @@
   "PNG (lossless)": "PNG（无损）",
   "How it works": "它是如何运作的",
   "+ Add": "+ 添加",
-  "+ Add item": "+ 添加项目"
+  "+ Add item": "+ 添加项目",
+  "Choose Add text, Highlight or Draw above, then click on the page.": "在上方选择添加文字、高亮或绘制，然后在页面上点击。",
+  "Highlight": "高亮"
  }
 }

@@ -120,7 +120,7 @@
    "a3": "Uma assinatura desenhada eletronicamente é amplamente aceite em documentos do dia a dia, como formulários, acordos e faturas. Para documentos que exijam legalmente assinatura notarial ou certificada, siga os requisitos da sua autoridade.",
    "steps": [
     "Adicione o seu PDF — clique na caixa acima ou arraste e largue o ficheiro.",
-    "Escolha <strong>Adicionar texto</strong> ou <strong>Desenhar / Assinar</strong> e clique ou desenhe na página. Mude de página com as setas.",
+    "Escolha Adicionar texto, Destacar ou Desenhar / Assinar e clique ou arraste na página.",
     "Clique em <strong>Guardar PDF editado</strong> e depois clique em Descarregar."
    ]
   },
@@ -288,7 +288,6 @@
   "Bill to (client)": "Faturar para (cliente)",
   "Black ink": "Tinta preta",
   "Blue ink": "Tinta azul",
-  "Choose Add text or Draw above, then click on the page.": "Escolha Adicionar texto ou Desenhar acima e clique na página.",
   "City, country": "Cidade, país",
   "Clear all": "Limpar tudo",
   "Clear": "Claro",
@@ -409,6 +408,8 @@
   "PNG (lossless)": "PNG (sem perdas)",
   "How it works": "Como funciona",
   "+ Add": "+ Adicionar",
-  "+ Add item": "+ Adicionar item"
+  "+ Add item": "+ Adicionar item",
+  "Choose Add text, Highlight or Draw above, then click on the page.": "Escolha Adicionar texto, Destacar ou Desenhar acima e depois clique na página.",
+  "Highlight": "Destacar"
  }
 }

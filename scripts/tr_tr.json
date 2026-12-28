@@ -144,18 +144,18 @@
   },
   "edit-pdf": {
    "title": "PDF'yi çevrimiçi düzenle — metin ve e-imza ekle, ücretsiz ve gizli | ThePixtool",
-   "desc": "PDF'nizi tarayıcınızda düzenleyin: sayfanın herhangi bir yerine metin ekleyin ve e-imzanızı çizin. Ücretsiz PDF düzenleyici: yükleme yok, filigran yok, kayıt yok.",
+   "desc": "PDF'nizi tarayıcınızda düzenleyin: sayfanın herhangi bir yerine metin ekleyin, vurgulayın ve e-imzanızı çizin. Ücretsiz PDF düzenleyici: yükleme yok, filigran yok, kayıt yok.",
    "h1": "PDF düzenle — metin ekle ve imzala",
-   "sub": "Herhangi bir sayfaya yazın ve e-imzanızı çizin. Ücretsiz, filigran yok, PDF'niz tarayıcınızdan asla çıkmaz.",
+   "sub": "Herhangi bir sayfaya yazın, satırları vurgulayın ve e-imzanızı çizin. Ücretsiz, filigran yok, PDF'niz tarayıcınızdan asla çıkmaz.",
    "q1": "PDF'im bir yere yükleniyor mu?",
    "a1": "Hayır. Düzenleyici tamamen tarayıcınızda çalışır. PDF'niz cihazınızdan okunur, cihazınızda düzenlenir ve tarayıcınız tarafından kaydedilir.",
    "q2": "PDF'deki mevcut metnin içine yazabilir miyim?",
-   "a2": "Bu düzenleyici sayfalarınızın üzerine yeni metin ve imzalar ekler. PDF'de zaten basılı olan kelimeleri yeniden yazmaz.",
+   "a2": "Bu düzenleyici sayfalarınızın üzerine yeni metin, vurgular ve imzalar ekler. PDF'de zaten basılı olan kelimeleri yeniden yazmaz.",
    "q3": "İmzam hukuken geçerli olur mu?",
    "a3": "Elektronik olarak çizilmiş bir imza, formlar, sözleşmeler ve faturalar gibi günlük belgeler için yaygın kabul görür. Yasal olarak noter onaylı veya sertifikalı imza gerektiren belgeler için yetkilinizin kurallarına uyun.",
    "steps": [
     "PDF'nizi ekleyin — yukarıdaki kutuya tıklayın ya da dosyayı sürükleyip bırakın.",
-    "<strong>Metin ekle</strong> veya <strong>Çiz / İmzala</strong>'yı seçin, sonra sayfaya tıklayın ya da çizin. Sayfalar arasında oklarla geçin.",
+    "Metin ekle, Vurgula veya Çiz / İmzala seçin, sonra sayfada tıklayın veya sürükleyin.",
     "<strong>Düzenlenmiş PDF'yi kaydet</strong> düğmesine tıklayın, sonra İndir'e tıklayın."
    ]
   },
@@ -288,7 +288,6 @@
   "Bill to (client)": "Fatura alıcısı (müşteri)",
   "Black ink": "Siyah mürekkep",
   "Blue ink": "Mavi mürekkep",
-  "Choose Add text or Draw above, then click on the page.": "Yukarıda Metin ekle veya Çiz'i seçin ve ardından sayfayı tıklayın.",
   "City, country": "Şehir, ülke",
   "Clear all": "Tümünü temizle",
   "Clear": "Temizlemek",
@@ -409,6 +408,8 @@
   "PNG (lossless)": "PNG (kayıpsız)",
   "How it works": "Nasıl çalışır?",
   "+ Add": "+ Ekle",
-  "+ Add item": "+ Öğe ekle"
+  "+ Add item": "+ Öğe ekle",
+  "Choose Add text, Highlight or Draw above, then click on the page.": "Yukarıdan Metin ekle, Vurgula veya Çiz seçin, sonra sayfaya tıklayın.",
+  "Highlight": "Vurgula"
  }
 }

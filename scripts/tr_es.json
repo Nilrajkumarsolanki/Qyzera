@@ -120,7 +120,7 @@
    "a3": "Una firma dibujada electrónicamente se acepta de forma generalizada en documentos cotidianos como formularios, acuerdos y facturas. Para documentos que legalmente exijan firma notarial o certificada, sigue los requisitos de tu autoridad.",
    "steps": [
     "Añade tu PDF — haz clic en el recuadro de arriba o arrastra y suelta el archivo.",
-    "Elige <strong>Añadir texto</strong> o <strong>Dibujar / Firmar</strong> y haz clic o dibuja sobre la página. Cambia de página con las flechas.",
+    "Elige Añadir texto, Resaltar o Dibujar / Firmar, y haz clic o arrastra en la página.",
     "Pulsa <strong>Guardar PDF editado</strong> y después pulsa Descargar."
    ]
   },
@@ -288,7 +288,6 @@
   "Bill to (client)": "Facturar a (cliente)",
   "Black ink": "tinta negra",
   "Blue ink": "tinta azul",
-  "Choose Add text or Draw above, then click on the page.": "Elija Agregar texto o Dibujar arriba, luego haga clic en la página.",
   "City, country": "ciudad, pais",
   "Clear all": "Borrar todo",
   "Clear": "Claro",
@@ -409,6 +408,8 @@
   "PNG (lossless)": "PNG (sin pérdidas)",
   "How it works": "como funciona",
   "+ Add": "+ Añadir",
-  "+ Add item": "+ Añadir elemento"
+  "+ Add item": "+ Añadir elemento",
+  "Choose Add text, Highlight or Draw above, then click on the page.": "Elige Añadir texto, Resaltar o Dibujar arriba, y después haz clic en la página.",
+  "Highlight": "Resaltar"
  }
 }

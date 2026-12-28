@@ -111,7 +111,8 @@
   "Converting ": "बदला जा रहा है ",
   "Adding ": "जोड़ा जा रहा है: ",
   "1 PDF added.": "1 PDF जोड़ी गई.",
-  "2 PDFs added.": "2 PDF जोड़ी गईं."
+  "2 PDFs added.": "2 PDF जोड़ी गईं.",
+  "Drag to draw a yellow highlight over the text you want to mark.": "जिस टेक्स्ट को मार्क करना है उस पर पीली हाइलाइट खींचें।"
  },
  "gu": {
   "Could not create the ZIP. Try downloading one by one.": "ZIP બની શકી નથી. એક-એક કરીને ડાઉનલોડ કરો.",
@@ -225,7 +226,8 @@
   "Converting ": "કન્વર્ટ થાય છે ",
   "Adding ": "ઉમેરાય છે: ",
   "1 PDF added.": "1 PDF ઉમેરાઈ.",
-  "2 PDFs added.": "2 PDF ઉમેરાયા."
+  "2 PDFs added.": "2 PDF ઉમેરાયા.",
+  "Drag to draw a yellow highlight over the text you want to mark.": "જે ટેક્સ્ટ માર્ક કરવું છે તેના પર પીળી હાઇલાઇટ ખેંચો."
  },
  "bn": {
   "Could not create the ZIP. Try downloading one by one.": "ZIP তৈরি হয়নি. একটি একটি করে ডাউনলোড করুন.",
@@ -339,7 +341,8 @@
   "Converting ": "রূপান্তর হচ্ছে ",
   "Adding ": "যোগ হচ্ছে: ",
   "1 PDF added.": "1 PDF যোগ হয়েছে.",
-  "2 PDFs added.": "2 PDF যোগ হয়েছে."
+  "2 PDFs added.": "2 PDF যোগ হয়েছে.",
+  "Drag to draw a yellow highlight over the text you want to mark.": "যে টেক্সট চিহ্নিত করতে চান তার উপর হলুদ হাইলাইট টানুন।"
  },
  "es": {
   "Could not create the ZIP. Try downloading one by one.": "No se pudo crear el ZIP. Descarga uno por uno.",
@@ -453,7 +456,8 @@
   "Converting ": "Convirtiendo ",
   "Adding ": "Añadiendo ",
   "1 PDF added.": "1 PDF añadido.",
-  "2 PDFs added.": "2 PDF añadidos."
+  "2 PDFs added.": "2 PDF añadidos.",
+  "Drag to draw a yellow highlight over the text you want to mark.": "Arrastra para dibujar un resaltado amarillo sobre el texto que quieres marcar."
  },
  "fr": {
   "Could not create the ZIP. Try downloading one by one.": "Impossible de créer le ZIP. Téléchargez un par un.",
@@ -567,7 +571,8 @@
   "Converting ": "Conversion ",
   "Adding ": "Ajout de ",
   "1 PDF added.": "1 PDF ajouté.",
-  "2 PDFs added.": "2 PDF ajoutés."
+  "2 PDFs added.": "2 PDF ajoutés.",
+  "Drag to draw a yellow highlight over the text you want to mark.": "Faites glisser pour dessiner un surlignage jaune sur le texte à marquer."
  },
  "de": {
   "Could not create the ZIP. Try downloading one by one.": "ZIP konnte nicht erstellt werden. Lade einzeln herunter.",
@@ -681,7 +686,8 @@
   "Converting ": "Konvertiere ",
   "Adding ": "Füge hinzu: ",
   "1 PDF added.": "1 PDF hinzugefügt.",
-  "2 PDFs added.": "2 PDFs hinzugefügt."
+  "2 PDFs added.": "2 PDFs hinzugefügt.",
+  "Drag to draw a yellow highlight over the text you want to mark.": "Ziehen Sie einen gelben Marker über den Text, den Sie markieren möchten."
  },
  "pt": {
   "Could not create the ZIP. Try downloading one by one.": "Não foi possível criar o ZIP. Baixe um por um.",
@@ -795,7 +801,8 @@
   "Converting ": "Convertendo ",
   "Adding ": "Adicionando ",
   "1 PDF added.": "1 PDF adicionado.",
-  "2 PDFs added.": "2 PDFs adicionados."
+  "2 PDFs added.": "2 PDFs adicionados.",
+  "Drag to draw a yellow highlight over the text you want to mark.": "Arraste para desenhar um destaque amarelo sobre o texto que quer marcar."
  },
  "it": {
   "Could not create the ZIP. Try downloading one by one.": "Impossibile creare lo ZIP. Scarica uno alla volta.",
@@ -909,7 +916,8 @@
   "Converting ": "Conversione ",
   "Adding ": "Aggiunta di ",
   "1 PDF added.": "1 PDF aggiunto.",
-  "2 PDFs added.": "2 PDF aggiunti."
+  "2 PDFs added.": "2 PDF aggiunti.",
+  "Drag to draw a yellow highlight over the text you want to mark.": "Trascina per disegnare un'evidenziazione gialla sul testo da evidenziare."
  },
  "nl": {
   "Could not create the ZIP. Try downloading one by one.": "ZIP maken mislukt. Download een voor een.",
@@ -1023,7 +1031,8 @@
   "Converting ": "Converteren ",
   "Adding ": "Toevoegen: ",
   "1 PDF added.": "1 PDF toegevoegd.",
-  "2 PDFs added.": "2 PDF’s toegevoegd."
+  "2 PDFs added.": "2 PDF’s toegevoegd.",
+  "Drag to draw a yellow highlight over the text you want to mark.": "Sleep om een gele markering over de tekst te tekenen die je wilt markeren."
  },
  "pl": {
   "Could not create the ZIP. Try downloading one by one.": "Nie udało się utworzyć ZIP. Pobierz pojedynczo.",
@@ -1137,7 +1146,8 @@
   "Converting ": "Konwertowanie ",
   "Adding ": "Dodawanie: ",
   "1 PDF added.": "Dodano 1 PDF.",
-  "2 PDFs added.": "Dodano 2 PDF-y."
+  "2 PDFs added.": "Dodano 2 PDF-y.",
+  "Drag to draw a yellow highlight over the text you want to mark.": "Przeciągnij, aby narysować żółte podświetlenie na tekście, który chcesz zaznaczyć."
  },
  "ru": {
   "Could not create the ZIP. Try downloading one by one.": "Не удалось создать ZIP. Скачайте по одному.",
@@ -1251,7 +1261,8 @@
   "Converting ": "Конвертация ",
   "Adding ": "Добавление: ",
   "1 PDF added.": "Добавлен 1 PDF.",
-  "2 PDFs added.": "Добавлено 2 PDF."
+  "2 PDFs added.": "Добавлено 2 PDF.",
+  "Drag to draw a yellow highlight over the text you want to mark.": "Проведите жёлтую выделенную полосу по тексту, который хотите отметить."
  },
  "ar": {
   "Could not create the ZIP. Try downloading one by one.": "تعذّر إنشاء ZIP. نزّل الملفات واحدًا تلو الآخر.",
@@ -1365,7 +1376,8 @@
   "Converting ": "جارٍ التحويل ",
   "Adding ": "جارٍ الإضافة: ",
   "1 PDF added.": "تمت إضافة 1 PDF.",
-  "2 PDFs added.": "تمت إضافة 2 PDF."
+  "2 PDFs added.": "تمت إضافة 2 PDF.",
+  "Drag to draw a yellow highlight over the text you want to mark.": "اسحب لرسم تظليل أصفر على النص الذي تريد تمييزه."
  },
  "tr": {
   "Could not create the ZIP. Try downloading one by one.": "ZIP oluşturulamadı. Tek tek indirin.",
@@ -1479,7 +1491,8 @@
   "Converting ": "Dönüştürülüyor ",
   "Adding ": "Ekleniyor: ",
   "1 PDF added.": "1 PDF eklendi.",
-  "2 PDFs added.": "2 PDF eklendi."
+  "2 PDFs added.": "2 PDF eklendi.",
+  "Drag to draw a yellow highlight over the text you want to mark.": "İşaretlemek istediğiniz metnin üzerine sarı vurgu çizmek için sürükleyin."
  },
  "vi": {
   "Could not create the ZIP. Try downloading one by one.": "Không thể tạo ZIP. Hãy tải xuống từng tệp.",
@@ -1593,7 +1606,8 @@
   "Converting ": "Đang chuyển đổi ",
   "Adding ": "Đang thêm: ",
   "1 PDF added.": "Đã thêm 1 PDF.",
-  "2 PDFs added.": "Đã thêm 2 PDF."
+  "2 PDFs added.": "Đã thêm 2 PDF.",
+  "Drag to draw a yellow highlight over the text you want to mark.": "Kéo để vẽ vùng tô vàng lên phần chữ bạn muốn đánh dấu."
  },
  "id": {
   "Could not create the ZIP. Try downloading one by one.": "Tidak bisa membuat ZIP. Unduh satu per satu.",
@@ -1707,7 +1721,8 @@
   "Converting ": "Mengonversi ",
   "Adding ": "Menambahkan: ",
   "1 PDF added.": "1 PDF ditambahkan.",
-  "2 PDFs added.": "2 PDF ditambahkan."
+  "2 PDFs added.": "2 PDF ditambahkan.",
+  "Drag to draw a yellow highlight over the text you want to mark.": "Seret untuk menggambar sorotan kuning pada teks yang ingin Anda tandai."
  },
  "zh": {
   "Could not create the ZIP. Try downloading one by one.": "无法创建 ZIP。请逐个下载。",
@@ -1821,7 +1836,8 @@
   "Converting ": "正在转换 ",
   "Adding ": "正在添加: ",
   "1 PDF added.": "已添加 1 个 PDF。",
-  "2 PDFs added.": "已添加 2 个 PDF。"
+  "2 PDFs added.": "已添加 2 个 PDF。",
+  "Drag to draw a yellow highlight over the text you want to mark.": "在要标记的文字上拖动，画出黄色高亮。"
  },
  "ja": {
   "Could not create the ZIP. Try downloading one by one.": "ZIP を作成できませんでした。1つずつダウンロードしてください。",
@@ -1935,7 +1951,8 @@
   "Converting ": "変換中 ",
   "Adding ": "追加中: ",
   "1 PDF added.": "PDFを1つ追加しました。",
-  "2 PDFs added.": "PDFを2つ追加しました。"
+  "2 PDFs added.": "PDFを2つ追加しました。",
+  "Drag to draw a yellow highlight over the text you want to mark.": "マークしたいテキストの上をドラッグして、黄色いハイライトを描きます。"
  },
  "ko": {
   "Could not create the ZIP. Try downloading one by one.": "ZIP을 만들지 못했습니다. 하나씩 다운로드하세요.",
@@ -2049,7 +2066,8 @@
   "Converting ": "변환 중 ",
   "Adding ": "추가 중: ",
   "1 PDF added.": "PDF 1개가 추가되었습니다.",
-  "2 PDFs added.": "PDF 2개가 추가되었습니다."
+  "2 PDFs added.": "PDF 2개가 추가되었습니다.",
+  "Drag to draw a yellow highlight over the text you want to mark.": "표시할 텍스트 위를 드래그하여 노란색 형광펜을 그리세요."
  },
  "th": {
   "Could not create the ZIP. Try downloading one by one.": "สร้าง ZIP ไม่สำเร็จ ดาวน์โหลดทีละไฟล์",
@@ -2163,6 +2181,7 @@
   "Converting ": "กำลังแปลง ",
   "Adding ": "กำลังเพิ่ม: ",
   "1 PDF added.": "เพิ่ม PDF 1 ไฟล์แล้ว",
-  "2 PDFs added.": "เพิ่ม PDF 2 ไฟล์แล้ว"
+  "2 PDFs added.": "เพิ่ม PDF 2 ไฟล์แล้ว",
+  "Drag to draw a yellow highlight over the text you want to mark.": "ลากเพื่อวาดไฮไลต์สีเหลืองบนข้อความที่ต้องการทำเครื่องหมาย"
  }
 }

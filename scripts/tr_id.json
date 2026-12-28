@@ -155,7 +155,7 @@
    "a3": "Tanda tangan yang digambar secara elektronik diterima secara luas untuk dokumen sehari-hari seperti formulir, perjanjian, dan faktur. Untuk dokumen yang secara hukum mengharuskan tanda tangan notaris atau tersertifikasi, ikuti ketentuan otoritas Anda.",
    "steps": [
     "Tambahkan PDF Anda — klik kotak di atas atau seret dan lepas berkasnya.",
-    "Pilih <strong>Tambahkan teks</strong> atau <strong>Gambar / Tanda tangani</strong>, lalu klik atau gambar di halaman. Pindah halaman dengan panah.",
+    "Pilih Tambah teks, Sorot, atau Gambar / Tanda tangan, lalu klik atau seret di halaman.",
     "Klik <strong>Simpan PDF hasil editan</strong>, lalu klik Unduh."
    ]
   },
@@ -288,7 +288,6 @@
   "Bill to (client)": "Tagih ke (klien)",
   "Black ink": "Tinta hitam",
   "Blue ink": "Tinta biru",
-  "Choose Add text or Draw above, then click on the page.": "Pilih Tambahkan teks atau Gambar di atas, lalu klik pada halaman.",
   "City, country": "Kota, negara",
   "Clear all": "Hapus semuanya",
   "Clear": "Jernih",
@@ -409,6 +408,8 @@
   "PNG (lossless)": "PNG (tanpa kerugian)",
   "How it works": "Bagaimana cara kerjanya",
   "+ Add": "+ Tambah",
-  "+ Add item": "+ Tambah item"
+  "+ Add item": "+ Tambah item",
+  "Choose Add text, Highlight or Draw above, then click on the page.": "Pilih Tambah teks, Sorot, atau Gambar di atas, lalu klik halaman.",
+  "Highlight": "Sorot"
  }
 }

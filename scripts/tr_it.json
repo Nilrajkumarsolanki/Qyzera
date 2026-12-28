@@ -144,18 +144,18 @@
   },
   "edit-pdf": {
    "title": "Modificare PDF online — Aggiungere testo e firma elettronica, gratis e privato | ThePixtool",
-   "desc": "Modifica un PDF nel tuo browser: aggiungi testo in qualsiasi punto della pagina e disegna la tua firma elettronica. Editor di PDF gratuito, nessun upload, nessun watermark, nessuna registrazione.",
+   "desc": "Modifica un PDF nel tuo browser: aggiungi testo in qualsiasi punto della pagina, evidenzia e disegna la tua firma elettronica. Editor di PDF gratuito, nessun upload, nessun watermark, nessuna registrazione.",
    "h1": "Modifica PDF — aggiungi testo e firma",
-   "sub": "Scrivi su qualsiasi pagina e disegna la tua firma elettronica. Gratis, nessun watermark, e il tuo PDF non lascia mai il browser.",
+   "sub": "Scrivi su qualsiasi pagina, evidenzia righe e disegna la tua firma elettronica. Gratis, nessun watermark, e il tuo PDF non lascia mai il browser.",
    "q1": "Il mio PDF viene caricato da qualche parte?",
    "a1": "No. L'editor funziona interamente nel tuo browser. Il tuo PDF viene letto dal tuo dispositivo, modificato sul tuo dispositivo e salvato dal browser.",
    "q2": "Posso scrivere nel testo esistente del PDF?",
-   "a2": "Questo editor aggiunge nuovo testo e firme sopra le tue pagine. Non riscrive le parole già stampate nel PDF.",
+   "a2": "Questo editor aggiunge nuovo testo, evidenziazioni e firme sopra le tue pagine. Non riscrive le parole già stampate nel PDF.",
    "q3": "La mia firma sarà valida legalmente?",
    "a3": "Una firma disegnata elettronicamente è ampiamente accettata per documenti quotidiani come moduli, accordi e fatture. Per i documenti che richiedono legalmente una firma notarile o certificata, segui i requisiti della tua autorità.",
    "steps": [
     "Aggiungi il tuo PDF — clicca sul riquadro qui sopra o trascina il file.",
-    "Scegli <strong>Aggiungi testo</strong> o <strong>Disegna / Firma</strong>, poi clicca o disegna sulla pagina. Passa da una pagina all'altra con le frecce.",
+    "Scegli Aggiungi testo, Evidenzia o Disegna / Firma, poi clicca o trascina sulla pagina.",
     "Clicca su <strong>Salva PDF modificato</strong>, poi clicca su Scarica."
    ]
   },
@@ -288,7 +288,6 @@
   "Bill to (client)": "Fattura a (cliente)",
   "Black ink": "Inchiostro nero",
   "Blue ink": "Inchiostro blu",
-  "Choose Add text or Draw above, then click on the page.": "Scegli Aggiungi testo o Disegna sopra, quindi fai clic sulla pagina.",
   "City, country": "Città, paese",
   "Clear all": "Cancella tutto",
   "Clear": "Chiaro",
@@ -409,6 +408,8 @@
   "PNG (lossless)": "PNG (senza perdita di dati)",
   "How it works": "Come funziona",
   "+ Add": "+ Aggiungi",
-  "+ Add item": "+ Aggiungi voce"
+  "+ Add item": "+ Aggiungi voce",
+  "Choose Add text, Highlight or Draw above, then click on the page.": "Scegli Aggiungi testo, Evidenzia o Disegna sopra, poi clicca sulla pagina.",
+  "Highlight": "Evidenzia"
  }
 }

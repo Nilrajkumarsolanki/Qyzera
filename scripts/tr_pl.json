@@ -155,7 +155,7 @@
    "a3": "Podpis rysowany elektronicznie jest powszechnie akceptowany w zwykłych dokumentach, takich jak formularze, umowy i faktury. Dla dokumentów wymagających prawnie podpisu notarialnego lub poświadczonego stosuj się do wymogów swojego urzędu.",
    "steps": [
     "Dodaj swój PDF — kliknij pole powyżej lub przeciągnij plik.",
-    "Wybierz <strong>Dodaj tekst</strong> lub <strong>Rysuj / Podpisz</strong>, a potem klikaj lub rysuj na stronie. Między stronami przechodź strzałkami.",
+    "Wybierz Dodaj tekst, Podświetl lub Rysuj / Podpisz, a następnie kliknij lub przeciągnij po stronie.",
     "Kliknij <strong>Zapisz edytowany PDF</strong>, a następnie kliknij Pobierz."
    ]
   },
@@ -288,7 +288,6 @@
   "Bill to (client)": "Rozliczenie dla (klienta)",
   "Black ink": "Czernidło",
   "Blue ink": "Niebieski atrament",
-  "Choose Add text or Draw above, then click on the page.": "Wybierz opcję Dodaj tekst lub Rysuj powyżej, a następnie kliknij stronę.",
   "City, country": "Miasto, kraj",
   "Clear all": "Wyczyść wszystko",
   "Clear": "Jasne",
@@ -409,6 +408,8 @@
   "PNG (lossless)": "PNG (bezstratny)",
   "How it works": "Jak to działa",
   "+ Add": "+ Dodaj",
-  "+ Add item": "+ Dodaj pozycję"
+  "+ Add item": "+ Dodaj pozycję",
+  "Choose Add text, Highlight or Draw above, then click on the page.": "Wybierz u góry Dodaj tekst, Podświetl lub Rysuj, a następnie kliknij stronę.",
+  "Highlight": "Podświetl"
  }
 }

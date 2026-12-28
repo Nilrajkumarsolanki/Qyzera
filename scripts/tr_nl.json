@@ -144,9 +144,9 @@
   },
   "edit-pdf": {
    "title": "PDF online bewerken — Tekst & e-handtekening toevoegen, gratis & privé | ThePixtool",
-   "desc": "Bewerk een pdf in je browser: voeg overal op de pagina tekst toe en teken je e-handtekening. Gratis pdf-editor zonder upload, zonder watermerk, zonder aanmelding.",
+   "desc": "Bewerk een pdf in je browser: voeg overal op de pagina tekst toe, markeer en teken je e-handtekening. Gratis pdf-editor zonder upload, zonder watermerk, zonder aanmelding.",
    "h1": "PDF bewerken — tekst toevoegen & ondertekenen",
-   "sub": "Schrijf op elke pagina en teken je e-handtekening. Gratis, geen watermerk, en je pdf verlaat je browser nooit.",
+   "sub": "Schrijf op elke pagina, markeer regels en teken je e-handtekening. Gratis, geen watermerk, en je pdf verlaat je browser nooit.",
    "q1": "Wordt mijn pdf ergens geüpload?",
    "a1": "Nee. De editor werkt volledig in je browser. Je pdf wordt van je apparaat gelezen, op je apparaat bewerkt en door je browser opgeslagen.",
    "q2": "Kan ik in de bestaande tekst van de pdf typen?",
@@ -155,7 +155,7 @@
    "a3": "Een elektronisch getekende handtekening wordt breed geaccepteerd voor alledaagse documenten zoals formulieren, overeenkomsten en facturen. Voor documenten die wettelijk een notariële of gecertificeerde handtekening vereisen, volg je de eisen van jouw instantie.",
    "steps": [
     "Voeg je pdf toe — klik op het vak hierboven of sleep het bestand erin.",
-    "Kies <strong>Tekst toevoegen</strong> of <strong>Tekenen / Ondertekenen</strong> en klik of teken op de pagina. Wissel van pagina met de pijlen.",
+    "Kies Tekst toevoegen, Markeren of Tekenen / Ondertekenen en klik of sleep op de pagina.",
     "Klik op <strong>Bewerkte pdf opslaan</strong>, klik daarna op Downloaden."
    ]
   },
@@ -288,7 +288,6 @@
   "Bill to (client)": "Factureren aan (klant)",
   "Black ink": "Zwarte inkt",
   "Blue ink": "Blauwe inkt",
-  "Choose Add text or Draw above, then click on the page.": "Kies Tekst toevoegen of Teken hierboven en klik vervolgens op de pagina.",
   "City, country": "Stad, land",
   "Clear all": "Alles wissen",
   "Clear": "Duidelijk",
@@ -409,6 +408,8 @@
   "PNG (lossless)": "PNG (zonder verlies)",
   "How it works": "Hoe het werkt",
   "+ Add": "+ Toevoegen",
-  "+ Add item": "+ Artikel toevoegen"
+  "+ Add item": "+ Artikel toevoegen",
+  "Choose Add text, Highlight or Draw above, then click on the page.": "Kies hierboven Tekst toevoegen, Markeren of Tekenen en klik dan op de pagina.",
+  "Highlight": "Markeren"
  }
 }
