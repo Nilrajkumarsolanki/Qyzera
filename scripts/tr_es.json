@@ -12,9 +12,9 @@
  "badge4": "100% privado",
  "section_popular": "Las herramientas más usadas",
  "cta_open": "Abrir herramienta",
- "footer_copy": "© 2026 Qyzera.",
- "faq_is_free_q": "¿De verdad es gratis Qyzera?",
- "faq_is_free_a": "Sí. Todas las herramientas de Qyzera son totalmente gratis, sin límites, sin registro y sin marca de agua. El sitio se mantiene con anuncios.",
+ "footer_copy": "© 2026 QYZERA.",
+ "faq_is_free_q": "¿De verdad es gratis QYZERA?",
+ "faq_is_free_a": "Sí. Todas las herramientas de QYZERA son totalmente gratis, sin límites, sin registro y sin marca de agua. El sitio se mantiene con anuncios.",
  "faq_upload_q": "¿Mis archivos se suben a algún servidor?",
  "faq_upload_a": "No. Todas las herramientas funcionan por completo dentro de tu navegador. Tus archivos se procesan en tu propio dispositivo y nunca se suben a ningún sitio.",
  "faq_account_q": "¿Necesito crear una cuenta?",
@@ -23,7 +23,7 @@
  "faq_size_a": "Los archivos de hasta unos 50 MB funcionan sin problemas en la mayoría de los navegadores. Como el procesamiento ocurre en tu dispositivo, los archivos muy grandes dependen de la memoria de tu dispositivo.",
  "tools": {
   "jpg-to-pdf": {
-   "title": "Convertidor JPG a PDF — Gratis, sin subir archivos, sin marca de agua | Qyzera",
+   "title": "Convertidor JPG a PDF — Gratis, sin subir archivos, sin marca de agua | QYZERA",
    "desc": "Convierte fotos JPG, PNG, WebP y HEIC en un solo PDF dentro de tu navegador. Convertiridor de JPG a PDF gratis, sin subir archivos, sin marca de agua y sin registro — tus imágenes nunca salen de tu dispositivo.",
    "h1": "Convertidor de JPG a PDF",
    "sub": "Combina imágenes JPG, PNG o WebP en un PDF limpio. Gratis, sin marca de agua, y todo ocurre dentro de tu navegador — tus fotos nunca salen de tu dispositivo.",
@@ -40,7 +40,7 @@
    ]
   },
   "pdf-to-jpg": {
-   "title": "Convertidor PDF a JPG — Gratis, privado, sin marca de agua | Qyzera",
+   "title": "Convertidor PDF a JPG — Gratis, privado, sin marca de agua | QYZERA",
    "desc": "Convierte las páginas de un PDF a imágenes JPG o PNG dentro de tu navegador. Convertiridor de PDF a JPG gratis, sin subir archivos, sin marca de agua, sin registro. Descarga página por página o todas en ZIP.",
    "h1": "Convertidor de PDF a JPG",
    "sub": "Convierte cada página de un PDF en una imagen JPG o PNG de buena calidad. Gratis, sin marca de agua, y tu PDF nunca sale de tu dispositivo — todo pasa dentro de tu navegador.",
@@ -57,7 +57,7 @@
    ]
   },
   "compress-pdf": {
-   "title": "Comprimir PDF a 50KB, 100KB o 2MB — Gratis y privado | Qyzera",
+   "title": "Comprimir PDF a 50KB, 100KB o 2MB — Gratis y privado | QYZERA",
    "desc": "Comprime un PDF a un tamaño exacto: 50KB, 100KB, 200KB, 500KB, 1MB o 2MB. Compresor de PDF gratis, sin subir archivos, sin marca de agua, sin registro — los archivos se procesan dentro de tu navegador.",
    "h1": "Comprimir PDF a un tamaño exacto",
    "sub": "¿Necesitas un PDF de menos de 50KB para un formulario oficial, 100KB para un portal de visados o 2MB para una subida? Elige el objetivo, añade el archivo y el compresor baja por niveles de calidad hasta encajar. Todo funciona en tu navegador.",
@@ -74,7 +74,7 @@
    ]
   },
   "compress-image": {
-   "title": "Comprimir imagen a 50KB, 100KB o cualquier tamaño — Gratis y privado | Qyzera",
+   "title": "Comprimir imagen a 50KB, 100KB o cualquier tamaño — Gratis y privado | QYZERA",
    "desc": "Comprime fotos JPG y PNG a un tamaño objetivo en KB. Compresor de imágenes gratis, sin subir archivos, sin marca de agua, sin registro — las fotos se procesan dentro de tu navegador.",
    "h1": "Comprimir imágenes a un tamaño objetivo",
    "sub": "Reduce fotos JPG y PNG a 50KB, 100KB, 200KB o cualquier objetivo que fijes. Gratis, sin marca de agua, y tus fotos nunca salen de tu dispositivo — todo ocurre dentro de tu navegador.",
@@ -91,7 +91,7 @@
    ]
   },
   "merge-pdf": {
-   "title": "Unir PDF, dividir PDF y organizar páginas — Gratis y privado | Qyzera",
+   "title": "Unir PDF, dividir PDF y organizar páginas — Gratis y privado | QYZERA",
    "desc": "Une archivos PDF en uno, divide un PDF por rangos de páginas, o borra, rota y reordena páginas. Editor de PDF gratuito en el navegador, sin subir archivos, sin marca de agua, sin registro.",
    "h1": "Unir, dividir y organizar PDF",
    "sub": "Combina PDF en uno, saca las páginas que necesitas, o borra, rota y reordena páginas. Gratis, sin marca de agua, y tus archivos nunca salen de tu navegador.",
@@ -108,7 +108,7 @@
    ]
   },
   "edit-pdf": {
-   "title": "Editar PDF online — Añadir texto y firma electrónica, gratis y privado | Qyzera",
+   "title": "Editar PDF online — Añadir texto y firma electrónica, gratis y privado | QYZERA",
    "desc": "Edita un PDF en tu navegador: añade texto en cualquier parte de la página, resalta y dibuja tu firma electrónica. Editor de PDF gratis, sin subir archivos, sin marca de agua, sin registro.",
    "h1": "Editar PDF — añadir texto y firmar",
    "sub": "Escribe en cualquier página, resalta líneas y dibuja tu firma electrónica. Gratis, sin marca de agua, y tu PDF nunca sale de tu navegador.",
@@ -125,7 +125,7 @@
    ]
   },
   "passport-photo": {
-   "title": "Redimensionar foto de pasaporte — Gratis, sin subir archivos | Qyzera",
+   "title": "Redimensionar foto de pasaporte — Gratis, sin subir archivos | QYZERA",
    "desc": "Redimensiona cualquier foto a tamaños de pasaporte, visado e ID: EE. UU. 2x2 pulgadas, UE 35x45mm, India 35x45mm y más. Gratis con hoja de impresión descargable, sin subir archivos, sin marca de agua, sin registro.",
    "h1": "Redimensionador de fotos de pasaporte y visado",
    "sub": "Recorta cualquier foto a los tamaños oficiales de pasaporte, visado e ID — con las dimensiones exactas en píxeles que piden los formularios online y una hoja lista para imprimir. Gratis, privado, sin marca de agua.",
@@ -142,7 +142,7 @@
    ]
   },
   "convert-images": {
-   "title": "Convertir HEIC, WebP y AVIF a JPG o PNG — Gratis y privado | Qyzera",
+   "title": "Convertir HEIC, WebP y AVIF a JPG o PNG — Gratis y privado | QYZERA",
    "desc": "Convierte fotos HEIC, WebP y AVIF a JPG o PNG estándar dentro de tu navegador. Conversión por lotes de hasta 50 fotos. Gratis, sin subir archivos, sin marca de agua, sin registro.",
    "h1": "Convertir imágenes a JPG o PNG",
    "sub": "Convierte fotos HEIC de iPhone, archivos WebP y AVIF en JPG o PNG estándar que se abren en cualquier sitio. Lotes de hasta 50 fotos, todo dentro de tu navegador — no se sube nada.",
@@ -159,7 +159,7 @@
    ]
   },
   "resume-builder": {
-   "title": "Creador de currículum gratis — Sin muro de pago, sin registro | Qyzera",
+   "title": "Creador de currículum gratis — Sin muro de pago, sin registro | QYZERA",
    "desc": "Crea un currículum limpio y profesional gratis. Rellena el formulario, ve tu currículum en directo y descarga un PDF. Sin muro de pago, sin marca de agua, sin registro — nada sale de tu navegador.",
    "h1": "Creador de currículum gratuito",
    "sub": "Rellena tus datos, mira cómo tu currículum se construye solo y descarga un PDF limpio. Totalmente gratis — sin muro de pago al descargar, sin marca de agua, sin registro. Todo queda en tu navegador.",
@@ -176,7 +176,7 @@
    ]
   },
   "qr-generator": {
-   "title": "Generador de códigos QR gratis — PNG y SVG, sin caducidad, sin registro | Qyzera",
+   "title": "Generador de códigos QR gratis — PNG y SVG, sin caducidad, sin registro | QYZERA",
    "desc": "Crea códigos QR para enlaces, texto, Wi-Fi, números de teléfono, pagos UPI y chats de WhatsApp. Generador de códigos QR gratuito con descarga PNG y SVG, sin caducidad, sin marca de agua, sin registro.",
    "h1": "Generador de códigos QR",
    "sub": "Crea un código QR permanente para un enlace, texto, Wi-Fi, número de teléfono, pago UPI o chat de WhatsApp. Gratis, descarga en PNG y SVG de alta resolución, sin caducidad, sin marca de agua, sin registro.",
@@ -193,7 +193,7 @@
    ]
   },
   "invoice-generator": {
-   "title": "Generador de facturas gratis — Descarga en PDF, sin registro | Qyzera",
+   "title": "Generador de facturas gratis — Descarga en PDF, sin registro | QYZERA",
    "desc": "Crea una factura profesional con un diseño limpio y descárgala en PDF. Generador de facturas gratis, sin registro, sin marca de agua — funciona en tu navegador.",
    "h1": "Generador de facturas",
    "sub": "Crea una factura limpia y profesional y descárgala en PDF. Gratis, sin registro, sin marca de agua — todo queda en tu navegador.",
@@ -246,10 +246,10 @@
   "browse": "Ver todas las herramientas",
   "open_tool": "Abrir herramienta"
  },
- "home_title": "Qyzera — Herramientas online 100% gratis: PDF, imágenes, currículum, QR y facturas",
- "home_desc": "Qyzera es un centro de herramientas online 100% gratis. Convierte JPG a PDF, comprime PDF a 50KB o 100KB, une y edita PDF, crea currículums, códigos QR y facturas — sin registro, sin marca de agua, sin subidas. Todo en tu navegador.",
- "why_h": "Por qué Qyzera es diferente",
- "why_lead": "La mayoría de webs de herramientas gratuitas te limitan a dos o tres tareas al día, ponen marcas de agua en tus archivos o te piden registrarte antes de descargar nada. Qyzera no hace nada de eso.",
+ "home_title": "QYZERA — Herramientas online 100% gratis: PDF, imágenes, currículum, QR y facturas",
+ "home_desc": "QYZERA es un centro de herramientas online 100% gratis. Convierte JPG a PDF, comprime PDF a 50KB o 100KB, une y edita PDF, crea currículums, códigos QR y facturas — sin registro, sin marca de agua, sin subidas. Todo en tu navegador.",
+ "why_h": "Por qué QYZERA es diferente",
+ "why_lead": "La mayoría de webs de herramientas gratuitas te limitan a dos o tres tareas al día, ponen marcas de agua en tus archivos o te piden registrarte antes de descargar nada. QYZERA no hace nada de eso.",
  "why_steps": [
   "Cada herramienta es gratis — sin límite diario, sin marca de agua, sin registro.",
   "Los archivos se procesan dentro de tu propio navegador; nunca se suben a un servidor.",
@@ -268,9 +268,9 @@
   "Download all": "Descargar todo",
   "Create PDF": "Crear PDF"
  },
- "faq_mobile_q": "¿Funciona todo el sitio web de Qyzera en mi móvil?",
+ "faq_mobile_q": "¿Funciona todo el sitio web de QYZERA en mi móvil?",
  "faq_mobile_a": "Sí. Funciona en navegadores móviles de Android e iPhone, y en escritorio Windows, Mac y Linux. No hace falta instalar ninguna app.",
- "footer_line": "© 2026 Qyzera. Cada herramienta es gratis para siempre.",
+ "footer_line": "© 2026 QYZERA. Cada herramienta es gratis para siempre.",
  "toolui": {
   "Add PDF files to merge": "Agregar archivos PDF para fusionar",
   "Add a PDF to organize": "Añade un PDF para organizar",

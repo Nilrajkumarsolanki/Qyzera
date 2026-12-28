@@ -12,9 +12,9 @@
  "badge4": "100% privato",
  "section_popular": "Gli strumenti più usati",
  "cta_open": "Apri lo strumento",
- "footer_copy": "© 2026 Qyzera.",
- "faq_is_free_q": "Qyzera è davvero gratuito?",
- "faq_is_free_a": "Sì. Ogni strumento di Qyzera è completamente gratuito, senza limiti, senza registrazione e senza watermark. Il sito si sostiene con la pubblicità.",
+ "footer_copy": "© 2026 QYZERA.",
+ "faq_is_free_q": "QYZERA è davvero gratuito?",
+ "faq_is_free_a": "Sì. Ogni strumento di QYZERA è completamente gratuito, senza limiti, senza registrazione e senza watermark. Il sito si sostiene con la pubblicità.",
  "faq_upload_q": "I miei file vengono caricati su un server?",
  "faq_upload_a": "No. Tutti gli strumenti funzionano interamente nel tuo browser. I tuoi file vengono elaborati sul tuo stesso dispositivo e non vengono mai caricati altrove.",
  "faq_account_q": "Devo creare un account?",
@@ -31,10 +31,10 @@
   "browse": "Vedi tutti gli strumenti",
   "open_tool": "Apri lo strumento"
  },
- "home_title": "Qyzera — Strumenti online 100% gratuiti: PDF, immagini, CV, QR e fatture",
- "home_desc": "Qyzera è un hub di strumenti online 100% gratuiti. Converti JPG in PDF, comprimi PDF a 50KB o 100KB, unisci e modifica PDF, crea CV, codici QR e fatture — nessun login, nessun watermark, nessun caricamento. Tutto nel tuo browser.",
- "why_h": "Perché Qyzera è diverso",
- "why_lead": "La maggior parte dei siti di strumenti gratuiti ti limita a due o tre operazioni al giorno, appone watermark sui tuoi file o chiede di registrarti prima di scaricare qualsiasi cosa. Qyzera non fa niente di tutto questo.",
+ "home_title": "QYZERA — Strumenti online 100% gratuiti: PDF, immagini, CV, QR e fatture",
+ "home_desc": "QYZERA è un hub di strumenti online 100% gratuiti. Converti JPG in PDF, comprimi PDF a 50KB o 100KB, unisci e modifica PDF, crea CV, codici QR e fatture — nessun login, nessun watermark, nessun caricamento. Tutto nel tuo browser.",
+ "why_h": "Perché QYZERA è diverso",
+ "why_lead": "La maggior parte dei siti di strumenti gratuiti ti limita a due o tre operazioni al giorno, appone watermark sui tuoi file o chiede di registrarti prima di scaricare qualsiasi cosa. QYZERA non fa niente di tutto questo.",
  "why_steps": [
   "Ogni strumento è gratuito — nessun limite giornaliero, nessun watermark, nessuna registrazione.",
   "I file vengono elaborati nel tuo stesso browser; non vengono mai caricati su un server.",
@@ -53,12 +53,12 @@
   "Download all": "Scarica tutto",
   "Create PDF": "Crea PDF"
  },
- "faq_mobile_q": "Tutto il sito Qyzera funziona anche sul mio telefono?",
+ "faq_mobile_q": "Tutto il sito QYZERA funziona anche sul mio telefono?",
  "faq_mobile_a": "Sì. Funziona nei browser mobili di Android e iPhone, e su Windows, Mac e Linux desktop. Nessuna app da installare.",
- "footer_line": "© 2026 Qyzera. Ogni strumento resta gratuito per sempre.",
+ "footer_line": "© 2026 QYZERA. Ogni strumento resta gratuito per sempre.",
  "tools": {
   "jpg-to-pdf": {
-   "title": "Convertitore JPG in PDF — Gratis, nessun upload, nessun watermark | Qyzera",
+   "title": "Convertitore JPG in PDF — Gratis, nessun upload, nessun watermark | QYZERA",
    "desc": "Convertirei foto JPG, PNG, WebP e HEIC in un unico PDF nel tuo browser. Convertireitore da JPG a PDF gratuito, nessun upload, nessun watermark, nessuna registrazione — le tue immagini non lasciano mai il dispositivo.",
    "h1": "Convertitore da JPG a PDF",
    "sub": "Unisci immagini JPG, PNG o WebP in un PDF pulito. Gratis, nessun watermark, e tutto avviene nel tuo browser — le tue foto non lasciano mai il dispositivo.",
@@ -75,7 +75,7 @@
    ]
   },
   "pdf-to-jpg": {
-   "title": "Convertitore PDF in JPG — Gratis, privato, nessun watermark | Qyzera",
+   "title": "Convertitore PDF in JPG — Gratis, privato, nessun watermark | QYZERA",
    "desc": "Convertirei le pagine di un PDF in immagini JPG o PNG direttamente nel tuo browser. Convertireitore da PDF a JPG gratuito, nessun upload, nessun watermark, nessuna registrazione. Scarica pagina per pagina o tutte in ZIP.",
    "h1": "Convertitore da PDF a JPG",
    "sub": "Trasforma ogni pagina di un PDF in un'immagine JPG o PNG di buona qualità. Gratis, nessun watermark, e il tuo PDF non lascia mai il dispositivo — tutto avviene nel tuo browser.",
@@ -92,7 +92,7 @@
    ]
   },
   "compress-pdf": {
-   "title": "Comprimere PDF a 50KB, 100KB o 2MB — Gratis e privato | Qyzera",
+   "title": "Comprimere PDF a 50KB, 100KB o 2MB — Gratis e privato | QYZERA",
    "desc": "Comprimi un PDF a una dimensione esatta: 50KB, 100KB, 200KB, 500KB, 1MB o 2MB. Compressore di PDF gratuito, nessun upload, nessun watermark, nessuna registrazione — i file vengono elaborati nel tuo browser.",
    "h1": "Comprimere un PDF a una dimensione esatta",
    "sub": "Ti serve un PDF sotto i 50KB per un modulo pubblico, 100KB per un portale visto o 2MB per un caricamento? Scegli l'obiettivo, aggiungi il file e il compressore scende tra i livelli di qualità finché non entra. Tutto funziona nel tuo browser.",
@@ -109,7 +109,7 @@
    ]
   },
   "compress-image": {
-   "title": "Comprimere immagine a 50KB, 100KB o qualsiasi dimensione — Gratis e privato | Qyzera",
+   "title": "Comprimere immagine a 50KB, 100KB o qualsiasi dimensione — Gratis e privato | QYZERA",
    "desc": "Comprimi foto JPG e PNG a una dimensione target in KB. Compressore di immagini gratuito, nessun upload, nessun watermark, nessuna registrazione — le foto vengono elaborate nel tuo browser.",
    "h1": "Comprimere immagini a una dimensione target",
    "sub": "Riduci foto JPG e PNG a 50KB, 100KB, 200KB o qualsiasi obiettivo fissi. Gratis, nessun watermark, e le tue foto non lasciano mai il dispositivo — tutto avviene nel tuo browser.",
@@ -126,7 +126,7 @@
    ]
   },
   "merge-pdf": {
-   "title": "Unire PDF, dividere PDF e organizzare pagine — Gratis e privato | Qyzera",
+   "title": "Unire PDF, dividere PDF e organizzare pagine — Gratis e privato | QYZERA",
    "desc": "Unisci più file PDF in uno, dividi un PDF per intervalli di pagine, o elimina, ruota e riordina pagine. Editor di PDF gratuito nel browser, nessun upload, nessun watermark, nessuna registrazione.",
    "h1": "Unire, dividere e organizzare PDF",
    "sub": "Combina più PDF in uno, estrai le pagine che ti servono, o elimina, ruota e riordina pagine. Gratis, nessun watermark, e i tuoi file non lasciano mai il browser.",
@@ -143,7 +143,7 @@
    ]
   },
   "edit-pdf": {
-   "title": "Modificare PDF online — Aggiungere testo e firma elettronica, gratis e privato | Qyzera",
+   "title": "Modificare PDF online — Aggiungere testo e firma elettronica, gratis e privato | QYZERA",
    "desc": "Modifica un PDF nel tuo browser: aggiungi testo in qualsiasi punto della pagina, evidenzia e disegna la tua firma elettronica. Editor di PDF gratuito, nessun upload, nessun watermark, nessuna registrazione.",
    "h1": "Modifica PDF — aggiungi testo e firma",
    "sub": "Scrivi su qualsiasi pagina, evidenzia righe e disegna la tua firma elettronica. Gratis, nessun watermark, e il tuo PDF non lascia mai il browser.",
@@ -160,7 +160,7 @@
    ]
   },
   "passport-photo": {
-   "title": "Ridimensionare foto passaporto — Gratis, nessun upload | Qyzera",
+   "title": "Ridimensionare foto passaporto — Gratis, nessun upload | QYZERA",
    "desc": "Ridimensiona qualsiasi foto a formati passaporto, visto e documento: USA 2x2 pollici, UE 35x45mm, India 35x45mm e altri. Gratis con foglio di stampa scaricabile, nessun upload, nessun watermark, nessuna registrazione.",
    "h1": "Ridimensionatore di foto passaporto e visto",
    "sub": "Ritaglia qualsiasi foto ai formati ufficiali di passaporto, visto e documento — con le dimensioni esatte in pixel che chiedono i moduli online e un foglio pronto per la stampa. Gratis, privato, nessun watermark.",
@@ -177,7 +177,7 @@
    ]
   },
   "convert-images": {
-   "title": "Convertire HEIC, WebP e AVIF in JPG o PNG — Gratis e privato | Qyzera",
+   "title": "Convertire HEIC, WebP e AVIF in JPG o PNG — Gratis e privato | QYZERA",
    "desc": "Convertirei foto HEIC, WebP e AVIF in JPG o PNG standard direttamente nel tuo browser. Conversione in blocco fino a 50 foto. Gratis, nessun upload, nessun watermark, nessuna registrazione.",
    "h1": "Convertire immagini in JPG o PNG",
    "sub": "Trasforma foto HEIC di iPhone, file WebP e AVIF in JPG o PNG standard che si apre ovunque. Blocchi fino a 50 foto, tutto nel tuo browser — nulla viene caricato.",
@@ -194,7 +194,7 @@
    ]
   },
   "resume-builder": {
-   "title": "Generatore di CV gratuito — Nessun paywall, nessuna registrazione | Qyzera",
+   "title": "Generatore di CV gratuito — Nessun paywall, nessuna registrazione | QYZERA",
    "desc": "Crea un CV pulito e professionalo gratuitamente. Compila il modulo, guarda il tuo CV in tempo reale e scarica un PDF. Nessun paywall, nessun watermark, nessuna registrazione — niente lascia il tuo browser.",
    "h1": "Generatore di CV gratuito",
    "sub": "Compila i tuoi dati, guarda il tuo CV costruirsi da solo e scarica un PDF pulito. Completamente gratuito — nessun paywall al download, nessun watermark, nessuna registrazione. Tutto resta nel tuo browser.",
@@ -211,7 +211,7 @@
    ]
   },
   "qr-generator": {
-   "title": "Generatore di codici QR gratuito — PNG e SVG, senza scadenza, nessuna registrazione | Qyzera",
+   "title": "Generatore di codici QR gratuito — PNG e SVG, senza scadenza, nessuna registrazione | QYZERA",
    "desc": "Crea codici QR per link, testo, Wi-Fi, numeri di telefono, pagamenti UPI e chat WhatsApp. Generatore di codici QR gratuito con download PNG e SVG, senza scadenza, senza filigrana, senza registrazione.",
    "h1": "Generatore di codici QR",
    "sub": "Crea un codice QR permanente per un link, testo, Wi-Fi, numero di telefono, pagamento UPI o chat WhatsApp. Gratuito, download PNG e SVG in alta risoluzione, senza scadenza, senza filigrana, senza registrazione.",
@@ -228,7 +228,7 @@
    ]
   },
   "invoice-generator": {
-   "title": "Generatore di fatture gratuito — Download PDF, nessuna registrazione | Qyzera",
+   "title": "Generatore di fatture gratuito — Download PDF, nessuna registrazione | QYZERA",
    "desc": "Crea una fattura professionalo con un layout pulito e scaricala in PDF. Generatore di fatture gratuito, nessuna registrazione, nessun watermark — funziona nel tuo browser.",
    "h1": "Generatore di fatture",
    "sub": "Crea una fattura pulita e professionala e scaricala in PDF. Gratis, nessuna registrazione, nessun watermark — tutto resta nel tuo browser.",

@@ -12,9 +12,9 @@
  "badge4": "100% gizli",
  "section_popular": "En çok kullanılan araçlar",
  "cta_open": "Aracı aç",
- "footer_copy": "© 2026 Qyzera.",
- "faq_is_free_q": "Qyzera gerçekten ücretsiz mi?",
- "faq_is_free_a": "Evet. Qyzera'daki her araç tamamen ücretsizdir: sınır yok, kayıt yok, filigran yok. Site reklamlarla ayakta duruyor.",
+ "footer_copy": "© 2026 QYZERA.",
+ "faq_is_free_q": "QYZERA gerçekten ücretsiz mi?",
+ "faq_is_free_a": "Evet. QYZERA'daki her araç tamamen ücretsizdir: sınır yok, kayıt yok, filigran yok. Site reklamlarla ayakta duruyor.",
  "faq_upload_q": "Dosyalarım bir sunucuya yükleniyor mu?",
  "faq_upload_a": "Hayır. Tüm araçlar tamamen tarayıcınızda çalışır. Dosyalarınız kendi cihazınızda işlenir ve hiçbir yere yüklenmez.",
  "faq_account_q": "Hesap oluşturmam gerekiyor mu?",
@@ -31,10 +31,10 @@
   "browse": "Tüm araçları gör",
   "open_tool": "Aracı aç"
  },
- "home_title": "Qyzera — 100% ücretsiz online araçlar: PDF, görsel, özgeçmiş, QR ve fatura",
- "home_desc": "Qyzera, %100 ücretsiz online araç merkezidir. JPG'yi PDF'ye dönüştürün, PDF'yi 50KB veya 100KB'ye sıkıştırın, PDF birleştirin ve düzenleyin, özgeçmiş, QR kodu ve fatura oluşturun — giriş yok, filigran yok, yükleme yok. Hepsi tarayıcınızda.",
- "why_h": "Qyzera neden farklı",
- "why_lead": "Ücretsiz araç sitelerinin çoğu sizi günde iki-üç işle sınırlar, dosyalarınıza filigran basar ya da bir şey indirebilmeniz için önce kayıt ister. Qyzera bunların hiçbirini yapmaz.",
+ "home_title": "QYZERA — 100% ücretsiz online araçlar: PDF, görsel, özgeçmiş, QR ve fatura",
+ "home_desc": "QYZERA, %100 ücretsiz online araç merkezidir. JPG'yi PDF'ye dönüştürün, PDF'yi 50KB veya 100KB'ye sıkıştırın, PDF birleştirin ve düzenleyin, özgeçmiş, QR kodu ve fatura oluşturun — giriş yok, filigran yok, yükleme yok. Hepsi tarayıcınızda.",
+ "why_h": "QYZERA neden farklı",
+ "why_lead": "Ücretsiz araç sitelerinin çoğu sizi günde iki-üç işle sınırlar, dosyalarınıza filigran basar ya da bir şey indirebilmeniz için önce kayıt ister. QYZERA bunların hiçbirini yapmaz.",
  "why_steps": [
   "Her araç ücretsizdir — günlük sınır yok, filigran yok, kayıt yok.",
   "Dosyalar kendi tarayıcınızda işlenir; asla bir sunucuya yüklenmez.",
@@ -53,12 +53,12 @@
   "Download all": "Tümünü indir",
   "Create PDF": "PDF oluştur"
  },
- "faq_mobile_q": "Qyzera web sitesinin tamamı telefonumda çalışır mı?",
+ "faq_mobile_q": "QYZERA web sitesinin tamamı telefonumda çalışır mı?",
  "faq_mobile_a": "Evet. Android ve iPhone mobil tarayıcılarında, ayrıca Windows, Mac ve Linux masaüstlerinde çalışır. Uygulama kurmanıza gerek yok.",
- "footer_line": "© 2026 Qyzera. Her araç sonsuza dek ücretsiz kalır.",
+ "footer_line": "© 2026 QYZERA. Her araç sonsuza dek ücretsiz kalır.",
  "tools": {
   "jpg-to-pdf": {
-   "title": "JPG'den PDF'ye dönüştürücü — ücretsiz, yükleme yok, filigran yok | Qyzera",
+   "title": "JPG'den PDF'ye dönüştürücü — ücretsiz, yükleme yok, filigran yok | QYZERA",
    "desc": "JPG, PNG, WebP ve HEIC fotoğrafları tarayıcınızda tek bir PDF'ye dönüştürün. Ücretsiz JPG'den PDF'ye dönüştürücü: yükleme yok, filigran yok, kayıt yok — görselleriniz cihazınızdan asla çıkmaz.",
    "h1": "JPG'den PDF'ye dönüştürücü",
    "sub": "JPG, PNG veya WebP görselleri tek bir temiz PDF'de birleştirin. Ücretsiz, filigran yok, her şey tarayıcınızda olur — fotoğraflarınız cihazınızdan asla çıkmaz.",
@@ -75,7 +75,7 @@
    ]
   },
   "pdf-to-jpg": {
-   "title": "PDF'den JPG'ye dönüştürücü — ücretsiz, gizli, filigran yok | Qyzera",
+   "title": "PDF'den JPG'ye dönüştürücü — ücretsiz, gizli, filigran yok | QYZERA",
    "desc": "PDF sayfalarını doğrudan tarayıcınızda JPG veya PNG görsele dönüştürün. Ücretsiz PDF'den JPG'ye dönüştürücü: yükleme yok, filigran yok, kayıt yok. Sayfa sayfa ya da hepsini ZIP olarak indirin.",
    "h1": "PDF'den JPG'ye dönüştürücü",
    "sub": "Bir PDF'nin her sayfasını kaliteli bir JPG veya PNG görsele çevirin. Ücretsiz, filigran yok, PDF'niz cihazınızdan asla çıkmaz — her şey tarayıcınızda olur.",
@@ -92,7 +92,7 @@
    ]
   },
   "compress-pdf": {
-   "title": "PDF'yi 50KB, 100KB veya 2MB'ye sıkıştır — ücretsiz ve gizli | Qyzera",
+   "title": "PDF'yi 50KB, 100KB veya 2MB'ye sıkıştır — ücretsiz ve gizli | QYZERA",
    "desc": "PDF'yi tam bir boyuta sıkıştırın: 50KB, 100KB, 200KB, 500KB, 1MB veya 2MB. Ücretsiz PDF sıkıştırıcı: yükleme yok, filigran yok, kayıt yok — dosyalar tarayıcınızda işlenir.",
    "h1": "PDF'yi tam bir boyuta sıkıştır",
    "sub": "Devlet formu için 50KB altında, vize portalı için 100KB, yükleme kutusu için 2MB bir PDF mi gerekiyor? Hedefi seçin, dosyayı ekleyin, sıkıştırıcı kalite seviyelerinden aşağı inerek sığana kadar çalışır. Her şey tarayıcınızda çalışır.",
@@ -109,7 +109,7 @@
    ]
   },
   "compress-image": {
-   "title": "Görseli 50KB, 100KB veya istediğiniz boyuta sıkıştır — ücretsiz ve gizli | Qyzera",
+   "title": "Görseli 50KB, 100KB veya istediğiniz boyuta sıkıştır — ücretsiz ve gizli | QYZERA",
    "desc": "JPG ve PNG fotoğrafları KB cinsinden hedef boyuta sıkıştırın. Ücretsiz görsel sıkıştırıcı: yükleme yok, filigran yok, kayıt yok — fotoğraflar tarayıcınızda işlenir.",
    "h1": "Görselleri hedef boyuta sıkıştır",
    "sub": "JPG ve PNG fotoğrafları 50KB, 100KB, 200KB veya belirlediğiniz herhangi bir hedefe küçültün. Ücretsiz, filigran yok, fotoğraflarınız cihazınızdan asla çıkmaz — her şey tarayıcınızda olur.",
@@ -126,7 +126,7 @@
    ]
   },
   "merge-pdf": {
-   "title": "PDF birleştir, PDF böl ve sayfaları düzenle — ücretsiz ve gizli | Qyzera",
+   "title": "PDF birleştir, PDF böl ve sayfaları düzenle — ücretsiz ve gizli | QYZERA",
    "desc": "Birden fazla PDF dosyasını tek dosyada birleştirin, PDF'yi sayfa aralıklarına göre bölün ya da sayfaları silin, döndürün ve yeniden sıralayın. Tarayıcı tabanlı ücretsiz PDF düzenleyici: yükleme yok, filigran yok, kayıt yok.",
    "h1": "PDF birleştir, böl ve düzenle",
    "sub": "PDF'leri tek dosyada birleştirin, ihtiyacınız olan sayfaları çıkarın ya da sayfaları silin, döndürün ve yeniden sıralayın. Ücretsiz, filigran yok, dosyalarınız tarayıcınızdan asla çıkmaz.",
@@ -143,7 +143,7 @@
    ]
   },
   "edit-pdf": {
-   "title": "PDF'yi çevrimiçi düzenle — metin ve e-imza ekle, ücretsiz ve gizli | Qyzera",
+   "title": "PDF'yi çevrimiçi düzenle — metin ve e-imza ekle, ücretsiz ve gizli | QYZERA",
    "desc": "PDF'nizi tarayıcınızda düzenleyin: sayfanın herhangi bir yerine metin ekleyin, vurgulayın ve e-imzanızı çizin. Ücretsiz PDF düzenleyici: yükleme yok, filigran yok, kayıt yok.",
    "h1": "PDF düzenle — metin ekle ve imzala",
    "sub": "Herhangi bir sayfaya yazın, satırları vurgulayın ve e-imzanızı çizin. Ücretsiz, filigran yok, PDF'niz tarayıcınızdan asla çıkmaz.",
@@ -160,7 +160,7 @@
    ]
   },
   "passport-photo": {
-   "title": "Pasaport fotoğrafı boyutlandırıcı — ücretsiz, yükleme yok | Qyzera",
+   "title": "Pasaport fotoğrafı boyutlandırıcı — ücretsiz, yükleme yok | QYZERA",
    "desc": "Herhangi bir fotoğrafı pasaport, vize ve kimlik boyutlarına ayarlayın: ABD 2x2 inç, AB 35x45mm, Hindistan 35x45mm ve daha fazlası. Yazdırma sayfası indirmeli, ücretsiz: yükleme yok, filigran yok, kayıt yok.",
    "h1": "Pasaport ve vize fotoğrafı boyutlandırıcı",
    "sub": "Herhangi bir fotoğrafı resmi pasaport, vize ve kimlik boyutlarına kırpın — online formların istediği tam piksel ölçüleriyle ve yazdırmaya hazır bir sayfayla. Ücretsiz, gizli, filigran yok.",
@@ -177,7 +177,7 @@
    ]
   },
   "convert-images": {
-   "title": "HEIC, WebP ve AVIF'yi JPG veya PNG'ye dönüştür — ücretsiz ve gizli | Qyzera",
+   "title": "HEIC, WebP ve AVIF'yi JPG veya PNG'ye dönüştür — ücretsiz ve gizli | QYZERA",
    "desc": "HEIC, WebP ve AVIF fotoğrafları doğrudan tarayıcınızda standart JPG veya PNG'ye dönüştürün. 50 fotoğrafa kadar toplu dönüşüm. Ücretsiz, yükleme yok, filigran yok, kayıt yok.",
    "h1": "Görselleri JPG veya PNG'ye dönüştür",
    "sub": "iPhone HEIC fotoğraflarını, WebP ve AVIF dosyalarını her yerde açılan standart JPG veya PNG'ye çevirin. 50 fotoğrafa kadar toplu işlem, her şey tarayıcınızda — hiçbir şey yüklenmez.",
@@ -194,7 +194,7 @@
    ]
   },
   "resume-builder": {
-   "title": "Ücretsiz özgeçmiş oluşturucu — ödeme duvarı yok, kayıt yok | Qyzera",
+   "title": "Ücretsiz özgeçmiş oluşturucu — ödeme duvarı yok, kayıt yok | QYZERA",
    "desc": "Temiz, profesyonel bir özgeçmiş ücretsiz oluşturun. Formu doldurun, özgeçmişinizi canlı görün ve PDF indirin. Ödeme duvarı yok, filigran yok, kayıt yok — hiçbir şey tarayıcınızdan çıkmaz.",
    "h1": "Ücretsiz özgeçmiş oluşturucu",
    "sub": "Bilgilerinizi girin, özgeçmişinizin kendiliğinden oluştuğunu görün ve temiz bir PDF indirin. Tamamen ücretsiz — indirme adımında ödeme duvarı yok, filigran yok, kayıt yok. Her şey tarayıcınızda kalır.",
@@ -211,7 +211,7 @@
    ]
   },
   "qr-generator": {
-   "title": "Ücretsiz QR kod oluşturucu — PNG ve SVG, süresiz, kayıt yok | Qyzera",
+   "title": "Ücretsiz QR kod oluşturucu — PNG ve SVG, süresiz, kayıt yok | QYZERA",
    "desc": "Bağlantılar, metin, Wi-Fi, telefon numaraları, UPI ödemeleri ve WhatsApp sohbetleri için QR kodları oluşturun. Ücretsiz QR kod oluşturucu, PNG ve SVG indirme, son kullanma yok, filigran yok, kayıt yok.",
    "h1": "QR kod oluşturucu",
    "sub": "Bağlantı, metin, Wi-Fi, telefon numarası, UPI ödemesi veya WhatsApp sohbeti için kalıcı QR kodu oluşturun. Ücretsiz, yüksek çözünürlüklü PNG ve SVG indirme, son kullanma yok, filigran yok, kayıt yok.",
@@ -228,7 +228,7 @@
    ]
   },
   "invoice-generator": {
-   "title": "Ücretsiz fatura oluşturucu — PDF indirme, kayıt yok | Qyzera",
+   "title": "Ücretsiz fatura oluşturucu — PDF indirme, kayıt yok | QYZERA",
    "desc": "Temiz tasarımlı profesyonel bir fatura oluşturun ve PDF olarak indirin. Ücretsiz fatura oluşturucu: kayıt yok, filigran yok — tarayıcınızda çalışır.",
    "h1": "Fatura oluşturucu",
    "sub": "Temiz, profesyonel bir fatura oluşturun ve PDF olarak indirin. Ücretsiz, kayıt yok, filigran yok — her şey tarayıcınızda kalır.",
