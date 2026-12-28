@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
-# ThePixtool multilingual content model. Real authored translations, not machine placeholders.
-SITE = "https://thepixtool.pages.dev"
+# Qyzera multilingual content model. Real authored translations, not machine placeholders.
+SITE = "https://qyzera.pages.dev"
 TOOLS = ["jpg-to-pdf","pdf-to-jpg","compress-pdf","compress-image","merge-pdf","edit-pdf","passport-photo","convert-images","resume-builder","qr-generator","invoice-generator"]
 LANGS = [
  ("en","English","en"),

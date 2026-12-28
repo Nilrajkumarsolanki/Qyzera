@@ -1,4 +1,4 @@
-# ThePixtool
+# Qyzera
 
 100% free online tools that run entirely in the browser. No backend, no database, no accounts, no uploads. Static HTML/CSS/JS deployed on Cloudflare Pages.
 

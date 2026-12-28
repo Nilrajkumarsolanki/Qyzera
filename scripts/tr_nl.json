@@ -12,9 +12,9 @@
  "badge4": "100% privé",
  "section_popular": "De meestgebruikte tools",
  "cta_open": "Tool openen",
- "footer_copy": "© 2026 ThePixtool.",
- "faq_is_free_q": "Is ThePixtool echt gratis?",
- "faq_is_free_a": "Ja. Elke tool op ThePixtool is volledig gratis, zonder limieten, zonder aanmelding en zonder watermerk. De site wordt gefinancierd door advertenties.",
+ "footer_copy": "© 2026 Qyzera.",
+ "faq_is_free_q": "Is Qyzera echt gratis?",
+ "faq_is_free_a": "Ja. Elke tool op Qyzera is volledig gratis, zonder limieten, zonder aanmelding en zonder watermerk. De site wordt gefinancierd door advertenties.",
  "faq_upload_q": "Worden mijn bestanden naar een server geüpload?",
  "faq_upload_a": "Nee. Alle tools werken volledig in je browser. Je bestanden worden op je eigen apparaat verwerkt en worden nergens naartoe geüpload.",
  "faq_account_q": "Moet ik een account aanmaken?",
@@ -31,10 +31,10 @@
   "browse": "Bekijk alle tools",
   "open_tool": "Tool openen"
  },
- "home_title": "ThePixtool — 100% gratis online tools: PDF, afbeeldingen, cv, QR en facturen",
- "home_desc": "ThePixtool is een hub met 100% gratis online tools. Converteer JPG naar PDF, comprimeer pdf's naar 50KB of 100KB, voeg pdf's samen en bewerk ze, maak cv's, QR-codes en facturen — geen login, geen watermerk, geen upload. Alles in je browser.",
- "why_h": "Waarom ThePixtool anders is",
- "why_lead": "De meeste gratis toolwebsites beperken je tot twee of drie taken per dag, stempelen een watermerk op je bestanden of vragen je om je aan te melden voordat je iets kunt downloaden. ThePixtool doet daar niets van.",
+ "home_title": "Qyzera — 100% gratis online tools: PDF, afbeeldingen, cv, QR en facturen",
+ "home_desc": "Qyzera is een hub met 100% gratis online tools. Converteer JPG naar PDF, comprimeer pdf's naar 50KB of 100KB, voeg pdf's samen en bewerk ze, maak cv's, QR-codes en facturen — geen login, geen watermerk, geen upload. Alles in je browser.",
+ "why_h": "Waarom Qyzera anders is",
+ "why_lead": "De meeste gratis toolwebsites beperken je tot twee of drie taken per dag, stempelen een watermerk op je bestanden of vragen je om je aan te melden voordat je iets kunt downloaden. Qyzera doet daar niets van.",
  "why_steps": [
   "Elke tool is gratis — geen dagelijkse limiet, geen watermerk, geen aanmelding.",
   "Bestanden worden in je eigen browser verwerkt en nooit naar een server geüpload.",
@@ -55,10 +55,10 @@
  },
  "faq_mobile_q": "Werkt het op mijn telefoon?",
  "faq_mobile_a": "Ja. Het werkt in de mobiele browsers van Android en iPhone, en op Windows-, Mac- en Linux-desktops. Geen app nodig.",
- "footer_line": "© 2026 ThePixtool. Elke tool blijft voor altijd gratis.",
+ "footer_line": "© 2026 Qyzera. Elke tool blijft voor altijd gratis.",
  "tools": {
   "jpg-to-pdf": {
-   "title": "JPG naar PDF converter — Gratis, geen upload, geen watermerk | ThePixtool",
+   "title": "JPG naar PDF converter — Gratis, geen upload, geen watermerk | Qyzera",
    "desc": "Overzetteneer JPG-, PNG-, WebP- en HEIC-foto's naar één pdf in je browser. Gratis JPG naar PDF converter zonder upload, zonder watermerk, zonder aanmelding — je afbeeldingen verlaten je apparaat nooit.",
    "h1": "JPG naar PDF converter",
    "sub": "Voeg JPG-, PNG- of WebP-afbeeldingen samen tot een strakke pdf. Gratis, geen watermerk, en alles gebeurt in je browser — je foto's verlaten je apparaat nooit.",
@@ -75,7 +75,7 @@
    ]
   },
   "pdf-to-jpg": {
-   "title": "PDF naar JPG converter — Gratis, privé, geen watermerk | ThePixtool",
+   "title": "PDF naar JPG converter — Gratis, privé, geen watermerk | Qyzera",
    "desc": "Overzetteneer pdf-pagina's naar JPG- of PNG-afbeeldingen rechtstreeks in je browser. Gratis PDF naar JPG converter zonder upload, zonder watermerk, zonder aanmelding. Download pagina voor pagina of alles als ZIP.",
    "h1": "PDF naar JPG converter",
    "sub": "Maak van elke pdf-pagina een JPG- of PNG-afbeelding van goede kwaliteit. Gratis, geen watermerk, en je pdf verlaat je apparaat nooit — alles gebeurt in je browser.",
@@ -92,7 +92,7 @@
    ]
   },
   "compress-pdf": {
-   "title": "PDF comprimeren naar 50KB, 100KB of 2MB — Gratis & privé | ThePixtool",
+   "title": "PDF comprimeren naar 50KB, 100KB of 2MB — Gratis & privé | Qyzera",
    "desc": "Comprimeer een pdf naar een exacte grootte: 50KB, 100KB, 200KB, 500KB, 1MB of 2MB. Gratis pdf-compressor zonder upload, zonder watermerk, zonder aanmelding — bestanden worden in je browser verwerkt.",
    "h1": "PDF comprimeren naar een exacte grootte",
    "sub": "Heb je een pdf onder de 50KB nodig voor een overheidsformulier, 100KB voor een visaportaal of 2MB voor een uploadveld? Kies het doel, voeg het bestand toe en de compressor daalt door de kwaliteitsniveaus tot het past. Alles werkt in je browser.",
@@ -109,7 +109,7 @@
    ]
   },
   "compress-image": {
-   "title": "Afbeelding comprimeren naar 50KB, 100KB of elke grootte — Gratis & privé | ThePixtool",
+   "title": "Afbeelding comprimeren naar 50KB, 100KB of elke grootte — Gratis & privé | Qyzera",
    "desc": "Comprimeer JPG- en PNG-foto's naar een doelgrootte in KB. Gratis afbeeldingscompressor zonder upload, zonder watermerk, zonder aanmelding — foto's worden in je browser verwerkt.",
    "h1": "Afbeeldingen comprimeren naar een doelgrootte",
    "sub": "Verklein JPG- en PNG-foto's naar 50KB, 100KB, 200KB of elke doel die je zet. Gratis, geen watermerk, en je foto's verlaten je apparaat nooit — alles gebeurt in je browser.",
@@ -126,7 +126,7 @@
    ]
   },
   "merge-pdf": {
-   "title": "PDF samenvoegen, PDF splitsen & pagina's ordenen — Gratis & privé | ThePixtool",
+   "title": "PDF samenvoegen, PDF splitsen & pagina's ordenen — Gratis & privé | Qyzera",
    "desc": "Voeg meerdere pdf-bestanden samen tot één, splits een pdf op paginabereiken, of verwijder, draai en herschik pagina's. Gratis pdf-editor in de browser, zonder upload, zonder watermerk, zonder aanmelding.",
    "h1": "PDF samenvoegen, splitsen & ordenen",
    "sub": "Combineer pdf's tot één, haal de pagina's eruit die je nodig hebt, of verwijder, draai en herschik pagina's. Gratis, geen watermerk, en je bestanden verlaten je browser nooit.",
@@ -143,7 +143,7 @@
    ]
   },
   "edit-pdf": {
-   "title": "PDF online bewerken — Tekst & e-handtekening toevoegen, gratis & privé | ThePixtool",
+   "title": "PDF online bewerken — Tekst & e-handtekening toevoegen, gratis & privé | Qyzera",
    "desc": "Bewerk een pdf in je browser: voeg overal op de pagina tekst toe, markeer en teken je e-handtekening. Gratis pdf-editor zonder upload, zonder watermerk, zonder aanmelding.",
    "h1": "PDF bewerken — tekst toevoegen & ondertekenen",
    "sub": "Schrijf op elke pagina, markeer regels en teken je e-handtekening. Gratis, geen watermerk, en je pdf verlaat je browser nooit.",
@@ -160,7 +160,7 @@
    ]
   },
   "passport-photo": {
-   "title": "Pasfoto schaal aanpassen — Gratis, geen upload | ThePixtool",
+   "title": "Pasfoto schaal aanpassen — Gratis, geen upload | Qyzera",
    "desc": "Pas elk fotomaat aan naar paspoort-, visa- en identiteitsformaten: VS 2x2 inch, EU 35x45 mm, India 35x45 mm en meer. Gratis met printvel-download, zonder upload, zonder watermerk, zonder aanmelding.",
    "h1": "Paspoort- en visafoto-herschaler",
    "sub": "Snijd elke foto bij naar officiële paspoort-, visa- en identiteitsformaten — met de exacte pixelafmetingen die online formulieren vragen en een drukklaar vel. Gratis, privé, geen watermerk.",
@@ -177,7 +177,7 @@
    ]
   },
   "convert-images": {
-   "title": "HEIC, WebP & AVIF naar JPG of PNG converteren — Gratis & privé | ThePixtool",
+   "title": "HEIC, WebP & AVIF naar JPG of PNG converteren — Gratis & privé | Qyzera",
    "desc": "Overzetteneer HEIC-, WebP- en AVIF-foto's rechtstreeks in je browser naar standaard JPG of PNG. Conversie in batch tot 50 foto's. Gratis, geen upload, geen watermerk, geen aanmelding.",
    "h1": "Afbeeldingen naar JPG of PNG converteren",
    "sub": "Maak van iPhone-HEIC-foto's, WebP- en AVIF-bestanden standaard JPG of PNG dat overal opent. Batch tot 50 foto's, alles in je browser — er wordt niets geüpload.",
@@ -194,7 +194,7 @@
    ]
   },
   "resume-builder": {
-   "title": "Gratis cv-maker — Geen betaalmuur, geen aanmelding | ThePixtool",
+   "title": "Gratis cv-maker — Geen betaalmuur, geen aanmelding | Qyzera",
    "desc": "Maak gratis een strak, professioneel cv. Vul het formulier in, zie je cv live en download een pdf. Geen betaalmuur, geen watermerk, geen aanmelding — niets verlaat je browser.",
    "h1": "Gratis cv-maker",
    "sub": "Vul je gegevens in, kijk hoe je cv zichzelf opbouwt en download een strakke pdf. Helemaal gratis — geen betaalmuur bij het downloaden, geen watermerk, geen aanmelding. Alles blijft in je browser.",
@@ -211,7 +211,7 @@
    ]
   },
   "qr-generator": {
-   "title": "Gratis QR-codegenerator — PNG & SVG, geen vervaldatum, geen aanmelding | ThePixtool",
+   "title": "Gratis QR-codegenerator — PNG & SVG, geen vervaldatum, geen aanmelding | Qyzera",
    "desc": "Maak QR-codes voor links, tekst, wifi en telefoonnummers. Gratis QR-codegenerator met PNG- en SVG-download, geen vervaldatum, geen watermerk, geen aanmelding.",
    "h1": "QR-codegenerator",
    "sub": "Maak een permanente QR-code voor een link, tekst, wifi of telefoonnummer. Gratis download als hoogwaardige PNG en SVG, geen vervaldatum, geen watermerk, geen aanmelding.",
@@ -228,7 +228,7 @@
    ]
   },
   "invoice-generator": {
-   "title": "Gratis factuurgenerator — PDF-download, geen aanmelding | ThePixtool",
+   "title": "Gratis factuurgenerator — PDF-download, geen aanmelding | Qyzera",
    "desc": "Maak een professionele factuur met strak ontwerp en download hem als pdf. Gratis factuurgenerator zonder aanmelding, zonder watermerk — werkt in je browser.",
    "h1": "Factuurgenerator",
    "sub": "Maak een strakke, professionele factuur en download hem als pdf. Gratis, geen aanmelding, geen watermerk — alles blijft in je browser.",

@@ -3,33 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Convert PNG to JPG - Free &amp; Private | ThePixtool</title>
+<title>Convert PNG to JPG - Free &amp; Private | Qyzera</title>
 <meta name="description" content="Forms and upload boxes that reject PNG or demand small files want JPG. This page opens the converter with JPG already selected: drop in your PNGs, press Co">
 <meta name="robots" content="index,follow">
-<link rel="canonical" href="https://thepixtool.pages.dev/tools/convert-images/convert-png-to-jpg/">
+<link rel="canonical" href="https://qyzera.pages.dev/tools/convert-images/convert-png-to-jpg/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Convert PNG to JPG - Free &amp; Private">
 <meta property="og:description" content="Forms and upload boxes that reject PNG or demand small files want JPG. This page opens the converter with JPG already selected: drop in your PNGs, press Co">
-<meta property="og:url" content="https://thepixtool.pages.dev/tools/convert-images/convert-png-to-jpg/">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f46e5'/><text x='16' y='22' font-size='18' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'>T</text></svg>">
+<meta property="og:url" content="https://qyzera.pages.dev/tools/convert-images/convert-png-to-jpg/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f46e5'/><text x='16' y='22' font-size='18' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'>Q</text></svg>">
 <link rel="stylesheet" href="/assets/css/main.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ThePixtool Image Converter","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Convert PNG images to JPG in your browser. Free, private, smaller files instantly.""}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Qyzera Image Converter","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Convert PNG images to JPG in your browser. Free, private, smaller files instantly.""}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why convert PNG to JPG?","acceptedAnswer":{"@type":"Answer","text":"JPG files are much smaller, which matters when a form has a size limit or you are sending many pictures. JPG is also the format most photo printers and older systems expect."}},{"@type":"Question","name":"What happens to transparency?","acceptedAnswer":{"@type":"Answer","text":"JPG cannot store transparency, so transparent areas are filled with white (or the background you choose). If you need to keep transparency, keep the file as PNG."}},{"@type":"Question","name":"Is quality lost?","acceptedAnswer":{"@type":"Answer","text":"JPG is a compressed format, so at normal quality settings the difference is invisible in everyday use. The converter uses a high-quality setting to keep photos looking clean."}}]}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ThePixtool", "item": "https://thepixtool.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "Image Converter", "item": "https://thepixtool.pages.dev/tools/convert-images/"}, {"@type": "ListItem", "position": 3, "name": "Convert PNG to JPG", "item": "https://thepixtool.pages.dev/tools/convert-images/convert-png-to-jpg/"}]}
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Qyzera", "item": "https://qyzera.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "Image Converter", "item": "https://qyzera.pages.dev/tools/convert-images/"}, {"@type": "ListItem", "position": 3, "name": "Convert PNG to JPG", "item": "https://qyzera.pages.dev/tools/convert-images/convert-png-to-jpg/"}]}
 </script>
-<!-- thepixtool-preload -->
+<!-- qyzera-preload -->
   <link rel="preload" as="script" href="/assets/js/vendor/heic2any.min.js" crossorigin>
   <link rel="preload" as="script" href="/assets/js/vendor/jszip.min.js" crossorigin>
 </head>
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a class="logo" href="/"><span class="mark">T</span>ThePixtool</a>
+    <a class="logo" href="/"><span class="mark">Q</span>Qyzera</a>
     <nav>
       <a class="nav-link" href="/tools/jpg-to-pdf/">JPG to PDF</a>
       <a class="nav-link" href="/tools/compress-image/">Compress Image</a>
@@ -107,7 +107,7 @@
 
 <footer class="site-footer">
   <div class="wrap cols">
-    <div>&copy; 2026 ThePixtool. All tools free forever.</div>
+    <div>&copy; 2026 Qyzera. All tools free forever.</div>
     <div class="related">
       <a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a>
     </div>
@@ -254,7 +254,7 @@
       var z = new JSZip();
       results.forEach(function (r) { if (r.blob) z.file(r.name, r.blob); });
       return z.generateAsync({ type: 'blob', compression: 'STORE' });
-    }).then(function (b) { FWT.downloadBlob(b, 'thepixtool-converted.zip'); FWT.setStatus(statusEl, '', ''); })
+    }).then(function (b) { FWT.downloadBlob(b, 'qyzera-converted.zip'); FWT.setStatus(statusEl, '', ''); })
       .catch(function () { FWT.setStatus(statusEl, 'Could not create the ZIP. Try downloading one by one.', 'err'); })
       .then(function () { zipBtn.disabled = false; });
   });
@@ -272,7 +272,7 @@
   });
 })();
 </script>
-<script id="thepixtool-prefetch">
+<script id="qyzera-prefetch">
 (function () {
   var conn = navigator.connection || {};
   if (conn.saveData) return;
@@ -286,7 +286,7 @@
     (function (a) {
       var href = a.getAttribute('href') || '';
       if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || a.target === '_blank') return;
-      if (!/^(https?:\/\/thepixtool\.pages\.dev\/|\/)/.test(a.href)) return;
+      if (!/^(https?:\/\/qyzera\.pages\.dev\/|\/)/.test(a.href)) return;
       if (a.href.indexOf('#') !== -1 && a.pathname === location.pathname) return;
       a.addEventListener('pointerenter', function () { warm(a.href); }, { passive: true });
       a.addEventListener('touchstart', function () { warm(a.href); }, { passive: true });
