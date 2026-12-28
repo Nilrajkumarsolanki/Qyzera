@@ -53,7 +53,7 @@
   "Download all": "Tümünü indir",
   "Create PDF": "PDF oluştur"
  },
- "faq_mobile_q": "Telefonumda çalışır mı?",
+ "faq_mobile_q": "Qyzera web sitesinin tamamı telefonumda çalışır mı?",
  "faq_mobile_a": "Evet. Android ve iPhone mobil tarayıcılarında, ayrıca Windows, Mac ve Linux masaüstlerinde çalışır. Uygulama kurmanıza gerek yok.",
  "footer_line": "© 2026 Qyzera. Her araç sonsuza dek ücretsiz kalır.",
  "tools": {
@@ -212,9 +212,9 @@
   },
   "qr-generator": {
    "title": "Ücretsiz QR kod oluşturucu — PNG ve SVG, süresiz, kayıt yok | Qyzera",
-   "desc": "Bağlantılar, metin, Wi-Fi ve telefon numaraları için QR kodu oluşturun. PNG ve SVG indirmeli ücretsiz QR kod oluşturucu: süresiz, filigran yok, kayıt yok.",
+   "desc": "Bağlantılar, metin, Wi-Fi, telefon numaraları, UPI ödemeleri ve WhatsApp sohbetleri için QR kodları oluşturun. Ücretsiz QR kod oluşturucu, PNG ve SVG indirme, son kullanma yok, filigran yok, kayıt yok.",
    "h1": "QR kod oluşturucu",
-   "sub": "Bir bağlantı, metin, Wi-Fi veya telefon numarası için kalıcı bir QR kodu oluşturun. Ücretsiz, yüksek çözünürlüklü PNG ve SVG indirmesi, süresiz, filigran yok, kayıt yok.",
+   "sub": "Bağlantı, metin, Wi-Fi, telefon numarası, UPI ödemesi veya WhatsApp sohbeti için kalıcı QR kodu oluşturun. Ücretsiz, yüksek çözünürlüklü PNG ve SVG indirme, son kullanma yok, filigran yok, kayıt yok.",
    "q1": "Bu QR kodları gerçekten kalıcı mı?",
    "a1": "Evet. QR kodu içeriğinizi doğrudan kodlar, bu yüzden sonsuza dek çalışır. Hesap yok, izleme yönlendirmesi yok, onu sonradan kapatabilecek aylık ücret yok.",
    "q2": "QR kodu büyük yazdırabilir miyim?",
@@ -290,7 +290,7 @@
   "Blue ink": "Mavi mürekkep",
   "City, country": "Şehir, ülke",
   "Clear all": "Tümünü temizle",
-  "Clear": "Temizlemek",
+  "Clear": "Temizle",
   "Click to choose a file or drag & drop. One PDF at a time.": "Bir dosya seçmek için tıklayın veya sürükleyip bırakın. Her seferinde bir PDF.",
   "Click to choose a photo or drag & drop. Taken against a plain background.": "Bir fotoğraf seçmek için tıklayın veya sürükleyip bırakın. Sade bir arka plan önünde çekilmiş.",
   "Click to choose files or drag & drop. HEIC, WebP, AVIF, JPG, PNG. Up to 50.": "Dosyaları seçmek için tıklayın veya sürükleyip bırakın. HEIC, WebP, AVIF, JPG, PNG. 50'ye kadar.",
@@ -304,7 +304,7 @@
   "Convert to PDF": "PDF'ye dönüştür",
   "Convert to images": "Resimlere dönüştür",
   "Currency": "Para birimi",
-  "Custom:": "Gelenek:",
+  "Custom:": "Özel:",
   "Description": "Tanım",
   "Download PDF": "PDF'yi indir",
   "Download PDF invoice": "PDF faturasını indir",
@@ -410,6 +410,12 @@
   "+ Add": "+ Ekle",
   "+ Add item": "+ Öğe ekle",
   "Choose Add text, Highlight or Draw above, then click on the page.": "Yukarıdan Metin ekle, Vurgula veya Çiz seçin, sonra sayfaya tıklayın.",
-  "Highlight": "Vurgula"
+  "Highlight": "Vurgula",
+  "UPI Payment": "UPI Ödemesi",
+  "Payee name": "Alıcının adı",
+  "Amount (₹)": "Tutar (₹)",
+  "Note (optional)": "Not (isteğe bağlı)",
+  "WhatsApp number": "WhatsApp numarası",
+  "Message (optional)": "Mesaj (isteğe bağlı)"
  }
 }

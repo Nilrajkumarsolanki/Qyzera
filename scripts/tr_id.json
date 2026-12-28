@@ -53,7 +53,7 @@
   "Download all": "Unduh semua",
   "Create PDF": "Buat PDF"
  },
- "faq_mobile_q": "Apakah ini berjalan di ponsel saya?",
+ "faq_mobile_q": "Apakah seluruh situs web Qyzera berjalan di ponsel saya?",
  "faq_mobile_a": "Ya. Berjalan di browser seluler Android dan iPhone, serta desktop Windows, Mac, dan Linux. Tidak perlu memasang aplikasi.",
  "footer_line": "© 2026 Qyzera. Setiap alat tetap gratis selamanya.",
  "tools": {
@@ -212,9 +212,9 @@
   },
   "qr-generator": {
    "title": "Generator kode QR gratis — PNG & SVG, tanpa kedaluwarsa, tanpa pendaftaran | Qyzera",
-   "desc": "Buat kode QR untuk tautan, teks, Wi-Fi, dan nomor telepon. Generator kode QR gratis dengan unduhan PNG dan SVG, tanpa kedaluwarsa, tanpa watermark, tanpa pendaftaran.",
+   "desc": "Buat kode QR untuk tautan, teks, Wi-Fi, nomor telepon, pembayaran UPI, dan obrolan WhatsApp. Generator kode QR gratis dengan unduhan PNG dan SVG, tanpa masa berlaku, tanpa tanda air, tanpa pendaftaran.",
    "h1": "Generator kode QR",
-   "sub": "Buat kode QR permanen untuk tautan, teks, Wi-Fi, atau nomor telepon. Unduhan gratis dalam PNG dan SVG resolusi tinggi, tanpa kedaluwarsa, tanpa watermark, tanpa pendaftaran.",
+   "sub": "Buat kode QR permanen untuk tautan, teks, Wi-Fi, nomor telepon, pembayaran UPI, atau obrolan WhatsApp. Gratis, unduhan PNG dan SVG resolusi tinggi, tanpa masa berlaku, tanpa tanda air, tanpa pendaftaran.",
    "q1": "Apakah kode QR ini benar-benar permanen?",
    "a1": "Ya. Kode QR mengkodekan isi Anda secara langsung, jadi tetap berfungsi selamanya. Tidak ada akun, tidak ada pengalihan pelacakan, tidak ada biaya bulanan yang bisa mematikannya nanti.",
    "q2": "Bisakah saya mencetak kode QR berukuran besar?",
@@ -290,7 +290,7 @@
   "Blue ink": "Tinta biru",
   "City, country": "Kota, negara",
   "Clear all": "Hapus semuanya",
-  "Clear": "Jernih",
+  "Clear": "Bersihkan",
   "Click to choose a file or drag & drop. One PDF at a time.": "Klik untuk memilih file atau drag & drop. Satu PDF dalam satu waktu.",
   "Click to choose a photo or drag & drop. Taken against a plain background.": "Klik untuk memilih foto atau drag & drop. Diambil dengan latar belakang polos.",
   "Click to choose files or drag & drop. HEIC, WebP, AVIF, JPG, PNG. Up to 50.": "Klik untuk memilih file atau drag & drop. HEIC, WebP, AVIF, JPG, PNG. Hingga 50.",
@@ -304,7 +304,7 @@
   "Convert to PDF": "Konversikan ke PDF",
   "Convert to images": "Konversikan ke gambar",
   "Currency": "Mata uang",
-  "Custom:": "Kebiasaan:",
+  "Custom:": "Kustom:",
   "Description": "Keterangan",
   "Download PDF": "Unduh PDF",
   "Download PDF invoice": "Unduh faktur PDF",
@@ -410,6 +410,12 @@
   "+ Add": "+ Tambah",
   "+ Add item": "+ Tambah item",
   "Choose Add text, Highlight or Draw above, then click on the page.": "Pilih Tambah teks, Sorot, atau Gambar di atas, lalu klik halaman.",
-  "Highlight": "Sorot"
+  "Highlight": "Sorot",
+  "UPI Payment": "Pembayaran UPI",
+  "Payee name": "Nama penerima",
+  "Amount (₹)": "Jumlah (₹)",
+  "Note (optional)": "Catatan (opsional)",
+  "WhatsApp number": "Nomor WhatsApp",
+  "Message (optional)": "Pesan (opsional)"
  }
 }

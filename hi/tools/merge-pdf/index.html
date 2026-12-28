@@ -242,7 +242,7 @@
       });
     }).then(function (bytes) {
       mergeBlob = new Blob([bytes], { type: 'application/pdf' });
-      mergeLine.textContent = 'Merged! ' + mergeFiles.length + ' files \u00b7 ' + FWT.formatBytes(mergeBlob.size);
+      mergeLine.textContent = 'मर्ज हो गया! ' + mergeFiles.length + ' files \u00b7 ' + FWT.formatBytes(mergeBlob.size);
       mergeResult.classList.add('show');
       FWT.setStatus(mergeStatus, '', '');
     }).catch(function (err) {
@@ -408,7 +408,6 @@
     orgList.appendChild(row);
   }
 
-
   function placeholderThumb(k) {
     var c = document.createElement('canvas');
     c.width = 92; c.height = 120;
@@ -462,7 +461,7 @@
         ? ('पहले ' + count + ' / ' + orgPages.length + ' pages. Saving works on all ' + orgPages.length + ' पेज तक; घुमाना, हटाना और क्रम बदलना जो दिख रहा है उसी पर लागू होगा.')
         : '';
       if (failed === count && count > 0) {
-        FWT.setStatus(orgStatus, 'इस PDF के प्रीव्यू नहीं बन सके.', 'err');
+        FWT.setStatus(orgStatus, 'Previews could not be drawn, but saving still works.', 'err');
       } else {
         FWT.setStatus(orgStatus, '', '');
       }
@@ -514,7 +513,7 @@
     }).then(function (bytes) {
       orgBlob = new Blob([bytes], { type: 'application/pdf' });
       var kept = orgPages.filter(function (p) { return !p.deleted; }).length;
-      orgLine.textContent = 'Saved! ' + kept + ' / ' + orgPages.length + ' pages \u00b7 ' + FWT.formatBytes(orgBlob.size);
+      orgLine.textContent = 'सेव हो गया! ' + kept + ' / ' + orgPages.length + ' pages \u00b7 ' + FWT.formatBytes(orgBlob.size);
       orgResult.classList.add('show');
       FWT.setStatus(orgStatus, '', '');
     }).catch(function (err) {

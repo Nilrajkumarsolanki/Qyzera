@@ -226,9 +226,9 @@
  },
  "qr-generator": {
   "title": "Free QR Code Generator — PNG &amp; SVG, No Expiry, No Sign-Up | Qyzera",
-  "desc": "Create QR codes for links, text, Wi-Fi and phone numbers. Free QR code generator with PNG and SVG download, no expiry, no watermark, no sign-up.",
+  "desc": "Create QR codes for links, text, Wi-Fi, phone numbers, UPI payments and WhatsApp chats. Free QR code generator with PNG and SVG download, no expiry, no watermark, no sign-up.",
   "h1": "QR Code Generator",
-  "sub": "Make a permanent QR code for a link, text, Wi-Fi or phone number. Free, high-resolution PNG and SVG download, no expiry, no watermark, no sign-up.",
+  "sub": "Make a permanent QR code for a link, text, Wi-Fi, phone number, UPI payment or WhatsApp chat. Free, high-resolution PNG and SVG download, no expiry, no watermark, no sign-up.",
   "steps": [
    "Choose what the QR code should do: open a website, show text, join Wi-Fi or call a number.",
    "Fill in the details and pick the size and colors you want.",

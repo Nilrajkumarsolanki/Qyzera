@@ -53,7 +53,7 @@
   "Download all": "Scarica tutto",
   "Create PDF": "Crea PDF"
  },
- "faq_mobile_q": "Funziona sul mio telefono?",
+ "faq_mobile_q": "Tutto il sito Qyzera funziona anche sul mio telefono?",
  "faq_mobile_a": "Sì. Funziona nei browser mobili di Android e iPhone, e su Windows, Mac e Linux desktop. Nessuna app da installare.",
  "footer_line": "© 2026 Qyzera. Ogni strumento resta gratuito per sempre.",
  "tools": {
@@ -212,9 +212,9 @@
   },
   "qr-generator": {
    "title": "Generatore di codici QR gratuito — PNG e SVG, senza scadenza, nessuna registrazione | Qyzera",
-   "desc": "Crea codici QR per link, testo, Wi-Fi e numeri di telefono. Generatore di codici QR gratuito con download PNG e SVG, senza scadenza, nessun watermark, nessuna registrazione.",
+   "desc": "Crea codici QR per link, testo, Wi-Fi, numeri di telefono, pagamenti UPI e chat WhatsApp. Generatore di codici QR gratuito con download PNG e SVG, senza scadenza, senza filigrana, senza registrazione.",
    "h1": "Generatore di codici QR",
-   "sub": "Crea un codice QR permanente per un link, un testo, un Wi-Fi o un numero di telefono. Download gratuito in PNG e SVG alta risoluzione, senza scadenza, nessun watermark, nessuna registrazione.",
+   "sub": "Crea un codice QR permanente per un link, testo, Wi-Fi, numero di telefono, pagamento UPI o chat WhatsApp. Gratuito, download PNG e SVG in alta risoluzione, senza scadenza, senza filigrana, senza registrazione.",
    "q1": "Questi codici QR sono davvero permanenti?",
    "a1": "Sì. Il codice QR codifica il tuo contenuto direttamente, quindi funziona per sempre. Nessun account, nessun reindirizzamento di tracciamento, nessun canone mensile che potrebbe spegnerlo più tardi.",
    "q2": "Posso stampare il codice QR in grande?",
@@ -290,7 +290,7 @@
   "Blue ink": "Inchiostro blu",
   "City, country": "Città, paese",
   "Clear all": "Cancella tutto",
-  "Clear": "Chiaro",
+  "Clear": "Cancella",
   "Click to choose a file or drag & drop. One PDF at a time.": "Fare clic per scegliere un file o trascinare e rilasciare. Un PDF alla volta.",
   "Click to choose a photo or drag & drop. Taken against a plain background.": "Fai clic per scegliere una foto o trascina e rilascia. Preso contro uno sfondo semplice.",
   "Click to choose files or drag & drop. HEIC, WebP, AVIF, JPG, PNG. Up to 50.": "Fare clic per scegliere i file o trascinare e rilasciare. HEIC, WebP, AVIF, JPG, PNG. Fino a 50.",
@@ -304,7 +304,7 @@
   "Convert to PDF": "Converti in PDF",
   "Convert to images": "Converti in immagini",
   "Currency": "Valuta",
-  "Custom:": "Costume:",
+  "Custom:": "Personalizzato:",
   "Description": "Descrizione",
   "Download PDF": "Scarica PDF",
   "Download PDF invoice": "Scarica la fattura in PDF",
@@ -410,6 +410,12 @@
   "+ Add": "+ Aggiungi",
   "+ Add item": "+ Aggiungi voce",
   "Choose Add text, Highlight or Draw above, then click on the page.": "Scegli Aggiungi testo, Evidenzia o Disegna sopra, poi clicca sulla pagina.",
-  "Highlight": "Evidenzia"
+  "Highlight": "Evidenzia",
+  "UPI Payment": "Pagamento UPI",
+  "Payee name": "Nome del beneficiario",
+  "Amount (₹)": "Importo (₹)",
+  "Note (optional)": "Nota (facoltativa)",
+  "WhatsApp number": "Numero WhatsApp",
+  "Message (optional)": "Messaggio (facoltativo)"
  }
 }

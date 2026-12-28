@@ -15,7 +15,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Qyzera PDF to JPG Converter","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description": "แปลงหน้า PDF เป็นภาพ JPG หรือ PNG ในเบราว์เซอร์ของคุณโดยตรง ตัวแปลง PDF เป็น JPG ฟรี ไม่อัปโหลด ไม่มีลายน้ำ ไม่ต้องสมัคร ดาวน์โหลดทีละหน้าหรือทั้งหมดเป็น ZIP"}
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type": "Question", "name": "PDF ของฉันถูกอัปโหลดไปที่ใดหรือไม่?", "acceptedAnswer": {"@type": "Answer", "text": "ไม่ PDF ของคุณถูกเปิดและวาดภายในเบราว์เซอร์ของคุณเอง ไม่มีอะไรถูกอัปโหลดหรือเก็บไว้ที่ใด"}},{"@type": "Question", "name": "แปลง PDF ที่มีรหัสผ่านได้ไหม?", "acceptedAnswer": {"@type": "Answer", "text": "คุณแปลง PDF ที่เปิดได้โดยไม่ต้องใช้รหัสผ่าน ถ้า PDF ขอรหัสผ่านเพื่อเปิด ให้เอารหัสออกก่อน (ในแอปที่คุณสร้างมัน) แล้วค่อยแปลงที่นี่"}},{"@type": "Question", "name": "เลือกคุณภาพแบบไหนดี?", "acceptedAnswer": {"@type": "Answer", "text": "ปกติเหมาะสำหรับแชร์และดู สูงดีสำหรับพิมพ์ สูงสุดให้ภาพคมที่สุดแต่ไฟล์ใหญ่กว่า จึงใช้เวลานิดหน่อย"}},{"@type": "Question", "name": "ใช้ได้บนโทรศัพท์ของฉันไหม?", "acceptedAnswer": {"@type": "Answer", "text": "ใช้ได้ ทำงานบนเบราว์เซอร์มือถือของ Android และ iPhone รวมถึงคอมพิวเตอร์ Windows, Mac และ Linux ไม่ต้องติดตั้งแอป"}}]} </script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type": "Question", "name": "PDF ของฉันถูกอัปโหลดไปที่ใดหรือไม่?", "acceptedAnswer": {"@type": "Answer", "text": "ไม่ PDF ของคุณถูกเปิดและวาดภายในเบราว์เซอร์ของคุณเอง ไม่มีอะไรถูกอัปโหลดหรือเก็บไว้ที่ใด"}},{"@type": "Question", "name": "แปลง PDF ที่มีรหัสผ่านได้ไหม?", "acceptedAnswer": {"@type": "Answer", "text": "คุณแปลง PDF ที่เปิดได้โดยไม่ต้องใช้รหัสผ่าน ถ้า PDF ขอรหัสผ่านเพื่อเปิด ให้เอารหัสออกก่อน (ในแอปที่คุณสร้างมัน) แล้วค่อยแปลงที่นี่"}},{"@type": "Question", "name": "เลือกคุณภาพแบบไหนดี?", "acceptedAnswer": {"@type": "Answer", "text": "ปกติเหมาะสำหรับแชร์และดู สูงดีสำหรับพิมพ์ สูงสุดให้ภาพคมที่สุดแต่ไฟล์ใหญ่กว่า จึงใช้เวลานิดหน่อย"}},{"@type": "Question", "name": "เว็บไซต์ Qyzera ทั้งหมดใช้ได้บนโทรศัพท์ของฉันไหม?", "acceptedAnswer": {"@type": "Answer", "text": "ใช้ได้ ทำงานบนเบราว์เซอร์มือถือของ Android และ iPhone รวมถึงคอมพิวเตอร์ Windows, Mac และ Linux ไม่ต้องติดตั้งแอป"}}]} </script>
 <!-- qyzera-preload -->
   <link rel="preload" as="script" href="/assets/js/vendor/pdf.min.js" crossorigin>
   <link rel="preload" as="script" href="/assets/js/vendor/pdf.worker.min.js" crossorigin>
@@ -67,7 +67,7 @@
 
       <div class="btn-row">
         <button id="convertBtn" class="btn primary" disabled>แปลงเป็นรูปภาพ</button>
-        <button id="clearBtn" class="btn" disabled>ชัดเจน</button>
+        <button id="clearBtn" class="btn" disabled>ล้าง</button>
       </div>
       <progress id="progress" value="0" max="100" style="display:none"></progress>
       <div id="status" class="status"></div>
@@ -87,7 +87,7 @@
 
     <section class="section faq">
       <h2>คำถามที่พบบ่อย</h2>
-      <details open><summary>PDF ของฉันถูกอัปโหลดไปที่ใดหรือไม่?</summary><p>ไม่ PDF ของคุณถูกเปิดและวาดภายในเบราว์เซอร์ของคุณเอง ไม่มีอะไรถูกอัปโหลดหรือเก็บไว้ที่ใด</p></details><details><summary>แปลง PDF ที่มีรหัสผ่านได้ไหม?</summary><p>คุณแปลง PDF ที่เปิดได้โดยไม่ต้องใช้รหัสผ่าน ถ้า PDF ขอรหัสผ่านเพื่อเปิด ให้เอารหัสออกก่อน (ในแอปที่คุณสร้างมัน) แล้วค่อยแปลงที่นี่</p></details><details><summary>เลือกคุณภาพแบบไหนดี?</summary><p>ปกติเหมาะสำหรับแชร์และดู สูงดีสำหรับพิมพ์ สูงสุดให้ภาพคมที่สุดแต่ไฟล์ใหญ่กว่า จึงใช้เวลานิดหน่อย</p></details><details><summary>ใช้ได้บนโทรศัพท์ของฉันไหม?</summary><p>ใช้ได้ ทำงานบนเบราว์เซอร์มือถือของ Android และ iPhone รวมถึงคอมพิวเตอร์ Windows, Mac และ Linux ไม่ต้องติดตั้งแอป</p></details>
+      <details open><summary>PDF ของฉันถูกอัปโหลดไปที่ใดหรือไม่?</summary><p>ไม่ PDF ของคุณถูกเปิดและวาดภายในเบราว์เซอร์ของคุณเอง ไม่มีอะไรถูกอัปโหลดหรือเก็บไว้ที่ใด</p></details><details><summary>แปลง PDF ที่มีรหัสผ่านได้ไหม?</summary><p>คุณแปลง PDF ที่เปิดได้โดยไม่ต้องใช้รหัสผ่าน ถ้า PDF ขอรหัสผ่านเพื่อเปิด ให้เอารหัสออกก่อน (ในแอปที่คุณสร้างมัน) แล้วค่อยแปลงที่นี่</p></details><details><summary>เลือกคุณภาพแบบไหนดี?</summary><p>ปกติเหมาะสำหรับแชร์และดู สูงดีสำหรับพิมพ์ สูงสุดให้ภาพคมที่สุดแต่ไฟล์ใหญ่กว่า จึงใช้เวลานิดหน่อย</p></details><details><summary>เว็บไซต์ Qyzera ทั้งหมดใช้ได้บนโทรศัพท์ของฉันไหม?</summary><p>ใช้ได้ ทำงานบนเบราว์เซอร์มือถือของ Android และ iPhone รวมถึงคอมพิวเตอร์ Windows, Mac และ Linux ไม่ต้องติดตั้งแอป</p></details>
     
 
     <section class="section">

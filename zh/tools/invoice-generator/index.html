@@ -24,7 +24,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Qyzera Invoice Generator","applicationCategory":"BusinessApplication","operatingSystem":"Any (browser-based)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description": "创建排版整洁的专业账单并下载为 PDF。免费账单生成器:无需注册、无水印 — 在您的浏览器中运行。"}
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type": "Question", "name": "我的账单信息会被上传到某处吗?", "acceptedAnswer": {"@type": "Answer", "text": "不会。一切都留在这个浏览器标签页中。不会有任何内容发送到服务器,关闭标签页就会清除。离开前请下载您的 PDF。"}},{"@type": "Question", "name": "生成的账单有法律效力吗?", "acceptedAnswer": {"@type": "Answer", "text": "包含您的信息、客户信息、账单编号和日期的清晰账单,在大多数国家都是标准商业文件。请自行保存记录;税务方面的当地规则(如增值税登记)取决于您所在的国家。"}},{"@type": "Question", "name": "在手机上能用吗?", "acceptedAnswer": {"@type": "Answer", "text": "可以。在 Android 和 iPhone 上,以及 Windows、Mac 和 Linux 浏览器中创建并下载账单。"}},{"@type": "Question", "name": "在手机上能用吗?", "acceptedAnswer": {"@type": "Answer", "text": "可以。支持 Android 和 iPhone 的移动浏览器,以及 Windows、Mac、Linux 桌面。无需安装任何应用。"}}]} </script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type": "Question", "name": "我的账单信息会被上传到某处吗?", "acceptedAnswer": {"@type": "Answer", "text": "不会。一切都留在这个浏览器标签页中。不会有任何内容发送到服务器,关闭标签页就会清除。离开前请下载您的 PDF。"}},{"@type": "Question", "name": "生成的账单有法律效力吗?", "acceptedAnswer": {"@type": "Answer", "text": "包含您的信息、客户信息、账单编号和日期的清晰账单,在大多数国家都是标准商业文件。请自行保存记录;税务方面的当地规则(如增值税登记)取决于您所在的国家。"}},{"@type": "Question", "name": "在手机上能用吗?", "acceptedAnswer": {"@type": "Answer", "text": "可以。在 Android 和 iPhone 上,以及 Windows、Mac 和 Linux 浏览器中创建并下载账单。"}},{"@type": "Question", "name": "Qyzera 整个网站在手机上也能用吗?", "acceptedAnswer": {"@type": "Answer", "text": "可以。支持 Android 和 iPhone 的移动浏览器,以及 Windows、Mac、Linux 桌面。无需安装任何应用。"}}]} </script>
 <!-- qyzera-preload -->
   <link rel="preload" as="script" href="/assets/js/vendor/jspdf.umd.min.js" crossorigin>
 </head>
@@ -95,7 +95,7 @@
 
     <section class="section faq">
       <h2>常见问题</h2>
-      <details open><summary>我的账单信息会被上传到某处吗?</summary><p>不会。一切都留在这个浏览器标签页中。不会有任何内容发送到服务器,关闭标签页就会清除。离开前请下载您的 PDF。</p></details><details><summary>生成的账单有法律效力吗?</summary><p>包含您的信息、客户信息、账单编号和日期的清晰账单,在大多数国家都是标准商业文件。请自行保存记录;税务方面的当地规则(如增值税登记)取决于您所在的国家。</p></details><details><summary>在手机上能用吗?</summary><p>可以。在 Android 和 iPhone 上,以及 Windows、Mac 和 Linux 浏览器中创建并下载账单。</p></details><details><summary>在手机上能用吗?</summary><p>可以。支持 Android 和 iPhone 的移动浏览器,以及 Windows、Mac、Linux 桌面。无需安装任何应用。</p></details>
+      <details open><summary>我的账单信息会被上传到某处吗?</summary><p>不会。一切都留在这个浏览器标签页中。不会有任何内容发送到服务器,关闭标签页就会清除。离开前请下载您的 PDF。</p></details><details><summary>生成的账单有法律效力吗?</summary><p>包含您的信息、客户信息、账单编号和日期的清晰账单,在大多数国家都是标准商业文件。请自行保存记录;税务方面的当地规则(如增值税登记)取决于您所在的国家。</p></details><details><summary>在手机上能用吗?</summary><p>可以。在 Android 和 iPhone 上,以及 Windows、Mac 和 Linux 浏览器中创建并下载账单。</p></details><details><summary>Qyzera 整个网站在手机上也能用吗?</summary><p>可以。支持 Android 和 iPhone 的移动浏览器,以及 Windows、Mac、Linux 桌面。无需安装任何应用。</p></details>
     
 
     <section class="section">
@@ -183,9 +183,9 @@
   function refresh() {
     var c = calc();
     $('totalsBox').innerHTML =
-      '<div><span>Subtotal</span><strong>' + money(c.sub) + '</strong></div>' +
-      '<div><span>Tax (' + ($('taxPct').value || 0) + '%)</span><strong>' + money(c.tax) + '</strong></div>' +
-      '<div class="grand"><span>Total</span><span>' + money(c.total) + '</span></div>';
+      '<div><span>小计</span><strong>' + money(c.sub) + '</strong></div>' +
+      '<div><span>税 (' + ($('taxPct').value || 0) + '%)</span><strong>' + money(c.tax) + '</strong></div>' +
+      '<div class="grand"><span>总计</span><span>' + money(c.total) + '</span></div>';
   }
 
   ['taxPct'].forEach(function (id) { $(id).addEventListener('input', refresh); });

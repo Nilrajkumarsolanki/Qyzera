@@ -53,7 +53,7 @@
   "Download all": "すべてダウンロード",
   "Create PDF": "PDFを作成"
  },
- "faq_mobile_q": "スマホでも使えますか?",
+ "faq_mobile_q": "Qyzeraのサイト全体はスマホでも使えますか?",
  "faq_mobile_a": "はい。AndroidとiPhoneのモバイルブラウザ、およびWindows・Mac・Linuxのデスクトップで動きます。アプリのインストールは不要です。",
  "footer_line": "© 2026 Qyzera. すべてのツールは永久に無料です。",
  "tools": {
@@ -212,9 +212,9 @@
   },
   "qr-generator": {
    "title": "無料QRコード作成 — PNG・SVG、無期限、登録なし | Qyzera",
-   "desc": "リンク・テキスト・Wi-Fi・電話番号のQRコードを作成。PNG・SVGダウンロード対応の無料QRコード作成ツール、無期限、透かしなし、登録なし。",
+   "desc": "リンク、テキスト、Wi-Fi、電話番号、UPI送金、WhatsAppチャットのQRコードを作成。無料のQRコードジェネレーター、PNG・SVGダウンロード、期限切れなし、透かしなし、登録不要。",
    "h1": "QRコード作成ツール",
-   "sub": "リンク、テキスト、Wi-Fi、電話番号用の永久に使えるQRコードを作成。高解像度PNG・SVGの無料ダウンロード、無期限、透かしなし、登録なし。",
+   "sub": "リンク、テキスト、Wi-Fi、電話番号、UPI送金、WhatsAppチャット用の永久QRコードを作成。無料、高解像度のPNG・SVGダウンロード、期限切れなし、透かしなし、登録不要。",
    "q1": "このQRコードは本当に永久に使えますか?",
    "a1": "はい。QRコードは内容を直接符号化するので、永遠に機能します。アカウントも、トラッキング用のリダイレクトも、後で無効化されうる月額料金もありません。",
    "q2": "QRコードを大きく印刷できますか?",
@@ -410,6 +410,12 @@
   "+ Add": "+ 追加",
   "+ Add item": "+ 項目を追加",
   "Choose Add text, Highlight or Draw above, then click on the page.": "上の「テキスト追加」「ハイライト」「描画」から選び、ページをクリックします。",
-  "Highlight": "ハイライト"
+  "Highlight": "ハイライト",
+  "UPI Payment": "UPI 送金",
+  "Payee name": "受取人の名前",
+  "Amount (₹)": "金額 (₹)",
+  "Note (optional)": "メモ (任意)",
+  "WhatsApp number": "WhatsApp番号",
+  "Message (optional)": "メッセージ (任意)"
  }
 }

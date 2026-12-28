@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PDF મર્જ</title>
+<title>PDF મર્જ કરો — મફત, અપલોડ નહીં, વોટરમાર્ક નહીં | Qyzera</title>
 <meta name="description" content="ઘણી PDF ફાઇલોને એકમાં જોડો">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://qyzera.pages.dev/gu/tools/merge-pdf/"><link rel="alternate" hreflang="x-default" href="https://qyzera.pages.dev/tools/merge-pdf/"><link rel="alternate" hreflang="en" href="https://qyzera.pages.dev/tools/merge-pdf/"><link rel="alternate" hreflang="ar" href="https://qyzera.pages.dev/ar/tools/merge-pdf/"><link rel="alternate" hreflang="bn" href="https://qyzera.pages.dev/bn/tools/merge-pdf/"><link rel="alternate" hreflang="de" href="https://qyzera.pages.dev/de/tools/merge-pdf/"><link rel="alternate" hreflang="es" href="https://qyzera.pages.dev/es/tools/merge-pdf/"><link rel="alternate" hreflang="fr" href="https://qyzera.pages.dev/fr/tools/merge-pdf/"><link rel="alternate" hreflang="gu" href="https://qyzera.pages.dev/gu/tools/merge-pdf/"><link rel="alternate" hreflang="hi" href="https://qyzera.pages.dev/hi/tools/merge-pdf/"><link rel="alternate" hreflang="id" href="https://qyzera.pages.dev/id/tools/merge-pdf/"><link rel="alternate" hreflang="it" href="https://qyzera.pages.dev/it/tools/merge-pdf/"><link rel="alternate" hreflang="ja" href="https://qyzera.pages.dev/ja/tools/merge-pdf/"><link rel="alternate" hreflang="ko" href="https://qyzera.pages.dev/ko/tools/merge-pdf/"><link rel="alternate" hreflang="nl" href="https://qyzera.pages.dev/nl/tools/merge-pdf/"><link rel="alternate" hreflang="pl" href="https://qyzera.pages.dev/pl/tools/merge-pdf/"><link rel="alternate" hreflang="pt" href="https://qyzera.pages.dev/pt/tools/merge-pdf/"><link rel="alternate" hreflang="ru" href="https://qyzera.pages.dev/ru/tools/merge-pdf/"><link rel="alternate" hreflang="th" href="https://qyzera.pages.dev/th/tools/merge-pdf/"><link rel="alternate" hreflang="tr" href="https://qyzera.pages.dev/tr/tools/merge-pdf/"><link rel="alternate" hreflang="vi" href="https://qyzera.pages.dev/vi/tools/merge-pdf/"><link rel="alternate" hreflang="zh" href="https://qyzera.pages.dev/zh/tools/merge-pdf/"><meta property="og:type" content="website">
-<meta property="og:title" content="PDF મર્જ">
+<meta property="og:title" content="PDF મર્જ કરો — મફત, અપલોડ નહીં, વોટરમાર્ક નહીં | Qyzera">
 <meta property="og:description" content="ઘણી PDF ફાઇલોને એકમાં જોડો">
 <meta property="og:url" content="https://qyzera.pages.dev/gu/tools/merge-pdf/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f46e5'/><text x='16' y='22' font-size='18' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'>Q</text></svg>">
@@ -242,7 +242,7 @@
       });
     }).then(function (bytes) {
       mergeBlob = new Blob([bytes], { type: 'application/pdf' });
-      mergeLine.textContent = 'Merged! ' + mergeFiles.length + ' files \u00b7 ' + FWT.formatBytes(mergeBlob.size);
+      mergeLine.textContent = 'મર્જ થયું! ' + mergeFiles.length + ' files \u00b7 ' + FWT.formatBytes(mergeBlob.size);
       mergeResult.classList.add('show');
       FWT.setStatus(mergeStatus, '', '');
     }).catch(function (err) {
@@ -408,7 +408,6 @@
     orgList.appendChild(row);
   }
 
-
   function placeholderThumb(k) {
     var c = document.createElement('canvas');
     c.width = 92; c.height = 120;
@@ -462,7 +461,7 @@
         ? ('પહેલા ' + count + ' / ' + orgPages.length + ' pages. Saving works on all ' + orgPages.length + ' પેજ સુધી; ફેરવવાનું, કાઢવાનું અને ક્રમ બદલવાનું જે દેખાય છે તેના પર લાગુ પડે છે.')
         : '';
       if (failed === count && count > 0) {
-        FWT.setStatus(orgStatus, 'આ PDF ના પ્રીવ્યૂ બની શક્યા નથી.', 'err');
+        FWT.setStatus(orgStatus, 'Previews could not be drawn, but saving still works.', 'err');
       } else {
         FWT.setStatus(orgStatus, '', '');
       }
@@ -514,7 +513,7 @@
     }).then(function (bytes) {
       orgBlob = new Blob([bytes], { type: 'application/pdf' });
       var kept = orgPages.filter(function (p) { return !p.deleted; }).length;
-      orgLine.textContent = 'Saved! ' + kept + ' / ' + orgPages.length + ' pages \u00b7 ' + FWT.formatBytes(orgBlob.size);
+      orgLine.textContent = 'સેવ થયું! ' + kept + ' / ' + orgPages.length + ' pages \u00b7 ' + FWT.formatBytes(orgBlob.size);
       orgResult.classList.add('show');
       FWT.setStatus(orgStatus, '', '');
     }).catch(function (err) {

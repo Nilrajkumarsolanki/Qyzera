@@ -15,7 +15,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Qyzera PDF to JPG Converter","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description": "PDF sayfalarını doğrudan tarayıcınızda JPG veya PNG görsele dönüştürün. Ücretsiz PDF'den JPG'ye dönüştürücü: yükleme yok, filigran yok, kayıt yok. Sayfa sayfa ya da hepsini ZIP olarak indirin."}
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type": "Question", "name": "PDF'im bir yere yükleniyor mu?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır. PDF'niz kendi tarayıcınızda açılır ve çizilir. Hiçbir şey yüklenmez ve hiçbir yerde saklanmaz."}},{"@type": "Question", "name": "Şifreli bir PDF'yi dönüştürebilir miyim?", "acceptedAnswer": {"@type": "Answer", "text": "Şifresiz açılan PDF'leri dönüştürebilirsiniz. Bir PDF açmak için şifre istiyorsa, önce şifreyi kaldırın (oluşturduğunuz uygulamada) ve sonra burada dönüştürün."}},{"@type": "Question", "name": "Hangi kaliteyi seçmeliyim?", "acceptedAnswer": {"@type": "Answer", "text": "Normal, paylaşmak ve görüntülemek için yeterli. Yüksek, yazdırmak için iyi. Maksimum en keskin çıktıyı verir ama dosyalar büyür, bu yüzden biraz uzun sürer."}},{"@type": "Question", "name": "Telefonumda çalışır mı?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Android ve iPhone mobil tarayıcılarında, ayrıca Windows, Mac ve Linux masaüstlerinde çalışır. Uygulama kurmanıza gerek yok."}}]} </script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type": "Question", "name": "PDF'im bir yere yükleniyor mu?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır. PDF'niz kendi tarayıcınızda açılır ve çizilir. Hiçbir şey yüklenmez ve hiçbir yerde saklanmaz."}},{"@type": "Question", "name": "Şifreli bir PDF'yi dönüştürebilir miyim?", "acceptedAnswer": {"@type": "Answer", "text": "Şifresiz açılan PDF'leri dönüştürebilirsiniz. Bir PDF açmak için şifre istiyorsa, önce şifreyi kaldırın (oluşturduğunuz uygulamada) ve sonra burada dönüştürün."}},{"@type": "Question", "name": "Hangi kaliteyi seçmeliyim?", "acceptedAnswer": {"@type": "Answer", "text": "Normal, paylaşmak ve görüntülemek için yeterli. Yüksek, yazdırmak için iyi. Maksimum en keskin çıktıyı verir ama dosyalar büyür, bu yüzden biraz uzun sürer."}},{"@type": "Question", "name": "Qyzera web sitesinin tamamı telefonumda çalışır mı?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Android ve iPhone mobil tarayıcılarında, ayrıca Windows, Mac ve Linux masaüstlerinde çalışır. Uygulama kurmanıza gerek yok."}}]} </script>
 <!-- qyzera-preload -->
   <link rel="preload" as="script" href="/assets/js/vendor/pdf.min.js" crossorigin>
   <link rel="preload" as="script" href="/assets/js/vendor/pdf.worker.min.js" crossorigin>
@@ -67,7 +67,7 @@
 
       <div class="btn-row">
         <button id="convertBtn" class="btn primary" disabled>Resimlere dönüştür</button>
-        <button id="clearBtn" class="btn" disabled>Temizlemek</button>
+        <button id="clearBtn" class="btn" disabled>Temizle</button>
       </div>
       <progress id="progress" value="0" max="100" style="display:none"></progress>
       <div id="status" class="status"></div>
@@ -87,7 +87,7 @@
 
     <section class="section faq">
       <h2>Sık sorulan sorular</h2>
-      <details open><summary>PDF'im bir yere yükleniyor mu?</summary><p>Hayır. PDF'niz kendi tarayıcınızda açılır ve çizilir. Hiçbir şey yüklenmez ve hiçbir yerde saklanmaz.</p></details><details><summary>Şifreli bir PDF'yi dönüştürebilir miyim?</summary><p>Şifresiz açılan PDF'leri dönüştürebilirsiniz. Bir PDF açmak için şifre istiyorsa, önce şifreyi kaldırın (oluşturduğunuz uygulamada) ve sonra burada dönüştürün.</p></details><details><summary>Hangi kaliteyi seçmeliyim?</summary><p>Normal, paylaşmak ve görüntülemek için yeterli. Yüksek, yazdırmak için iyi. Maksimum en keskin çıktıyı verir ama dosyalar büyür, bu yüzden biraz uzun sürer.</p></details><details><summary>Telefonumda çalışır mı?</summary><p>Evet. Android ve iPhone mobil tarayıcılarında, ayrıca Windows, Mac ve Linux masaüstlerinde çalışır. Uygulama kurmanıza gerek yok.</p></details>
+      <details open><summary>PDF'im bir yere yükleniyor mu?</summary><p>Hayır. PDF'niz kendi tarayıcınızda açılır ve çizilir. Hiçbir şey yüklenmez ve hiçbir yerde saklanmaz.</p></details><details><summary>Şifreli bir PDF'yi dönüştürebilir miyim?</summary><p>Şifresiz açılan PDF'leri dönüştürebilirsiniz. Bir PDF açmak için şifre istiyorsa, önce şifreyi kaldırın (oluşturduğunuz uygulamada) ve sonra burada dönüştürün.</p></details><details><summary>Hangi kaliteyi seçmeliyim?</summary><p>Normal, paylaşmak ve görüntülemek için yeterli. Yüksek, yazdırmak için iyi. Maksimum en keskin çıktıyı verir ama dosyalar büyür, bu yüzden biraz uzun sürer.</p></details><details><summary>Qyzera web sitesinin tamamı telefonumda çalışır mı?</summary><p>Evet. Android ve iPhone mobil tarayıcılarında, ayrıca Windows, Mac ve Linux masaüstlerinde çalışır. Uygulama kurmanıza gerek yok.</p></details>
     
 
     <section class="section">

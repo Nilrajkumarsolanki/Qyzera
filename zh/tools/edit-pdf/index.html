@@ -31,7 +31,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Qyzera PDF Editor","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description": "在浏览器中编辑 PDF:在页面任意位置添加文字、高亮标注,并绘制您的电子签名。免费 PDF 编辑器:不上传、无水印、无需注册。"}
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type": "Question", "name": "我的 PDF 会被上传到某处吗?", "acceptedAnswer": {"@type": "Answer", "text": "不会。编辑器完全在您的浏览器中运行。您的 PDF 从设备读取,在设备上编辑,由浏览器保存。"}},{"@type": "Question", "name": "能在 PDF 已有的文字里输入吗?", "acceptedAnswer": {"@type": "Answer", "text": "此编辑器把新文字、高亮和签名叠加在您的页面上。它不会改写 PDF 中已经印好的字。"}},{"@type": "Question", "name": "我的签名有法律效力吗?", "acceptedAnswer": {"@type": "Answer", "text": "电子绘制的签名在表单、协议和账单等日常文档中被广泛接受。对于法律要求公证或认证签名的文件,请遵循您所在机构的要求。"}},{"@type": "Question", "name": "在手机上能用吗?", "acceptedAnswer": {"@type": "Answer", "text": "可以。支持 Android 和 iPhone 的移动浏览器,以及 Windows、Mac、Linux 桌面。无需安装任何应用。"}}]} </script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type": "Question", "name": "我的 PDF 会被上传到某处吗?", "acceptedAnswer": {"@type": "Answer", "text": "不会。编辑器完全在您的浏览器中运行。您的 PDF 从设备读取,在设备上编辑,由浏览器保存。"}},{"@type": "Question", "name": "能在 PDF 已有的文字里输入吗?", "acceptedAnswer": {"@type": "Answer", "text": "此编辑器把新文字、高亮和签名叠加在您的页面上。它不会改写 PDF 中已经印好的字。"}},{"@type": "Question", "name": "我的签名有法律效力吗?", "acceptedAnswer": {"@type": "Answer", "text": "电子绘制的签名在表单、协议和账单等日常文档中被广泛接受。对于法律要求公证或认证签名的文件,请遵循您所在机构的要求。"}},{"@type": "Question", "name": "Qyzera 整个网站在手机上也能用吗?", "acceptedAnswer": {"@type": "Answer", "text": "可以。支持 Android 和 iPhone 的移动浏览器,以及 Windows、Mac、Linux 桌面。无需安装任何应用。"}}]} </script>
 <!-- qyzera-preload -->
   <link rel="preload" as="script" href="/assets/js/vendor/pdf.min.js" crossorigin>
   <link rel="preload" as="script" href="/assets/js/vendor/pdf.worker.min.js" crossorigin>
@@ -109,7 +109,7 @@
 
     <section class="section faq">
       <h2>常见问题</h2>
-      <details open><summary>我的 PDF 会被上传到某处吗?</summary><p>不会。编辑器完全在您的浏览器中运行。您的 PDF 从设备读取,在设备上编辑,由浏览器保存。</p></details><details><summary>能在 PDF 已有的文字里输入吗?</summary><p>此编辑器把新文字、高亮和签名叠加在您的页面上。它不会改写 PDF 中已经印好的字。</p></details><details><summary>我的签名有法律效力吗?</summary><p>电子绘制的签名在表单、协议和账单等日常文档中被广泛接受。对于法律要求公证或认证签名的文件,请遵循您所在机构的要求。</p></details><details><summary>在手机上能用吗?</summary><p>可以。支持 Android 和 iPhone 的移动浏览器,以及 Windows、Mac、Linux 桌面。无需安装任何应用。</p></details>
+      <details open><summary>我的 PDF 会被上传到某处吗?</summary><p>不会。编辑器完全在您的浏览器中运行。您的 PDF 从设备读取,在设备上编辑,由浏览器保存。</p></details><details><summary>能在 PDF 已有的文字里输入吗?</summary><p>此编辑器把新文字、高亮和签名叠加在您的页面上。它不会改写 PDF 中已经印好的字。</p></details><details><summary>我的签名有法律效力吗?</summary><p>电子绘制的签名在表单、协议和账单等日常文档中被广泛接受。对于法律要求公证或认证签名的文件,请遵循您所在机构的要求。</p></details><details><summary>Qyzera 整个网站在手机上也能用吗?</summary><p>可以。支持 Android 和 iPhone 的移动浏览器,以及 Windows、Mac、Linux 桌面。无需安装任何应用。</p></details>
     
 
     <section class="section">
@@ -426,7 +426,7 @@
       });
     }).then(function (bytes) {
       outBlob = new Blob([bytes], { type: 'application/pdf' });
-      resultLine.textContent = 'Saved! ' + FWT.formatBytes(outBlob.size);
+      resultLine.textContent = '已保存！ ' + FWT.formatBytes(outBlob.size);
       resultBox.classList.add('show');
       FWT.setStatus(statusEl, '', '');
     }).catch(function (err) {

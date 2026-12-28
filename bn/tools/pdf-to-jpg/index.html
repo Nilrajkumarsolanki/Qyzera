@@ -15,7 +15,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Qyzera PDF to JPG Converter","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description": "PDF-এর পাতা সরাসরি আপনার ব্রাউজারে JPG বা PNG ছবিতে রূপান্তর করুন। ফ্রি PDF থেকে JPG কনভার্টার: আপলোড ছাড়া, ওয়াটারমার্ক ছাড়া, রেজিস্ট্রেশন ছাড়া। পাতা ধরে বা সব ZIP-এ ডাউনলোড করুন।"}
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type": "Question", "name": "আমার PDF কি কোথাও আপলোড হয়?", "acceptedAnswer": {"@type": "Answer", "text": "না। আপনার PDF আপনার নিজের ব্রাউজারেই খোলা ও রেন্ডার হয়। কিছুই আপলোড বা কোথাও সংরক্ষিত হয় না।"}},{"@type": "Question", "name": "পাসওয়ার্ড আছে এমন PDF রূপান্তর করা যায়?", "acceptedAnswer": {"@type": "Answer", "text": "পাসওয়ার্ড ছাড়া খোলা যায় এমন PDF রূপান্তর করা যায়। যদি PDF খুলতে পাসওয়ার্ড চায়, আগে পাসওয়ার্ড সরান (যে অ্যাপে বানিয়েছেন তার মাধ্যমে), তারপর এখানে রূপান্তর করুন।"}},{"@type": "Question", "name": "কোন মান বাছব?", "acceptedAnswer": {"@type": "Answer", "text": "সাধারণ মান শেয়ার ও দেখার জন্য যথেষ্ট। উচ্চ মান প্রিন্টের জন্য ভালো। সর্বোচ্চ সবচেয়ে ধারালো ছবি দেয় কিন্তু ফাইল বড় হয়, তাই একটু বেশি সময় নেয়।"}},{"@type": "Question", "name": "আমার ফোনে কাজ করে?", "acceptedAnswer": {"@type": "Answer", "text": "হ্যাঁ। Android ও iPhone-এর মোবাইল ব্রাউজারে এবং Windows, Mac ও Linux ডেস্কটপে কাজ করে। কোনো অ্যাপ ইনস্টল করতে হয় না।"}}]} </script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type": "Question", "name": "আমার PDF কি কোথাও আপলোড হয়?", "acceptedAnswer": {"@type": "Answer", "text": "না। আপনার PDF আপনার নিজের ব্রাউজারেই খোলা ও রেন্ডার হয়। কিছুই আপলোড বা কোথাও সংরক্ষিত হয় না।"}},{"@type": "Question", "name": "পাসওয়ার্ড আছে এমন PDF রূপান্তর করা যায়?", "acceptedAnswer": {"@type": "Answer", "text": "পাসওয়ার্ড ছাড়া খোলা যায় এমন PDF রূপান্তর করা যায়। যদি PDF খুলতে পাসওয়ার্ড চায়, আগে পাসওয়ার্ড সরান (যে অ্যাপে বানিয়েছেন তার মাধ্যমে), তারপর এখানে রূপান্তর করুন।"}},{"@type": "Question", "name": "কোন মান বাছব?", "acceptedAnswer": {"@type": "Answer", "text": "সাধারণ মান শেয়ার ও দেখার জন্য যথেষ্ট। উচ্চ মান প্রিন্টের জন্য ভালো। সর্বোচ্চ সবচেয়ে ধারালো ছবি দেয় কিন্তু ফাইল বড় হয়, তাই একটু বেশি সময় নেয়।"}},{"@type": "Question", "name": "Qyzera-র পুরো ওয়েবসাইট কি আমার ফোনে কাজ করে?", "acceptedAnswer": {"@type": "Answer", "text": "হ্যাঁ। Android ও iPhone-এর মোবাইল ব্রাউজারে এবং Windows, Mac ও Linux ডেস্কটপে কাজ করে। কোনো অ্যাপ ইনস্টল করতে হয় না।"}}]} </script>
 <!-- qyzera-preload -->
   <link rel="preload" as="script" href="/assets/js/vendor/pdf.min.js" crossorigin>
   <link rel="preload" as="script" href="/assets/js/vendor/pdf.worker.min.js" crossorigin>
@@ -67,7 +67,7 @@
 
       <div class="btn-row">
         <button id="convertBtn" class="btn primary" disabled>ছবিতে রূপান্তর করুন</button>
-        <button id="clearBtn" class="btn" disabled>পরিষ্কার</button>
+        <button id="clearBtn" class="btn" disabled>মুছে ফেলুন</button>
       </div>
       <progress id="progress" value="0" max="100" style="display:none"></progress>
       <div id="status" class="status"></div>
@@ -87,7 +87,7 @@
 
     <section class="section faq">
       <h2>সাধারণ প্রশ্ন</h2>
-      <details open><summary>আমার PDF কি কোথাও আপলোড হয়?</summary><p>না। আপনার PDF আপনার নিজের ব্রাউজারেই খোলা ও রেন্ডার হয়। কিছুই আপলোড বা কোথাও সংরক্ষিত হয় না।</p></details><details><summary>পাসওয়ার্ড আছে এমন PDF রূপান্তর করা যায়?</summary><p>পাসওয়ার্ড ছাড়া খোলা যায় এমন PDF রূপান্তর করা যায়। যদি PDF খুলতে পাসওয়ার্ড চায়, আগে পাসওয়ার্ড সরান (যে অ্যাপে বানিয়েছেন তার মাধ্যমে), তারপর এখানে রূপান্তর করুন।</p></details><details><summary>কোন মান বাছব?</summary><p>সাধারণ মান শেয়ার ও দেখার জন্য যথেষ্ট। উচ্চ মান প্রিন্টের জন্য ভালো। সর্বোচ্চ সবচেয়ে ধারালো ছবি দেয় কিন্তু ফাইল বড় হয়, তাই একটু বেশি সময় নেয়।</p></details><details><summary>আমার ফোনে কাজ করে?</summary><p>হ্যাঁ। Android ও iPhone-এর মোবাইল ব্রাউজারে এবং Windows, Mac ও Linux ডেস্কটপে কাজ করে। কোনো অ্যাপ ইনস্টল করতে হয় না।</p></details>
+      <details open><summary>আমার PDF কি কোথাও আপলোড হয়?</summary><p>না। আপনার PDF আপনার নিজের ব্রাউজারেই খোলা ও রেন্ডার হয়। কিছুই আপলোড বা কোথাও সংরক্ষিত হয় না।</p></details><details><summary>পাসওয়ার্ড আছে এমন PDF রূপান্তর করা যায়?</summary><p>পাসওয়ার্ড ছাড়া খোলা যায় এমন PDF রূপান্তর করা যায়। যদি PDF খুলতে পাসওয়ার্ড চায়, আগে পাসওয়ার্ড সরান (যে অ্যাপে বানিয়েছেন তার মাধ্যমে), তারপর এখানে রূপান্তর করুন।</p></details><details><summary>কোন মান বাছব?</summary><p>সাধারণ মান শেয়ার ও দেখার জন্য যথেষ্ট। উচ্চ মান প্রিন্টের জন্য ভালো। সর্বোচ্চ সবচেয়ে ধারালো ছবি দেয় কিন্তু ফাইল বড় হয়, তাই একটু বেশি সময় নেয়।</p></details><details><summary>Qyzera-র পুরো ওয়েবসাইট কি আমার ফোনে কাজ করে?</summary><p>হ্যাঁ। Android ও iPhone-এর মোবাইল ব্রাউজারে এবং Windows, Mac ও Linux ডেস্কটপে কাজ করে। কোনো অ্যাপ ইনস্টল করতে হয় না।</p></details>
     
 
     <section class="section">

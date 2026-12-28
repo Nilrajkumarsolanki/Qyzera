@@ -31,7 +31,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Qyzera Merge, Split & Organize PDF","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description": "Une archivos PDF en uno, divide un PDF por rangos de páginas, o borra, rota y reordena páginas. Editor de PDF gratuito en el navegador, sin subir archivos, sin marca de agua, sin registro."}
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type": "Question", "name": "¿Se suben mis archivos a algún sitio?", "acceptedAnswer": {"@type": "Answer", "text": "No. Cada operación ocurre dentro de tu navegador. Tus PDF se leen de tu dispositivo, se modifican en tu dispositivo y tu navegador los guarda."}},{"@type": "Question", "name": "¿Unir reduce la calidad?", "acceptedAnswer": {"@type": "Answer", "text": "No. Las páginas se copian tal cual, así que el texto, las imágenes y la calidad de escaneo quedan idénticos."}},{"@type": "Question", "name": "¿Cómo escribo los rangos de páginas?", "acceptedAnswer": {"@type": "Answer", "text": "Usa comas entre páginas y guiones para rangos: 1-3, 5, 8-10 extrae las páginas 1 a 3, la página 5 y las páginas 8 a 10."}},{"@type": "Question", "name": "¿Funciona en mi móvil?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Funciona en navegadores móviles de Android e iPhone, y en escritorio Windows, Mac y Linux. No hace falta instalar ninguna app."}}]} </script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type": "Question", "name": "¿Se suben mis archivos a algún sitio?", "acceptedAnswer": {"@type": "Answer", "text": "No. Cada operación ocurre dentro de tu navegador. Tus PDF se leen de tu dispositivo, se modifican en tu dispositivo y tu navegador los guarda."}},{"@type": "Question", "name": "¿Unir reduce la calidad?", "acceptedAnswer": {"@type": "Answer", "text": "No. Las páginas se copian tal cual, así que el texto, las imágenes y la calidad de escaneo quedan idénticos."}},{"@type": "Question", "name": "¿Cómo escribo los rangos de páginas?", "acceptedAnswer": {"@type": "Answer", "text": "Usa comas entre páginas y guiones para rangos: 1-3, 5, 8-10 extrae las páginas 1 a 3, la página 5 y las páginas 8 a 10."}},{"@type": "Question", "name": "¿Funciona todo el sitio web de Qyzera en mi móvil?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Funciona en navegadores móviles de Android e iPhone, y en escritorio Windows, Mac y Linux. No hace falta instalar ninguna app."}}]} </script>
 <!-- qyzera-preload -->
   <link rel="preload" as="script" href="/assets/js/vendor/pdf.min.js" crossorigin>
   <link rel="preload" as="script" href="/assets/js/vendor/pdf.worker.min.js" crossorigin>
@@ -129,7 +129,7 @@
 
     <section class="section faq">
       <h2>Preguntas frecuentes</h2>
-      <details open><summary>¿Se suben mis archivos a algún sitio?</summary><p>No. Cada operación ocurre dentro de tu navegador. Tus PDF se leen de tu dispositivo, se modifican en tu dispositivo y tu navegador los guarda.</p></details><details><summary>¿Unir reduce la calidad?</summary><p>No. Las páginas se copian tal cual, así que el texto, las imágenes y la calidad de escaneo quedan idénticos.</p></details><details><summary>¿Cómo escribo los rangos de páginas?</summary><p>Usa comas entre páginas y guiones para rangos: 1-3, 5, 8-10 extrae las páginas 1 a 3, la página 5 y las páginas 8 a 10.</p></details><details><summary>¿Funciona en mi móvil?</summary><p>Sí. Funciona en navegadores móviles de Android e iPhone, y en escritorio Windows, Mac y Linux. No hace falta instalar ninguna app.</p></details>
+      <details open><summary>¿Se suben mis archivos a algún sitio?</summary><p>No. Cada operación ocurre dentro de tu navegador. Tus PDF se leen de tu dispositivo, se modifican en tu dispositivo y tu navegador los guarda.</p></details><details><summary>¿Unir reduce la calidad?</summary><p>No. Las páginas se copian tal cual, así que el texto, las imágenes y la calidad de escaneo quedan idénticos.</p></details><details><summary>¿Cómo escribo los rangos de páginas?</summary><p>Usa comas entre páginas y guiones para rangos: 1-3, 5, 8-10 extrae las páginas 1 a 3, la página 5 y las páginas 8 a 10.</p></details><details><summary>¿Funciona todo el sitio web de Qyzera en mi móvil?</summary><p>Sí. Funciona en navegadores móviles de Android e iPhone, y en escritorio Windows, Mac y Linux. No hace falta instalar ninguna app.</p></details>
     
 
     <section class="section">
@@ -242,7 +242,7 @@
       });
     }).then(function (bytes) {
       mergeBlob = new Blob([bytes], { type: 'application/pdf' });
-      mergeLine.textContent = 'Merged! ' + mergeFiles.length + ' files \u00b7 ' + FWT.formatBytes(mergeBlob.size);
+      mergeLine.textContent = '¡Fusionado! ' + mergeFiles.length + ' files \u00b7 ' + FWT.formatBytes(mergeBlob.size);
       mergeResult.classList.add('show');
       FWT.setStatus(mergeStatus, '', '');
     }).catch(function (err) {
@@ -408,7 +408,6 @@
     orgList.appendChild(row);
   }
 
-
   function placeholderThumb(k) {
     var c = document.createElement('canvas');
     c.width = 92; c.height = 120;
@@ -462,7 +461,7 @@
         ? ('Mostrando las primeras ' + count + ' de ' + orgPages.length + ' pages. Saving works on all ' + orgPages.length + ' páginas; girar, borrar y reordenar se aplican a lo que ves.')
         : '';
       if (failed === count && count > 0) {
-        FWT.setStatus(orgStatus, 'No se pudieron crear vistas previas de este PDF.', 'err');
+        FWT.setStatus(orgStatus, 'Previews could not be drawn, but saving still works.', 'err');
       } else {
         FWT.setStatus(orgStatus, '', '');
       }
@@ -514,7 +513,7 @@
     }).then(function (bytes) {
       orgBlob = new Blob([bytes], { type: 'application/pdf' });
       var kept = orgPages.filter(function (p) { return !p.deleted; }).length;
-      orgLine.textContent = 'Saved! ' + kept + ' de ' + orgPages.length + ' pages \u00b7 ' + FWT.formatBytes(orgBlob.size);
+      orgLine.textContent = '¡Guardado! ' + kept + ' de ' + orgPages.length + ' pages \u00b7 ' + FWT.formatBytes(orgBlob.size);
       orgResult.classList.add('show');
       FWT.setStatus(orgStatus, '', '');
     }).catch(function (err) {

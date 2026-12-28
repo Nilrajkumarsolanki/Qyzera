@@ -24,7 +24,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Qyzera Invoice Generator","applicationCategory":"BusinessApplication","operatingSystem":"Any (browser-based)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description": "Crea una fattura professionalo con un layout pulito e scaricala in PDF. Generatore di fatture gratuito, nessuna registrazione, nessun watermark — funziona nel tuo browser."}
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type": "Question", "name": "I dettagli della mia fattura vengono caricati da qualche parte?", "acceptedAnswer": {"@type": "Answer", "text": "No. Tutto resta in questa scheda del browser. Nulla viene inviato a un server e chiudendo la scheda tutto si cancella. Scarica il tuo PDF prima di uscire."}},{"@type": "Question", "name": "Una fattura generata è legalmente valida?", "acceptedAnswer": {"@type": "Answer", "text": "Una fattura chiara con i tuoi dati, quelli del cliente, un numero di fattura e le date è documentazione commerciale standard nella maggior parte dei paesi. Conserva i tuoi registri; le regole locali sulle tasse (come l'iscrizione IVA) dipendono dal tuo paese."}},{"@type": "Question", "name": "Funziona sul mio telefono?", "acceptedAnswer": {"@type": "Answer", "text": "Sì. Crea e scarica fatture su Android e iPhone, oltre che sui browser Windows, Mac e Linux."}},{"@type": "Question", "name": "Funziona sul mio telefono?", "acceptedAnswer": {"@type": "Answer", "text": "Sì. Funziona nei browser mobili di Android e iPhone, e su Windows, Mac e Linux desktop. Nessuna app da installare."}}]} </script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type": "Question", "name": "I dettagli della mia fattura vengono caricati da qualche parte?", "acceptedAnswer": {"@type": "Answer", "text": "No. Tutto resta in questa scheda del browser. Nulla viene inviato a un server e chiudendo la scheda tutto si cancella. Scarica il tuo PDF prima di uscire."}},{"@type": "Question", "name": "Una fattura generata è legalmente valida?", "acceptedAnswer": {"@type": "Answer", "text": "Una fattura chiara con i tuoi dati, quelli del cliente, un numero di fattura e le date è documentazione commerciale standard nella maggior parte dei paesi. Conserva i tuoi registri; le regole locali sulle tasse (come l'iscrizione IVA) dipendono dal tuo paese."}},{"@type": "Question", "name": "Funziona sul mio telefono?", "acceptedAnswer": {"@type": "Answer", "text": "Sì. Crea e scarica fatture su Android e iPhone, oltre che sui browser Windows, Mac e Linux."}},{"@type": "Question", "name": "Tutto il sito Qyzera funziona anche sul mio telefono?", "acceptedAnswer": {"@type": "Answer", "text": "Sì. Funziona nei browser mobili di Android e iPhone, e su Windows, Mac e Linux desktop. Nessuna app da installare."}}]} </script>
 <!-- qyzera-preload -->
   <link rel="preload" as="script" href="/assets/js/vendor/jspdf.umd.min.js" crossorigin>
 </head>
@@ -95,7 +95,7 @@
 
     <section class="section faq">
       <h2>Domande frequenti</h2>
-      <details open><summary>I dettagli della mia fattura vengono caricati da qualche parte?</summary><p>No. Tutto resta in questa scheda del browser. Nulla viene inviato a un server e chiudendo la scheda tutto si cancella. Scarica il tuo PDF prima di uscire.</p></details><details><summary>Una fattura generata è legalmente valida?</summary><p>Una fattura chiara con i tuoi dati, quelli del cliente, un numero di fattura e le date è documentazione commerciale standard nella maggior parte dei paesi. Conserva i tuoi registri; le regole locali sulle tasse (come l'iscrizione IVA) dipendono dal tuo paese.</p></details><details><summary>Funziona sul mio telefono?</summary><p>Sì. Crea e scarica fatture su Android e iPhone, oltre che sui browser Windows, Mac e Linux.</p></details><details><summary>Funziona sul mio telefono?</summary><p>Sì. Funziona nei browser mobili di Android e iPhone, e su Windows, Mac e Linux desktop. Nessuna app da installare.</p></details>
+      <details open><summary>I dettagli della mia fattura vengono caricati da qualche parte?</summary><p>No. Tutto resta in questa scheda del browser. Nulla viene inviato a un server e chiudendo la scheda tutto si cancella. Scarica il tuo PDF prima di uscire.</p></details><details><summary>Una fattura generata è legalmente valida?</summary><p>Una fattura chiara con i tuoi dati, quelli del cliente, un numero di fattura e le date è documentazione commerciale standard nella maggior parte dei paesi. Conserva i tuoi registri; le regole locali sulle tasse (come l'iscrizione IVA) dipendono dal tuo paese.</p></details><details><summary>Funziona sul mio telefono?</summary><p>Sì. Crea e scarica fatture su Android e iPhone, oltre che sui browser Windows, Mac e Linux.</p></details><details><summary>Tutto il sito Qyzera funziona anche sul mio telefono?</summary><p>Sì. Funziona nei browser mobili di Android e iPhone, e su Windows, Mac e Linux desktop. Nessuna app da installare.</p></details>
     
 
     <section class="section">
@@ -183,9 +183,9 @@
   function refresh() {
     var c = calc();
     $('totalsBox').innerHTML =
-      '<div><span>Subtotal</span><strong>' + money(c.sub) + '</strong></div>' +
-      '<div><span>Tax (' + ($('taxPct').value || 0) + '%)</span><strong>' + money(c.tax) + '</strong></div>' +
-      '<div class="grand"><span>Total</span><span>' + money(c.total) + '</span></div>';
+      '<div><span>Subtotale</span><strong>' + money(c.sub) + '</strong></div>' +
+      '<div><span>Imposta (' + ($('taxPct').value || 0) + '%)</span><strong>' + money(c.tax) + '</strong></div>' +
+      '<div class="grand"><span>Totale</span><span>' + money(c.total) + '</span></div>';
   }
 
   ['taxPct'].forEach(function (id) { $(id).addEventListener('input', refresh); });

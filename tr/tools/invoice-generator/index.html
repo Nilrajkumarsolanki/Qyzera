@@ -24,7 +24,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Qyzera Invoice Generator","applicationCategory":"BusinessApplication","operatingSystem":"Any (browser-based)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description": "Temiz tasarımlı profesyonel bir fatura oluşturun ve PDF olarak indirin. Ücretsiz fatura oluşturucu: kayıt yok, filigran yok — tarayıcınızda çalışır."}
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type": "Question", "name": "Fatura bilgilerim bir yere yükleniyor mu?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır. Her şey bu tarayıcı sekmesinde kalır. Hiçbir şey sunucuya gönderilmez ve sekmeyi kapatınca her şey silinir. Çıkmadan önce PDF'nizi indirin."}},{"@type": "Question", "name": "Oluşturulan bir fatura hukuken geçerli mi?", "acceptedAnswer": {"@type": "Answer", "text": "Bilgileriniz, müşterinin bilgileri, bir fatura numarası ve tarihler içeren net bir fatura, çoğu ülkede standart iş belgesidir. Kendi kayıtlarınızı tutun; vergilerle ilgili yerel kurallar (KDV kaydı gibi) ülkenize bağlıdır."}},{"@type": "Question", "name": "Telefonumda çalışır mı?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Android ve iPhone'da, ayrıca Windows, Mac ve Linux tarayıcılarında fatura oluşturun ve indirin."}},{"@type": "Question", "name": "Telefonumda çalışır mı?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Android ve iPhone mobil tarayıcılarında, ayrıca Windows, Mac ve Linux masaüstlerinde çalışır. Uygulama kurmanıza gerek yok."}}]} </script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type": "Question", "name": "Fatura bilgilerim bir yere yükleniyor mu?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır. Her şey bu tarayıcı sekmesinde kalır. Hiçbir şey sunucuya gönderilmez ve sekmeyi kapatınca her şey silinir. Çıkmadan önce PDF'nizi indirin."}},{"@type": "Question", "name": "Oluşturulan bir fatura hukuken geçerli mi?", "acceptedAnswer": {"@type": "Answer", "text": "Bilgileriniz, müşterinin bilgileri, bir fatura numarası ve tarihler içeren net bir fatura, çoğu ülkede standart iş belgesidir. Kendi kayıtlarınızı tutun; vergilerle ilgili yerel kurallar (KDV kaydı gibi) ülkenize bağlıdır."}},{"@type": "Question", "name": "Telefonumda çalışır mı?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Android ve iPhone'da, ayrıca Windows, Mac ve Linux tarayıcılarında fatura oluşturun ve indirin."}},{"@type": "Question", "name": "Qyzera web sitesinin tamamı telefonumda çalışır mı?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Android ve iPhone mobil tarayıcılarında, ayrıca Windows, Mac ve Linux masaüstlerinde çalışır. Uygulama kurmanıza gerek yok."}}]} </script>
 <!-- qyzera-preload -->
   <link rel="preload" as="script" href="/assets/js/vendor/jspdf.umd.min.js" crossorigin>
 </head>
@@ -95,7 +95,7 @@
 
     <section class="section faq">
       <h2>Sık sorulan sorular</h2>
-      <details open><summary>Fatura bilgilerim bir yere yükleniyor mu?</summary><p>Hayır. Her şey bu tarayıcı sekmesinde kalır. Hiçbir şey sunucuya gönderilmez ve sekmeyi kapatınca her şey silinir. Çıkmadan önce PDF'nizi indirin.</p></details><details><summary>Oluşturulan bir fatura hukuken geçerli mi?</summary><p>Bilgileriniz, müşterinin bilgileri, bir fatura numarası ve tarihler içeren net bir fatura, çoğu ülkede standart iş belgesidir. Kendi kayıtlarınızı tutun; vergilerle ilgili yerel kurallar (KDV kaydı gibi) ülkenize bağlıdır.</p></details><details><summary>Telefonumda çalışır mı?</summary><p>Evet. Android ve iPhone'da, ayrıca Windows, Mac ve Linux tarayıcılarında fatura oluşturun ve indirin.</p></details><details><summary>Telefonumda çalışır mı?</summary><p>Evet. Android ve iPhone mobil tarayıcılarında, ayrıca Windows, Mac ve Linux masaüstlerinde çalışır. Uygulama kurmanıza gerek yok.</p></details>
+      <details open><summary>Fatura bilgilerim bir yere yükleniyor mu?</summary><p>Hayır. Her şey bu tarayıcı sekmesinde kalır. Hiçbir şey sunucuya gönderilmez ve sekmeyi kapatınca her şey silinir. Çıkmadan önce PDF'nizi indirin.</p></details><details><summary>Oluşturulan bir fatura hukuken geçerli mi?</summary><p>Bilgileriniz, müşterinin bilgileri, bir fatura numarası ve tarihler içeren net bir fatura, çoğu ülkede standart iş belgesidir. Kendi kayıtlarınızı tutun; vergilerle ilgili yerel kurallar (KDV kaydı gibi) ülkenize bağlıdır.</p></details><details><summary>Telefonumda çalışır mı?</summary><p>Evet. Android ve iPhone'da, ayrıca Windows, Mac ve Linux tarayıcılarında fatura oluşturun ve indirin.</p></details><details><summary>Qyzera web sitesinin tamamı telefonumda çalışır mı?</summary><p>Evet. Android ve iPhone mobil tarayıcılarında, ayrıca Windows, Mac ve Linux masaüstlerinde çalışır. Uygulama kurmanıza gerek yok.</p></details>
     
 
     <section class="section">
@@ -183,9 +183,9 @@
   function refresh() {
     var c = calc();
     $('totalsBox').innerHTML =
-      '<div><span>Subtotal</span><strong>' + money(c.sub) + '</strong></div>' +
-      '<div><span>Tax (' + ($('taxPct').value || 0) + '%)</span><strong>' + money(c.tax) + '</strong></div>' +
-      '<div class="grand"><span>Total</span><span>' + money(c.total) + '</span></div>';
+      '<div><span>Ara toplam</span><strong>' + money(c.sub) + '</strong></div>' +
+      '<div><span>Vergi (' + ($('taxPct').value || 0) + '%)</span><strong>' + money(c.tax) + '</strong></div>' +
+      '<div class="grand"><span>Toplam</span><span>' + money(c.total) + '</span></div>';
   }
 
   ['taxPct'].forEach(function (id) { $(id).addEventListener('input', refresh); });

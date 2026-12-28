@@ -24,7 +24,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Qyzera Invoice Generator","applicationCategory":"BusinessApplication","operatingSystem":"Any (browser-based)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description": "Создайте профессиональный счёт с чистым оформлением и скачайте его в PDF. Бесплатный генератор счетов без регистрации, без водяных знаков — работает в вашем браузере."}
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type": "Question", "name": "Данные моего счёта куда-то загружаются?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Всё остаётся в этой вкладке браузера. Ничего не отправляется на сервер, а при закрытии вкладки всё стирается. Скачайте PDF, прежде чем уйти."}},{"@type": "Question", "name": "Созданный счёт юридически действителен?", "acceptedAnswer": {"@type": "Answer", "text": "Понятный счёт с вашими данными, данными клиента, номером счёта и датами — стандартный деловой документ в большинстве стран. Ведите собственные записи; местные правила по налогам (например, регистрация НДС) зависят от вашей страны."}},{"@type": "Question", "name": "Работает ли это на моём телефоне?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Создавайте и скачивайте счета на Android и iPhone, а также в браузерах Windows, Mac и Linux."}},{"@type": "Question", "name": "Работает ли это на моём телефоне?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Работает в мобильных браузерах Android и iPhone, а также на Windows, Mac и Linux. Устанавливать приложение не нужно."}}]} </script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type": "Question", "name": "Данные моего счёта куда-то загружаются?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Всё остаётся в этой вкладке браузера. Ничего не отправляется на сервер, а при закрытии вкладки всё стирается. Скачайте PDF, прежде чем уйти."}},{"@type": "Question", "name": "Созданный счёт юридически действителен?", "acceptedAnswer": {"@type": "Answer", "text": "Понятный счёт с вашими данными, данными клиента, номером счёта и датами — стандартный деловой документ в большинстве стран. Ведите собственные записи; местные правила по налогам (например, регистрация НДС) зависят от вашей страны."}},{"@type": "Question", "name": "Работает ли это на моём телефоне?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Создавайте и скачивайте счета на Android и iPhone, а также в браузерах Windows, Mac и Linux."}},{"@type": "Question", "name": "Работает ли весь сайт Qyzera на моём телефоне?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Работает в мобильных браузерах Android и iPhone, а также на Windows, Mac и Linux. Устанавливать приложение не нужно."}}]} </script>
 <!-- qyzera-preload -->
   <link rel="preload" as="script" href="/assets/js/vendor/jspdf.umd.min.js" crossorigin>
 </head>
@@ -95,7 +95,7 @@
 
     <section class="section faq">
       <h2>Частые вопросы</h2>
-      <details open><summary>Данные моего счёта куда-то загружаются?</summary><p>Нет. Всё остаётся в этой вкладке браузера. Ничего не отправляется на сервер, а при закрытии вкладки всё стирается. Скачайте PDF, прежде чем уйти.</p></details><details><summary>Созданный счёт юридически действителен?</summary><p>Понятный счёт с вашими данными, данными клиента, номером счёта и датами — стандартный деловой документ в большинстве стран. Ведите собственные записи; местные правила по налогам (например, регистрация НДС) зависят от вашей страны.</p></details><details><summary>Работает ли это на моём телефоне?</summary><p>Да. Создавайте и скачивайте счета на Android и iPhone, а также в браузерах Windows, Mac и Linux.</p></details><details><summary>Работает ли это на моём телефоне?</summary><p>Да. Работает в мобильных браузерах Android и iPhone, а также на Windows, Mac и Linux. Устанавливать приложение не нужно.</p></details>
+      <details open><summary>Данные моего счёта куда-то загружаются?</summary><p>Нет. Всё остаётся в этой вкладке браузера. Ничего не отправляется на сервер, а при закрытии вкладки всё стирается. Скачайте PDF, прежде чем уйти.</p></details><details><summary>Созданный счёт юридически действителен?</summary><p>Понятный счёт с вашими данными, данными клиента, номером счёта и датами — стандартный деловой документ в большинстве стран. Ведите собственные записи; местные правила по налогам (например, регистрация НДС) зависят от вашей страны.</p></details><details><summary>Работает ли это на моём телефоне?</summary><p>Да. Создавайте и скачивайте счета на Android и iPhone, а также в браузерах Windows, Mac и Linux.</p></details><details><summary>Работает ли весь сайт Qyzera на моём телефоне?</summary><p>Да. Работает в мобильных браузерах Android и iPhone, а также на Windows, Mac и Linux. Устанавливать приложение не нужно.</p></details>
     
 
     <section class="section">
@@ -183,9 +183,9 @@
   function refresh() {
     var c = calc();
     $('totalsBox').innerHTML =
-      '<div><span>Subtotal</span><strong>' + money(c.sub) + '</strong></div>' +
-      '<div><span>Tax (' + ($('taxPct').value || 0) + '%)</span><strong>' + money(c.tax) + '</strong></div>' +
-      '<div class="grand"><span>Total</span><span>' + money(c.total) + '</span></div>';
+      '<div><span>Подытог</span><strong>' + money(c.sub) + '</strong></div>' +
+      '<div><span>Налог (' + ($('taxPct').value || 0) + '%)</span><strong>' + money(c.tax) + '</strong></div>' +
+      '<div class="grand"><span>Итого</span><span>' + money(c.total) + '</span></div>';
   }
 
   ['taxPct'].forEach(function (id) { $(id).addEventListener('input', refresh); });

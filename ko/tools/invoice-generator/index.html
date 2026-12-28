@@ -183,9 +183,9 @@
   function refresh() {
     var c = calc();
     $('totalsBox').innerHTML =
-      '<div><span>Subtotal</span><strong>' + money(c.sub) + '</strong></div>' +
-      '<div><span>Tax (' + ($('taxPct').value || 0) + '%)</span><strong>' + money(c.tax) + '</strong></div>' +
-      '<div class="grand"><span>Total</span><span>' + money(c.total) + '</span></div>';
+      '<div><span>소계</span><strong>' + money(c.sub) + '</strong></div>' +
+      '<div><span>세금 (' + ($('taxPct').value || 0) + '%)</span><strong>' + money(c.tax) + '</strong></div>' +
+      '<div class="grand"><span>합계</span><span>' + money(c.total) + '</span></div>';
   }
 
   ['taxPct'].forEach(function (id) { $(id).addEventListener('input', refresh); });

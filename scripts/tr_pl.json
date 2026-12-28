@@ -212,9 +212,9 @@
   },
   "qr-generator": {
    "title": "Darmowy generator kodów QR — PNG i SVG, bez wygasania, bez rejestracji | Qyzera",
-   "desc": "Twórz kody QR dla linków, tekstu, Wi-Fi i numerów telefonu. Darmowy generator kodów QR z pobieraniem PNG i SVG, bez wygasania, bez znaku wodnego, bez rejestracji.",
+   "desc": "Twórz kody QR dla linków, tekstu, Wi-Fi, numerów telefonu, płatności UPI i czatów WhatsApp. Darmowy generator kodów QR z pobieraniem PNG i SVG, bez wygasania, bez znaku wodnego, bez rejestracji.",
    "h1": "Generator kodów QR",
-   "sub": "Stwórz trwały kod QR dla linku, tekstu, Wi-Fi lub numeru telefonu. Darmowe pobieranie w wysokiej rozdzielczości PNG i SVG, bez wygasania, bez znaku wodnego, bez rejestracji.",
+   "sub": "Utwórz trwały kod QR dla linku, tekstu, Wi-Fi, numeru telefonu, płatności UPI lub czatu WhatsApp. Za darmo, pobieranie PNG i SVG w wysokiej rozdzielczości, bez wygasania, bez znaku wodnego, bez rejestracji.",
    "q1": "Czy te kody QR naprawdę są trwałe?",
    "a1": "Tak. Kod QR koduje Twoją treść bezpośrednio, więc działa na zawsze. Bez konta, bez przekierowania do śledzenia, bez opłaty miesięcznej, która mogłaby go później wyłączyć.",
    "q2": "Czy mogę wydrukować kod QR w dużym rozmiarze?",
@@ -290,7 +290,7 @@
   "Blue ink": "Niebieski atrament",
   "City, country": "Miasto, kraj",
   "Clear all": "Wyczyść wszystko",
-  "Clear": "Jasne",
+  "Clear": "Wyczyść",
   "Click to choose a file or drag & drop. One PDF at a time.": "Kliknij, aby wybrać plik lub przeciągnij i upuść. Jeden plik PDF na raz.",
   "Click to choose a photo or drag & drop. Taken against a plain background.": "Kliknij, aby wybrać zdjęcie lub przeciągnij i upuść. Zrobione na prostym tle.",
   "Click to choose files or drag & drop. HEIC, WebP, AVIF, JPG, PNG. Up to 50.": "Kliknij, aby wybrać pliki lub przeciągnij i upuść. HEIC, WebP, AVIF, JPG, PNG. Do 50.",
@@ -304,7 +304,7 @@
   "Convert to PDF": "Konwertuj do formatu PDF",
   "Convert to images": "Konwertuj na obrazy",
   "Currency": "Waluta",
-  "Custom:": "Zwyczaj:",
+  "Custom:": "Niestandardowy:",
   "Description": "Opis",
   "Download PDF": "Pobierz PDF",
   "Download PDF invoice": "Pobierz fakturę w formacie PDF",
@@ -410,6 +410,12 @@
   "+ Add": "+ Dodaj",
   "+ Add item": "+ Dodaj pozycję",
   "Choose Add text, Highlight or Draw above, then click on the page.": "Wybierz u góry Dodaj tekst, Podświetl lub Rysuj, a następnie kliknij stronę.",
-  "Highlight": "Podświetl"
+  "Highlight": "Podświetl",
+  "UPI Payment": "Płatność UPI",
+  "Payee name": "Nazwa odbiorcy",
+  "Amount (₹)": "Kwota (₹)",
+  "Note (optional)": "Notatka (opcjonalnie)",
+  "WhatsApp number": "Numer WhatsApp",
+  "Message (optional)": "Wiadomość (opcjonalnie)"
  }
 }

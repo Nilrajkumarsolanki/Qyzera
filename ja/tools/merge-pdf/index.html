@@ -31,7 +31,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Qyzera Merge, Split & Organize PDF","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description": "複数のPDFを1つに結合、ページ範囲でPDFを分割、またはページの削除・回転・並べ替え。アップロードなし・透かしなし・登録なしのブラウザ完結型無料PDFエディタ。"}
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type": "Question", "name": "ファイルはどこかにアップロードされますか?", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。すべての操作はブラウザ内で行われます。PDFは端末から読み込まれ、端末上で編集され、ブラウザが保存します。"}},{"@type": "Question", "name": "結合で品質は落ちますか?", "acceptedAnswer": {"@type": "Answer", "text": "落ちません。ページはそのままの形でコピーされるため、テキスト・画像・スキャン品質はまったく変わりません。"}},{"@type": "Question", "name": "ページ範囲はどう書くの?", "acceptedAnswer": {"@type": "Answer", "text": "ページ間はカンマ、範囲はハイフンで書きます。「1-3, 5, 8-10」なら1〜3ページ、5ページ、8〜10ページを取り出します。"}},{"@type": "Question", "name": "スマホでも使えますか?", "acceptedAnswer": {"@type": "Answer", "text": "はい。AndroidとiPhoneのモバイルブラウザ、およびWindows・Mac・Linuxのデスクトップで動きます。アプリのインストールは不要です。"}}]} </script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type": "Question", "name": "ファイルはどこかにアップロードされますか?", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。すべての操作はブラウザ内で行われます。PDFは端末から読み込まれ、端末上で編集され、ブラウザが保存します。"}},{"@type": "Question", "name": "結合で品質は落ちますか?", "acceptedAnswer": {"@type": "Answer", "text": "落ちません。ページはそのままの形でコピーされるため、テキスト・画像・スキャン品質はまったく変わりません。"}},{"@type": "Question", "name": "ページ範囲はどう書くの?", "acceptedAnswer": {"@type": "Answer", "text": "ページ間はカンマ、範囲はハイフンで書きます。「1-3, 5, 8-10」なら1〜3ページ、5ページ、8〜10ページを取り出します。"}},{"@type": "Question", "name": "Qyzeraのサイト全体はスマホでも使えますか?", "acceptedAnswer": {"@type": "Answer", "text": "はい。AndroidとiPhoneのモバイルブラウザ、およびWindows・Mac・Linuxのデスクトップで動きます。アプリのインストールは不要です。"}}]} </script>
 <!-- qyzera-preload -->
   <link rel="preload" as="script" href="/assets/js/vendor/pdf.min.js" crossorigin>
   <link rel="preload" as="script" href="/assets/js/vendor/pdf.worker.min.js" crossorigin>
@@ -129,7 +129,7 @@
 
     <section class="section faq">
       <h2>よくある質問</h2>
-      <details open><summary>ファイルはどこかにアップロードされますか?</summary><p>いいえ。すべての操作はブラウザ内で行われます。PDFは端末から読み込まれ、端末上で編集され、ブラウザが保存します。</p></details><details><summary>結合で品質は落ちますか?</summary><p>落ちません。ページはそのままの形でコピーされるため、テキスト・画像・スキャン品質はまったく変わりません。</p></details><details><summary>ページ範囲はどう書くの?</summary><p>ページ間はカンマ、範囲はハイフンで書きます。「1-3, 5, 8-10」なら1〜3ページ、5ページ、8〜10ページを取り出します。</p></details><details><summary>スマホでも使えますか?</summary><p>はい。AndroidとiPhoneのモバイルブラウザ、およびWindows・Mac・Linuxのデスクトップで動きます。アプリのインストールは不要です。</p></details>
+      <details open><summary>ファイルはどこかにアップロードされますか?</summary><p>いいえ。すべての操作はブラウザ内で行われます。PDFは端末から読み込まれ、端末上で編集され、ブラウザが保存します。</p></details><details><summary>結合で品質は落ちますか?</summary><p>落ちません。ページはそのままの形でコピーされるため、テキスト・画像・スキャン品質はまったく変わりません。</p></details><details><summary>ページ範囲はどう書くの?</summary><p>ページ間はカンマ、範囲はハイフンで書きます。「1-3, 5, 8-10」なら1〜3ページ、5ページ、8〜10ページを取り出します。</p></details><details><summary>Qyzeraのサイト全体はスマホでも使えますか?</summary><p>はい。AndroidとiPhoneのモバイルブラウザ、およびWindows・Mac・Linuxのデスクトップで動きます。アプリのインストールは不要です。</p></details>
     
 
     <section class="section">
@@ -242,7 +242,7 @@
       });
     }).then(function (bytes) {
       mergeBlob = new Blob([bytes], { type: 'application/pdf' });
-      mergeLine.textContent = 'Merged! ' + mergeFiles.length + ' files \u00b7 ' + FWT.formatBytes(mergeBlob.size);
+      mergeLine.textContent = '結合しました！ ' + mergeFiles.length + ' files \u00b7 ' + FWT.formatBytes(mergeBlob.size);
       mergeResult.classList.add('show');
       FWT.setStatus(mergeStatus, '', '');
     }).catch(function (err) {
@@ -408,7 +408,6 @@
     orgList.appendChild(row);
   }
 
-
   function placeholderThumb(k) {
     var c = document.createElement('canvas');
     c.width = 92; c.height = 120;
@@ -462,7 +461,7 @@
         ? ('先頭の ' + count + ' / ' + orgPages.length + ' pages. Saving works on all ' + orgPages.length + ' ページまで。回転・削除・並べ替えは表示中のページに適用されます。')
         : '';
       if (failed === count && count > 0) {
-        FWT.setStatus(orgStatus, 'この PDF のプレビューを作成できませんでした。', 'err');
+        FWT.setStatus(orgStatus, 'Previews could not be drawn, but saving still works.', 'err');
       } else {
         FWT.setStatus(orgStatus, '', '');
       }
@@ -514,7 +513,7 @@
     }).then(function (bytes) {
       orgBlob = new Blob([bytes], { type: 'application/pdf' });
       var kept = orgPages.filter(function (p) { return !p.deleted; }).length;
-      orgLine.textContent = 'Saved! ' + kept + ' / ' + orgPages.length + ' pages \u00b7 ' + FWT.formatBytes(orgBlob.size);
+      orgLine.textContent = '保存しました！ ' + kept + ' / ' + orgPages.length + ' pages \u00b7 ' + FWT.formatBytes(orgBlob.size);
       orgResult.classList.add('show');
       FWT.setStatus(orgStatus, '', '');
     }).catch(function (err) {

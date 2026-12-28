@@ -252,6 +252,29 @@ def apply_grammar_fixes(seg):
     return seg
 
 
+
+JSWORDS = {
+  'hi': {'<span>Subtotal</span>': '<span>उप-योग</span>', '<span>Total</span>': '<span>कुल</span>', '<span>Tax (': '<span>कर ('},
+  'bn': {'<span>Subtotal</span>': '<span>উপমোট</span>', '<span>Total</span>': '<span>মোট</span>', '<span>Tax (': '<span>কর ('},
+  'gu': {'<span>Subtotal</span>': '<span>ઉપકુલ</span>', '<span>Total</span>': '<span>કુલ</span>', '<span>Tax (': '<span>કર ('},
+  'de': {'<span>Subtotal</span>': '<span>Zwischensumme</span>', '<span>Total</span>': '<span>Gesamt</span>', '<span>Tax (': '<span>Steuer ('},
+  'es': {'<span>Subtotal</span>': '<span>Subtotal</span>', '<span>Total</span>': '<span>Total</span>', '<span>Tax (': '<span>Impuesto ('},
+  'fr': {'<span>Subtotal</span>': '<span>Sous-total</span>', '<span>Total</span>': '<span>Total</span>', '<span>Tax (': '<span>Taxe ('},
+  'id': {'<span>Subtotal</span>': '<span>Subtotal</span>', '<span>Total</span>': '<span>Total</span>', '<span>Tax (': '<span>Pajak ('},
+  'it': {'<span>Subtotal</span>': '<span>Subtotale</span>', '<span>Total</span>': '<span>Totale</span>', '<span>Tax (': '<span>Imposta ('},
+  'ja': {'<span>Subtotal</span>': '<span>小計</span>', '<span>Total</span>': '<span>合計</span>', '<span>Tax (': '<span>税 ('},
+  'ko': {'<span>Subtotal</span>': '<span>소계</span>', '<span>Total</span>': '<span>합계</span>', '<span>Tax (': '<span>세금 ('},
+  'nl': {'<span>Subtotal</span>': '<span>Subtotaal</span>', '<span>Total</span>': '<span>Totaal</span>', '<span>Tax (': '<span>Belasting ('},
+  'pl': {'<span>Subtotal</span>': '<span>Suma częściowa</span>', '<span>Total</span>': '<span>Razem</span>', '<span>Tax (': '<span>Podatek ('},
+  'pt': {'<span>Subtotal</span>': '<span>Subtotal</span>', '<span>Total</span>': '<span>Total</span>', '<span>Tax (': '<span>Imposto ('},
+  'ru': {'<span>Subtotal</span>': '<span>Подытог</span>', '<span>Total</span>': '<span>Итого</span>', '<span>Tax (': '<span>Налог ('},
+  'th': {'<span>Subtotal</span>': '<span>ยอดรวมย่อย</span>', '<span>Total</span>': '<span>รวมทั้งหมด</span>', '<span>Tax (': '<span>ภาษี ('},
+  'tr': {'<span>Subtotal</span>': '<span>Ara toplam</span>', '<span>Total</span>': '<span>Toplam</span>', '<span>Tax (': '<span>Vergi ('},
+  'vi': {'<span>Subtotal</span>': '<span>Tạm tính</span>', '<span>Total</span>': '<span>Tổng cộng</span>', '<span>Tax (': '<span>Thuế ('},
+  'zh': {'<span>Subtotal</span>': '<span>小计</span>', '<span>Total</span>': '<span>总计</span>', '<span>Tax (': '<span>税 ('},
+  'ar': {'<span>Subtotal</span>': '<span>المجموع الفرعي</span>', '<span>Total</span>': '<span>الإجمالي</span>', '<span>Tax (': '<span>الضريبة ('},
+}
+
 def apply_js(t, lang):
     m = JS.get(lang)
     if not m:
@@ -294,6 +317,8 @@ def apply_js(t, lang):
                           _pair(lang, "1 page", "2 pages", "items.length") + " + ' \\u00b7 '")
         seg = seg.replace("ranges.length + ' page' + (ranges.length > 1 ? 's' : '') + ' \\u00b7 '",
                           _pair(lang, "1 page", "2 pages", "ranges.length") + " + ' \\u00b7 '")
+        for _s2, _d2 in JSWORDS.get(lang, {}).items():
+            seg = seg.replace(_s2, _d2)
         seg = apply_grammar_fixes(seg)
         # literal replacement
         def lit(mm):

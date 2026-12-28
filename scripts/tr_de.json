@@ -53,7 +53,7 @@
   "Download all": "Alle herunterladen",
   "Create PDF": "PDF erstellen"
  },
- "faq_mobile_q": "Funktioniert das auf meinem Handy?",
+ "faq_mobile_q": "Funktioniert die gesamte Qyzera-Website auch auf meinem Handy?",
  "faq_mobile_a": "Ja. Es läuft in den mobilen Browsern von Android und iPhone sowie auf Windows-, Mac- und Linux-Desktops. Keine App-Installation nötig.",
  "footer_line": "© 2026 Qyzera. Jedes Tool bleibt für immer kostenlos.",
  "tools": {
@@ -212,9 +212,9 @@
   },
   "qr-generator": {
    "title": "Kostenloser QR-Code-Generator — PNG & SVG, kein Ablaufdatum, keine Anmeldung | Qyzera",
-   "desc": "Erstellen Sie QR-Codes für Links, Text, WLAN und Telefonnummern. Kostenloser QR-Code-Generator mit PNG- und SVG-Download, ohne Ablaufdatum, ohne Wasserzeichen, ohne Anmeldung.",
+   "desc": "QR-Codes für Links, Text, WLAN, Telefonnummern, UPI-Zahlungen und WhatsApp-Chats erstellen. Kostenloser QR-Code-Generator mit PNG- und SVG-Download, kein Ablauf, kein Wasserzeichen, keine Registrierung.",
    "h1": "QR-Code-Generator",
-   "sub": "Erstellen Sie einen dauerhaften QR-Code für einen Link, Text, WLAN oder eine Telefonnummer. Kostenloser Download als hochauflösendes PNG und SVG, ohne Ablaufdatum, ohne Wasserzeichen, ohne Anmeldung.",
+   "sub": "Erstellen Sie einen dauerhaften QR-Code für Link, Text, WLAN, Telefonnummer, UPI-Zahlung oder WhatsApp-Chat. Kostenlos, hochauflösender PNG- und SVG-Download, kein Ablauf, kein Wasserzeichen, keine Registrierung.",
    "q1": "Sind diese QR-Codes wirklich dauerhaft?",
    "a1": "Ja. Der QR-Code codiert Ihren Inhalt direkt, funktioniert also für immer. Kein Konto, keine Tracking-Weiterleitung, kein Abo, das ihn später abschalten könnte.",
    "q2": "Kann ich den QR-Code groß drucken?",
@@ -290,7 +290,7 @@
   "Blue ink": "Blaue Tinte",
   "City, country": "Stadt, Land",
   "Clear all": "Alles löschen",
-  "Clear": "Klar",
+  "Clear": "Zurücksetzen",
   "Click to choose a file or drag & drop. One PDF at a time.": "Klicken Sie, um eine Datei auszuwählen, oder ziehen Sie sie per Drag & Drop. Ein PDF nach dem anderen.",
   "Click to choose a photo or drag & drop. Taken against a plain background.": "Klicken Sie, um ein Foto auszuwählen, oder ziehen Sie es per Drag & Drop. Aufgenommen vor einem schlichten Hintergrund.",
   "Click to choose files or drag & drop. HEIC, WebP, AVIF, JPG, PNG. Up to 50.": "Klicken Sie, um Dateien auszuwählen, oder ziehen Sie sie per Drag & Drop. HEIC, WebP, AVIF, JPG, PNG. Bis 50.",
@@ -304,7 +304,7 @@
   "Convert to PDF": "In PDF konvertieren",
   "Convert to images": "In Bilder konvertieren",
   "Currency": "Währung",
-  "Custom:": "Brauch:",
+  "Custom:": "Benutzerdefiniert:",
   "Description": "Beschreibung",
   "Download PDF": "PDF herunterladen",
   "Download PDF invoice": "PDF-Rechnung herunterladen",
@@ -410,6 +410,12 @@
   "+ Add": "+ Hinzufügen",
   "+ Add item": "+ Position hinzufügen",
   "Choose Add text, Highlight or Draw above, then click on the page.": "Wählen Sie oben Text hinzufügen, Hervorheben oder Zeichnen und klicken Sie dann auf die Seite.",
-  "Highlight": "Hervorheben"
+  "Highlight": "Hervorheben",
+  "UPI Payment": "UPI-Zahlung",
+  "Payee name": "Empfängername",
+  "Amount (₹)": "Betrag (₹)",
+  "Note (optional)": "Notiz (optional)",
+  "WhatsApp number": "WhatsApp-Nummer",
+  "Message (optional)": "Nachricht (optional)"
  }
 }

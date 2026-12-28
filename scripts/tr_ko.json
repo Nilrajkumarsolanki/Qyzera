@@ -212,9 +212,9 @@
   },
   "qr-generator": {
    "title": "무료 QR코드 생성기 — PNG & SVG, 만료 없음, 가입 없음 | Qyzera",
-   "desc": "링크, 텍스트, Wi-Fi, 전화번호용 QR코드를 만드세요. PNG·SVG 다운로드가 있는 무료 QR코드 생성기, 만료 없음, 워터마크 없음, 가입 없음.",
+   "desc": "링크, 텍스트, Wi-Fi, 전화번호, UPI 결제, WhatsApp 채팅용 QR 코드를 만드세요. 무료 QR 코드 생성기, PNG 및 SVG 다운로드, 만료 없음, 워터마크 없음, 가입 없음.",
    "h1": "QR코드 생성기",
-   "sub": "링크, 텍스트, Wi-Fi 또는 전화번호용 영구 QR코드를 만드세요. 고해상도 PNG·SVG 무료 다운로드, 만료 없음, 워터마크 없음, 가입 없음.",
+   "sub": "링크, 텍스트, Wi-Fi, 전화번호, UPI 결제 또는 WhatsApp 채팅용 영구 QR 코드를 만드세요. 무료, 고해상도 PNG 및 SVG 다운로드, 만료 없음, 워터마크 없음, 가입 없음.",
    "q1": "이 QR코드는 정말 영구적인가요?",
    "a1": "네. QR코드는 내용을 직접 인코딩하므로 영원히 작동합니다. 계정도, 추적용 리다이렉트도, 나중에 꺼버릴 수 있는 월 요금도 없습니다.",
    "q2": "QR코드를 크게 인쇄할 수 있나요?",
@@ -290,7 +290,7 @@
   "Blue ink": "파란색 잉크",
   "City, country": "도시, 국가",
   "Clear all": "모두 지우기",
-  "Clear": "분명한",
+  "Clear": "지우기",
   "Click to choose a file or drag & drop. One PDF at a time.": "클릭하여 파일을 선택하거나 드래그 앤 드롭하세요. 한 번에 하나의 PDF.",
   "Click to choose a photo or drag & drop. Taken against a plain background.": "클릭하여 사진을 선택하거나 드래그 앤 드롭하세요. 일반 배경에서 촬영되었습니다.",
   "Click to choose files or drag & drop. HEIC, WebP, AVIF, JPG, PNG. Up to 50.": "클릭하여 파일을 선택하거나 드래그 앤 드롭하세요. HEIC, WebP, AVIF, JPG, PNG. 최대 50개.",
@@ -304,7 +304,7 @@
   "Convert to PDF": "PDF로 변환",
   "Convert to images": "이미지로 변환",
   "Currency": "통화",
-  "Custom:": "관습:",
+  "Custom:": "사용자 지정:",
   "Description": "설명",
   "Download PDF": "PDF 다운로드",
   "Download PDF invoice": "PDF 청구서 다운로드",
@@ -410,6 +410,12 @@
   "+ Add": "+ 추가",
   "+ Add item": "+ 항목 추가",
   "Choose Add text, Highlight or Draw above, then click on the page.": "위에서 텍스트 추가, 형광펜 또는 그리기를 선택한 다음 페이지를 클릭하세요.",
-  "Highlight": "형광펜"
+  "Highlight": "형광펜",
+  "UPI Payment": "UPI 결제",
+  "Payee name": "받는 사람 이름",
+  "Amount (₹)": "금액 (₹)",
+  "Note (optional)": "메모 (선택)",
+  "WhatsApp number": "WhatsApp 번호",
+  "Message (optional)": "メッセージ (선택)"
  }
 }

@@ -177,9 +177,9 @@
   },
   "qr-generator": {
    "title": "Gerador de códigos QR grátis — PNG e SVG, sem expiração, sem registo | Qyzera",
-   "desc": "Crie códigos QR para links, texto, Wi-Fi e números de telefone. Gerador de códigos QR grátis com download em PNG e SVG, sem expiração, sem marca de água, sem registo.",
+   "desc": "Crie códigos QR para links, texto, Wi-Fi, números de telefone, pagamentos UPI e conversas no WhatsApp. Gerador de código QR gratuito com download PNG e SVG, sem expiração, sem marca-dágua, sem registo.",
    "h1": "Gerador de códigos QR",
-   "sub": "Crie um código QR permanente para um link, texto, Wi-Fi ou número de telefone. Download gratuito em PNG e SVG de alta resolução, sem expiração, sem marca de água, sem registo.",
+   "sub": "Crie um código QR permanente para link, texto, Wi-Fi, número de telefone, pagamento UPI ou conversa no WhatsApp. Grátis, download em PNG e SVG de alta resolução, sem expiração, sem marca-dágua, sem registo.",
    "q1": "Estes códigos QR são mesmo permanentes?",
    "a1": "Sim. O código QR codifica o seu conteúdo diretamente, por isso funciona para sempre. Não há conta, nem redirecionamento de rastreio, nem mensalidade que o possa desligar mais tarde.",
    "q2": "Posso imprimir o código QR grande?",
@@ -268,7 +268,7 @@
   "Download all": "Descarregar tudo",
   "Create PDF": "Criar PDF"
  },
- "faq_mobile_q": "Funciona no meu telemóvel?",
+ "faq_mobile_q": "O site inteiro do Qyzera funciona no meu telemóvel?",
  "faq_mobile_a": "Sim. Funciona em navegadores móveis de Android e iPhone, e em Windows, Mac e Linux de computador. Não é preciso instalar nenhuma aplicação.",
  "footer_line": "© 2026 Qyzera. Cada ferramenta é gratuita para sempre.",
  "toolui": {
@@ -290,7 +290,7 @@
   "Blue ink": "Tinta azul",
   "City, country": "Cidade, país",
   "Clear all": "Limpar tudo",
-  "Clear": "Claro",
+  "Clear": "Limpar",
   "Click to choose a file or drag & drop. One PDF at a time.": "Clique para escolher um arquivo ou arraste e solte. Um PDF por vez.",
   "Click to choose a photo or drag & drop. Taken against a plain background.": "Clique para escolher uma foto ou arraste e solte. Tomado contra um fundo liso.",
   "Click to choose files or drag & drop. HEIC, WebP, AVIF, JPG, PNG. Up to 50.": "Clique para escolher os arquivos ou arraste e solte. HEIC, WebP, AVIF, JPG, PNG. Até 50.",
@@ -410,6 +410,12 @@
   "+ Add": "+ Adicionar",
   "+ Add item": "+ Adicionar item",
   "Choose Add text, Highlight or Draw above, then click on the page.": "Escolha Adicionar texto, Destacar ou Desenhar acima e depois clique na página.",
-  "Highlight": "Destacar"
+  "Highlight": "Destacar",
+  "UPI Payment": "Pagamento UPI",
+  "Payee name": "Nome do beneficiário",
+  "Amount (₹)": "Valor (₹)",
+  "Note (optional)": "Nota (opcional)",
+  "WhatsApp number": "Número de WhatsApp",
+  "Message (optional)": "Mensagem (opcional)"
  }
 }

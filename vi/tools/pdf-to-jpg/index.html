@@ -15,7 +15,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Qyzera PDF to JPG Converter","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description": "Chuyển các trang PDF thành ảnh JPG hoặc PNG ngay trong trình duyệt. Công cụ chuyển PDF sang JPG miễn phí, không tải lên, không chữ ký mờ, không đăng ký. Tải từng trang hoặc tất cả trong ZIP."}
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type": "Question", "name": "PDF của tôi có được tải lên đâu không?", "acceptedAnswer": {"@type": "Answer", "text": "Không. PDF của bạn được mở và vẽ trong chính trình duyệt của bạn. Không có gì được tải lên hay lưu lại ở đâu cả."}},{"@type": "Question", "name": "Tôi có thể chuyển PDF có mật khẩu không?", "acceptedAnswer": {"@type": "Answer", "text": "Bạn có thể chuyển những PDF mở không cần mật khẩu. Nếu PDF yêu cầu mật khẩu để mở, hãy bỏ mật khẩu trước (bằng ứng dụng bạn dùng để tạo nó), rồi chuyển tại đây."}},{"@type": "Question", "name": "Nên chọn chất lượng nào?", "acceptedAnswer": {"@type": "Answer", "text": "Thường là đủ để chia sẻ và xem. Cao thì tốt để in. Tối đa cho ảnh sắc nhất nhưng tệp lớn hơn, nên hơi lâu hơn."}},{"@type": "Question", "name": "Nó chạy trên điện thoại của tôi không?", "acceptedAnswer": {"@type": "Answer", "text": "Có. Chạy trên trình duyệt di động Android và iPhone, cũng như trên Windows, Mac và Linux. Không cần cài ứng dụng nào."}}]} </script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type": "Question", "name": "PDF của tôi có được tải lên đâu không?", "acceptedAnswer": {"@type": "Answer", "text": "Không. PDF của bạn được mở và vẽ trong chính trình duyệt của bạn. Không có gì được tải lên hay lưu lại ở đâu cả."}},{"@type": "Question", "name": "Tôi có thể chuyển PDF có mật khẩu không?", "acceptedAnswer": {"@type": "Answer", "text": "Bạn có thể chuyển những PDF mở không cần mật khẩu. Nếu PDF yêu cầu mật khẩu để mở, hãy bỏ mật khẩu trước (bằng ứng dụng bạn dùng để tạo nó), rồi chuyển tại đây."}},{"@type": "Question", "name": "Nên chọn chất lượng nào?", "acceptedAnswer": {"@type": "Answer", "text": "Thường là đủ để chia sẻ và xem. Cao thì tốt để in. Tối đa cho ảnh sắc nhất nhưng tệp lớn hơn, nên hơi lâu hơn."}},{"@type": "Question", "name": "Toàn bộ website Qyzera có chạy trên điện thoại của tôi không?", "acceptedAnswer": {"@type": "Answer", "text": "Có. Chạy trên trình duyệt di động Android và iPhone, cũng như trên Windows, Mac và Linux. Không cần cài ứng dụng nào."}}]} </script>
 <!-- qyzera-preload -->
   <link rel="preload" as="script" href="/assets/js/vendor/pdf.min.js" crossorigin>
   <link rel="preload" as="script" href="/assets/js/vendor/pdf.worker.min.js" crossorigin>
@@ -67,7 +67,7 @@
 
       <div class="btn-row">
         <button id="convertBtn" class="btn primary" disabled>Chuyển đổi thành hình ảnh</button>
-        <button id="clearBtn" class="btn" disabled>Thông thoáng</button>
+        <button id="clearBtn" class="btn" disabled>Xóa</button>
       </div>
       <progress id="progress" value="0" max="100" style="display:none"></progress>
       <div id="status" class="status"></div>
@@ -87,7 +87,7 @@
 
     <section class="section faq">
       <h2>Câu hỏi thường gặp</h2>
-      <details open><summary>PDF của tôi có được tải lên đâu không?</summary><p>Không. PDF của bạn được mở và vẽ trong chính trình duyệt của bạn. Không có gì được tải lên hay lưu lại ở đâu cả.</p></details><details><summary>Tôi có thể chuyển PDF có mật khẩu không?</summary><p>Bạn có thể chuyển những PDF mở không cần mật khẩu. Nếu PDF yêu cầu mật khẩu để mở, hãy bỏ mật khẩu trước (bằng ứng dụng bạn dùng để tạo nó), rồi chuyển tại đây.</p></details><details><summary>Nên chọn chất lượng nào?</summary><p>Thường là đủ để chia sẻ và xem. Cao thì tốt để in. Tối đa cho ảnh sắc nhất nhưng tệp lớn hơn, nên hơi lâu hơn.</p></details><details><summary>Nó chạy trên điện thoại của tôi không?</summary><p>Có. Chạy trên trình duyệt di động Android và iPhone, cũng như trên Windows, Mac và Linux. Không cần cài ứng dụng nào.</p></details>
+      <details open><summary>PDF của tôi có được tải lên đâu không?</summary><p>Không. PDF của bạn được mở và vẽ trong chính trình duyệt của bạn. Không có gì được tải lên hay lưu lại ở đâu cả.</p></details><details><summary>Tôi có thể chuyển PDF có mật khẩu không?</summary><p>Bạn có thể chuyển những PDF mở không cần mật khẩu. Nếu PDF yêu cầu mật khẩu để mở, hãy bỏ mật khẩu trước (bằng ứng dụng bạn dùng để tạo nó), rồi chuyển tại đây.</p></details><details><summary>Nên chọn chất lượng nào?</summary><p>Thường là đủ để chia sẻ và xem. Cao thì tốt để in. Tối đa cho ảnh sắc nhất nhưng tệp lớn hơn, nên hơi lâu hơn.</p></details><details><summary>Toàn bộ website Qyzera có chạy trên điện thoại của tôi không?</summary><p>Có. Chạy trên trình duyệt di động Android và iPhone, cũng như trên Windows, Mac và Linux. Không cần cài ứng dụng nào.</p></details>
     
 
     <section class="section">

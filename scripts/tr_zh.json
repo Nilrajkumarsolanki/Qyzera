@@ -53,7 +53,7 @@
   "Download all": "全部下载",
   "Create PDF": "创建 PDF"
  },
- "faq_mobile_q": "在手机上能用吗?",
+ "faq_mobile_q": "Qyzera 整个网站在手机上也能用吗?",
  "faq_mobile_a": "可以。支持 Android 和 iPhone 的移动浏览器,以及 Windows、Mac、Linux 桌面。无需安装任何应用。",
  "footer_line": "© 2026 Qyzera. 每个工具永远免费。",
  "tools": {
@@ -212,9 +212,9 @@
   },
   "qr-generator": {
    "title": "免费二维码生成器 — PNG 和 SVG、永不过期、无需注册 | Qyzera",
-   "desc": "为链接、文字、Wi-Fi 和电话号码生成二维码。免费二维码生成器,支持 PNG 和 SVG 下载,永不过期、无水印、无需注册。",
+   "desc": "为链接、文本、Wi-Fi、电话号码、UPI 付款和 WhatsApp 聊天创建二维码。免费二维码生成器，支持 PNG 和 SVG 下载，不过期，无水印，无需注册。",
    "h1": "二维码生成器",
-   "sub": "为链接、文字、Wi-Fi 或电话号码创建永久有效的二维码。免费下载高清 PNG 和 SVG,永不过期、无水印、无需注册。",
+   "sub": "为链接、文本、Wi-Fi、电话号码、UPI 付款或 WhatsApp 聊天生成永久二维码。免费下载高分辨率 PNG 和 SVG，不过期，无水印，无需注册。",
    "q1": "这些二维码真的永久有效吗?",
    "a1": "是的。二维码直接编码您的内容,因此永远有效。没有账号,没有跟踪跳转,也没有日后可能把它停掉的月费。",
    "q2": "能把二维码打印得很大吗?",
@@ -304,7 +304,7 @@
   "Convert to PDF": "转换为 PDF",
   "Convert to images": "转换为图像",
   "Currency": "货币",
-  "Custom:": "风俗：",
+  "Custom:": "自定义:",
   "Description": "描述",
   "Download PDF": "下载PDF",
   "Download PDF invoice": "下载 PDF 发票",
@@ -410,6 +410,12 @@
   "+ Add": "+ 添加",
   "+ Add item": "+ 添加项目",
   "Choose Add text, Highlight or Draw above, then click on the page.": "在上方选择添加文字、高亮或绘制，然后在页面上点击。",
-  "Highlight": "高亮"
+  "Highlight": "高亮",
+  "UPI Payment": "UPI 付款",
+  "Payee name": "收款人姓名",
+  "Amount (₹)": "金额 (₹)",
+  "Note (optional)": "备注（可选）",
+  "WhatsApp number": "WhatsApp 号码",
+  "Message (optional)": "消息（可选）"
  }
 }

@@ -53,7 +53,7 @@
   "Download all": "Alles downloaden",
   "Create PDF": "PDF maken"
  },
- "faq_mobile_q": "Werkt het op mijn telefoon?",
+ "faq_mobile_q": "Werkt de hele Qyzera-website ook op mijn telefoon?",
  "faq_mobile_a": "Ja. Het werkt in de mobiele browsers van Android en iPhone, en op Windows-, Mac- en Linux-desktops. Geen app nodig.",
  "footer_line": "© 2026 Qyzera. Elke tool blijft voor altijd gratis.",
  "tools": {
@@ -212,9 +212,9 @@
   },
   "qr-generator": {
    "title": "Gratis QR-codegenerator — PNG & SVG, geen vervaldatum, geen aanmelding | Qyzera",
-   "desc": "Maak QR-codes voor links, tekst, wifi en telefoonnummers. Gratis QR-codegenerator met PNG- en SVG-download, geen vervaldatum, geen watermerk, geen aanmelding.",
+   "desc": "Maak QR-codes voor links, tekst, wifi, telefoonnummers, UPI-betalingen en WhatsApp-chats. Gratis QR-codegenerator met PNG- en SVG-download, geen vervaldatum, geen watermerk, geen registratie.",
    "h1": "QR-codegenerator",
-   "sub": "Maak een permanente QR-code voor een link, tekst, wifi of telefoonnummer. Gratis download als hoogwaardige PNG en SVG, geen vervaldatum, geen watermerk, geen aanmelding.",
+   "sub": "Maak een permanente QR-code voor een link, tekst, wifi, telefoonnummer, UPI-betaling of WhatsApp-chat. Gratis, hoogwaardige PNG- en SVG-download, geen vervaldatum, geen watermerk, geen registratie.",
    "q1": "Zijn deze QR-codes echt permanent?",
    "a1": "Ja. De QR-code codeert je inhoud direct, dus die blijft voor altijd werken. Geen account, geen tracking-doorverwijzing, geen maandelijks bedrag dat hem later zou kunnen uitschakelen.",
    "q2": "Kan ik de QR-code groot afdrukken?",
@@ -290,7 +290,7 @@
   "Blue ink": "Blauwe inkt",
   "City, country": "Stad, land",
   "Clear all": "Alles wissen",
-  "Clear": "Duidelijk",
+  "Clear": "Wissen",
   "Click to choose a file or drag & drop. One PDF at a time.": "Klik om een ​​bestand te kiezen of slepen en neerzetten. Eén PDF tegelijk.",
   "Click to choose a photo or drag & drop. Taken against a plain background.": "Klik om een ​​foto te kiezen of sleep en zet neer. Genomen tegen een effen achtergrond.",
   "Click to choose files or drag & drop. HEIC, WebP, AVIF, JPG, PNG. Up to 50.": "Klik om bestanden te kiezen of slepen en neerzetten. HEIC, WebP, AVIF, JPG, PNG. Tot 50.",
@@ -410,6 +410,12 @@
   "+ Add": "+ Toevoegen",
   "+ Add item": "+ Artikel toevoegen",
   "Choose Add text, Highlight or Draw above, then click on the page.": "Kies hierboven Tekst toevoegen, Markeren of Tekenen en klik dan op de pagina.",
-  "Highlight": "Markeren"
+  "Highlight": "Markeren",
+  "UPI Payment": "UPI-betaling",
+  "Payee name": "Naam ontvanger",
+  "Amount (₹)": "Bedrag (₹)",
+  "Note (optional)": "Notitie (optioneel)",
+  "WhatsApp number": "WhatsApp-nummer",
+  "Message (optional)": "Bericht (optioneel)"
  }
 }

@@ -31,7 +31,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Qyzera Merge, Split & Organize PDF","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description": "Gabungkan beberapa berkas PDF menjadi satu, pisahkan PDF berdasarkan rentang halaman, atau hapus, putar, dan susun ulang halaman. Editor PDF gratis berbasis browser, tanpa unggah, tanpa watermark, tanpa pendaftaran."}
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type": "Question", "name": "Apakah berkas saya diunggah ke mana pun?", "acceptedAnswer": {"@type": "Answer", "text": "Tidak. Setiap operasi berjalan di dalam browser Anda. PDF Anda dibaca dari perangkat Anda, diubah di perangkat Anda, dan disimpan oleh browser Anda."}},{"@type": "Question", "name": "Apakah penggabungan menurunkan kualitas?", "acceptedAnswer": {"@type": "Answer", "text": "Tidak. Halaman disalin persis seperti aslinya, sehingga teks, gambar, dan kualitas pemindaian tetap identik."}},{"@type": "Question", "name": "Bagaimana cara menulis rentang halaman?", "acceptedAnswer": {"@type": "Answer", "text": "Gunakan koma di antara halaman dan tanda hubung untuk rentang: 1-3, 5, 8-10 mengekstrak halaman 1 sampai 3, halaman 5, dan halaman 8 sampai 10."}},{"@type": "Question", "name": "Apakah ini berjalan di ponsel saya?", "acceptedAnswer": {"@type": "Answer", "text": "Ya. Berjalan di browser seluler Android dan iPhone, serta desktop Windows, Mac, dan Linux. Tidak perlu memasang aplikasi."}}]} </script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type": "Question", "name": "Apakah berkas saya diunggah ke mana pun?", "acceptedAnswer": {"@type": "Answer", "text": "Tidak. Setiap operasi berjalan di dalam browser Anda. PDF Anda dibaca dari perangkat Anda, diubah di perangkat Anda, dan disimpan oleh browser Anda."}},{"@type": "Question", "name": "Apakah penggabungan menurunkan kualitas?", "acceptedAnswer": {"@type": "Answer", "text": "Tidak. Halaman disalin persis seperti aslinya, sehingga teks, gambar, dan kualitas pemindaian tetap identik."}},{"@type": "Question", "name": "Bagaimana cara menulis rentang halaman?", "acceptedAnswer": {"@type": "Answer", "text": "Gunakan koma di antara halaman dan tanda hubung untuk rentang: 1-3, 5, 8-10 mengekstrak halaman 1 sampai 3, halaman 5, dan halaman 8 sampai 10."}},{"@type": "Question", "name": "Apakah seluruh situs web Qyzera berjalan di ponsel saya?", "acceptedAnswer": {"@type": "Answer", "text": "Ya. Berjalan di browser seluler Android dan iPhone, serta desktop Windows, Mac, dan Linux. Tidak perlu memasang aplikasi."}}]} </script>
 <!-- qyzera-preload -->
   <link rel="preload" as="script" href="/assets/js/vendor/pdf.min.js" crossorigin>
   <link rel="preload" as="script" href="/assets/js/vendor/pdf.worker.min.js" crossorigin>
@@ -129,7 +129,7 @@
 
     <section class="section faq">
       <h2>Pertanyaan yang sering diajukan</h2>
-      <details open><summary>Apakah berkas saya diunggah ke mana pun?</summary><p>Tidak. Setiap operasi berjalan di dalam browser Anda. PDF Anda dibaca dari perangkat Anda, diubah di perangkat Anda, dan disimpan oleh browser Anda.</p></details><details><summary>Apakah penggabungan menurunkan kualitas?</summary><p>Tidak. Halaman disalin persis seperti aslinya, sehingga teks, gambar, dan kualitas pemindaian tetap identik.</p></details><details><summary>Bagaimana cara menulis rentang halaman?</summary><p>Gunakan koma di antara halaman dan tanda hubung untuk rentang: 1-3, 5, 8-10 mengekstrak halaman 1 sampai 3, halaman 5, dan halaman 8 sampai 10.</p></details><details><summary>Apakah ini berjalan di ponsel saya?</summary><p>Ya. Berjalan di browser seluler Android dan iPhone, serta desktop Windows, Mac, dan Linux. Tidak perlu memasang aplikasi.</p></details>
+      <details open><summary>Apakah berkas saya diunggah ke mana pun?</summary><p>Tidak. Setiap operasi berjalan di dalam browser Anda. PDF Anda dibaca dari perangkat Anda, diubah di perangkat Anda, dan disimpan oleh browser Anda.</p></details><details><summary>Apakah penggabungan menurunkan kualitas?</summary><p>Tidak. Halaman disalin persis seperti aslinya, sehingga teks, gambar, dan kualitas pemindaian tetap identik.</p></details><details><summary>Bagaimana cara menulis rentang halaman?</summary><p>Gunakan koma di antara halaman dan tanda hubung untuk rentang: 1-3, 5, 8-10 mengekstrak halaman 1 sampai 3, halaman 5, dan halaman 8 sampai 10.</p></details><details><summary>Apakah seluruh situs web Qyzera berjalan di ponsel saya?</summary><p>Ya. Berjalan di browser seluler Android dan iPhone, serta desktop Windows, Mac, dan Linux. Tidak perlu memasang aplikasi.</p></details>
     
 
     <section class="section">
@@ -242,7 +242,7 @@
       });
     }).then(function (bytes) {
       mergeBlob = new Blob([bytes], { type: 'application/pdf' });
-      mergeLine.textContent = 'Merged! ' + mergeFiles.length + ' files \u00b7 ' + FWT.formatBytes(mergeBlob.size);
+      mergeLine.textContent = 'Digabung! ' + mergeFiles.length + ' files \u00b7 ' + FWT.formatBytes(mergeBlob.size);
       mergeResult.classList.add('show');
       FWT.setStatus(mergeStatus, '', '');
     }).catch(function (err) {
@@ -408,7 +408,6 @@
     orgList.appendChild(row);
   }
 
-
   function placeholderThumb(k) {
     var c = document.createElement('canvas');
     c.width = 92; c.height = 120;
@@ -462,7 +461,7 @@
         ? ('Menampilkan yang pertama ' + count + ' dari ' + orgPages.length + ' pages. Saving works on all ' + orgPages.length + ' halaman; putar, hapus, dan urut ulang berlaku untuk yang terlihat.')
         : '';
       if (failed === count && count > 0) {
-        FWT.setStatus(orgStatus, 'Pratinjau PDF ini tidak bisa dibuat.', 'err');
+        FWT.setStatus(orgStatus, 'Previews could not be drawn, but saving still works.', 'err');
       } else {
         FWT.setStatus(orgStatus, '', '');
       }
@@ -514,7 +513,7 @@
     }).then(function (bytes) {
       orgBlob = new Blob([bytes], { type: 'application/pdf' });
       var kept = orgPages.filter(function (p) { return !p.deleted; }).length;
-      orgLine.textContent = 'Saved! ' + kept + ' dari ' + orgPages.length + ' pages \u00b7 ' + FWT.formatBytes(orgBlob.size);
+      orgLine.textContent = 'Tersimpan! ' + kept + ' dari ' + orgPages.length + ' pages \u00b7 ' + FWT.formatBytes(orgBlob.size);
       orgResult.classList.add('show');
       FWT.setStatus(orgStatus, '', '');
     }).catch(function (err) {

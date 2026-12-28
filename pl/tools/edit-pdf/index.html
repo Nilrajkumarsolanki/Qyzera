@@ -426,7 +426,7 @@
       });
     }).then(function (bytes) {
       outBlob = new Blob([bytes], { type: 'application/pdf' });
-      resultLine.textContent = 'Saved! ' + FWT.formatBytes(outBlob.size);
+      resultLine.textContent = 'Zapisano! ' + FWT.formatBytes(outBlob.size);
       resultBox.classList.add('show');
       FWT.setStatus(statusEl, '', '');
     }).catch(function (err) {

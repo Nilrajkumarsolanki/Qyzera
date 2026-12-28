@@ -31,7 +31,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Qyzera Merge, Split & Organize PDF","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description": "Junte ficheiros PDF num só, divida um PDF por intervalos de páginas, ou apague, rode e reordene páginas. Editor de PDF gratuito no navegador, sem envio, sem marca de água, sem registo."}
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type": "Question", "name": "Os meus ficheiros são enviados para algum lado?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Cada operação acontece dentro do seu navegador. Os seus PDF são lidos do seu dispositivo, alterados no seu dispositivo e guardados pelo seu navegador."}},{"@type": "Question", "name": "Juntar reduz a qualidade?", "acceptedAnswer": {"@type": "Answer", "text": "Não. As páginas são copiadas exatamente como estão, por isso o texto, as imagens e a qualidade de digitalização ficam idênticos."}},{"@type": "Question", "name": "Como escrevo os intervalos de páginas?", "acceptedAnswer": {"@type": "Answer", "text": "Use vírgulas entre páginas e travessões para intervalos: 1-3, 5, 8-10 extrai as páginas 1 a 3, a página 5 e as páginas 8 a 10."}},{"@type": "Question", "name": "Funciona no meu telemóvel?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Funciona em navegadores móveis de Android e iPhone, e em Windows, Mac e Linux de computador. Não é preciso instalar nenhuma aplicação."}}]} </script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type": "Question", "name": "Os meus ficheiros são enviados para algum lado?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Cada operação acontece dentro do seu navegador. Os seus PDF são lidos do seu dispositivo, alterados no seu dispositivo e guardados pelo seu navegador."}},{"@type": "Question", "name": "Juntar reduz a qualidade?", "acceptedAnswer": {"@type": "Answer", "text": "Não. As páginas são copiadas exatamente como estão, por isso o texto, as imagens e a qualidade de digitalização ficam idênticos."}},{"@type": "Question", "name": "Como escrevo os intervalos de páginas?", "acceptedAnswer": {"@type": "Answer", "text": "Use vírgulas entre páginas e travessões para intervalos: 1-3, 5, 8-10 extrai as páginas 1 a 3, a página 5 e as páginas 8 a 10."}},{"@type": "Question", "name": "O site inteiro do Qyzera funciona no meu telemóvel?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Funciona em navegadores móveis de Android e iPhone, e em Windows, Mac e Linux de computador. Não é preciso instalar nenhuma aplicação."}}]} </script>
 <!-- qyzera-preload -->
   <link rel="preload" as="script" href="/assets/js/vendor/pdf.min.js" crossorigin>
   <link rel="preload" as="script" href="/assets/js/vendor/pdf.worker.min.js" crossorigin>
@@ -129,7 +129,7 @@
 
     <section class="section faq">
       <h2>Perguntas frequentes</h2>
-      <details open><summary>Os meus ficheiros são enviados para algum lado?</summary><p>Não. Cada operação acontece dentro do seu navegador. Os seus PDF são lidos do seu dispositivo, alterados no seu dispositivo e guardados pelo seu navegador.</p></details><details><summary>Juntar reduz a qualidade?</summary><p>Não. As páginas são copiadas exatamente como estão, por isso o texto, as imagens e a qualidade de digitalização ficam idênticos.</p></details><details><summary>Como escrevo os intervalos de páginas?</summary><p>Use vírgulas entre páginas e travessões para intervalos: 1-3, 5, 8-10 extrai as páginas 1 a 3, a página 5 e as páginas 8 a 10.</p></details><details><summary>Funciona no meu telemóvel?</summary><p>Sim. Funciona em navegadores móveis de Android e iPhone, e em Windows, Mac e Linux de computador. Não é preciso instalar nenhuma aplicação.</p></details>
+      <details open><summary>Os meus ficheiros são enviados para algum lado?</summary><p>Não. Cada operação acontece dentro do seu navegador. Os seus PDF são lidos do seu dispositivo, alterados no seu dispositivo e guardados pelo seu navegador.</p></details><details><summary>Juntar reduz a qualidade?</summary><p>Não. As páginas são copiadas exatamente como estão, por isso o texto, as imagens e a qualidade de digitalização ficam idênticos.</p></details><details><summary>Como escrevo os intervalos de páginas?</summary><p>Use vírgulas entre páginas e travessões para intervalos: 1-3, 5, 8-10 extrai as páginas 1 a 3, a página 5 e as páginas 8 a 10.</p></details><details><summary>O site inteiro do Qyzera funciona no meu telemóvel?</summary><p>Sim. Funciona em navegadores móveis de Android e iPhone, e em Windows, Mac e Linux de computador. Não é preciso instalar nenhuma aplicação.</p></details>
     
 
     <section class="section">
@@ -242,7 +242,7 @@
       });
     }).then(function (bytes) {
       mergeBlob = new Blob([bytes], { type: 'application/pdf' });
-      mergeLine.textContent = 'Merged! ' + mergeFiles.length + ' files \u00b7 ' + FWT.formatBytes(mergeBlob.size);
+      mergeLine.textContent = 'Mesclado! ' + mergeFiles.length + ' files \u00b7 ' + FWT.formatBytes(mergeBlob.size);
       mergeResult.classList.add('show');
       FWT.setStatus(mergeStatus, '', '');
     }).catch(function (err) {
@@ -408,7 +408,6 @@
     orgList.appendChild(row);
   }
 
-
   function placeholderThumb(k) {
     var c = document.createElement('canvas');
     c.width = 92; c.height = 120;
@@ -462,7 +461,7 @@
         ? ('Mostrando as primeiras ' + count + ' de ' + orgPages.length + ' pages. Saving works on all ' + orgPages.length + ' páginas; girar, apagar e reordenar valem para o que está visível.')
         : '';
       if (failed === count && count > 0) {
-        FWT.setStatus(orgStatus, 'Não foi possível criar as pré-visualizações deste PDF.', 'err');
+        FWT.setStatus(orgStatus, 'Previews could not be drawn, but saving still works.', 'err');
       } else {
         FWT.setStatus(orgStatus, '', '');
       }
@@ -514,7 +513,7 @@
     }).then(function (bytes) {
       orgBlob = new Blob([bytes], { type: 'application/pdf' });
       var kept = orgPages.filter(function (p) { return !p.deleted; }).length;
-      orgLine.textContent = 'Saved! ' + kept + ' de ' + orgPages.length + ' pages \u00b7 ' + FWT.formatBytes(orgBlob.size);
+      orgLine.textContent = 'Salvo! ' + kept + ' de ' + orgPages.length + ' pages \u00b7 ' + FWT.formatBytes(orgBlob.size);
       orgResult.classList.add('show');
       FWT.setStatus(orgStatus, '', '');
     }).catch(function (err) {
