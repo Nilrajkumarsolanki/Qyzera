@@ -288,6 +288,12 @@ def build_tool(lang, tr, tool):
     t=apply_js(t, lang)
     t=fix_common(t, tr, lang)
     t=lang_switch(t, lang, f"/tools/{tool}/")
+    t=re.sub(r'<script type="application/ld\+json">\s*\{"@context":\s*"https://schema\.org",\s*"@type":\s*"HowTo".*?</script>\s*', '', t, flags=re.S)
+    if not re.search(r'"@type":\s*"HowTo"', t):
+        steps_txt=[re.sub(r'<[^>]+>','',x).strip() for x in c["steps"]]
+        howto={"@context":"https://schema.org","@type":"HowTo","name":re.sub(r'<[^>]+>','',c["h1"]).strip(),
+               "step":[{"@type":"HowToStep","text":x} for x in steps_txt if x]}
+        t=t.replace('</body>', '<script type="application/ld+json">'+json.dumps(howto, ensure_ascii=False)+'</script>\n</body>')
     return t
 
 for lang in LANGS:
