@@ -133,7 +133,7 @@ def apply_toolui(t, tr, lang):
             v = mp.get(s)
             if v:
                 esc = v.replace('&', '&amp;').replace('<', '&lt;')
-                return esc
+                return '>' + esc + '<'
             return m.group(0)
         seg = re.sub(r'>([^<>]+)<', rep, seg)
         out.append(seg)

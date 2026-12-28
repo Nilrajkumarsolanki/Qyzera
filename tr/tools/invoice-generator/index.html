@@ -49,39 +49,39 @@
   <div class="wrap">
     <div class="tool-panel" style="max-width:none">
       <div class="form-grid">
-        <div class="field full"><labelİşletmeniz / adınız/label><input type="text" id="fromName" placeholder="Sharma Design Studio"></div>
-        <div class="field full"><labelAdresiniz / bilgileriniz/label><input type="text" id="fromDetails" placeholder="42 MG Road, Mumbai &#183; hello@studio.com"></div>
-        <div class="field"><labelFatura alıcısı (müşteri)/label><input type="text" id="toName" placeholder="Acme Ltd"></div>
-        <div class="field"><labelMüşteri adresi / ayrıntıları/label><input type="text" id="toDetails" placeholder="10 Park Ave, New York"></div>
-        <div class="field"><labelFatura numarası/label><input type="text" id="invNo" placeholder="INV-001"></div>
-        <div class="field"><labelPara birimi/label>
+        <div class="field full"><label>İşletmeniz / adınız</label><input type="text" id="fromName" placeholder="Sharma Design Studio"></div>
+        <div class="field full"><label>Adresiniz / bilgileriniz</label><input type="text" id="fromDetails" placeholder="42 MG Road, Mumbai &#183; hello@studio.com"></div>
+        <div class="field"><label>Fatura alıcısı (müşteri)</label><input type="text" id="toName" placeholder="Acme Ltd"></div>
+        <div class="field"><label>Müşteri adresi / ayrıntıları</label><input type="text" id="toDetails" placeholder="10 Park Ave, New York"></div>
+        <div class="field"><label>Fatura numarası</label><input type="text" id="invNo" placeholder="INV-001"></div>
+        <div class="field"><label>Para birimi</label>
           <select id="currency">
-            <option value="$|USD" selected$ — ABD Doları/option>
-            <option value="€|EUR"€ — Euro/option>
-            <option value="£|GBP"£ — İngiliz Sterlini/option>
-            <option value="₹|INR"₹ — Hindistan Rupisi/option>
-            <option value="AED|AED"AED — BAE Dirhemi/option>
-            <option value="A$|AUD"A$ — Avustralya Doları/option>
-            <option value="C$|CAD"C$ — Kanada Doları/option>
+            <option value="$|USD" selected>$ — ABD Doları</option>
+            <option value="€|EUR">€ — Euro</option>
+            <option value="£|GBP">£ — İngiliz Sterlini</option>
+            <option value="₹|INR">₹ — Hindistan Rupisi</option>
+            <option value="AED|AED">AED — BAE Dirhemi</option>
+            <option value="A$|AUD">A$ — Avustralya Doları</option>
+            <option value="C$|CAD">C$ — Kanada Doları</option>
           </select>
         </div>
-        <div class="field"><labelFatura tarihi/label><input type="date" id="invDate"></div>
-        <div class="field"><labelBitiş tarihi/label><input type="date" id="dueDate"></div>
-        <div class="field"><labelVergi (%)/label><input type="number" id="taxPct" value="0" min="0" max="99" step="0.1"></div>
-        <div class="field"><labelÖdeme koşulları/label><input type="text" id="terms" placeholder="Payment due within 15 days"></div>
+        <div class="field"><label>Fatura tarihi</label><input type="date" id="invDate"></div>
+        <div class="field"><label>Bitiş tarihi</label><input type="date" id="dueDate"></div>
+        <div class="field"><label>Vergi (%)</label><input type="number" id="taxPct" value="0" min="0" max="99" step="0.1"></div>
+        <div class="field"><label>Ödeme koşulları</label><input type="text" id="terms" placeholder="Payment due within 15 days"></div>
       </div>
 
-      <h4 style="margin:18px 0 8px"Satır öğeleributton class="minibtn" id="addItem" type="button">+ Add item</button></h4>
+      <h4 style="margin:18px 0 8px">Satır öğeleri<button class="minibtn" id="addItem" type="button">+ Add item</button></h4>
       <div id="itemsWrap">
-        <div class="inv-line head"><spanTanım/span><spanAdet/span><spanOran/span><span></span></div>
+        <div class="inv-line head"><span>Tanım</span><span>Adet</span><span>Oran</span><span></span></div>
       </div>
 
       <div class="totals" id="totalsBox"></div>
 
-      <div class="field full" style="margin-top:14px"><labelNotlar (faturaya basılmıştır)/label><input type="text" id="notes" placeholder="Thank you for your business!"></div>
+      <div class="field full" style="margin-top:14px"><label>Notlar (faturaya basılmıştır)</label><input type="text" id="notes" placeholder="Thank you for your business!"></div>
 
       <div class="btn-row">
-        <button id="pdfBtn" class="btn primary" type="button"PDF faturasını indir/button>
+        <button id="pdfBtn" class="btn primary" type="button">PDF faturasını indir</button>
       </div>
       <div id="status" class="status"></div>
     </div>

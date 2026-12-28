@@ -49,39 +49,39 @@
   <div class="wrap">
     <div class="tool-panel" style="max-width:none">
       <div class="form-grid">
-        <div class="field full"><labelธุรกิจ / ชื่อของคุณ/label><input type="text" id="fromName" placeholder="Sharma Design Studio"></div>
-        <div class="field full"><labelที่อยู่ / รายละเอียดของคุณ/label><input type="text" id="fromDetails" placeholder="42 MG Road, Mumbai &#183; hello@studio.com"></div>
-        <div class="field"><labelเรียกเก็บเงินไปยัง (ลูกค้า)/label><input type="text" id="toName" placeholder="Acme Ltd"></div>
-        <div class="field"><labelที่อยู่ลูกค้า / รายละเอียด/label><input type="text" id="toDetails" placeholder="10 Park Ave, New York"></div>
-        <div class="field"><labelหมายเลขใบแจ้งหนี้/label><input type="text" id="invNo" placeholder="INV-001"></div>
-        <div class="field"><labelสกุลเงิน/label>
+        <div class="field full"><label>ธุรกิจ / ชื่อของคุณ</label><input type="text" id="fromName" placeholder="Sharma Design Studio"></div>
+        <div class="field full"><label>ที่อยู่ / รายละเอียดของคุณ</label><input type="text" id="fromDetails" placeholder="42 MG Road, Mumbai &#183; hello@studio.com"></div>
+        <div class="field"><label>เรียกเก็บเงินไปยัง (ลูกค้า)</label><input type="text" id="toName" placeholder="Acme Ltd"></div>
+        <div class="field"><label>ที่อยู่ลูกค้า / รายละเอียด</label><input type="text" id="toDetails" placeholder="10 Park Ave, New York"></div>
+        <div class="field"><label>หมายเลขใบแจ้งหนี้</label><input type="text" id="invNo" placeholder="INV-001"></div>
+        <div class="field"><label>สกุลเงิน</label>
           <select id="currency">
-            <option value="$|USD" selected$ — ดอลลาร์สหรัฐ/option>
-            <option value="€|EUR"€ — ยูโร/option>
-            <option value="£|GBP"£ — ปอนด์อังกฤษ/option>
-            <option value="₹|INR"₹ — รูปีอินเดีย/option>
-            <option value="AED|AED"AED — ยูเออี เดอร์แฮม/option>
-            <option value="A$|AUD"A$ — ดอลลาร์ออสเตรเลีย/option>
-            <option value="C$|CAD"C$ — ดอลลาร์แคนาดา/option>
+            <option value="$|USD" selected>$ — ดอลลาร์สหรัฐ</option>
+            <option value="€|EUR">€ — ยูโร</option>
+            <option value="£|GBP">£ — ปอนด์อังกฤษ</option>
+            <option value="₹|INR">₹ — รูปีอินเดีย</option>
+            <option value="AED|AED">AED — ยูเออี เดอร์แฮม</option>
+            <option value="A$|AUD">A$ — ดอลลาร์ออสเตรเลีย</option>
+            <option value="C$|CAD">C$ — ดอลลาร์แคนาดา</option>
           </select>
         </div>
-        <div class="field"><labelวันที่ออกใบแจ้งหนี้/label><input type="date" id="invDate"></div>
-        <div class="field"><labelวันครบกำหนด/label><input type="date" id="dueDate"></div>
-        <div class="field"><labelภาษี (%)/label><input type="number" id="taxPct" value="0" min="0" max="99" step="0.1"></div>
-        <div class="field"><labelเงื่อนไขการชำระเงิน/label><input type="text" id="terms" placeholder="Payment due within 15 days"></div>
+        <div class="field"><label>วันที่ออกใบแจ้งหนี้</label><input type="date" id="invDate"></div>
+        <div class="field"><label>วันครบกำหนด</label><input type="date" id="dueDate"></div>
+        <div class="field"><label>ภาษี (%)</label><input type="number" id="taxPct" value="0" min="0" max="99" step="0.1"></div>
+        <div class="field"><label>เงื่อนไขการชำระเงิน</label><input type="text" id="terms" placeholder="Payment due within 15 days"></div>
       </div>
 
-      <h4 style="margin:18px 0 8px"รายการโฆษณาbutton class="minibtn" id="addItem" type="button">+ Add item</button></h4>
+      <h4 style="margin:18px 0 8px">รายการโฆษณา<button class="minibtn" id="addItem" type="button">+ Add item</button></h4>
       <div id="itemsWrap">
-        <div class="inv-line head"><spanคำอธิบาย/span><spanจำนวน/span><spanประเมิน/span><span></span></div>
+        <div class="inv-line head"><span>คำอธิบาย</span><span>จำนวน</span><span>ประเมิน</span><span></span></div>
       </div>
 
       <div class="totals" id="totalsBox"></div>
 
-      <div class="field full" style="margin-top:14px"><labelหมายเหตุ (พิมพ์บนใบแจ้งหนี้)/label><input type="text" id="notes" placeholder="Thank you for your business!"></div>
+      <div class="field full" style="margin-top:14px"><label>หมายเหตุ (พิมพ์บนใบแจ้งหนี้)</label><input type="text" id="notes" placeholder="Thank you for your business!"></div>
 
       <div class="btn-row">
-        <button id="pdfBtn" class="btn primary" type="button"ดาวน์โหลดใบแจ้งหนี้ PDF/button>
+        <button id="pdfBtn" class="btn primary" type="button">ดาวน์โหลดใบแจ้งหนี้ PDF</button>
       </div>
       <div id="status" class="status"></div>
     </div>

@@ -51,63 +51,63 @@
   <div class="wrap">
     <div class="tool-panel" style="max-width:none">
       <div class="qr-modes">
-        <button id="mLink" class="active" type="button"网站链接/button>
-        <button id="mText" type="button"文本/button>
-        <button id="mWifi" type="button"无线上网/button>
-        <button id="mPhone" type="button"电话/button>
+        <button id="mLink" class="active" type="button">网站链接</button>
+        <button id="mText" type="button">文本</button>
+        <button id="mWifi" type="button">无线上网</button>
+        <button id="mPhone" type="button">电话</button>
       </div>
 
       <div id="pLink" class="qr-mode show">
-        <div class="field" style="max-width:480px"><label网站网址/label><input type="url" id="linkUrl" placeholder="https://example.com"></div>
+        <div class="field" style="max-width:480px"><label>网站网址</label><input type="url" id="linkUrl" placeholder="https://example.com"></div>
       </div>
       <div id="pText" class="qr-mode">
-        <div class="field" style="max-width:480px"><label文本/label><textarea id="textContent" rows="3" placeholder="Any text message"></textarea></div>
+        <div class="field" style="max-width:480px"><label>文本</label><textarea id="textContent" rows="3" placeholder="Any text message"></textarea></div>
       </div>
       <div id="pWifi" class="qr-mode">
         <div class="wifi-fields" style="max-width:480px">
-          <div class="field full"><label网络名称 (SSID)/label><input type="text" id="wifiSsid" placeholder="Home WiFi"></div>
-          <div class="field"><label密码/label><input type="text" id="wifiPass" placeholder="WiFi password"></div>
-          <div class="field"><label安全/label>
+          <div class="field full"><label>网络名称 (SSID)</label><input type="text" id="wifiSsid" placeholder="Home WiFi"></div>
+          <div class="field"><label>密码</label><input type="text" id="wifiPass" placeholder="WiFi password"></div>
+          <div class="field"><label>安全</label>
             <select id="wifiSec">
               <option value="WPA" selected>WPA / WPA2 / WPA3</option>
               <option value="WEP">WEP</option>
-              <option value="nopass"打开（无密码）/option>
+              <option value="nopass">打开（无密码）</option>
             </select>
           </div>
         </div>
       </div>
       <div id="pPhone" class="qr-mode">
-        <div class="field" style="max-width:480px"><label电话号码/label><input type="tel" id="phoneNum" placeholder="+1 555 000 1234"></div>
+        <div class="field" style="max-width:480px"><label>电话号码</label><input type="tel" id="phoneNum" placeholder="+1 555 000 1234"></div>
       </div>
 
       <fieldset class="opts" style="max-width:480px">
         <legend>设置</legend>
         <div class="opt-row">
-          <label尺寸select id="qrSize">
+          <label>尺寸<select id="qrSize">
               <option value="512">512 px</option>
               <option value="1024" selected>1024 px</option>
               <option value="2048">2048 px</option>
             </select>
           </label>
-          <label颜色input type="color" id="qrColor" value="#111827"></label>
-          <label背景input type="color" id="qrBg" value="#ffffff"></label>
-          <label纠错select id="qrEcc">
-              <option value="L"低的/option>
-              <option value="M" selected中等的/option>
-              <option value="Q"四分位数/option>
-              <option value="H"高的/option>
+          <label>颜色<input type="color" id="qrColor" value="#111827"></label>
+          <label>背景<input type="color" id="qrBg" value="#ffffff"></label>
+          <label>纠错<select id="qrEcc">
+              <option value="L">低的</option>
+              <option value="M" selected>中等的</option>
+              <option value="Q">四分位数</option>
+              <option value="H">高的</option>
             </select>
           </label>
         </div>
       </fieldset>
 
       <div class="qr-out">
-        <div id="qrBox"><span style="color:#98a1ad;font-size:14px"您的二维码出现在此处/span></div>
+        <div id="qrBox"><span style="color:#98a1ad;font-size:14px">您的二维码出现在此处</span></div>
         <div>
           <div class="btn-row" style="margin-top:0">
-            <button id="genBtn" class="btn primary" type="button"产生/button>
-            <button id="dlPng" class="btn" type="button" disabled下载PNG/button>
-            <button id="dlSvg" class="btn" type="button" disabled下载 SVG/button>
+            <button id="genBtn" class="btn primary" type="button">产生</button>
+            <button id="dlPng" class="btn" type="button" disabled>下载PNG</button>
+            <button id="dlSvg" class="btn" type="button" disabled>下载 SVG</button>
           </div>
           <div id="status" class="status"></div>
         </div>

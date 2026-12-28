@@ -49,39 +49,39 @@
   <div class="wrap">
     <div class="tool-panel" style="max-width:none">
       <div class="form-grid">
-        <div class="field full"><labelBisnis/nama Anda/label><input type="text" id="fromName" placeholder="Sharma Design Studio"></div>
-        <div class="field full"><labelAlamat/detail Anda/label><input type="text" id="fromDetails" placeholder="42 MG Road, Mumbai &#183; hello@studio.com"></div>
-        <div class="field"><labelTagih ke (klien)/label><input type="text" id="toName" placeholder="Acme Ltd"></div>
-        <div class="field"><labelAlamat / detail klien/label><input type="text" id="toDetails" placeholder="10 Park Ave, New York"></div>
-        <div class="field"><labelNomor faktur/label><input type="text" id="invNo" placeholder="INV-001"></div>
-        <div class="field"><labelMata uang/label>
+        <div class="field full"><label>Bisnis/nama Anda</label><input type="text" id="fromName" placeholder="Sharma Design Studio"></div>
+        <div class="field full"><label>Alamat/detail Anda</label><input type="text" id="fromDetails" placeholder="42 MG Road, Mumbai &#183; hello@studio.com"></div>
+        <div class="field"><label>Tagih ke (klien)</label><input type="text" id="toName" placeholder="Acme Ltd"></div>
+        <div class="field"><label>Alamat / detail klien</label><input type="text" id="toDetails" placeholder="10 Park Ave, New York"></div>
+        <div class="field"><label>Nomor faktur</label><input type="text" id="invNo" placeholder="INV-001"></div>
+        <div class="field"><label>Mata uang</label>
           <select id="currency">
-            <option value="$|USD" selected$ — Dolar AS/option>
-            <option value="€|EUR"€ — Euro/option>
-            <option value="£|GBP"£ — Pound Inggris/option>
-            <option value="₹|INR"₹ — Rupee India/option>
-            <option value="AED|AED"AED — Dirham UEA/option>
-            <option value="A$|AUD"A$ — Dolar Australia/option>
-            <option value="C$|CAD"C$ — Dolar Kanada/option>
+            <option value="$|USD" selected>$ — Dolar AS</option>
+            <option value="€|EUR">€ — Euro</option>
+            <option value="£|GBP">£ — Pound Inggris</option>
+            <option value="₹|INR">₹ — Rupee India</option>
+            <option value="AED|AED">AED — Dirham UEA</option>
+            <option value="A$|AUD">A$ — Dolar Australia</option>
+            <option value="C$|CAD">C$ — Dolar Kanada</option>
           </select>
         </div>
-        <div class="field"><labelTanggal faktur/label><input type="date" id="invDate"></div>
-        <div class="field"><labelTenggat waktu/label><input type="date" id="dueDate"></div>
-        <div class="field"><labelPajak (%)/label><input type="number" id="taxPct" value="0" min="0" max="99" step="0.1"></div>
-        <div class="field"><labelKetentuan pembayaran/label><input type="text" id="terms" placeholder="Payment due within 15 days"></div>
+        <div class="field"><label>Tanggal faktur</label><input type="date" id="invDate"></div>
+        <div class="field"><label>Tenggat waktu</label><input type="date" id="dueDate"></div>
+        <div class="field"><label>Pajak (%)</label><input type="number" id="taxPct" value="0" min="0" max="99" step="0.1"></div>
+        <div class="field"><label>Ketentuan pembayaran</label><input type="text" id="terms" placeholder="Payment due within 15 days"></div>
       </div>
 
-      <h4 style="margin:18px 0 8px"Item barisbutton class="minibtn" id="addItem" type="button">+ Add item</button></h4>
+      <h4 style="margin:18px 0 8px">Item baris<button class="minibtn" id="addItem" type="button">+ Add item</button></h4>
       <div id="itemsWrap">
-        <div class="inv-line head"><spanKeterangan/span><spanJumlah/span><spanKecepatan/span><span></span></div>
+        <div class="inv-line head"><span>Keterangan</span><span>Jumlah</span><span>Kecepatan</span><span></span></div>
       </div>
 
       <div class="totals" id="totalsBox"></div>
 
-      <div class="field full" style="margin-top:14px"><labelCatatan (dicetak pada faktur)/label><input type="text" id="notes" placeholder="Thank you for your business!"></div>
+      <div class="field full" style="margin-top:14px"><label>Catatan (dicetak pada faktur)</label><input type="text" id="notes" placeholder="Thank you for your business!"></div>
 
       <div class="btn-row">
-        <button id="pdfBtn" class="btn primary" type="button"Unduh faktur PDF/button>
+        <button id="pdfBtn" class="btn primary" type="button">Unduh faktur PDF</button>
       </div>
       <div id="status" class="status"></div>
     </div>

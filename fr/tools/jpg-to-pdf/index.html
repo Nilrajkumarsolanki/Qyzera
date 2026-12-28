@@ -25,7 +25,7 @@
     <a class="logo" href="/"><span class="mark">T</span>ThePixtool</a>
     <nav>
       <a class="nav-link" href="/fr/tools/pdf-to-jpg/">PDF en JPG</a>
-      <a class="nav-link" href="/fr/tools/compress-pdf/"Compresser un PDF/a>
+      <a class="nav-link" href="/fr/tools/compress-pdf/">Compresser PDF</a>
       <a class="nav-link" href="/fr/">Tous les outils</a>
     </nav>
   </div>
@@ -40,8 +40,8 @@
   <div class="wrap">
     <div class="tool-panel">
       <div id="dropzone" class="dropzone">
-        <div class="big"Ajoutez vos images/div>
-        <div class="small"Cliquez pour choisir des fichiers ou faites un glisser-déposer. JPG, PNG, WebP pris en charge./div>
+        <div class="big">Ajoutez vos images</div>
+        <div class="small">Cliquez pour choisir des fichiers ou faites un glisser-déposer. JPG, PNG, WebP pris en charge.</div>
       </div>
 
       <div id="fileList" class="file-list"></div>
@@ -49,36 +49,36 @@
       <fieldset class="opts">
         <legend>Réglages</legend>
         <div class="opt-row">
-          <labelTaille des pagesselect id="pageSize">
+          <label>Taille des pages<select id="pageSize">
               <option value="a4" selected>A4</option>
               <option value="letter">US Letter</option>
-              <option value="fit"Ajuster à l'image/option>
+              <option value="fit">Ajuster à l'image</option>
             </select>
           </label>
-          <labelOrientationselect id="orientation">
-              <option value="auto" selectedAutomatique (par image)/option>
-              <option value="portrait"Portrait/option>
-              <option value="landscape"Paysage/option>
+          <label>Orientation<select id="orientation">
+              <option value="auto" selected>Automatique (par image)</option>
+              <option value="portrait">Portrait</option>
+              <option value="landscape">Paysage</option>
             </select>
           </label>
-          <labelMargeselect id="margin">
-              <option value="none"Aucun/option>
-              <option value="small" selectedPetit/option>
-              <option value="normal"Normale/option>
+          <label>Marge<select id="margin">
+              <option value="none">Aucun</option>
+              <option value="small" selected>Petit</option>
+              <option value="normal">Normale</option>
             </select>
           </label>
         </div>
       </fieldset>
 
       <div class="btn-row">
-        <button id="convertBtn" class="btn primary" disabledConvertir en PDF/button>
-        <button id="clearBtn" class="btn" disabledTout effacer/button>
+        <button id="convertBtn" class="btn primary" disabled>Convertir en PDF</button>
+        <button id="clearBtn" class="btn" disabled>Tout effacer</button>
       </div>
       <progress id="progress" value="0" max="100" style="display:none"></progress>
       <div id="status" class="status"></div>
       <div id="resultBox" class="result-box">
         <div class="size-line" id="resultLine"></div>
-        <div class="btn-row"><button id="downloadBtn" class="btn primary"Télécharger le PDF/button></div>
+        <div class="btn-row"><button id="downloadBtn" class="btn primary">Télécharger le PDF</button></div>
       </div>
     </div>
 
@@ -98,7 +98,7 @@
       <h2>Plus d'outils gratuits</h2>
       <div class="related">
         <a href="/fr/tools/pdf-to-jpg/">PDF en JPG</a>
-        <a href="/fr/tools/compress-pdf/"Compresser un PDF/a>
+        <a href="/fr/tools/compress-pdf/">Compresser PDF</a>
         <a href="/fr/tools/compress-image/">Compresser image</a>
         <a href="/fr/tools/merge-pdf/">Fusionner PDF</a>
         <a href="/fr/tools/convert-images/">Convertir images</a>

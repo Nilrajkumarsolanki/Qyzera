@@ -49,39 +49,39 @@
   <div class="wrap">
     <div class="tool-panel" style="max-width:none">
       <div class="form-grid">
-        <div class="field full"><labelSua empresa/nome/label><input type="text" id="fromName" placeholder="Sharma Design Studio"></div>
-        <div class="field full"><labelSeu endereço/dados/label><input type="text" id="fromDetails" placeholder="42 MG Road, Mumbai &#183; hello@studio.com"></div>
-        <div class="field"><labelFaturar para (cliente)/label><input type="text" id="toName" placeholder="Acme Ltd"></div>
-        <div class="field"><labelEndereço/detalhes do cliente/label><input type="text" id="toDetails" placeholder="10 Park Ave, New York"></div>
-        <div class="field"><labelNúmero da fatura/label><input type="text" id="invNo" placeholder="INV-001"></div>
-        <div class="field"><labelMoeda/label>
+        <div class="field full"><label>Sua empresa/nome</label><input type="text" id="fromName" placeholder="Sharma Design Studio"></div>
+        <div class="field full"><label>Seu endereço/dados</label><input type="text" id="fromDetails" placeholder="42 MG Road, Mumbai &#183; hello@studio.com"></div>
+        <div class="field"><label>Faturar para (cliente)</label><input type="text" id="toName" placeholder="Acme Ltd"></div>
+        <div class="field"><label>Endereço/detalhes do cliente</label><input type="text" id="toDetails" placeholder="10 Park Ave, New York"></div>
+        <div class="field"><label>Número da fatura</label><input type="text" id="invNo" placeholder="INV-001"></div>
+        <div class="field"><label>Moeda</label>
           <select id="currency">
-            <option value="$|USD" selected$ — Dólar americano/option>
-            <option value="€|EUR"€ — Euro/option>
-            <option value="£|GBP"£ — Libra britânica/option>
-            <option value="₹|INR"₹ — Rupia Indiana/option>
-            <option value="AED|AED"AED — Dirham dos Emirados Árabes Unidos/option>
-            <option value="A$|AUD"A$ — Dólar Australiano/option>
-            <option value="C$|CAD"C$ — Dólar canadense/option>
+            <option value="$|USD" selected>$ — Dólar americano</option>
+            <option value="€|EUR">€ — Euro</option>
+            <option value="£|GBP">£ — Libra britânica</option>
+            <option value="₹|INR">₹ — Rupia Indiana</option>
+            <option value="AED|AED">AED — Dirham dos Emirados Árabes Unidos</option>
+            <option value="A$|AUD">A$ — Dólar Australiano</option>
+            <option value="C$|CAD">C$ — Dólar canadense</option>
           </select>
         </div>
-        <div class="field"><labelData da fatura/label><input type="date" id="invDate"></div>
-        <div class="field"><labelData de vencimento/label><input type="date" id="dueDate"></div>
-        <div class="field"><labelImposto (%)/label><input type="number" id="taxPct" value="0" min="0" max="99" step="0.1"></div>
-        <div class="field"><labelCondições de pagamento/label><input type="text" id="terms" placeholder="Payment due within 15 days"></div>
+        <div class="field"><label>Data da fatura</label><input type="date" id="invDate"></div>
+        <div class="field"><label>Data de vencimento</label><input type="date" id="dueDate"></div>
+        <div class="field"><label>Imposto (%)</label><input type="number" id="taxPct" value="0" min="0" max="99" step="0.1"></div>
+        <div class="field"><label>Condições de pagamento</label><input type="text" id="terms" placeholder="Payment due within 15 days"></div>
       </div>
 
-      <h4 style="margin:18px 0 8px"Itens de linhabutton class="minibtn" id="addItem" type="button">+ Add item</button></h4>
+      <h4 style="margin:18px 0 8px">Itens de linha<button class="minibtn" id="addItem" type="button">+ Add item</button></h4>
       <div id="itemsWrap">
-        <div class="inv-line head"><spanDescrição/span><spanQuantidade/span><spanAvaliar/span><span></span></div>
+        <div class="inv-line head"><span>Descrição</span><span>Quantidade</span><span>Avaliar</span><span></span></div>
       </div>
 
       <div class="totals" id="totalsBox"></div>
 
-      <div class="field full" style="margin-top:14px"><labelNotas (impressas na fatura)/label><input type="text" id="notes" placeholder="Thank you for your business!"></div>
+      <div class="field full" style="margin-top:14px"><label>Notas (impressas na fatura)</label><input type="text" id="notes" placeholder="Thank you for your business!"></div>
 
       <div class="btn-row">
-        <button id="pdfBtn" class="btn primary" type="button"Baixar fatura em PDF/button>
+        <button id="pdfBtn" class="btn primary" type="button">Baixar fatura em PDF</button>
       </div>
       <div id="status" class="status"></div>
     </div>

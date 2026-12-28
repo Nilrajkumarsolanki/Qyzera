@@ -51,63 +51,63 @@
   <div class="wrap">
     <div class="tool-panel" style="max-width:none">
       <div class="qr-modes">
-        <button id="mLink" class="active" type="button"ลิงค์เว็บไซต์/button>
-        <button id="mText" type="button"ข้อความ/button>
-        <button id="mWifi" type="button"อินเตอร์เน็ตไร้สาย/button>
-        <button id="mPhone" type="button"โทรศัพท์/button>
+        <button id="mLink" class="active" type="button">ลิงค์เว็บไซต์</button>
+        <button id="mText" type="button">ข้อความ</button>
+        <button id="mWifi" type="button">อินเตอร์เน็ตไร้สาย</button>
+        <button id="mPhone" type="button">โทรศัพท์</button>
       </div>
 
       <div id="pLink" class="qr-mode show">
-        <div class="field" style="max-width:480px"><labelURL ของเว็บไซต์/label><input type="url" id="linkUrl" placeholder="https://example.com"></div>
+        <div class="field" style="max-width:480px"><label>URL ของเว็บไซต์</label><input type="url" id="linkUrl" placeholder="https://example.com"></div>
       </div>
       <div id="pText" class="qr-mode">
-        <div class="field" style="max-width:480px"><labelข้อความ/label><textarea id="textContent" rows="3" placeholder="Any text message"></textarea></div>
+        <div class="field" style="max-width:480px"><label>ข้อความ</label><textarea id="textContent" rows="3" placeholder="Any text message"></textarea></div>
       </div>
       <div id="pWifi" class="qr-mode">
         <div class="wifi-fields" style="max-width:480px">
-          <div class="field full"><labelชื่อเครือข่าย (SSID)/label><input type="text" id="wifiSsid" placeholder="Home WiFi"></div>
-          <div class="field"><labelรหัสผ่าน/label><input type="text" id="wifiPass" placeholder="WiFi password"></div>
-          <div class="field"><labelความปลอดภัย/label>
+          <div class="field full"><label>ชื่อเครือข่าย (SSID)</label><input type="text" id="wifiSsid" placeholder="Home WiFi"></div>
+          <div class="field"><label>รหัสผ่าน</label><input type="text" id="wifiPass" placeholder="WiFi password"></div>
+          <div class="field"><label>ความปลอดภัย</label>
             <select id="wifiSec">
               <option value="WPA" selected>WPA / WPA2 / WPA3</option>
               <option value="WEP">WEP</option>
-              <option value="nopass"เปิด (ไม่มีรหัสผ่าน)/option>
+              <option value="nopass">เปิด (ไม่มีรหัสผ่าน)</option>
             </select>
           </div>
         </div>
       </div>
       <div id="pPhone" class="qr-mode">
-        <div class="field" style="max-width:480px"><labelหมายเลขโทรศัพท์/label><input type="tel" id="phoneNum" placeholder="+1 555 000 1234"></div>
+        <div class="field" style="max-width:480px"><label>หมายเลขโทรศัพท์</label><input type="tel" id="phoneNum" placeholder="+1 555 000 1234"></div>
       </div>
 
       <fieldset class="opts" style="max-width:480px">
         <legend>การตั้งค่า</legend>
         <div class="opt-row">
-          <labelขนาดselect id="qrSize">
+          <label>ขนาด<select id="qrSize">
               <option value="512">512 px</option>
               <option value="1024" selected>1024 px</option>
               <option value="2048">2048 px</option>
             </select>
           </label>
-          <labelสีinput type="color" id="qrColor" value="#111827"></label>
-          <labelพื้นหลังinput type="color" id="qrBg" value="#ffffff"></label>
-          <labelการแก้ไขข้อผิดพลาดselect id="qrEcc">
-              <option value="L"ต่ำ/option>
-              <option value="M" selectedปานกลาง/option>
-              <option value="Q"ควอร์ไทล์/option>
-              <option value="H"สูง/option>
+          <label>สี<input type="color" id="qrColor" value="#111827"></label>
+          <label>พื้นหลัง<input type="color" id="qrBg" value="#ffffff"></label>
+          <label>การแก้ไขข้อผิดพลาด<select id="qrEcc">
+              <option value="L">ต่ำ</option>
+              <option value="M" selected>ปานกลาง</option>
+              <option value="Q">ควอร์ไทล์</option>
+              <option value="H">สูง</option>
             </select>
           </label>
         </div>
       </fieldset>
 
       <div class="qr-out">
-        <div id="qrBox"><span style="color:#98a1ad;font-size:14px"รหัส QR ของคุณปรากฏที่นี่/span></div>
+        <div id="qrBox"><span style="color:#98a1ad;font-size:14px">รหัส QR ของคุณปรากฏที่นี่</span></div>
         <div>
           <div class="btn-row" style="margin-top:0">
-            <button id="genBtn" class="btn primary" type="button"สร้าง/button>
-            <button id="dlPng" class="btn" type="button" disabledดาวน์โหลด PNG/button>
-            <button id="dlSvg" class="btn" type="button" disabledดาวน์โหลด SVG/button>
+            <button id="genBtn" class="btn primary" type="button">สร้าง</button>
+            <button id="dlPng" class="btn" type="button" disabled>ดาวน์โหลด PNG</button>
+            <button id="dlSvg" class="btn" type="button" disabled>ดาวน์โหลด SVG</button>
           </div>
           <div id="status" class="status"></div>
         </div>

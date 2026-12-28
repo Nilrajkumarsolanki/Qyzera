@@ -41,8 +41,8 @@
   <div class="wrap">
     <div class="tool-panel">
       <div id="dropzone" class="dropzone">
-        <div class="big"写真を追加してください/div>
-        <div class="small"クリックしてファイルを選択するか、ドラッグ アンド ドロップします。 HEIC、WebP、AVIF、JPG、PNG。 50まで。/div>
+        <div class="big">写真を追加してください</div>
+        <div class="small">クリックしてファイルを選択するか、ドラッグ アンド ドロップします。 HEIC、WebP、AVIF、JPG、PNG。 50まで。</div>
       </div>
 
       <div id="fileList" class="file-list"></div>
@@ -50,20 +50,20 @@
       <fieldset class="opts">
         <legend>設定</legend>
         <div class="opt-row">
-          <label><input type="radio" name="fmt" value="jpeg" checkedJPG（小さい）/label>
-          <label><input type="radio" name="fmt" value="png"PNG (ロスレス)/label>
+          <label><input type="radio" name="fmt" value="jpeg" checked>JPG（小さい）</label>
+          <label><input type="radio" name="fmt" value="png">PNG (ロスレス)</label>
         </div>
       </fieldset>
 
       <div class="btn-row">
-        <button id="convertBtn" class="btn primary" disabled変換する/button>
-        <button id="clearBtn" class="btn" disabledすべてクリア/button>
+        <button id="convertBtn" class="btn primary" disabled>変換する</button>
+        <button id="clearBtn" class="btn" disabled>すべてクリア</button>
       </div>
       <progress id="progress" value="0" max="100" style="display:none"></progress>
       <div id="status" class="status"></div>
       <div id="resultBox" class="result-box">
         <div class="size-line" id="resultLine"></div>
-        <div class="btn-row"><button id="zipBtn" class="btn primary"すべてZIPでダウンロード/button></div>
+        <div class="btn-row"><button id="zipBtn" class="btn primary">すべてZIPでダウンロード</button></div>
       </div>
       <div id="thumbs" class="thumb-grid"></div>
     </div>

@@ -51,63 +51,63 @@
   <div class="wrap">
     <div class="tool-panel" style="max-width:none">
       <div class="qr-modes">
-        <button id="mLink" class="active" type="button"웹사이트 링크/button>
-        <button id="mText" type="button"텍스트/button>
-        <button id="mWifi" type="button"Wi-Fi/button>
-        <button id="mPhone" type="button"핸드폰/button>
+        <button id="mLink" class="active" type="button">웹사이트 링크</button>
+        <button id="mText" type="button">텍스트</button>
+        <button id="mWifi" type="button">Wi-Fi</button>
+        <button id="mPhone" type="button">핸드폰</button>
       </div>
 
       <div id="pLink" class="qr-mode show">
-        <div class="field" style="max-width:480px"><label웹사이트 URL/label><input type="url" id="linkUrl" placeholder="https://example.com"></div>
+        <div class="field" style="max-width:480px"><label>웹사이트 URL</label><input type="url" id="linkUrl" placeholder="https://example.com"></div>
       </div>
       <div id="pText" class="qr-mode">
-        <div class="field" style="max-width:480px"><label텍스트/label><textarea id="textContent" rows="3" placeholder="Any text message"></textarea></div>
+        <div class="field" style="max-width:480px"><label>텍스트</label><textarea id="textContent" rows="3" placeholder="Any text message"></textarea></div>
       </div>
       <div id="pWifi" class="qr-mode">
         <div class="wifi-fields" style="max-width:480px">
-          <div class="field full"><label네트워크 이름(SSID)/label><input type="text" id="wifiSsid" placeholder="Home WiFi"></div>
-          <div class="field"><label비밀번호/label><input type="text" id="wifiPass" placeholder="WiFi password"></div>
-          <div class="field"><label보안/label>
+          <div class="field full"><label>네트워크 이름(SSID)</label><input type="text" id="wifiSsid" placeholder="Home WiFi"></div>
+          <div class="field"><label>비밀번호</label><input type="text" id="wifiPass" placeholder="WiFi password"></div>
+          <div class="field"><label>보안</label>
             <select id="wifiSec">
               <option value="WPA" selected>WPA / WPA2 / WPA3</option>
               <option value="WEP">WEP</option>
-              <option value="nopass"열기(비밀번호 없음)/option>
+              <option value="nopass">열기(비밀번호 없음)</option>
             </select>
           </div>
         </div>
       </div>
       <div id="pPhone" class="qr-mode">
-        <div class="field" style="max-width:480px"><label전화 번호/label><input type="tel" id="phoneNum" placeholder="+1 555 000 1234"></div>
+        <div class="field" style="max-width:480px"><label>전화 번호</label><input type="tel" id="phoneNum" placeholder="+1 555 000 1234"></div>
       </div>
 
       <fieldset class="opts" style="max-width:480px">
         <legend>설정</legend>
         <div class="opt-row">
-          <label크기select id="qrSize">
+          <label>크기<select id="qrSize">
               <option value="512">512 px</option>
               <option value="1024" selected>1024 px</option>
               <option value="2048">2048 px</option>
             </select>
           </label>
-          <label색상input type="color" id="qrColor" value="#111827"></label>
-          <label배경input type="color" id="qrBg" value="#ffffff"></label>
-          <label오류 수정select id="qrEcc">
-              <option value="L"낮은/option>
-              <option value="M" selected중간/option>
-              <option value="Q"사분위수/option>
-              <option value="H"높은/option>
+          <label>색상<input type="color" id="qrColor" value="#111827"></label>
+          <label>배경<input type="color" id="qrBg" value="#ffffff"></label>
+          <label>오류 수정<select id="qrEcc">
+              <option value="L">낮은</option>
+              <option value="M" selected>중간</option>
+              <option value="Q">사분위수</option>
+              <option value="H">높은</option>
             </select>
           </label>
         </div>
       </fieldset>
 
       <div class="qr-out">
-        <div id="qrBox"><span style="color:#98a1ad;font-size:14px"QR 코드가 여기에 표시됩니다./span></div>
+        <div id="qrBox"><span style="color:#98a1ad;font-size:14px">QR 코드가 여기에 표시됩니다.</span></div>
         <div>
           <div class="btn-row" style="margin-top:0">
-            <button id="genBtn" class="btn primary" type="button"생성하다/button>
-            <button id="dlPng" class="btn" type="button" disabledPNG 다운로드/button>
-            <button id="dlSvg" class="btn" type="button" disabledSVG 다운로드/button>
+            <button id="genBtn" class="btn primary" type="button">생성하다</button>
+            <button id="dlPng" class="btn" type="button" disabled>PNG 다운로드</button>
+            <button id="dlSvg" class="btn" type="button" disabled>SVG 다운로드</button>
           </div>
           <div id="status" class="status"></div>
         </div>

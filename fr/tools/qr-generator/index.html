@@ -51,63 +51,63 @@
   <div class="wrap">
     <div class="tool-panel" style="max-width:none">
       <div class="qr-modes">
-        <button id="mLink" class="active" type="button"Lien vers le site Web/button>
-        <button id="mText" type="button"Texte/button>
-        <button id="mWifi" type="button"Wi-Fi/button>
-        <button id="mPhone" type="button"Téléphone/button>
+        <button id="mLink" class="active" type="button">Lien vers le site Web</button>
+        <button id="mText" type="button">Texte</button>
+        <button id="mWifi" type="button">Wi-Fi</button>
+        <button id="mPhone" type="button">Téléphone</button>
       </div>
 
       <div id="pLink" class="qr-mode show">
-        <div class="field" style="max-width:480px"><labelURL du site Web/label><input type="url" id="linkUrl" placeholder="https://example.com"></div>
+        <div class="field" style="max-width:480px"><label>URL du site Web</label><input type="url" id="linkUrl" placeholder="https://example.com"></div>
       </div>
       <div id="pText" class="qr-mode">
-        <div class="field" style="max-width:480px"><labelTexte/label><textarea id="textContent" rows="3" placeholder="Any text message"></textarea></div>
+        <div class="field" style="max-width:480px"><label>Texte</label><textarea id="textContent" rows="3" placeholder="Any text message"></textarea></div>
       </div>
       <div id="pWifi" class="qr-mode">
         <div class="wifi-fields" style="max-width:480px">
-          <div class="field full"><labelNom du réseau (SSID)/label><input type="text" id="wifiSsid" placeholder="Home WiFi"></div>
-          <div class="field"><labelMot de passe/label><input type="text" id="wifiPass" placeholder="WiFi password"></div>
-          <div class="field"><labelSécurité/label>
+          <div class="field full"><label>Nom du réseau (SSID)</label><input type="text" id="wifiSsid" placeholder="Home WiFi"></div>
+          <div class="field"><label>Mot de passe</label><input type="text" id="wifiPass" placeholder="WiFi password"></div>
+          <div class="field"><label>Sécurité</label>
             <select id="wifiSec">
               <option value="WPA" selected>WPA / WPA2 / WPA3</option>
               <option value="WEP">WEP</option>
-              <option value="nopass"Ouvert (pas de mot de passe)/option>
+              <option value="nopass">Ouvert (pas de mot de passe)</option>
             </select>
           </div>
         </div>
       </div>
       <div id="pPhone" class="qr-mode">
-        <div class="field" style="max-width:480px"><labelNuméro de téléphone/label><input type="tel" id="phoneNum" placeholder="+1 555 000 1234"></div>
+        <div class="field" style="max-width:480px"><label>Numéro de téléphone</label><input type="tel" id="phoneNum" placeholder="+1 555 000 1234"></div>
       </div>
 
       <fieldset class="opts" style="max-width:480px">
         <legend>Réglages</legend>
         <div class="opt-row">
-          <labelTailleselect id="qrSize">
+          <label>Taille<select id="qrSize">
               <option value="512">512 px</option>
               <option value="1024" selected>1024 px</option>
               <option value="2048">2048 px</option>
             </select>
           </label>
-          <labelCouleurinput type="color" id="qrColor" value="#111827"></label>
-          <labelArrière-planinput type="color" id="qrBg" value="#ffffff"></label>
-          <labelCorrection d'erreurselect id="qrEcc">
-              <option value="L"Faible/option>
-              <option value="M" selectedMoyen/option>
-              <option value="Q"Quartile/option>
-              <option value="H"Haut/option>
+          <label>Couleur<input type="color" id="qrColor" value="#111827"></label>
+          <label>Arrière-plan<input type="color" id="qrBg" value="#ffffff"></label>
+          <label>Correction d'erreur<select id="qrEcc">
+              <option value="L">Faible</option>
+              <option value="M" selected>Moyen</option>
+              <option value="Q">Quartile</option>
+              <option value="H">Haut</option>
             </select>
           </label>
         </div>
       </fieldset>
 
       <div class="qr-out">
-        <div id="qrBox"><span style="color:#98a1ad;font-size:14px"Votre code QR apparaît ici/span></div>
+        <div id="qrBox"><span style="color:#98a1ad;font-size:14px">Votre code QR apparaît ici</span></div>
         <div>
           <div class="btn-row" style="margin-top:0">
-            <button id="genBtn" class="btn primary" type="button"Générer/button>
-            <button id="dlPng" class="btn" type="button" disabledTélécharger PNG/button>
-            <button id="dlSvg" class="btn" type="button" disabledTélécharger SVG/button>
+            <button id="genBtn" class="btn primary" type="button">Générer</button>
+            <button id="dlPng" class="btn" type="button" disabled>Télécharger PNG</button>
+            <button id="dlSvg" class="btn" type="button" disabled>Télécharger SVG</button>
           </div>
           <div id="status" class="status"></div>
         </div>

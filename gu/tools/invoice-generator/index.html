@@ -49,39 +49,39 @@
   <div class="wrap">
     <div class="tool-panel" style="max-width:none">
       <div class="form-grid">
-        <div class="field full"><labelતમારો વ્યવસાય / નામ/label><input type="text" id="fromName" placeholder="Sharma Design Studio"></div>
-        <div class="field full"><labelતમારું સરનામું / વિગતો/label><input type="text" id="fromDetails" placeholder="42 MG Road, Mumbai &#183; hello@studio.com"></div>
-        <div class="field"><labelબિલ (ક્લાયન્ટ)/label><input type="text" id="toName" placeholder="Acme Ltd"></div>
-        <div class="field"><labelગ્રાહક સરનામું / વિગતો/label><input type="text" id="toDetails" placeholder="10 Park Ave, New York"></div>
-        <div class="field"><labelઇન્વોઇસ નંબર/label><input type="text" id="invNo" placeholder="INV-001"></div>
-        <div class="field"><labelચલણ/label>
+        <div class="field full"><label>તમારો વ્યવસાય / નામ</label><input type="text" id="fromName" placeholder="Sharma Design Studio"></div>
+        <div class="field full"><label>તમારું સરનામું / વિગતો</label><input type="text" id="fromDetails" placeholder="42 MG Road, Mumbai &#183; hello@studio.com"></div>
+        <div class="field"><label>બિલ (ક્લાયન્ટ)</label><input type="text" id="toName" placeholder="Acme Ltd"></div>
+        <div class="field"><label>ગ્રાહક સરનામું / વિગતો</label><input type="text" id="toDetails" placeholder="10 Park Ave, New York"></div>
+        <div class="field"><label>ઇન્વોઇસ નંબર</label><input type="text" id="invNo" placeholder="INV-001"></div>
+        <div class="field"><label>ચલણ</label>
           <select id="currency">
-            <option value="$|USD" selected$ — યુએસ ડૉલર/option>
-            <option value="€|EUR"€ — યુરો/option>
-            <option value="£|GBP"£ — બ્રિટિશ પાઉન્ડ/option>
-            <option value="₹|INR"₹ — ભારતીય રૂપિયો/option>
-            <option value="AED|AED"AED — યુએઈ દિરહામ/option>
-            <option value="A$|AUD"A$ — ઓસ્ટ્રેલિયન ડોલર/option>
-            <option value="C$|CAD"C$ — કેનેડિયન ડોલર/option>
+            <option value="$|USD" selected>$ — યુએસ ડૉલર</option>
+            <option value="€|EUR">€ — યુરો</option>
+            <option value="£|GBP">£ — બ્રિટિશ પાઉન્ડ</option>
+            <option value="₹|INR">₹ — ભારતીય રૂપિયો</option>
+            <option value="AED|AED">AED — યુએઈ દિરહામ</option>
+            <option value="A$|AUD">A$ — ઓસ્ટ્રેલિયન ડોલર</option>
+            <option value="C$|CAD">C$ — કેનેડિયન ડોલર</option>
           </select>
         </div>
-        <div class="field"><labelભરતિયું તારીખ/label><input type="date" id="invDate"></div>
-        <div class="field"><labelનિયત તારીખ/label><input type="date" id="dueDate"></div>
-        <div class="field"><labelકર (%)/label><input type="number" id="taxPct" value="0" min="0" max="99" step="0.1"></div>
-        <div class="field"><labelચુકવણીની શરતો/label><input type="text" id="terms" placeholder="Payment due within 15 days"></div>
+        <div class="field"><label>ભરતિયું તારીખ</label><input type="date" id="invDate"></div>
+        <div class="field"><label>નિયત તારીખ</label><input type="date" id="dueDate"></div>
+        <div class="field"><label>કર (%)</label><input type="number" id="taxPct" value="0" min="0" max="99" step="0.1"></div>
+        <div class="field"><label>ચુકવણીની શરતો</label><input type="text" id="terms" placeholder="Payment due within 15 days"></div>
       </div>
 
-      <h4 style="margin:18px 0 8px"લાઇન વસ્તુઓbutton class="minibtn" id="addItem" type="button">+ Add item</button></h4>
+      <h4 style="margin:18px 0 8px">લાઇન વસ્તુઓ<button class="minibtn" id="addItem" type="button">+ Add item</button></h4>
       <div id="itemsWrap">
-        <div class="inv-line head"><spanવર્ણન/span><spanજથ્થો/span><spanદર/span><span></span></div>
+        <div class="inv-line head"><span>વર્ણન</span><span>જથ્થો</span><span>દર</span><span></span></div>
       </div>
 
       <div class="totals" id="totalsBox"></div>
 
-      <div class="field full" style="margin-top:14px"><labelનોંધો (ઇનવોઇસ પર મુદ્રિત)/label><input type="text" id="notes" placeholder="Thank you for your business!"></div>
+      <div class="field full" style="margin-top:14px"><label>નોંધો (ઇનવોઇસ પર મુદ્રિત)</label><input type="text" id="notes" placeholder="Thank you for your business!"></div>
 
       <div class="btn-row">
-        <button id="pdfBtn" class="btn primary" type="button"પીડીએફ ઇન્વોઇસ ડાઉનલોડ કરો/button>
+        <button id="pdfBtn" class="btn primary" type="button">પીડીએફ ઇન્વોઇસ ડાઉનલોડ કરો</button>
       </div>
       <div id="status" class="status"></div>
     </div>

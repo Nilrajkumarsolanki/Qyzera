@@ -49,39 +49,39 @@
   <div class="wrap">
     <div class="tool-panel" style="max-width:none">
       <div class="form-grid">
-        <div class="field full"><labelعملك / اسمك/label><input type="text" id="fromName" placeholder="Sharma Design Studio"></div>
-        <div class="field full"><labelعنوانك / التفاصيل/label><input type="text" id="fromDetails" placeholder="42 MG Road, Mumbai &#183; hello@studio.com"></div>
-        <div class="field"><labelفاتورة إلى (العميل)/label><input type="text" id="toName" placeholder="Acme Ltd"></div>
-        <div class="field"><labelعنوان العميل / التفاصيل/label><input type="text" id="toDetails" placeholder="10 Park Ave, New York"></div>
-        <div class="field"><labelرقم الفاتورة/label><input type="text" id="invNo" placeholder="INV-001"></div>
-        <div class="field"><labelعملة/label>
+        <div class="field full"><label>عملك / اسمك</label><input type="text" id="fromName" placeholder="Sharma Design Studio"></div>
+        <div class="field full"><label>عنوانك / التفاصيل</label><input type="text" id="fromDetails" placeholder="42 MG Road, Mumbai &#183; hello@studio.com"></div>
+        <div class="field"><label>فاتورة إلى (العميل)</label><input type="text" id="toName" placeholder="Acme Ltd"></div>
+        <div class="field"><label>عنوان العميل / التفاصيل</label><input type="text" id="toDetails" placeholder="10 Park Ave, New York"></div>
+        <div class="field"><label>رقم الفاتورة</label><input type="text" id="invNo" placeholder="INV-001"></div>
+        <div class="field"><label>عملة</label>
           <select id="currency">
-            <option value="$|USD" selected$ — الدولار الأمريكي/option>
-            <option value="€|EUR"€ — اليورو/option>
-            <option value="£|GBP"£ — الجنيه البريطاني/option>
-            <option value="₹|INR"₹ — الروبية الهندية/option>
-            <option value="AED|AED"AED — درهم اماراتي/option>
-            <option value="A$|AUD"A$ — الدولار الأسترالي/option>
-            <option value="C$|CAD"C$ — الدولار الكندي/option>
+            <option value="$|USD" selected>$ — الدولار الأمريكي</option>
+            <option value="€|EUR">€ — اليورو</option>
+            <option value="£|GBP">£ — الجنيه البريطاني</option>
+            <option value="₹|INR">₹ — الروبية الهندية</option>
+            <option value="AED|AED">AED — درهم اماراتي</option>
+            <option value="A$|AUD">A$ — الدولار الأسترالي</option>
+            <option value="C$|CAD">C$ — الدولار الكندي</option>
           </select>
         </div>
-        <div class="field"><labelتاريخ الفاتورة/label><input type="date" id="invDate"></div>
-        <div class="field"><labelتاريخ الاستحقاق/label><input type="date" id="dueDate"></div>
-        <div class="field"><labelالضريبة (%)/label><input type="number" id="taxPct" value="0" min="0" max="99" step="0.1"></div>
-        <div class="field"><labelشروط الدفع/label><input type="text" id="terms" placeholder="Payment due within 15 days"></div>
+        <div class="field"><label>تاريخ الفاتورة</label><input type="date" id="invDate"></div>
+        <div class="field"><label>تاريخ الاستحقاق</label><input type="date" id="dueDate"></div>
+        <div class="field"><label>الضريبة (%)</label><input type="number" id="taxPct" value="0" min="0" max="99" step="0.1"></div>
+        <div class="field"><label>شروط الدفع</label><input type="text" id="terms" placeholder="Payment due within 15 days"></div>
       </div>
 
-      <h4 style="margin:18px 0 8px"عناصر الخطbutton class="minibtn" id="addItem" type="button">+ Add item</button></h4>
+      <h4 style="margin:18px 0 8px">عناصر الخط<button class="minibtn" id="addItem" type="button">+ Add item</button></h4>
       <div id="itemsWrap">
-        <div class="inv-line head"><spanوصف/span><spanالكمية/span><spanمعدل/span><span></span></div>
+        <div class="inv-line head"><span>وصف</span><span>الكمية</span><span>معدل</span><span></span></div>
       </div>
 
       <div class="totals" id="totalsBox"></div>
 
-      <div class="field full" style="margin-top:14px"><labelملاحظات (مطبوعة على الفاتورة)/label><input type="text" id="notes" placeholder="Thank you for your business!"></div>
+      <div class="field full" style="margin-top:14px"><label>ملاحظات (مطبوعة على الفاتورة)</label><input type="text" id="notes" placeholder="Thank you for your business!"></div>
 
       <div class="btn-row">
-        <button id="pdfBtn" class="btn primary" type="button"تحميل الفاتورة بصيغة PDF/button>
+        <button id="pdfBtn" class="btn primary" type="button">تحميل الفاتورة بصيغة PDF</button>
       </div>
       <div id="status" class="status"></div>
     </div>

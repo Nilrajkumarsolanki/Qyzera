@@ -49,39 +49,39 @@
   <div class="wrap">
     <div class="tool-panel" style="max-width:none">
       <div class="form-grid">
-        <div class="field full"><labelあなたのビジネス/お名前/label><input type="text" id="fromName" placeholder="Sharma Design Studio"></div>
-        <div class="field full"><labelあなたの住所/詳細/label><input type="text" id="fromDetails" placeholder="42 MG Road, Mumbai &#183; hello@studio.com"></div>
-        <div class="field"><label請求先（クライアント）/label><input type="text" id="toName" placeholder="Acme Ltd"></div>
-        <div class="field"><labelクライアントの住所/詳細/label><input type="text" id="toDetails" placeholder="10 Park Ave, New York"></div>
-        <div class="field"><label請求書番号/label><input type="text" id="invNo" placeholder="INV-001"></div>
-        <div class="field"><label通貨/label>
+        <div class="field full"><label>あなたのビジネス/お名前</label><input type="text" id="fromName" placeholder="Sharma Design Studio"></div>
+        <div class="field full"><label>あなたの住所/詳細</label><input type="text" id="fromDetails" placeholder="42 MG Road, Mumbai &#183; hello@studio.com"></div>
+        <div class="field"><label>請求先（クライアント）</label><input type="text" id="toName" placeholder="Acme Ltd"></div>
+        <div class="field"><label>クライアントの住所/詳細</label><input type="text" id="toDetails" placeholder="10 Park Ave, New York"></div>
+        <div class="field"><label>請求書番号</label><input type="text" id="invNo" placeholder="INV-001"></div>
+        <div class="field"><label>通貨</label>
           <select id="currency">
-            <option value="$|USD" selected$ — 米ドル/option>
-            <option value="€|EUR"€ — ユーロ/option>
-            <option value="£|GBP"£ — 英国ポンド/option>
-            <option value="₹|INR"₹ — インドルピー/option>
-            <option value="AED|AED"AED — アラブ首長国連邦ディルハム/option>
-            <option value="A$|AUD"A$ — オーストラリアドル/option>
-            <option value="C$|CAD"C$ — カナダドル/option>
+            <option value="$|USD" selected>$ — 米ドル</option>
+            <option value="€|EUR">€ — ユーロ</option>
+            <option value="£|GBP">£ — 英国ポンド</option>
+            <option value="₹|INR">₹ — インドルピー</option>
+            <option value="AED|AED">AED — アラブ首長国連邦ディルハム</option>
+            <option value="A$|AUD">A$ — オーストラリアドル</option>
+            <option value="C$|CAD">C$ — カナダドル</option>
           </select>
         </div>
-        <div class="field"><label請求書の日付/label><input type="date" id="invDate"></div>
-        <div class="field"><label期日/label><input type="date" id="dueDate"></div>
-        <div class="field"><label税 （％）/label><input type="number" id="taxPct" value="0" min="0" max="99" step="0.1"></div>
-        <div class="field"><label支払い条件/label><input type="text" id="terms" placeholder="Payment due within 15 days"></div>
+        <div class="field"><label>請求書の日付</label><input type="date" id="invDate"></div>
+        <div class="field"><label>期日</label><input type="date" id="dueDate"></div>
+        <div class="field"><label>税 （％）</label><input type="number" id="taxPct" value="0" min="0" max="99" step="0.1"></div>
+        <div class="field"><label>支払い条件</label><input type="text" id="terms" placeholder="Payment due within 15 days"></div>
       </div>
 
-      <h4 style="margin:18px 0 8px"品目button class="minibtn" id="addItem" type="button">+ Add item</button></h4>
+      <h4 style="margin:18px 0 8px">品目<button class="minibtn" id="addItem" type="button">+ Add item</button></h4>
       <div id="itemsWrap">
-        <div class="inv-line head"><span説明/span><span数量/span><spanレート/span><span></span></div>
+        <div class="inv-line head"><span>説明</span><span>数量</span><span>レート</span><span></span></div>
       </div>
 
       <div class="totals" id="totalsBox"></div>
 
-      <div class="field full" style="margin-top:14px"><label注意事項（請求書に印刷）/label><input type="text" id="notes" placeholder="Thank you for your business!"></div>
+      <div class="field full" style="margin-top:14px"><label>注意事項（請求書に印刷）</label><input type="text" id="notes" placeholder="Thank you for your business!"></div>
 
       <div class="btn-row">
-        <button id="pdfBtn" class="btn primary" type="button"PDF請求書をダウンロード/button>
+        <button id="pdfBtn" class="btn primary" type="button">PDF請求書をダウンロード</button>
       </div>
       <div id="status" class="status"></div>
     </div>

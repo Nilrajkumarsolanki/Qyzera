@@ -51,63 +51,63 @@
   <div class="wrap">
     <div class="tool-panel" style="max-width:none">
       <div class="qr-modes">
-        <button id="mLink" class="active" type="button"Liên kết trang web/button>
-        <button id="mText" type="button"Chữ/button>
-        <button id="mWifi" type="button"Wi-Fi/button>
-        <button id="mPhone" type="button"Điện thoại/button>
+        <button id="mLink" class="active" type="button">Liên kết trang web</button>
+        <button id="mText" type="button">Chữ</button>
+        <button id="mWifi" type="button">Wi-Fi</button>
+        <button id="mPhone" type="button">Điện thoại</button>
       </div>
 
       <div id="pLink" class="qr-mode show">
-        <div class="field" style="max-width:480px"><labelURL trang web/label><input type="url" id="linkUrl" placeholder="https://example.com"></div>
+        <div class="field" style="max-width:480px"><label>URL trang web</label><input type="url" id="linkUrl" placeholder="https://example.com"></div>
       </div>
       <div id="pText" class="qr-mode">
-        <div class="field" style="max-width:480px"><labelChữ/label><textarea id="textContent" rows="3" placeholder="Any text message"></textarea></div>
+        <div class="field" style="max-width:480px"><label>Chữ</label><textarea id="textContent" rows="3" placeholder="Any text message"></textarea></div>
       </div>
       <div id="pWifi" class="qr-mode">
         <div class="wifi-fields" style="max-width:480px">
-          <div class="field full"><labelTên mạng (SSID)/label><input type="text" id="wifiSsid" placeholder="Home WiFi"></div>
-          <div class="field"><labelMật khẩu/label><input type="text" id="wifiPass" placeholder="WiFi password"></div>
-          <div class="field"><labelBảo vệ/label>
+          <div class="field full"><label>Tên mạng (SSID)</label><input type="text" id="wifiSsid" placeholder="Home WiFi"></div>
+          <div class="field"><label>Mật khẩu</label><input type="text" id="wifiPass" placeholder="WiFi password"></div>
+          <div class="field"><label>Bảo vệ</label>
             <select id="wifiSec">
               <option value="WPA" selected>WPA / WPA2 / WPA3</option>
               <option value="WEP">WEP</option>
-              <option value="nopass"Mở (không có mật khẩu)/option>
+              <option value="nopass">Mở (không có mật khẩu)</option>
             </select>
           </div>
         </div>
       </div>
       <div id="pPhone" class="qr-mode">
-        <div class="field" style="max-width:480px"><labelSố điện thoại/label><input type="tel" id="phoneNum" placeholder="+1 555 000 1234"></div>
+        <div class="field" style="max-width:480px"><label>Số điện thoại</label><input type="tel" id="phoneNum" placeholder="+1 555 000 1234"></div>
       </div>
 
       <fieldset class="opts" style="max-width:480px">
         <legend>Thiết lập</legend>
         <div class="opt-row">
-          <labelKích cỡselect id="qrSize">
+          <label>Kích cỡ<select id="qrSize">
               <option value="512">512 px</option>
               <option value="1024" selected>1024 px</option>
               <option value="2048">2048 px</option>
             </select>
           </label>
-          <labelMàu sắcinput type="color" id="qrColor" value="#111827"></label>
-          <labelLý lịchinput type="color" id="qrBg" value="#ffffff"></label>
-          <labelSửa lỗiselect id="qrEcc">
-              <option value="L"Thấp/option>
-              <option value="M" selectedTrung bình/option>
-              <option value="Q"tứ phân vị/option>
-              <option value="H"Cao/option>
+          <label>Màu sắc<input type="color" id="qrColor" value="#111827"></label>
+          <label>Lý lịch<input type="color" id="qrBg" value="#ffffff"></label>
+          <label>Sửa lỗi<select id="qrEcc">
+              <option value="L">Thấp</option>
+              <option value="M" selected>Trung bình</option>
+              <option value="Q">tứ phân vị</option>
+              <option value="H">Cao</option>
             </select>
           </label>
         </div>
       </fieldset>
 
       <div class="qr-out">
-        <div id="qrBox"><span style="color:#98a1ad;font-size:14px"Mã QR của bạn xuất hiện ở đây/span></div>
+        <div id="qrBox"><span style="color:#98a1ad;font-size:14px">Mã QR của bạn xuất hiện ở đây</span></div>
         <div>
           <div class="btn-row" style="margin-top:0">
-            <button id="genBtn" class="btn primary" type="button"Phát ra/button>
-            <button id="dlPng" class="btn" type="button" disabledTải xuống PNG/button>
-            <button id="dlSvg" class="btn" type="button" disabledTải xuống SVG/button>
+            <button id="genBtn" class="btn primary" type="button">Phát ra</button>
+            <button id="dlPng" class="btn" type="button" disabled>Tải xuống PNG</button>
+            <button id="dlSvg" class="btn" type="button" disabled>Tải xuống SVG</button>
           </div>
           <div id="status" class="status"></div>
         </div>

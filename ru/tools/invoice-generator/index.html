@@ -49,39 +49,39 @@
   <div class="wrap">
     <div class="tool-panel" style="max-width:none">
       <div class="form-grid">
-        <div class="field full"><labelВаш бизнес/имя/label><input type="text" id="fromName" placeholder="Sharma Design Studio"></div>
-        <div class="field full"><labelВаш адрес/детали/label><input type="text" id="fromDetails" placeholder="42 MG Road, Mumbai &#183; hello@studio.com"></div>
-        <div class="field"><labelСчет (клиенту)/label><input type="text" id="toName" placeholder="Acme Ltd"></div>
-        <div class="field"><labelАдрес клиента/детали/label><input type="text" id="toDetails" placeholder="10 Park Ave, New York"></div>
-        <div class="field"><labelНомер счета/label><input type="text" id="invNo" placeholder="INV-001"></div>
-        <div class="field"><labelВалюта/label>
+        <div class="field full"><label>Ваш бизнес/имя</label><input type="text" id="fromName" placeholder="Sharma Design Studio"></div>
+        <div class="field full"><label>Ваш адрес/детали</label><input type="text" id="fromDetails" placeholder="42 MG Road, Mumbai &#183; hello@studio.com"></div>
+        <div class="field"><label>Счет (клиенту)</label><input type="text" id="toName" placeholder="Acme Ltd"></div>
+        <div class="field"><label>Адрес клиента/детали</label><input type="text" id="toDetails" placeholder="10 Park Ave, New York"></div>
+        <div class="field"><label>Номер счета</label><input type="text" id="invNo" placeholder="INV-001"></div>
+        <div class="field"><label>Валюта</label>
           <select id="currency">
-            <option value="$|USD" selected$ — Доллар США/option>
-            <option value="€|EUR"€ — Евро/option>
-            <option value="£|GBP"£ — Британский фунт/option>
-            <option value="₹|INR"₹ — Индийская рупия/option>
-            <option value="AED|AED"AED — Дирхам ОАЭ/option>
-            <option value="A$|AUD"A$ — Австралийский доллар/option>
-            <option value="C$|CAD"C$ — Канадский доллар/option>
+            <option value="$|USD" selected>$ — Доллар США</option>
+            <option value="€|EUR">€ — Евро</option>
+            <option value="£|GBP">£ — Британский фунт</option>
+            <option value="₹|INR">₹ — Индийская рупия</option>
+            <option value="AED|AED">AED — Дирхам ОАЭ</option>
+            <option value="A$|AUD">A$ — Австралийский доллар</option>
+            <option value="C$|CAD">C$ — Канадский доллар</option>
           </select>
         </div>
-        <div class="field"><labelДата счета/label><input type="date" id="invDate"></div>
-        <div class="field"><labelСрок оплаты/label><input type="date" id="dueDate"></div>
-        <div class="field"><labelНалог (%)/label><input type="number" id="taxPct" value="0" min="0" max="99" step="0.1"></div>
-        <div class="field"><labelУсловия оплаты/label><input type="text" id="terms" placeholder="Payment due within 15 days"></div>
+        <div class="field"><label>Дата счета</label><input type="date" id="invDate"></div>
+        <div class="field"><label>Срок оплаты</label><input type="date" id="dueDate"></div>
+        <div class="field"><label>Налог (%)</label><input type="number" id="taxPct" value="0" min="0" max="99" step="0.1"></div>
+        <div class="field"><label>Условия оплаты</label><input type="text" id="terms" placeholder="Payment due within 15 days"></div>
       </div>
 
-      <h4 style="margin:18px 0 8px"Позицииbutton class="minibtn" id="addItem" type="button">+ Add item</button></h4>
+      <h4 style="margin:18px 0 8px">Позиции<button class="minibtn" id="addItem" type="button">+ Add item</button></h4>
       <div id="itemsWrap">
-        <div class="inv-line head"><spanОписание/span><spanКол-во/span><spanСтавка/span><span></span></div>
+        <div class="inv-line head"><span>Описание</span><span>Кол-во</span><span>Ставка</span><span></span></div>
       </div>
 
       <div class="totals" id="totalsBox"></div>
 
-      <div class="field full" style="margin-top:14px"><labelПримечания (распечатанные на счете-фактуре)/label><input type="text" id="notes" placeholder="Thank you for your business!"></div>
+      <div class="field full" style="margin-top:14px"><label>Примечания (распечатанные на счете-фактуре)</label><input type="text" id="notes" placeholder="Thank you for your business!"></div>
 
       <div class="btn-row">
-        <button id="pdfBtn" class="btn primary" type="button"Скачать счет в формате PDF/button>
+        <button id="pdfBtn" class="btn primary" type="button">Скачать счет в формате PDF</button>
       </div>
       <div id="status" class="status"></div>
     </div>

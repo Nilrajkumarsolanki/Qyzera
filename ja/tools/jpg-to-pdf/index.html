@@ -25,7 +25,7 @@
     <a class="logo" href="/"><span class="mark">T</span>ThePixtool</a>
     <nav>
       <a class="nav-link" href="/ja/tools/pdf-to-jpg/">PDF→JPG</a>
-      <a class="nav-link" href="/ja/tools/compress-pdf/"PDFを圧縮する/a>
+      <a class="nav-link" href="/ja/tools/compress-pdf/">PDF圧縮</a>
       <a class="nav-link" href="/ja/">すべてのツール</a>
     </nav>
   </div>
@@ -40,8 +40,8 @@
   <div class="wrap">
     <div class="tool-panel">
       <div id="dropzone" class="dropzone">
-        <div class="big"画像を追加する/div>
-        <div class="small"クリックしてファイルを選択するか、ドラッグ アンド ドロップします。 JPG、PNG、WebP がサポートされています。/div>
+        <div class="big">画像を追加する</div>
+        <div class="small">クリックしてファイルを選択するか、ドラッグ アンド ドロップします。 JPG、PNG、WebP がサポートされています。</div>
       </div>
 
       <div id="fileList" class="file-list"></div>
@@ -49,36 +49,36 @@
       <fieldset class="opts">
         <legend>設定</legend>
         <div class="opt-row">
-          <labelページサイズselect id="pageSize">
+          <label>ページサイズ<select id="pageSize">
               <option value="a4" selected>A4</option>
               <option value="letter">US Letter</option>
-              <option value="fit"画像に合わせる/option>
+              <option value="fit">画像に合わせる</option>
             </select>
           </label>
-          <label向きselect id="orientation">
-              <option value="auto" selected自動 (画像ごと)/option>
-              <option value="portrait"肖像画/option>
-              <option value="landscape"風景/option>
+          <label>向き<select id="orientation">
+              <option value="auto" selected>自動 (画像ごと)</option>
+              <option value="portrait">肖像画</option>
+              <option value="landscape">風景</option>
             </select>
           </label>
-          <labelマージンselect id="margin">
-              <option value="none"なし/option>
-              <option value="small" selected小さい/option>
-              <option value="normal"普通/option>
+          <label>マージン<select id="margin">
+              <option value="none">なし</option>
+              <option value="small" selected>小さい</option>
+              <option value="normal">普通</option>
             </select>
           </label>
         </div>
       </fieldset>
 
       <div class="btn-row">
-        <button id="convertBtn" class="btn primary" disabledPDFに変換/button>
-        <button id="clearBtn" class="btn" disabledすべてクリア/button>
+        <button id="convertBtn" class="btn primary" disabled>PDFに変換</button>
+        <button id="clearBtn" class="btn" disabled>すべてクリア</button>
       </div>
       <progress id="progress" value="0" max="100" style="display:none"></progress>
       <div id="status" class="status"></div>
       <div id="resultBox" class="result-box">
         <div class="size-line" id="resultLine"></div>
-        <div class="btn-row"><button id="downloadBtn" class="btn primary"PDFをダウンロード/button></div>
+        <div class="btn-row"><button id="downloadBtn" class="btn primary">PDFをダウンロード</button></div>
       </div>
     </div>
 
@@ -98,7 +98,7 @@
       <h2>その他の無料ツール</h2>
       <div class="related">
         <a href="/ja/tools/pdf-to-jpg/">PDF→JPG</a>
-        <a href="/ja/tools/compress-pdf/"PDFを圧縮する/a>
+        <a href="/ja/tools/compress-pdf/">PDF圧縮</a>
         <a href="/ja/tools/compress-image/">画像圧縮</a>
         <a href="/ja/tools/merge-pdf/">PDF結合</a>
         <a href="/ja/tools/convert-images/">画像変換</a>
