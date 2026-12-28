@@ -205,6 +205,7 @@
           }).then(function (blob) {
             var ext = formatEl.value === 'png' ? 'png' : 'jpg';
             out.push({ blob: blob, name: baseName() + '-page-' + i + '.' + ext });
+            canvas.width = 0; canvas.height = 0;
             i++;
             progressEl.value = i - 1;
             return page();
@@ -295,5 +296,6 @@
   }
 })();
 </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Конвертер PDF в JPG", "step": [{"@type": "HowToStep", "text": "Добавьте свой PDF — нажмите на рамку выше или перетащите файл."}, {"@type": "HowToStep", "text": "Выберите формат изображения (JPG или PNG) и качество."}, {"@type": "HowToStep", "text": "Нажмите Конвертировать в изображения. Посмотрите каждую страницу, скачайте по одной или все в ZIP."}]}</script>
 </body>
 </html>

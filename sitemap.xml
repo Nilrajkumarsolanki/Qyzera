@@ -6344,4 +6344,109 @@
     <xhtml:link rel="alternate" hreflang="vi" href="https://thepixtool.pages.dev/vi/zh/tools/invoice-generator/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://thepixtool.pages.dev/zh/zh/tools/invoice-generator/"/>
   </url>
+  <url>
+    <loc>https://thepixtool.pages.dev/tools/compress-pdf/compress-pdf-to-100kb/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thepixtool.pages.dev/tools/compress-pdf/compress-pdf-to-100kb/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thepixtool.pages.dev/tools/compress-pdf/compress-pdf-to-100kb/"/>
+  </url>
+  <url>
+    <loc>https://thepixtool.pages.dev/tools/compress-pdf/compress-pdf-to-200kb/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thepixtool.pages.dev/tools/compress-pdf/compress-pdf-to-200kb/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thepixtool.pages.dev/tools/compress-pdf/compress-pdf-to-200kb/"/>
+  </url>
+  <url>
+    <loc>https://thepixtool.pages.dev/tools/compress-pdf/compress-pdf-to-1mb/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thepixtool.pages.dev/tools/compress-pdf/compress-pdf-to-1mb/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thepixtool.pages.dev/tools/compress-pdf/compress-pdf-to-1mb/"/>
+  </url>
+  <url>
+    <loc>https://thepixtool.pages.dev/tools/compress-image/compress-jpg-to-20kb/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thepixtool.pages.dev/tools/compress-image/compress-jpg-to-20kb/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thepixtool.pages.dev/tools/compress-image/compress-jpg-to-20kb/"/>
+  </url>
+  <url>
+    <loc>https://thepixtool.pages.dev/tools/compress-image/compress-image-to-50kb/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thepixtool.pages.dev/tools/compress-image/compress-image-to-50kb/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thepixtool.pages.dev/tools/compress-image/compress-image-to-50kb/"/>
+  </url>
+  <url>
+    <loc>https://thepixtool.pages.dev/tools/compress-image/compress-image-to-100kb/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thepixtool.pages.dev/tools/compress-image/compress-image-to-100kb/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thepixtool.pages.dev/tools/compress-image/compress-image-to-100kb/"/>
+  </url>
+  <url>
+    <loc>https://thepixtool.pages.dev/tools/passport-photo/us-passport-photo/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thepixtool.pages.dev/tools/passport-photo/us-passport-photo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thepixtool.pages.dev/tools/passport-photo/us-passport-photo/"/>
+  </url>
+  <url>
+    <loc>https://thepixtool.pages.dev/tools/passport-photo/india-passport-photo/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thepixtool.pages.dev/tools/passport-photo/india-passport-photo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thepixtool.pages.dev/tools/passport-photo/india-passport-photo/"/>
+  </url>
+  <url>
+    <loc>https://thepixtool.pages.dev/tools/passport-photo/eu-visa-photo/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thepixtool.pages.dev/tools/passport-photo/eu-visa-photo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thepixtool.pages.dev/tools/passport-photo/eu-visa-photo/"/>
+  </url>
+  <url>
+    <loc>https://thepixtool.pages.dev/tools/jpg-to-pdf/jpg-to-pdf-letter/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thepixtool.pages.dev/tools/jpg-to-pdf/jpg-to-pdf-letter/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thepixtool.pages.dev/tools/jpg-to-pdf/jpg-to-pdf-letter/"/>
+  </url>
+  <url>
+    <loc>https://thepixtool.pages.dev/tools/jpg-to-pdf/jpg-to-pdf-without-margins/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thepixtool.pages.dev/tools/jpg-to-pdf/jpg-to-pdf-without-margins/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thepixtool.pages.dev/tools/jpg-to-pdf/jpg-to-pdf-without-margins/"/>
+  </url>
+  <url>
+    <loc>https://thepixtool.pages.dev/tools/qr-generator/wifi-qr-code-generator/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thepixtool.pages.dev/tools/qr-generator/wifi-qr-code-generator/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thepixtool.pages.dev/tools/qr-generator/wifi-qr-code-generator/"/>
+  </url>
+  <url>
+    <loc>https://thepixtool.pages.dev/tools/qr-generator/qr-code-for-website/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thepixtool.pages.dev/tools/qr-generator/qr-code-for-website/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thepixtool.pages.dev/tools/qr-generator/qr-code-for-website/"/>
+  </url>
+  <url>
+    <loc>https://thepixtool.pages.dev/tools/convert-images/convert-jpg-to-png/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thepixtool.pages.dev/tools/convert-images/convert-jpg-to-png/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thepixtool.pages.dev/tools/convert-images/convert-jpg-to-png/"/>
+  </url>
+  <url>
+    <loc>https://thepixtool.pages.dev/tools/convert-images/convert-png-to-jpg/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thepixtool.pages.dev/tools/convert-images/convert-png-to-jpg/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thepixtool.pages.dev/tools/convert-images/convert-png-to-jpg/"/>
+  </url>
 </urlset>

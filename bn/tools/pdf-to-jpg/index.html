@@ -205,6 +205,7 @@
           }).then(function (blob) {
             var ext = formatEl.value === 'png' ? 'png' : 'jpg';
             out.push({ blob: blob, name: baseName() + '-page-' + i + '.' + ext });
+            canvas.width = 0; canvas.height = 0;
             i++;
             progressEl.value = i - 1;
             return page();
@@ -295,5 +296,6 @@
   }
 })();
 </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "PDF থেকে JPG কনভার্টার", "step": [{"@type": "HowToStep", "text": "আপনার PDF যোগ করুন — উপরের বাক্সে ক্লিক করুন বা ফাইল টেনে ছাড়ুন।"}, {"@type": "HowToStep", "text": "ছবির ফরম্যাট (JPG বা PNG) এবং পছন্দের মান বাছুন।"}, {"@type": "HowToStep", "text": "ছবিতে রূপান্তর করুন ক্লিক করুন। প্রতিটি পাতা দেখুন, একটি একটি করে বা সব ZIP-এ ডাউনলোড করুন।"}]}</script>
 </body>
 </html>

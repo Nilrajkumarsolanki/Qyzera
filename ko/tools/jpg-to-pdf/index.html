@@ -206,12 +206,17 @@
   }
 
   function canvasToJpegBytes(bmp) {
+    // Downscale very large photos before drawing: 20-30 high-res images at
+    // full size can exhaust mobile browser memory (OOM crash).
+    var MAXSIDE = 2000;
+    var k = Math.min(1, MAXSIDE / Math.max(bmp.width, bmp.height));
     var c = document.createElement('canvas');
-    c.width = bmp.width; c.height = bmp.height;
+    c.width = Math.max(1, Math.round(bmp.width * k));
+    c.height = Math.max(1, Math.round(bmp.height * k));
     var ctx = c.getContext('2d');
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, c.width, c.height);
-    ctx.drawImage(bmp, 0, 0);
+    ctx.drawImage(bmp, 0, 0, c.width, c.height);
     bmp.close && bmp.close();
     return new Promise(function (resolve, reject) {
       c.toBlob(function (blob) {
@@ -334,5 +339,6 @@
   }
 })();
 </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "JPG→PDF 변환기", "step": [{"@type": "HowToStep", "text": "이미지를 추가 — 위의 상자를 클릭하거나 끌어다 놓으세요. 화살표로 페이지 순서를 정하세요."}, {"@type": "HowToStep", "text": "페이지 크기(A4, US Letter 또는 이미지에 맞춤)와 원하는 여백을 선택하세요."}, {"@type": "HowToStep", "text": "PDF로 변환을 클릭하세요. PDF가 기기에서 만들어지고 바로 다운로드됩니다."}]}</script>
 </body>
 </html>

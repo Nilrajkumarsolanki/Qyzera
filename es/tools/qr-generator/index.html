@@ -201,7 +201,7 @@
         errorCorrectionLevel: document.getElementById('qrEcc').value,
         color: { dark: document.getElementById('qrColor').value, light: document.getElementById('qrBg').value },
         width: size,
-        margin: 2
+        margin: 4
       };
       return QRCode.toDataURL(text, opts).then(function (url) {
         return new Promise(function (res) {
@@ -267,5 +267,6 @@
   }
 })();
 </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Generador de códigos QR", "step": [{"@type": "HowToStep", "text": "Elige qué debe hacer el código QR: abrir una web, mostrar texto, unirse a un WiFi o llamar a un número."}, {"@type": "HowToStep", "text": "Rellena los datos y elige el tamaño y los colores que quieras."}, {"@type": "HowToStep", "text": "Pulsa Generar y descarga el PNG para pantallas o el SVG para imprimir."}]}</script>
 </body>
 </html>

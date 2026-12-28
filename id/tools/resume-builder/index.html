@@ -13,6 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f46e5'/><text x='16' y='22' font-size='18' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'>T</text></svg>">
 <link rel="stylesheet" href="/assets/css/main.css">
 <style>
+  #resumePaper > *{break-inside:avoid;page-break-inside:avoid}
 .builder{display:grid;grid-template-columns:1fr;gap:20px}
 @media(min-width:900px){.builder{grid-template-columns:1fr 1fr;align-items:start}.builder > div:last-child{position:sticky;top:84px}}
 #resumePaper{background:#fff;border:1px solid var(--line);border-radius:12px;padding:36px 32px;font:14px/1.55 Georgia,'Times New Roman',serif;color:#1a1a1a;min-height:600px}
@@ -78,12 +79,12 @@
           </div>
 
           <div class="form-section">
-            <h4>Pengalaman kerja<button class="minibtn" id="addExp" type="button">+ Add</button></h4>
+            <h4>Pengalaman kerja<button class="minibtn" id="addExp" type="button">+ Tambah</button></h4>
             <div id="expList"></div>
           </div>
 
           <div class="form-section">
-            <h4>Pendidikan<button class="minibtn" id="addEdu" type="button">+ Add</button></h4>
+            <h4>Pendidikan<button class="minibtn" id="addEdu" type="button">+ Tambah</button></h4>
             <div id="eduList"></div>
           </div>
 
@@ -278,5 +279,6 @@
   }
 })();
 </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Pembuat CV gratis", "step": [{"@type": "HowToStep", "text": "Isi data Anda, pengalaman kerja, pendidikan, dan keterampilan di sebelah kiri."}, {"@type": "HowToStep", "text": "Lihat pratinjau langsung ikut terbarui saat Anda mengetik — itulah persisnya yang akan dilihat pemberi kerja."}, {"@type": "HowToStep", "text": "Klik Unduh PDF untuk berkas siap cetak. Gratis, seketika, tanpa akun."}]}</script>
 </body>
 </html>

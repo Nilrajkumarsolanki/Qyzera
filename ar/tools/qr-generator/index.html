@@ -201,7 +201,7 @@
         errorCorrectionLevel: document.getElementById('qrEcc').value,
         color: { dark: document.getElementById('qrColor').value, light: document.getElementById('qrBg').value },
         width: size,
-        margin: 2
+        margin: 4
       };
       return QRCode.toDataURL(text, opts).then(function (url) {
         return new Promise(function (res) {
@@ -267,5 +267,6 @@
   }
 })();
 </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "مولّد رموز QR", "step": [{"@type": "HowToStep", "text": "اختر ما يفعله الرمز: فتح موقع، أو عرض نص، أو الانضمام إلى Wi-Fi، أو الاتصال برقم."}, {"@type": "HowToStep", "text": "املأ البيانات واختر الحجم والألوان التي تريدها."}, {"@type": "HowToStep", "text": "انقر إنشاء، ثم نزّل PNG للشاشات أو SVG للطباعة."}]}</script>
 </body>
 </html>

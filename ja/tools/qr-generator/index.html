@@ -201,7 +201,7 @@
         errorCorrectionLevel: document.getElementById('qrEcc').value,
         color: { dark: document.getElementById('qrColor').value, light: document.getElementById('qrBg').value },
         width: size,
-        margin: 2
+        margin: 4
       };
       return QRCode.toDataURL(text, opts).then(function (url) {
         return new Promise(function (res) {
@@ -267,5 +267,6 @@
   }
 })();
 </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "QRコード作成ツール", "step": [{"@type": "HowToStep", "text": "QRコードの役割を選択:ウェブサイトを開く、テキストを表示、Wi-Fiに接続、電話番号に発信。"}, {"@type": "HowToStep", "text": "情報を入力し、サイズと色を選択。"}, {"@type": "HowToStep", "text": "作成をクリックし、画面用のPNGか印刷用のSVGをダウンロード。"}]}</script>
 </body>
 </html>

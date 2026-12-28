@@ -201,7 +201,7 @@
         errorCorrectionLevel: document.getElementById('qrEcc').value,
         color: { dark: document.getElementById('qrColor').value, light: document.getElementById('qrBg').value },
         width: size,
-        margin: 2
+        margin: 4
       };
       return QRCode.toDataURL(text, opts).then(function (url) {
         return new Promise(function (res) {
@@ -267,5 +267,6 @@
   }
 })();
 </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "QR kod oluşturucu", "step": [{"@type": "HowToStep", "text": "QR kodunun ne yapacağını seçin: bir siteyi açmak, metin göstermek, Wi-Fi'ye bağlanmak veya numarayı aramak."}, {"@type": "HowToStep", "text": "Bilgileri doldurun ve istediğiniz boyut ile renkleri seçin."}, {"@type": "HowToStep", "text": "Oluştur düğmesine tıklayın, sonra ekranlar için PNG'yi veya baskı için SVG'yi indirin."}]}</script>
 </body>
 </html>

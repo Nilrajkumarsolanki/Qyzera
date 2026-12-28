@@ -201,7 +201,7 @@
         errorCorrectionLevel: document.getElementById('qrEcc').value,
         color: { dark: document.getElementById('qrColor').value, light: document.getElementById('qrBg').value },
         width: size,
-        margin: 2
+        margin: 4
       };
       return QRCode.toDataURL(text, opts).then(function (url) {
         return new Promise(function (res) {
@@ -267,5 +267,6 @@
   }
 })();
 </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "QR코드 생성기", "step": [{"@type": "HowToStep", "text": "QR코드가 할 일을 선택: 웹사이트 열기, 텍스트 표시, Wi-Fi 접속, 전화 걸기."}, {"@type": "HowToStep", "text": "정보를 채우고 크기와 색을 선택하세요."}, {"@type": "HowToStep", "text": "생성을 클릭한 뒤 화면용 PNG 또는 인쇄용 SVG를 다운로드하세요."}]}</script>
 </body>
 </html>

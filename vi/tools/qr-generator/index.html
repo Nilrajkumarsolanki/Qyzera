@@ -201,7 +201,7 @@
         errorCorrectionLevel: document.getElementById('qrEcc').value,
         color: { dark: document.getElementById('qrColor').value, light: document.getElementById('qrBg').value },
         width: size,
-        margin: 2
+        margin: 4
       };
       return QRCode.toDataURL(text, opts).then(function (url) {
         return new Promise(function (res) {
@@ -267,5 +267,6 @@
   }
 })();
 </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Tạo mã QR", "step": [{"@type": "HowToStep", "text": "Chọn mã QR cần làm gì: mở trang web, hiển thị chữ, tham gia Wi-Fi hoặc gọi số điện thoại."}, {"@type": "HowToStep", "text": "Điền thông tin và chọn kích thước cùng màu bạn muốn."}, {"@type": "HowToStep", "text": "Nhấp Tạo mã, rồi tải PNG cho màn hình hoặc SVG để in."}]}</script>
 </body>
 </html>

@@ -13,6 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f46e5'/><text x='16' y='22' font-size='18' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'>T</text></svg>">
 <link rel="stylesheet" href="/assets/css/main.css">
 <style>
+  #resumePaper > *{break-inside:avoid;page-break-inside:avoid}
 .builder{display:grid;grid-template-columns:1fr;gap:20px}
 @media(min-width:900px){.builder{grid-template-columns:1fr 1fr;align-items:start}.builder > div:last-child{position:sticky;top:84px}}
 #resumePaper{background:#fff;border:1px solid var(--line);border-radius:12px;padding:36px 32px;font:14px/1.55 Georgia,'Times New Roman',serif;color:#1a1a1a;min-height:600px}
@@ -78,12 +79,12 @@
           </div>
 
           <div class="form-section">
-            <h4>Опыт работы<button class="minibtn" id="addExp" type="button">+ Add</button></h4>
+            <h4>Опыт работы<button class="minibtn" id="addExp" type="button">+ Добавить</button></h4>
             <div id="expList"></div>
           </div>
 
           <div class="form-section">
-            <h4>Образование<button class="minibtn" id="addEdu" type="button">+ Add</button></h4>
+            <h4>Образование<button class="minibtn" id="addEdu" type="button">+ Добавить</button></h4>
             <div id="eduList"></div>
           </div>
 
@@ -278,5 +279,6 @@
   }
 })();
 </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Бесплатный конструктор резюме", "step": [{"@type": "HowToStep", "text": "Заполните слева свои данные, опыт работы, образование и навыки."}, {"@type": "HowToStep", "text": "Смотрите, как предпросмотр обновляется во время ввода — именно это увидят работодатели."}, {"@type": "HowToStep", "text": "Нажмите Скачать PDF, чтобы получить файл, готовый к печати. Бесплатно, сразу, без аккаунта."}]}</script>
 </body>
 </html>

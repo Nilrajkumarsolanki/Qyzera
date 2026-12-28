@@ -201,7 +201,7 @@
         errorCorrectionLevel: document.getElementById('qrEcc').value,
         color: { dark: document.getElementById('qrColor').value, light: document.getElementById('qrBg').value },
         width: size,
-        margin: 2
+        margin: 4
       };
       return QRCode.toDataURL(text, opts).then(function (url) {
         return new Promise(function (res) {
@@ -267,5 +267,6 @@
   }
 })();
 </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Generator kode QR", "step": [{"@type": "HowToStep", "text": "Pilih apa yang harus dilakukan kode QR: membuka situs, menampilkan teks, bergabung ke Wi-Fi, atau menelepon nomor."}, {"@type": "HowToStep", "text": "Isi datanya dan pilih ukuran serta warna yang Anda mau."}, {"@type": "HowToStep", "text": "Klik Buat, lalu unduh PNG untuk layar atau SVG untuk cetak."}]}</script>
 </body>
 </html>

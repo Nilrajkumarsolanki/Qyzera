@@ -205,6 +205,7 @@
           }).then(function (blob) {
             var ext = formatEl.value === 'png' ? 'png' : 'jpg';
             out.push({ blob: blob, name: baseName() + '-page-' + i + '.' + ext });
+            canvas.width = 0; canvas.height = 0;
             i++;
             progressEl.value = i - 1;
             return page();
@@ -295,5 +296,6 @@
   }
 })();
 </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Công cụ chuyển PDF sang JPG", "step": [{"@type": "HowToStep", "text": "Thêm PDF của bạn — nhấp vào khung phía trên hoặc kéo và thả tệp vào."}, {"@type": "HowToStep", "text": "Chọn định dạng ảnh (JPG hoặc PNG) và chất lượng bạn muốn."}, {"@type": "HowToStep", "text": "Nhấp Chuyển thành ảnh. Xem trước từng trang, tải từng trang hoặc tất cả trong ZIP."}]}</script>
 </body>
 </html>

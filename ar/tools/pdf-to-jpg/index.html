@@ -205,6 +205,7 @@
           }).then(function (blob) {
             var ext = formatEl.value === 'png' ? 'png' : 'jpg';
             out.push({ blob: blob, name: baseName() + '-page-' + i + '.' + ext });
+            canvas.width = 0; canvas.height = 0;
             i++;
             progressEl.value = i - 1;
             return page();
@@ -295,5 +296,6 @@
   }
 })();
 </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "محوّل PDF إلى JPG", "step": [{"@type": "HowToStep", "text": "أضف ملف PDF — انقر على الإطار أعلاه أو اسحب الملف وأفلته."}, {"@type": "HowToStep", "text": "اختر صيغة الصورة (JPG أو PNG) والجودة التي تريدها."}, {"@type": "HowToStep", "text": "انقر تحويل إلى صور. عاين كل صفحة، ونزّل واحداً تلو الآخر أو الكل في ZIP."}]}</script>
 </body>
 </html>

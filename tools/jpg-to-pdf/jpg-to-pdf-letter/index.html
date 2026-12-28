@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JPG to PDF in US Letter Size - Free &amp; Private | ThePixtool</title>
+<meta name="description" content="US offices, schools and agencies expect Letter (8.5 x 11 inch) pages. This page opens the converter with Letter already selected: add your JPGs in order, p">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://thepixtool.pages.dev/tools/jpg-to-pdf/jpg-to-pdf-letter/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="JPG to PDF in US Letter Size - Free &amp; Private">
+<meta property="og:description" content="US offices, schools and agencies expect Letter (8.5 x 11 inch) pages. This page opens the converter with Letter already selected: add your JPGs in order, p">
+<meta property="og:url" content="https://thepixtool.pages.dev/tools/jpg-to-pdf/jpg-to-pdf-letter/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f46e5'/><text x='16' y='22' font-size='18' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'>T</text></svg>">
+<link rel="stylesheet" href="/assets/css/main.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ThePixtool JPG to PDF Converter","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Convert JPG images into a US Letter-size PDF in your browser. Free, no upload.""}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why choose Letter instead of A4?","acceptedAnswer":{"@type":"Answer","text":"Letter is the standard paper size in the United States and Canada. If your document is going to a US school, employer or government office, Letter avoids awkward scaling when it is printed."}},{"@type":"Question","name":"Can I mix portrait and landscape images?","acceptedAnswer":{"@type":"Answer","text":"Yes. Keep the orientation on Auto and each image fills its page in the direction that suits it, all inside the same Letter-size PDF."}},{"@type":"Question","name":"How many images can I add?","acceptedAnswer":{"@type":"Answer","text":"There is no fixed limit. You can reorder the list before converting, and everything is processed locally, so the practical limit is your device's memory."}}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ThePixtool", "item": "https://thepixtool.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "JPG to PDF", "item": "https://thepixtool.pages.dev/tools/jpg-to-pdf/"}, {"@type": "ListItem", "position": 3, "name": "JPG to PDF, US Letter size", "item": "https://thepixtool.pages.dev/tools/jpg-to-pdf/jpg-to-pdf-letter/"}]}
+</script>
+<!-- thepixtool-preload -->
+  <link rel="preload" as="script" href="/assets/js/vendor/pdf-lib.min.js" crossorigin>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/"><span class="mark">T</span>ThePixtool</a>
+    <nav>
+      <a class="nav-link" href="/tools/pdf-to-jpg/">PDF to JPG</a>
+      <a class="nav-link" href="/tools/compress-pdf/">Compress PDF</a>
+      <a class="nav-link" href="/">All tools</a>
+    </nav>
+  </div>
+</header>
+<div class="lang-bar"><div class="wrap langbar-in"><label for="langsel">🌐 Language</label><select id="langsel" onchange="if(this.value)location.href=this.value" aria-label="Language"><option value="/tools/jpg-to-pdf/" selected>English</option><option value="/ar/tools/jpg-to-pdf/">العربية</option><option value="/bn/tools/jpg-to-pdf/">বাংলা</option><option value="/de/tools/jpg-to-pdf/">Deutsch</option><option value="/es/tools/jpg-to-pdf/">Español</option><option value="/fr/tools/jpg-to-pdf/">Français</option><option value="/gu/tools/jpg-to-pdf/">ગુજરાતી</option><option value="/hi/tools/jpg-to-pdf/">हिन्दी</option><option value="/id/tools/jpg-to-pdf/">Bahasa Indonesia</option><option value="/it/tools/jpg-to-pdf/">Italiano</option><option value="/ja/tools/jpg-to-pdf/">日本語</option><option value="/ko/tools/jpg-to-pdf/">한국어</option><option value="/nl/tools/jpg-to-pdf/">Nederlands</option><option value="/pl/tools/jpg-to-pdf/">Polski</option><option value="/pt/tools/jpg-to-pdf/">Português</option><option value="/ru/tools/jpg-to-pdf/">Русский</option><option value="/th/tools/jpg-to-pdf/">ไทย</option><option value="/tr/tools/jpg-to-pdf/">Türkçe</option><option value="/vi/tools/jpg-to-pdf/">Tiếng Việt</option><option value="/zh/tools/jpg-to-pdf/">中文</option></select></div></div>
+
+<main>
+  <section class="tool-hero wrap">
+    <p class="crumbs" style="font-size:13px;margin:0 0 8px"><a href="/tools/jpg-to-pdf/" style="color:#4f46e5;text-decoration:none">&#8592; Back to JPG to PDF</a></p>
+    <h1>JPG to PDF, US Letter size</h1>
+    <p class="sub">US offices, schools and agencies expect Letter (8.5 x 11 inch) pages. This page opens the converter with Letter already selected: add your JPGs in order, press Convert, and download one Letter-size PDF. Your images stay on your device.</p>
+  </section>
+
+  <div class="wrap">
+    <div class="tool-panel">
+      <div id="dropzone" class="dropzone">
+        <div class="big">Add your images</div>
+        <div class="small">Click to choose files or drag &amp; drop. JPG, PNG, WebP supported.</div>
+      </div>
+
+      <div id="fileList" class="file-list"></div>
+
+      <fieldset class="opts">
+        <legend>Page setup</legend>
+        <div class="opt-row">
+          <label>Page size
+            <select id="pageSize">
+              <option value="a4" selected>A4</option>
+              <option value="letter">US Letter</option>
+              <option value="fit">Fit to image</option>
+            </select>
+          </label>
+          <label>Orientation
+            <select id="orientation">
+              <option value="auto" selected>Auto (per image)</option>
+              <option value="portrait">Portrait</option>
+              <option value="landscape">Landscape</option>
+            </select>
+          </label>
+          <label>Margin
+            <select id="margin">
+              <option value="none">None</option>
+              <option value="small" selected>Small</option>
+              <option value="normal">Normal</option>
+            </select>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="btn-row">
+        <button id="convertBtn" class="btn primary" disabled>Convert to PDF</button>
+        <button id="clearBtn" class="btn" disabled>Clear all</button>
+      </div>
+      <progress id="progress" value="0" max="100" style="display:none"></progress>
+      <div id="status" class="status"></div>
+      <div id="resultBox" class="result-box">
+        <div class="size-line" id="resultLine"></div>
+        <div class="btn-row"><button id="downloadBtn" class="btn primary">Download PDF</button></div>
+      </div>
+    </div>
+
+    <div class="ad-slot leader" data-ad-slot="tool-mid" aria-hidden="true" style="margin:28px 0"></div>
+
+    <section class="section">
+      <h2>How to convert JPG to PDF</h2>
+      <ol class="steps">
+        <li>Add your images — click the box above or drag and drop. Use the arrows to set the page order.</li>
+        <li>Choose the page size (A4, US Letter or fit to image) and how much margin you want.</li>
+        <li>Click <strong>Convert to PDF</strong>. Your PDF is built on your device and downloads instantly.</li>
+      </ol>
+    </section>
+
+    <section class="section faq">
+      <h2>Questions people ask</h2>
+      <details open><summary>Why choose Letter instead of A4?</summary><p>Letter is the standard paper size in the United States and Canada. If your document is going to a US school, employer or government office, Letter avoids awkward scaling when it is printed.</p></details>
+      <details><summary>Can I mix portrait and landscape images?</summary><p>Yes. Keep the orientation on Auto and each image fills its page in the direction that suits it, all inside the same Letter-size PDF.</p></details>
+      <details><summary>How many images can I add?</summary><p>There is no fixed limit. You can reorder the list before converting, and everything is processed locally, so the practical limit is your device&#x27;s memory.</p></details>
+    </section>
+
+    <section class="section">
+      <h2>Related free tools</h2>
+      <div class="related">
+        <a href="/tools/pdf-to-jpg/">PDF to JPG</a>
+        <a href="/tools/compress-pdf/">Compress PDF</a>
+        <a href="/tools/compress-image/">Compress Image</a>
+        <a href="/tools/merge-pdf/">Merge PDF</a>
+        <a href="/tools/convert-images/">Convert Images</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap cols">
+    <div>&copy; 2026 ThePixtool. All tools free forever.</div>
+    <div class="related">
+      <a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a>
+    </div>
+  </div>
+</footer>
+<script>window.FWT_PRELOAD=['pdf-lib'];</script>
+<script src="/assets/js/app.js"></script>
+
+<script>
+(function () {
+  'use strict';
+  var drop = document.getElementById('dropzone');
+  var listEl = document.getElementById('fileList');
+  var convertBtn = document.getElementById('convertBtn');
+  var clearBtn = document.getElementById('clearBtn');
+  var progressEl = document.getElementById('progress');
+  var statusEl = document.getElementById('status');
+  var resultBox = document.getElementById('resultBox');
+  var resultLine = document.getElementById('resultLine');
+  var downloadBtn = document.getElementById('downloadBtn');
+  var pageSizeEl = document.getElementById('pageSize');
+  var orientationEl = document.getElementById('orientation');
+  var marginEl = document.getElementById('margin');
+
+  var items = [];        // {id, file, ok}
+  var nextId = 1;
+  var outBlob = null;
+
+  function fmt(n) { return FWT.formatBytes(n); }
+
+  function render() {
+    listEl.textContent = '';
+    items.forEach(function (it, idx) {
+      var row = document.createElement('div');
+      row.className = 'file-row';
+
+      var name = document.createElement('span');
+      name.className = 'name';
+      name.textContent = (idx + 1) + '. ' + it.file.name;
+      row.appendChild(name);
+
+      var size = document.createElement('span');
+      size.className = 'size';
+      size.textContent = fmt(it.file.size);
+      row.appendChild(size);
+
+      function mkBtn(txt, title, fn, dis) {
+        var b = document.createElement('button');
+        b.className = 'iconbtn';
+        b.type = 'button';
+        b.textContent = txt;
+        b.title = title;
+        b.disabled = !!dis;
+        b.addEventListener('click', fn);
+        return b;
+      }
+      row.appendChild(mkBtn('\u2191', 'Move up', function () { swap(idx, -1); }, idx === 0));
+      row.appendChild(mkBtn('\u2193', 'Move down', function () { swap(idx, 1); }, idx === items.length - 1));
+      row.appendChild(mkBtn('\u2715', 'Remove', function () { items.splice(idx, 1); render(); }));
+
+      listEl.appendChild(row);
+    });
+    convertBtn.disabled = items.length === 0;
+    clearBtn.disabled = items.length === 0;
+    hideResult();
+  }
+
+  function swap(i, dir) {
+    var j = i + dir;
+    if (j < 0 || j >= items.length) return;
+    var t = items[i]; items[i] = items[j]; items[j] = t;
+    render();
+  }
+
+  function addFiles(files) {
+    var accepted = [];
+    files.forEach(function (f) {
+      var isImg = /^image\//.test(f.type) || /\.(jpe?g|png|webp|gif|heic|heif)$/i.test(f.name);
+      if (isImg) accepted.push(f);
+    });
+    if (!accepted.length) { FWT.setStatus(statusEl, 'No image files found. Please add JPG, PNG or WebP images.', 'err'); return; }
+    accepted.forEach(function (f) { items.push({ id: nextId++, file: f }); });
+    render();
+    FWT.setStatus(statusEl, accepted.length + ' image' + (accepted.length > 1 ? 's' : '') + ' added.', 'info');
+  }
+
+  function hideResult() {
+    resultBox.classList.remove('show');
+    outBlob = null;
+  }
+
+  function readAsImage(file) {
+    return createImageBitmap(file);
+  }
+
+  function canvasToJpegBytes(bmp) {
+    // Downscale very large photos before drawing: 20-30 high-res images at
+    // full size can exhaust mobile browser memory (OOM crash).
+    var MAXSIDE = 2000;
+    var k = Math.min(1, MAXSIDE / Math.max(bmp.width, bmp.height));
+    var c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(bmp.width * k));
+    c.height = Math.max(1, Math.round(bmp.height * k));
+    var ctx = c.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.drawImage(bmp, 0, 0, c.width, c.height);
+    bmp.close && bmp.close();
+    return new Promise(function (resolve, reject) {
+      c.toBlob(function (blob) {
+        if (!blob) return reject(new Error('Could not process this image.'));
+        blob.arrayBuffer().then(resolve, reject);
+      }, 'image/jpeg', 0.92);
+    });
+  }
+
+  convertBtn.addEventListener('click', function () {
+    if (!items.length) return;
+    convertBtn.disabled = true;
+    clearBtn.disabled = true;
+    hideResult();
+    FWT.setStatus(statusEl, 'Loading the PDF engine\u2026', 'info');
+    progressEl.style.display = 'none';
+
+    FWT.loadLib('pdf-lib').then(function (PDFLib) {
+      return PDFLib.PDFDocument.create().then(function (doc) {
+        var sizes = { a4: [595.28, 841.89], letter: [612, 792] };
+        var margins = { none: 0, small: 20, normal: 40 };
+        var mode = pageSizeEl.value;
+        var orient = orientationEl.value;
+        var margin = margins[marginEl.value];
+
+        var i = 0;
+        progressEl.style.display = 'block';
+        progressEl.value = 0;
+        progressEl.max = items.length;
+
+        function step() {
+          if (i >= items.length) return Promise.resolve();
+          var it = items[i];
+          var p = (it.file.type === 'image/jpeg' || /\.jpe?g$/i.test(it.file.name))
+            ? Promise.resolve(it.file)
+            : ((it.file.type === 'image/png' || /\.png$/i.test(it.file.name))
+              ? Promise.resolve(it.file)
+              : readAsImage(it.file).then(canvasToJpegBytes).then(function (buf) {
+                  return new File([buf], it.file.name.replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg' });
+                }));
+
+          return p.then(function (usable) {
+            return usable.arrayBuffer().then(function (bytes) {
+              var isJpg = usable.type === 'image/jpeg';
+              var embed = isJpg ? doc.embedJpg(bytes) : doc.embedPng(bytes);
+              return embed.then(function (img) {
+                var imgW = img.width, imgH = img.height;
+                var pw, ph;
+                if (mode === 'fit') {
+                  pw = imgW + margin * 2; ph = imgH + margin * 2;
+                } else {
+                  var base = sizes[mode];
+                  var portrait = orient === 'portrait' || (orient === 'auto' && imgH >= imgW);
+                  pw = portrait ? base[0] : base[1];
+                  ph = portrait ? base[1] : base[0];
+                }
+                var page = doc.addPage([pw, ph]);
+                var boxW = pw - margin * 2, boxH = ph - margin * 2;
+                var scale = Math.min(boxW / imgW, boxH / imgH);
+                var w = imgW * scale, h = imgH * scale;
+                page.drawImage(img, { x: (pw - w) / 2, y: (ph - h) / 2, width: w, height: h });
+                i++;
+                progressEl.value = i;
+                FWT.setStatus(statusEl, 'Processing ' + i + ' of ' + items.length + '\u2026', 'info');
+                return step();
+              });
+            });
+          }).catch(function (err) {
+            throw { index: i + 1, name: it.file.name, cause: err };
+          });
+        }
+
+        return step().then(function () {
+          return doc.save({ useObjectStreams: true });
+        }).then(function (bytes) {
+          outBlob = new Blob([bytes], { type: 'application/pdf' });
+          resultLine.textContent = 'Done! ' + items.length + ' page' + (items.length > 1 ? 's' : '') + ' \u00b7 ' + fmt(outBlob.size);
+          resultBox.classList.add('show');
+          FWT.setStatus(statusEl, '', '');
+        });
+      });
+    }).catch(function (err) {
+      var msg = (err && err.name) ? ('Could not read "' + err.name + '". Try removing that image and converting again.') : (err && err.message) || 'Something went wrong. Please try again.';
+      FWT.setStatus(statusEl, msg, 'err');
+    }).then(function () {
+      convertBtn.disabled = items.length === 0;
+      clearBtn.disabled = items.length === 0;
+    });
+  });
+
+  downloadBtn.addEventListener('click', function () {
+    if (outBlob) FWT.downloadBlob(outBlob, 'thepixtool-images.pdf');
+  });
+
+  clearBtn.addEventListener('click', function () { items = []; render(); FWT.setStatus(statusEl, '', ''); });
+
+  FWT.wireDropzone(drop, { multiple: true, accept: 'image/*' }, addFiles);
+})();
+</script>
+<script id="thepixtool-prefetch">
+(function () {
+  var conn = navigator.connection || {};
+  if (conn.saveData) return;
+  var done = {};
+  function warm(u) {
+    if (done[u]) return; done[u] = 1;
+    try { fetch(u, { credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+  }
+  var links = document.querySelectorAll('a[href]');
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || a.target === '_blank') return;
+      if (!/^(https?:\/\/thepixtool\.pages\.dev\/|\/)/.test(a.href)) return;
+      if (a.href.indexOf('#') !== -1 && a.pathname === location.pathname) return;
+      a.addEventListener('pointerenter', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('touchstart', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('mousedown', function () { warm(a.href); }, { passive: true });
+    })(links[i]);
+  }
+})();
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "JPG to PDF Converter", "step": [{"@type": "HowToStep", "text": "Add your images — click the box above or drag and drop. Use the arrows to set the page order."}, {"@type": "HowToStep", "text": "Choose the page size (A4, US Letter or fit to image) and how much margin you want."}, {"@type": "HowToStep", "text": "Click Convert to PDF. Your PDF is built on your device and downloads instantly."}]}</script>
+<script>
+(function(){'use strict';
+function go(){try{
+var s=document.getElementById("pageSize");if(s)s.value="letter";
+}catch(e){}}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',function(){setTimeout(go,60);});}else{setTimeout(go,60);}
+})();
+</script>
+</body>
+</html>

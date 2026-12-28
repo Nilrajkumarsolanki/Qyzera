@@ -205,6 +205,7 @@
           }).then(function (blob) {
             var ext = formatEl.value === 'png' ? 'png' : 'jpg';
             out.push({ blob: blob, name: baseName() + '-page-' + i + '.' + ext });
+            canvas.width = 0; canvas.height = 0;
             i++;
             progressEl.value = i - 1;
             return page();
@@ -295,5 +296,6 @@
   }
 })();
 </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "PDF થી JPG", "step": [{"@type": "HowToStep", "text": "તમારી PDF અપલોડ કરો — બોક્સ પર ક્લિક કરો કે ડ્રેગ એન્ડ ડ્રોપ કરો."}, {"@type": "HowToStep", "text": "ફોર્મેટ અને ક્વાલિટી પસંદ કરો (JPG કે PNG)."}, {"@type": "HowToStep", "text": "ટૂલ પર જમાવો અને ઇમેજ કે ZIP ડાઉનલોડ કરો."}]}</script>
 </body>
 </html>

@@ -201,7 +201,7 @@
         errorCorrectionLevel: document.getElementById('qrEcc').value,
         color: { dark: document.getElementById('qrColor').value, light: document.getElementById('qrBg').value },
         width: size,
-        margin: 2
+        margin: 4
       };
       return QRCode.toDataURL(text, opts).then(function (url) {
         return new Promise(function (res) {
@@ -267,5 +267,6 @@
   }
 })();
 </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "QR कोड जनरेटर", "step": [{"@type": "HowToStep", "text": "जो चाहें चुनें: लिंक, टेक्स्ट, WiFi या वीकार्ड।"}, {"@type": "HowToStep", "text": "जानकारी भरें और रंग/साइज़ चुनें।"}, {"@type": "HowToStep", "text": "PNG या SVG डाउनलोड करें — बिना एक्सपायरी, हमेशा स्कैन होने वाला।"}]}</script>
 </body>
 </html>

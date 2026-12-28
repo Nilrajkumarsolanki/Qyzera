@@ -201,7 +201,7 @@
         errorCorrectionLevel: document.getElementById('qrEcc').value,
         color: { dark: document.getElementById('qrColor').value, light: document.getElementById('qrBg').value },
         width: size,
-        margin: 2
+        margin: 4
       };
       return QRCode.toDataURL(text, opts).then(function (url) {
         return new Promise(function (res) {
@@ -267,5 +267,6 @@
   }
 })();
 </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "二维码生成器", "step": [{"@type": "HowToStep", "text": "选择二维码的用途:打开网站、显示文字、连接 Wi-Fi 或拨打电话号码。"}, {"@type": "HowToStep", "text": "填写信息,选择尺寸和颜色。"}, {"@type": "HowToStep", "text": "点击 生成,然后下载屏幕用的 PNG 或印刷用的 SVG。"}]}</script>
 </body>
 </html>

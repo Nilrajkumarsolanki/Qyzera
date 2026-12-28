@@ -201,7 +201,7 @@
         errorCorrectionLevel: document.getElementById('qrEcc').value,
         color: { dark: document.getElementById('qrColor').value, light: document.getElementById('qrBg').value },
         width: size,
-        margin: 2
+        margin: 4
       };
       return QRCode.toDataURL(text, opts).then(function (url) {
         return new Promise(function (res) {
@@ -267,5 +267,6 @@
   }
 })();
 </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "QR-codegenerator", "step": [{"@type": "HowToStep", "text": "Kies wat de QR-code moet doen: een website openen, tekst tonen, met wifi verbinden of een nummer bellen."}, {"@type": "HowToStep", "text": "Vul de gegevens in en kies de grootte en kleuren die je wilt."}, {"@type": "HowToStep", "text": "Klik op Genereren en download de PNG voor schermen of de SVG voor print."}]}</script>
 </body>
 </html>

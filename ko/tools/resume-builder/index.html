@@ -13,6 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f46e5'/><text x='16' y='22' font-size='18' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'>T</text></svg>">
 <link rel="stylesheet" href="/assets/css/main.css">
 <style>
+  #resumePaper > *{break-inside:avoid;page-break-inside:avoid}
 .builder{display:grid;grid-template-columns:1fr;gap:20px}
 @media(min-width:900px){.builder{grid-template-columns:1fr 1fr;align-items:start}.builder > div:last-child{position:sticky;top:84px}}
 #resumePaper{background:#fff;border:1px solid var(--line);border-radius:12px;padding:36px 32px;font:14px/1.55 Georgia,'Times New Roman',serif;color:#1a1a1a;min-height:600px}
@@ -78,12 +79,12 @@
           </div>
 
           <div class="form-section">
-            <h4>업무 경험<button class="minibtn" id="addExp" type="button">+ Add</button></h4>
+            <h4>업무 경험<button class="minibtn" id="addExp" type="button">+ 추가</button></h4>
             <div id="expList"></div>
           </div>
 
           <div class="form-section">
-            <h4>교육<button class="minibtn" id="addEdu" type="button">+ Add</button></h4>
+            <h4>교육<button class="minibtn" id="addEdu" type="button">+ 추가</button></h4>
             <div id="eduList"></div>
           </div>
 
@@ -278,5 +279,6 @@
   }
 })();
 </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "무료 이력서 제작기", "step": [{"@type": "HowToStep", "text": "왼쪽에 인적사항, 경력, 학력, 기술을 입력하세요."}, {"@type": "HowToStep", "text": "입력에 맞춰 실시간 미리보기가 갱신되는 걸 보세요 — 채용 담당자가 보는 바로 그 모습입니다."}, {"@type": "HowToStep", "text": "인쇄 가능한 파일을 위해 PDF 다운로드를 클릭하세요. 무료, 즉시, 계정 불필요."}]}</script>
 </body>
 </html>

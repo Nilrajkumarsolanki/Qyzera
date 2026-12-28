@@ -205,6 +205,7 @@
           }).then(function (blob) {
             var ext = formatEl.value === 'png' ? 'png' : 'jpg';
             out.push({ blob: blob, name: baseName() + '-page-' + i + '.' + ext });
+            canvas.width = 0; canvas.height = 0;
             i++;
             progressEl.value = i - 1;
             return page();
@@ -295,5 +296,6 @@
   }
 })();
 </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "ตัวแปลง PDF เป็น JPG", "step": [{"@type": "HowToStep", "text": "เพิ่ม PDF ของคุณ — คลิกกรอบด้านบนหรือลากไฟล์มาวาง"}, {"@type": "HowToStep", "text": "เลือกรูปแบบภาพ (JPG หรือ PNG) และคุณภาพที่ต้องการ"}, {"@type": "HowToStep", "text": "คลิก แปลงเป็นภาพ ดูตัวอย่างทุกหน้า ดาวน์โหลดทีละหน้าหรือทั้งหมดเป็น ZIP"}]}</script>
 </body>
 </html>

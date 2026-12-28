@@ -201,7 +201,7 @@
         errorCorrectionLevel: document.getElementById('qrEcc').value,
         color: { dark: document.getElementById('qrColor').value, light: document.getElementById('qrBg').value },
         width: size,
-        margin: 2
+        margin: 4
       };
       return QRCode.toDataURL(text, opts).then(function (url) {
         return new Promise(function (res) {
@@ -267,5 +267,6 @@
   }
 })();
 </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "QR কোড জেনারেটর", "step": [{"@type": "HowToStep", "text": "QR কোড কী করবে বাছুন: ওয়েবসাইট খোলা, টেক্সট দেখানো, Wi-Fi-তে যোগ বা নম্বরে কল করা।"}, {"@type": "HowToStep", "text": "তথ্য পূরণ করুন এবং পছন্দের আকার ও রঙ বাছুন।"}, {"@type": "HowToStep", "text": "তৈরি করুন ক্লিক করুন, তারপর স্ক্রিনের জন্য PNG বা প্রিন্টের জন্য SVG ডাউনলোড করুন।"}]}</script>
 </body>
 </html>

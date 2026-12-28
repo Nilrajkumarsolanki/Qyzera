@@ -201,7 +201,7 @@
         errorCorrectionLevel: document.getElementById('qrEcc').value,
         color: { dark: document.getElementById('qrColor').value, light: document.getElementById('qrBg').value },
         width: size,
-        margin: 2
+        margin: 4
       };
       return QRCode.toDataURL(text, opts).then(function (url) {
         return new Promise(function (res) {
@@ -267,5 +267,6 @@
   }
 })();
 </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "ตัวสร้างรหัส QR", "step": [{"@type": "HowToStep", "text": "เลือกว่ารหัส QR ต้องทำอะไร: เปิดเว็บไซต์ แสดงข้อความ เชื่อมต่อ Wi-Fi หรือโทรหาหมายเลข"}, {"@type": "HowToStep", "text": "กรอกข้อมูลและเลือกขนาดกับสีที่ต้องการ"}, {"@type": "HowToStep", "text": "คลิก สร้าง แล้วดาวน์โหลด PNG สำหรับหน้าจอหรือ SVG สำหรับงานพิมพ์"}]}</script>
 </body>
 </html>

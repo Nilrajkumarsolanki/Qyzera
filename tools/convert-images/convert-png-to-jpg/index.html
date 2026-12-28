@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convert PNG to JPG - Free &amp; Private | ThePixtool</title>
+<meta name="description" content="Forms and upload boxes that reject PNG or demand small files want JPG. This page opens the converter with JPG already selected: drop in your PNGs, press Co">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://thepixtool.pages.dev/tools/convert-images/convert-png-to-jpg/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Convert PNG to JPG - Free &amp; Private">
+<meta property="og:description" content="Forms and upload boxes that reject PNG or demand small files want JPG. This page opens the converter with JPG already selected: drop in your PNGs, press Co">
+<meta property="og:url" content="https://thepixtool.pages.dev/tools/convert-images/convert-png-to-jpg/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f46e5'/><text x='16' y='22' font-size='18' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'>T</text></svg>">
+<link rel="stylesheet" href="/assets/css/main.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ThePixtool Image Converter","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Convert PNG images to JPG in your browser. Free, private, smaller files instantly.""}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why convert PNG to JPG?","acceptedAnswer":{"@type":"Answer","text":"JPG files are much smaller, which matters when a form has a size limit or you are sending many pictures. JPG is also the format most photo printers and older systems expect."}},{"@type":"Question","name":"What happens to transparency?","acceptedAnswer":{"@type":"Answer","text":"JPG cannot store transparency, so transparent areas are filled with white (or the background you choose). If you need to keep transparency, keep the file as PNG."}},{"@type":"Question","name":"Is quality lost?","acceptedAnswer":{"@type":"Answer","text":"JPG is a compressed format, so at normal quality settings the difference is invisible in everyday use. The converter uses a high-quality setting to keep photos looking clean."}}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ThePixtool", "item": "https://thepixtool.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "Image Converter", "item": "https://thepixtool.pages.dev/tools/convert-images/"}, {"@type": "ListItem", "position": 3, "name": "Convert PNG to JPG", "item": "https://thepixtool.pages.dev/tools/convert-images/convert-png-to-jpg/"}]}
+</script>
+<!-- thepixtool-preload -->
+  <link rel="preload" as="script" href="/assets/js/vendor/heic2any.min.js" crossorigin>
+  <link rel="preload" as="script" href="/assets/js/vendor/jszip.min.js" crossorigin>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/"><span class="mark">T</span>ThePixtool</a>
+    <nav>
+      <a class="nav-link" href="/tools/jpg-to-pdf/">JPG to PDF</a>
+      <a class="nav-link" href="/tools/compress-image/">Compress Image</a>
+      <a class="nav-link" href="/">All tools</a>
+    </nav>
+  </div>
+</header>
+<div class="lang-bar"><div class="wrap langbar-in"><label for="langsel">🌐 Language</label><select id="langsel" onchange="if(this.value)location.href=this.value" aria-label="Language"><option value="/tools/convert-images/" selected>English</option><option value="/ar/tools/convert-images/">العربية</option><option value="/bn/tools/convert-images/">বাংলা</option><option value="/de/tools/convert-images/">Deutsch</option><option value="/es/tools/convert-images/">Español</option><option value="/fr/tools/convert-images/">Français</option><option value="/gu/tools/convert-images/">ગુજરાતી</option><option value="/hi/tools/convert-images/">हिन्दी</option><option value="/id/tools/convert-images/">Bahasa Indonesia</option><option value="/it/tools/convert-images/">Italiano</option><option value="/ja/tools/convert-images/">日本語</option><option value="/ko/tools/convert-images/">한국어</option><option value="/nl/tools/convert-images/">Nederlands</option><option value="/pl/tools/convert-images/">Polski</option><option value="/pt/tools/convert-images/">Português</option><option value="/ru/tools/convert-images/">Русский</option><option value="/th/tools/convert-images/">ไทย</option><option value="/tr/tools/convert-images/">Türkçe</option><option value="/vi/tools/convert-images/">Tiếng Việt</option><option value="/zh/tools/convert-images/">中文</option></select></div></div>
+
+<main>
+  <section class="tool-hero wrap">
+    <p class="crumbs" style="font-size:13px;margin:0 0 8px"><a href="/tools/convert-images/" style="color:#4f46e5;text-decoration:none">&#8592; Back to Image Converter</a></p>
+    <h1>Convert PNG to JPG</h1>
+    <p class="sub">Forms and upload boxes that reject PNG or demand small files want JPG. This page opens the converter with JPG already selected: drop in your PNGs, press Convert, and download lightweight JPGs. Your images never leave your device.</p>
+  </section>
+
+  <div class="wrap">
+    <div class="tool-panel">
+      <div id="dropzone" class="dropzone">
+        <div class="big">Add your photos</div>
+        <div class="small">Click to choose files or drag &amp; drop. HEIC, WebP, AVIF, JPG, PNG. Up to 50.</div>
+      </div>
+
+      <div id="fileList" class="file-list"></div>
+
+      <fieldset class="opts">
+        <legend>Output format</legend>
+        <div class="opt-row">
+          <label><input type="radio" name="fmt" value="jpeg" checked> JPG (smaller)</label>
+          <label><input type="radio" name="fmt" value="png"> PNG (lossless)</label>
+        </div>
+      </fieldset>
+
+      <div class="btn-row">
+        <button id="convertBtn" class="btn primary" disabled>Convert</button>
+        <button id="clearBtn" class="btn" disabled>Clear all</button>
+      </div>
+      <progress id="progress" value="0" max="100" style="display:none"></progress>
+      <div id="status" class="status"></div>
+      <div id="resultBox" class="result-box">
+        <div class="size-line" id="resultLine"></div>
+        <div class="btn-row"><button id="zipBtn" class="btn primary">Download all as ZIP</button></div>
+      </div>
+      <div id="thumbs" class="thumb-grid"></div>
+    </div>
+
+    <div class="ad-slot leader" data-ad-slot="tool-mid" aria-hidden="true" style="margin:28px 0"></div>
+
+    <section class="section">
+      <h2>How to convert photos</h2>
+      <ol class="steps">
+        <li>Add your photos — click the box above or drag and drop. Up to 50 at a time.</li>
+        <li>Choose the output format: JPG for smaller files, PNG for lossless quality.</li>
+        <li>Click <strong>Convert</strong>. Download the images one by one or all as a ZIP.</li>
+      </ol>
+    </section>
+
+    <section class="section faq">
+      <h2>Questions people ask</h2>
+      <details open><summary>Why convert PNG to JPG?</summary><p>JPG files are much smaller, which matters when a form has a size limit or you are sending many pictures. JPG is also the format most photo printers and older systems expect.</p></details>
+      <details><summary>What happens to transparency?</summary><p>JPG cannot store transparency, so transparent areas are filled with white (or the background you choose). If you need to keep transparency, keep the file as PNG.</p></details>
+      <details><summary>Is quality lost?</summary><p>JPG is a compressed format, so at normal quality settings the difference is invisible in everyday use. The converter uses a high-quality setting to keep photos looking clean.</p></details>
+    </section>
+
+    <section class="section">
+      <h2>Related free tools</h2>
+      <div class="related">
+        <a href="/tools/compress-image/">Compress Image</a>
+        <a href="/tools/jpg-to-pdf/">JPG to PDF</a>
+        <a href="/tools/passport-photo/">Passport Photo</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap cols">
+    <div>&copy; 2026 ThePixtool. All tools free forever.</div>
+    <div class="related">
+      <a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a>
+    </div>
+  </div>
+</footer>
+<script>window.FWT_PRELOAD=['heic2any','jszip'];</script>
+<script src="/assets/js/app.js"></script>
+
+<script>
+(function () {
+  'use strict';
+  var MAX_FILES = 50;
+  var drop = document.getElementById('dropzone');
+  var listEl = document.getElementById('fileList');
+  var convertBtn = document.getElementById('convertBtn');
+  var clearBtn = document.getElementById('clearBtn');
+  var progressEl = document.getElementById('progress');
+  var statusEl = document.getElementById('status');
+  var resultBox = document.getElementById('resultBox');
+  var resultLine = document.getElementById('resultLine');
+  var zipBtn = document.getElementById('zipBtn');
+  var thumbsEl = document.getElementById('thumbs');
+
+  var items = [];
+  var results = [];
+
+  function isHeic(f) { return /\.(heic|heif)$/i.test(f.name) || /heic|heif/i.test(f.type); }
+
+  function render() {
+    listEl.textContent = '';
+    items.forEach(function (it, idx) {
+      var row = document.createElement('div');
+      row.className = 'file-row';
+      var name = document.createElement('span'); name.className = 'name'; name.textContent = it.file.name;
+      var size = document.createElement('span'); size.className = 'size'; size.textContent = FWT.formatBytes(it.file.size);
+      var rm = document.createElement('button'); rm.className = 'iconbtn'; rm.type = 'button'; rm.textContent = '\u2715';
+      rm.addEventListener('click', function () { items.splice(idx, 1); render(); });
+      row.appendChild(name); row.appendChild(size); row.appendChild(rm);
+      listEl.appendChild(row);
+    });
+    convertBtn.disabled = items.length === 0;
+    clearBtn.disabled = items.length === 0;
+    hideResults();
+  }
+
+  function hideResults() {
+    results.forEach(function (r) { if (r.url) URL.revokeObjectURL(r.url); });
+    results = [];
+    thumbsEl.textContent = '';
+    resultBox.classList.remove('show');
+  }
+
+  function decodeAny(file) {
+    if (isHeic(file)) {
+      return FWT.loadLib('heic2any').then(function (heic2any) {
+        return file.arrayBuffer().then(function (buf) {
+          return heic2any({ buffer: buf, toType: 'image/jpeg', quality: 0.92 });
+        });
+      }).then(function (out) {
+        var blob = Array.isArray(out) ? out[0] : out;
+        return createImageBitmap(blob);
+      });
+    }
+    return createImageBitmap(file);
+  }
+
+  function bitmapToBlob(bmp, type, q) {
+    var c = document.createElement('canvas');
+    c.width = bmp.width; c.height = bmp.height;
+    var ctx = c.getContext('2d');
+    if (type === 'image/jpeg') { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height); }
+    ctx.drawImage(bmp, 0, 0);
+    bmp.close && bmp.close();
+    return new Promise(function (resolve, reject) {
+      c.toBlob(function (b) { b ? resolve(b) : reject(new Error('encode failed')); }, type, q);
+    });
+  }
+
+  convertBtn.addEventListener('click', function () {
+    if (!items.length) return;
+    var type = document.querySelector('input[name=fmt]:checked').value === 'png' ? 'image/png' : 'image/jpeg';
+    var ext = type === 'image/png' ? 'png' : 'jpg';
+    convertBtn.disabled = true;
+    clearBtn.disabled = true;
+    hideResults();
+    progressEl.style.display = 'block';
+    progressEl.value = 0; progressEl.max = items.length;
+
+    var chain = Promise.resolve();
+    items.forEach(function (it, idx) {
+      chain = chain.then(function () {
+        FWT.setStatus(statusEl, 'Converting ' + (idx + 1) + ' of ' + items.length + '\u2026', 'info');
+        return decodeAny(it.file).then(function (bmp) {
+          return bitmapToBlob(bmp, type, type === 'image/jpeg' ? 0.92 : undefined);
+        }).then(function (blob) {
+          var outName = it.file.name.replace(/\.[^.]+$/, '') + '.' + ext;
+          results.push({ name: outName, blob: blob });
+          progressEl.value = idx + 1;
+        }).catch(function () {
+          results.push({ name: it.file.name, blob: null });
+        });
+      });
+    });
+
+    chain.then(function () {
+      thumbsEl.textContent = '';
+      var ok = 0;
+      results.forEach(function (r) {
+        if (!r.blob) return;
+        ok++;
+        r.url = URL.createObjectURL(r.blob);
+        var t = document.createElement('div');
+        t.className = 'thumb';
+        var img = document.createElement('img');
+        img.src = r.url; img.alt = r.name; img.loading = 'lazy';
+        var line = document.createElement('div');
+        line.style.cssText = 'font-size:11px;margin-top:6px';
+        line.textContent = FWT.formatBytes(r.blob.size);
+        var a = document.createElement('a');
+        a.href = r.url; a.download = r.name;
+        a.textContent = 'Download';
+        a.style.cssText = 'display:block;font-size:12px';
+        t.appendChild(img); t.appendChild(line); t.appendChild(a);
+        thumbsEl.appendChild(t);
+      });
+      var fails = results.length - ok;
+      if (ok) {
+        resultLine.textContent = 'Done! ' + ok + ' photo' + (ok > 1 ? 's' : '') + ' converted to ' + ext.toUpperCase() + '.';
+        resultBox.classList.add('show');
+      }
+      FWT.setStatus(statusEl, fails ? (fails + ' file' + (fails > 1 ? 's' : '') + ' could not be converted. They may be corrupted.') : '', fails ? 'err' : '');
+    }).finally(function () {
+      convertBtn.disabled = items.length === 0;
+      clearBtn.disabled = items.length === 0;
+      progressEl.style.display = 'none';
+    });
+  });
+
+  zipBtn.addEventListener('click', function () {
+    if (!results.length) return;
+    zipBtn.disabled = true;
+    FWT.setStatus(statusEl, 'Packing the ZIP\u2026', 'info');
+    FWT.loadLib('jszip').then(function (JSZip) {
+      var z = new JSZip();
+      results.forEach(function (r) { if (r.blob) z.file(r.name, r.blob); });
+      return z.generateAsync({ type: 'blob', compression: 'STORE' });
+    }).then(function (b) { FWT.downloadBlob(b, 'thepixtool-converted.zip'); FWT.setStatus(statusEl, '', ''); })
+      .catch(function () { FWT.setStatus(statusEl, 'Could not create the ZIP. Try downloading one by one.', 'err'); })
+      .then(function () { zipBtn.disabled = false; });
+  });
+
+  clearBtn.addEventListener('click', function () { items = []; render(); FWT.setStatus(statusEl, '', ''); });
+  FWT.wireDropzone(drop, { multiple: true, accept: 'image/*,.heic,.heif,.avif' }, function (files) {
+    var imgs = files.filter(function (f) { return /^image\//.test(f.type) || /\.(jpe?g|png|webp|gif|heic|heif|avif)$/i.test(f.name); });
+    if (!imgs.length) { FWT.setStatus(statusEl, 'No image files found.', 'err'); return; }
+    if (items.length + imgs.length > MAX_FILES) {
+      imgs = imgs.slice(0, MAX_FILES - items.length);
+      FWT.setStatus(statusEl, 'Batch limit is ' + MAX_FILES + ' photos. Extra files were not added — run another batch after this one.', 'info');
+    }
+    imgs.forEach(function (f) { items.push({ file: f }); });
+    render();
+  });
+})();
+</script>
+<script id="thepixtool-prefetch">
+(function () {
+  var conn = navigator.connection || {};
+  if (conn.saveData) return;
+  var done = {};
+  function warm(u) {
+    if (done[u]) return; done[u] = 1;
+    try { fetch(u, { credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+  }
+  var links = document.querySelectorAll('a[href]');
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || a.target === '_blank') return;
+      if (!/^(https?:\/\/thepixtool\.pages\.dev\/|\/)/.test(a.href)) return;
+      if (a.href.indexOf('#') !== -1 && a.pathname === location.pathname) return;
+      a.addEventListener('pointerenter', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('touchstart', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('mousedown', function () { warm(a.href); }, { passive: true });
+    })(links[i]);
+  }
+})();
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Convert images to JPG or PNG", "step": [{"@type": "HowToStep", "text": "Add your photos — click the box above or drag and drop. Up to 50 at a time."}, {"@type": "HowToStep", "text": "Choose the output format: JPG for smaller files, PNG for lossless quality."}, {"@type": "HowToStep", "text": "Click Convert. Download the images one by one or all as a ZIP."}]}</script>
+<script>
+(function(){'use strict';
+function go(){try{
+var r=document.querySelector('input[name="fmt"][value="jpeg"]');if(r)r.checked=true;
+}catch(e){}}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',function(){setTimeout(go,60);});}else{setTimeout(go,60);}
+})();
+</script>
+</body>
+</html>

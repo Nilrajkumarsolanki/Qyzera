@@ -201,7 +201,7 @@
         errorCorrectionLevel: document.getElementById('qrEcc').value,
         color: { dark: document.getElementById('qrColor').value, light: document.getElementById('qrBg').value },
         width: size,
-        margin: 2
+        margin: 4
       };
       return QRCode.toDataURL(text, opts).then(function (url) {
         return new Promise(function (res) {
@@ -267,5 +267,6 @@
   }
 })();
 </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "QR કોડ", "step": [{"@type": "HowToStep", "text": "લિંક કે ટેક્સ્ટ પેસ્ટ કરો."}, {"@type": "HowToStep", "text": "કલર અને કદ ગોઠવો."}, {"@type": "HowToStep", "text": "PNG કે SVG ડાઉનલોડ કરો."}]}</script>
 </body>
 </html>

@@ -206,12 +206,17 @@
   }
 
   function canvasToJpegBytes(bmp) {
+    // Downscale very large photos before drawing: 20-30 high-res images at
+    // full size can exhaust mobile browser memory (OOM crash).
+    var MAXSIDE = 2000;
+    var k = Math.min(1, MAXSIDE / Math.max(bmp.width, bmp.height));
     var c = document.createElement('canvas');
-    c.width = bmp.width; c.height = bmp.height;
+    c.width = Math.max(1, Math.round(bmp.width * k));
+    c.height = Math.max(1, Math.round(bmp.height * k));
     var ctx = c.getContext('2d');
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, c.width, c.height);
-    ctx.drawImage(bmp, 0, 0);
+    ctx.drawImage(bmp, 0, 0, c.width, c.height);
     bmp.close && bmp.close();
     return new Promise(function (resolve, reject) {
       c.toBlob(function (blob) {
@@ -334,5 +339,6 @@
   }
 })();
 </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Convertitore da JPG a PDF", "step": [{"@type": "HowToStep", "text": "Aggiungi le tue immagini — clicca sul riquadro qui sopra o trascinale. Usa le frecce per ordinare le pagine."}, {"@type": "HowToStep", "text": "Scegli il formato pagina (A4, lettera USA o adatta all'immagine) e il margine che vuoi."}, {"@type": "HowToStep", "text": "Clicca su Convertirei in PDF. Il tuo PDF viene creato sul tuo dispositivo e si scarica subito."}]}</script>
 </body>
 </html>

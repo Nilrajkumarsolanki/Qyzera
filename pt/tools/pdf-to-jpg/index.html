@@ -205,6 +205,7 @@
           }).then(function (blob) {
             var ext = formatEl.value === 'png' ? 'png' : 'jpg';
             out.push({ blob: blob, name: baseName() + '-page-' + i + '.' + ext });
+            canvas.width = 0; canvas.height = 0;
             i++;
             progressEl.value = i - 1;
             return page();
@@ -295,5 +296,6 @@
   }
 })();
 </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Conversor de PDF para JPG", "step": [{"@type": "HowToStep", "text": "Adicione o seu PDF — clique na caixa acima ou arraste e largue o ficheiro."}, {"@type": "HowToStep", "text": "Escolha o formato de imagem (JPG ou PNG) e a qualidade que quiser."}, {"@type": "HowToStep", "text": "Clique em Converterer em imagens. Veja cada página, descarregue uma a uma ou todas em ZIP."}]}</script>
 </body>
 </html>
