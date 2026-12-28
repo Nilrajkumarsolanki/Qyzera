@@ -12,9 +12,9 @@
  "badge4": "100% privé",
  "section_popular": "Les outils les plus utilisés",
  "cta_open": "Ouvrir l'outil",
- "footer_copy": "© 2026 Qyzera.",
- "faq_is_free_q": "Qyzera est-il vraiment gratuit ?",
- "faq_is_free_a": "Oui. Tous les outils de Qyzera sont entièrement gratuits, sans limites, sans inscription et sans filigrane. Le site est financé par la publicité.",
+ "footer_copy": "© 2026 Qyzara.",
+ "faq_is_free_q": "Qyzara est-il vraiment gratuit ?",
+ "faq_is_free_a": "Oui. Tous les outils de Qyzara sont entièrement gratuits, sans limites, sans inscription et sans filigrane. Le site est financé par la publicité.",
  "faq_upload_q": "Mes fichiers sont-ils envoyés à un serveur ?",
  "faq_upload_a": "Non. Tous les outils fonctionnent entièrement dans votre navigateur. Vos fichiers sont traités sur votre propre appareil et ne sont jamais envoyés nulle part.",
  "faq_account_q": "Faut-il créer un compte ?",
@@ -23,7 +23,7 @@
  "faq_size_a": "Les fichiers jusqu'à environ 50 Mo fonctionnent sans problème dans la plupart des navigateurs. Comme le traitement se fait sur votre appareil, les très gros fichiers dépendent de la mémoire de votre appareil.",
  "tools": {
   "jpg-to-pdf": {
-   "title": "Convertisseur JPG en PDF — Gratuit, sans envoi, sans filigrane | Qyzera",
+   "title": "Convertisseur JPG en PDF — Gratuit, sans envoi, sans filigrane | Qyzara",
    "desc": "Convertirissez des photos JPG, PNG, WebP et HEIC en un seul PDF dans votre navigateur. Convertirisseur JPG en PDF gratuit, sans envoi, sans filigrane ni inscription — vos images ne quittent jamais votre appareil.",
    "h1": "Convertisseur JPG en PDF",
    "sub": "Assemblez des images JPG, PNG ou WebP en un PDF propre. Gratuit, sans filigrane, et tout se passe dans votre navigateur — vos photos ne quittent jamais votre appareil.",
@@ -40,7 +40,7 @@
    ]
   },
   "pdf-to-jpg": {
-   "title": "Convertisseur PDF en JPG — Gratuit, privé, sans filigrane | Qyzera",
+   "title": "Convertisseur PDF en JPG — Gratuit, privé, sans filigrane | Qyzara",
    "desc": "Convertirissez les pages d'un PDF en images JPG ou PNG dans votre navigateur. Convertirisseur PDF en JPG gratuit, sans envoi, sans filigrane, sans inscription. Téléchargez page par page ou tout en ZIP.",
    "h1": "Convertisseur PDF en JPG",
    "sub": "Transformez chaque page d'un PDF en image JPG ou PNG de bonne qualité. Gratuit, sans filigrane, et votre PDF ne quitte jamais votre appareil — tout se passe dans votre navigateur.",
@@ -57,7 +57,7 @@
    ]
   },
   "compress-pdf": {
-   "title": "Compresser un PDF à 50 Ko, 100 Ko ou 2 Mo — Gratuit et privé | Qyzera",
+   "title": "Compresser un PDF à 50 Ko, 100 Ko ou 2 Mo — Gratuit et privé | Qyzara",
    "desc": "Compressez un PDF à une taille exacte : 50 Ko, 100 Ko, 200 Ko, 500 Ko, 1 Mo ou 2 Mo. Compresseur de PDF gratuit, sans envoi, sans filigrane, sans inscription — les fichiers sont traités dans votre navigateur.",
    "h1": "Compresser un PDF à une taille exacte",
    "sub": "Besoin d'un PDF sous 50 Ko pour un formulaire officiel, 100 Ko pour un portail de visa ou 2 Mo pour un envoi ? Choisissez l'objectif, ajoutez le fichier et le compresseur descend les niveaux de qualité jusqu'à tenir. Tout fonctionne dans votre navigateur.",
@@ -74,7 +74,7 @@
    ]
   },
   "compress-image": {
-   "title": "Compresser une image à 50 Ko, 100 Ko ou toute taille — Gratuit et privé | Qyzera",
+   "title": "Compresser une image à 50 Ko, 100 Ko ou toute taille — Gratuit et privé | Qyzara",
    "desc": "Compressez des photos JPG et PNG à une taille cible en Ko. Compresseur d'images gratuit, sans envoi, sans filigrane, sans inscription — les photos sont traitées dans votre navigateur.",
    "h1": "Compresser des images à une taille cible",
    "sub": "Réduisez des photos JPG et PNG à 50 Ko, 100 Ko, 200 Ko ou tout objectif que vous fixez. Gratuit, sans filigrane, et vos photos ne quittent jamais votre appareil — tout se passe dans votre navigateur.",
@@ -91,7 +91,7 @@
    ]
   },
   "merge-pdf": {
-   "title": "Fusionner PDF, diviser PDF et organiser des pages — Gratuit et privé | Qyzera",
+   "title": "Fusionner PDF, diviser PDF et organiser des pages — Gratuit et privé | Qyzara",
    "desc": "Fusionnez des fichiers PDF en un seul, divisez un PDF par plages de pages, ou supprimez, pivotez et réorganisez des pages. Éditeur de PDF gratuit dans le navigateur, sans envoi, sans filigrane, sans inscription.",
    "h1": "Fusionner, diviser et organiser des PDF",
    "sub": "Combinez des PDF en un seul, extrayez les pages qu'il vous faut, ou supprimez, pivotez et réordonnez des pages. Gratuit, sans filigrane, et vos fichiers ne quittent jamais votre navigateur.",
@@ -108,7 +108,7 @@
    ]
   },
   "edit-pdf": {
-   "title": "Modifier un PDF en ligne — Ajouter du texte et une signature, gratuit et privé | Qyzera",
+   "title": "Modifier un PDF en ligne — Ajouter du texte et une signature, gratuit et privé | Qyzara",
    "desc": "Modifiez un PDF dans votre navigateur : ajoutez du texte n'importe où sur la page, surlignez et dessinez votre signature électronique. Éditeur de PDF gratuit, sans envoi, sans filigrane, sans inscription.",
    "h1": "Modifier un PDF — ajouter du texte et signer",
    "sub": "Écrivez sur n'importe quelle page, surlignez des lignes et dessinez votre signature électronique. Gratuit, sans filigrane, et votre PDF ne quitte jamais votre navigateur.",
@@ -125,7 +125,7 @@
    ]
   },
   "passport-photo": {
-   "title": "Redimensionner une photo de passeport — Gratuit, sans envoi | Qyzera",
+   "title": "Redimensionner une photo de passeport — Gratuit, sans envoi | Qyzara",
    "desc": "Redimensionnez n'importe quelle photo aux formats passeport, visa et pièce d'identité : US 2x2 pouces, UE 35x45 mm, Inde 35x45 mm et plus. Gratuit avec planche d'impression téléchargeable, sans envoi, sans filigrane, sans inscription.",
    "h1": "Redimensionneur de photos de passeport et visa",
    "sub": "Recadrez n'importe quelle photo aux formats officiels de passeport, visa et pièce d'identité — avec les dimensions exactes en pixels demandées par les formulaires en ligne et une planche prête à imprimer. Gratuit, privé, sans filigrane.",
@@ -142,7 +142,7 @@
    ]
   },
   "convert-images": {
-   "title": "Convertir HEIC, WebP et AVIF en JPG ou PNG — Gratuit et privé | Qyzera",
+   "title": "Convertir HEIC, WebP et AVIF en JPG ou PNG — Gratuit et privé | Qyzara",
    "desc": "Convertirissez des photos HEIC, WebP et AVIF en JPG ou PNG standard dans votre navigateur. Conversion par lots jusqu'à 50 photos. Gratuit, sans envoi, sans filigrane, sans inscription.",
    "h1": "Convertir des images en JPG ou PNG",
    "sub": "Transformez des photos HEIC d'iPhone, des fichiers WebP et AVIF en JPG ou PNG standard qui s'ouvre partout. Lots jusqu'à 50 photos, tout dans votre navigateur — rien n'est envoyé.",
@@ -159,7 +159,7 @@
    ]
   },
   "resume-builder": {
-   "title": "Créateur de CV gratuit — Sans mur de paiement, sans inscription | Qyzera",
+   "title": "Créateur de CV gratuit — Sans mur de paiement, sans inscription | Qyzara",
    "desc": "Créez un CV propre et professionnel gratuitement. Remplissez le formulaire, voyez votre CV en direct et téléchargez un PDF. Sans mur de paiement, sans filigrane, sans inscription — rien ne quitte votre navigateur.",
    "h1": "Créateur de CV gratuit",
    "sub": "Remplissez vos informations, regardez votre CV se construire tout seul et téléchargez un PDF propre. Entièrement gratuit — sans mur de paiement au téléchargement, sans filigrane, sans inscription. Tout reste dans votre navigateur.",
@@ -176,7 +176,7 @@
    ]
   },
   "qr-generator": {
-   "title": "Générateur de QR codes gratuit — PNG et SVG, sans expiration, sans inscription | Qyzera",
+   "title": "Générateur de QR codes gratuit — PNG et SVG, sans expiration, sans inscription | Qyzara",
    "desc": "Créez des QR codes pour liens, texte, Wi-Fi, numéros de téléphone, paiements UPI et discussions WhatsApp. Générateur de QR code gratuit avec téléchargement PNG et SVG, sans expiration, sans filigrane, sans inscription.",
    "h1": "Générateur de QR codes",
    "sub": "Créez un QR code permanent pour un lien, du texte, le Wi-Fi, un numéro de téléphone, un paiement UPI ou une discussion WhatsApp. Gratuit, téléchargement PNG et SVG en haute résolution, sans expiration, sans filigrane, sans inscription.",
@@ -193,7 +193,7 @@
    ]
   },
   "invoice-generator": {
-   "title": "Générateur de factures gratuit — Téléchargement PDF, sans inscription | Qyzera",
+   "title": "Générateur de factures gratuit — Téléchargement PDF, sans inscription | Qyzara",
    "desc": "Créez une facture professionnelle au design épuré et téléchargez-la en PDF. Générateur de factures gratuit, sans inscription, sans filigrane — fonctionne dans votre navigateur.",
    "h1": "Générateur de factures",
    "sub": "Créez une facture propre et professionnelle et téléchargez-la en PDF. Gratuit, sans inscription, sans filigrane — tout reste dans votre navigateur.",
@@ -246,10 +246,10 @@
   "browse": "Voir tous les outils",
   "open_tool": "Ouvrir l'outil"
  },
- "home_title": "Qyzera — Outils en ligne 100% gratuits : PDF, images, CV, QR et factures",
- "home_desc": "Qyzera est un hub d'outils en ligne 100% gratuits. Convertissez du JPG en PDF, compressez des PDF à 50 Ko ou 100 Ko, fusionnez et modifiez des PDF, créez des CV, des QR codes et des factures — sans inscription, sans filigrane, sans envoi. Tout dans votre navigateur.",
- "why_h": "Pourquoi Qyzera est différent",
- "why_lead": "La plupart des sites d'outils gratuits vous limitent à deux ou trois tâches par jour, apposent un filigrane sur vos fichiers ou vous demandent de vous inscrire avant de télécharger. Qyzera ne fait rien de tout cela.",
+ "home_title": "Qyzara — Outils en ligne 100% gratuits : PDF, images, CV, QR et factures",
+ "home_desc": "Qyzara est un hub d'outils en ligne 100% gratuits. Convertissez du JPG en PDF, compressez des PDF à 50 Ko ou 100 Ko, fusionnez et modifiez des PDF, créez des CV, des QR codes et des factures — sans inscription, sans filigrane, sans envoi. Tout dans votre navigateur.",
+ "why_h": "Pourquoi Qyzara est différent",
+ "why_lead": "La plupart des sites d'outils gratuits vous limitent à deux ou trois tâches par jour, apposent un filigrane sur vos fichiers ou vous demandent de vous inscrire avant de télécharger. Qyzara ne fait rien de tout cela.",
  "why_steps": [
   "Chaque outil est gratuit — sans limite quotidienne, sans filigrane, sans inscription.",
   "Les fichiers sont traités dans votre propre navigateur ; ils ne sont jamais envoyés à un serveur.",
@@ -268,9 +268,9 @@
   "Download all": "Tout télécharger",
   "Create PDF": "Créer le PDF"
  },
- "faq_mobile_q": "Tout le site Qyzera fonctionne-t-il aussi sur mon téléphone ?",
+ "faq_mobile_q": "Tout le site Qyzara fonctionne-t-il aussi sur mon téléphone ?",
  "faq_mobile_a": "Oui. Ça marche dans les navigateurs mobiles Android et iPhone, et sur Windows, Mac et Linux. Aucune application à installer.",
- "footer_line": "© 2026 Qyzera. Chaque outil reste gratuit pour toujours.",
+ "footer_line": "© 2026 Qyzara. Chaque outil reste gratuit pour toujours.",
  "toolui": {
   "Add PDF files to merge": "Ajouter des fichiers PDF à fusionner",
   "Add a PDF to organize": "Ajouter un PDF pour organiser",

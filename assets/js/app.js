@@ -1,4 +1,4 @@
-/* Qyzera shared app helpers.
+/* Qyzara shared app helpers.
    Rules: 100% browser-side, RAM only. No localStorage/sessionStorage/IndexedDB/cookies. No APIs. */
 (function () {
   'use strict';
