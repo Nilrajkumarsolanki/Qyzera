@@ -151,6 +151,21 @@ def _unescape_js(s):
             return m.group(0)
     return re.sub(r"\\u([0-9a-fA-F]{4})", sub, s)
 
+# convert-images "Done! N photo(s) converted to EXT." per-language corrected lines
+CONVERTED_LINE = {
+ 'bn': "resultLine.textContent = 'হয়ে গেছে! ' + '{n}টি ছবি '.replace('{n}', String(ok)) + ext.toUpperCase() + ' তে রূপান্তরিত হয়েছে.';",
+ 'de': "resultLine.textContent = 'Fertig! ' + ((ok > 1) ? '{n} Fotos ' : '{n} Foto ').replace('{n}', String(ok)) + 'in ' + ext.toUpperCase() + ' konvertiert.';",
+ 'es': "resultLine.textContent = '¡Listo! ' + ((ok > 1) ? '{n} fotos convertidas a ' : '{n} foto convertida a ').replace('{n}', String(ok)) + ext.toUpperCase() + '.';",
+ 'fr': "resultLine.textContent = 'C\\'est fait ! ' + ((ok > 1) ? '{n} photos converties en ' : '{n} photo convertie en ').replace('{n}', String(ok)) + ext.toUpperCase() + '.';",
+ 'gu': "resultLine.textContent = 'થઈ ગયું! ' + ((ok > 1) ? '{n} ફોટા ' : '{n} ફોટો ').replace('{n}', String(ok)) + ext.toUpperCase() + ((ok > 1) ? ' માં બદલાયા.' : ' માં બદલાયો.');",
+ 'hi': "resultLine.textContent = 'हो गया! ' + '{n} फ़ोटो '.replace('{n}', String(ok)) + ext.toUpperCase() + ((ok > 1) ? ' में बदली गईं.' : ' में बदली गई.');",
+ 'it': "resultLine.textContent = 'Fatto! ' + ((ok > 1) ? '{n} foto convertite in ' : '{n} foto convertita in ').replace('{n}', String(ok)) + ext.toUpperCase() + '.';",
+ 'ja': "resultLine.textContent = '完了！ ' + '写真 {n} 枚を '.replace('{n}', String(ok)) + ext.toUpperCase() + ' に変換しました。';",
+ 'ko': "resultLine.textContent = '완료! ' + '사진 {n}장 '.replace('{n}', String(ok)) + ext.toUpperCase() + '(으)로 변환했습니다.';",
+ 'pt': "resultLine.textContent = 'Pronto! ' + ((ok > 1) ? '{n} fotos convertidas para ' : '{n} foto convertida para ').replace('{n}', String(ok)) + ext.toUpperCase() + '.';",
+ 'tr': "resultLine.textContent = 'Hepsi bu! ' + '{n} fotoğraf '.replace('{n}', String(ok)) + ext.toUpperCase() + ' formatına dönüştürüldü.';",
+}
+
 def _jsesc(s, q):
     s = s.replace("\\", "\\\\")
     if q == "'":
@@ -214,9 +229,15 @@ def apply_js(t, lang):
                           "((okCount > 1) ? '%s' : '%s').replace('{n}', String(okCount))" % (
                               _jsesc(m["2 photos"].replace("2", "{n}", 1) + " " + comp + " · ", "'"),
                               _jsesc(m["1 photo"].replace("1", "{n}", 1) + " " + comp + " · ", "'")))
+        if lang == 'hi':
+            seg = seg.replace("'{n} फ़ोटो कंप्रेस की गईं · ' : '{n} फ़ोटो कंप्रेस की गईं · '", "'{n} फ़ोटो कंप्रेस की गई · ' : '{n} फ़ोटो कंप्रेस की गईं · '")
         seg = re.sub(re.escape("okCount + ' photo' + (okCount > 1 ? 's' : '') + ' compressed \\u00b7 '"),
                      "MARKER1", seg)
         seg = seg.replace("MARKER1", _pair(lang, "1 photo", "2 photos", "okCount") + " + ' " + _jsesc(comp, "'") + " \\u00b7 '")
+        # convert-images result line: per-language corrected wording (word order / agreement)
+        _conv = CONVERTED_LINE.get(lang)
+        if _conv:
+            seg = seg.replace("resultLine.textContent = 'Done! ' + ok + ' photo' + (ok > 1 ? 's' : '') + ' converted to ' + ext.toUpperCase() + '.';", _conv)
         seg = seg.replace("ok + ' photo' + (ok > 1 ? 's' : '') + ' converted to '",
                           _pair(lang, "1 photo", "2 photos", "ok") + " + ' " + _jsesc(m["converted to"], "'") + " '")
         seg = seg.replace("fails + ' photo' + (fails > 1 ? 's' : '') + ' could not be compressed. Try a higher target for them.'",

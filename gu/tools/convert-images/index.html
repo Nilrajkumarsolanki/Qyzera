@@ -221,7 +221,7 @@
       });
       var fails = results.length - ok;
       if (ok) {
-        resultLine.textContent = 'થઈ ગયું! ' + ((ok > 1) ? '{n} ફોટા' : '{n} ફોટો').replace('{n}', String(ok)) + ' માં બદલાયા ' + ext.toUpperCase() + '.';
+resultLine.textContent = 'થઈ ગયું! ' + ((ok > 1) ? '{n} ફોટા ' : '{n} ફોટો ').replace('{n}', String(ok)) + ext.toUpperCase() + ((ok > 1) ? ' માં બદલાયા.' : ' માં બદલાયો.');
         resultBox.classList.add('show');
       }
       FWT.setStatus(statusEl, fails ? (fails + ' ' + 'ફાઇલ' + ' બદલી શકાયા નથી. એ ખરાબ હોઈ શકે છે.') : '', fails ? 'err' : '');

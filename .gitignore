@@ -10,3 +10,4 @@ j2p.pdf
 p2j*.zip
 cimg*.zip
 *.local
+__pycache__/

@@ -221,7 +221,7 @@
       });
       var fails = results.length - ok;
       if (ok) {
-        resultLine.textContent = 'Pronto! ' + ((ok > 1) ? '{n} fotos' : '{n} foto').replace('{n}', String(ok)) + ' convertidas para ' + ext.toUpperCase() + '.';
+resultLine.textContent = 'Pronto! ' + ((ok > 1) ? '{n} fotos convertidas para ' : '{n} foto convertida para ').replace('{n}', String(ok)) + ext.toUpperCase() + '.';
         resultBox.classList.add('show');
       }
       FWT.setStatus(statusEl, fails ? (fails + ' ' + 'arquivo' + ' não puderam ser convertidas. Podem estar corrompidas.') : '', fails ? 'err' : '');

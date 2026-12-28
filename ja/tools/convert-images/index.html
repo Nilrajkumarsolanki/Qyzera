@@ -221,7 +221,7 @@
       });
       var fails = results.length - ok;
       if (ok) {
-        resultLine.textContent = '完了！ ' + ((ok > 1) ? '写真 {n} 枚' : '写真 {n} 枚').replace('{n}', String(ok)) + ' に変換しました ' + ext.toUpperCase() + '.';
+resultLine.textContent = '完了！ ' + '写真 {n} 枚を '.replace('{n}', String(ok)) + ext.toUpperCase() + ' に変換しました。';
         resultBox.classList.add('show');
       }
       FWT.setStatus(statusEl, fails ? (fails + ' ' + 'ファイル' + ' を変換できませんでした。ファイルが壊れている可能性があります。') : '', fails ? 'err' : '');

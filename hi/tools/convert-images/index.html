@@ -221,7 +221,7 @@
       });
       var fails = results.length - ok;
       if (ok) {
-        resultLine.textContent = 'हो गया! ' + ((ok > 1) ? '{n} फ़ोटो' : '{n} फ़ोटो').replace('{n}', String(ok)) + ' में बदली गईं ' + ext.toUpperCase() + '.';
+resultLine.textContent = 'हो गया! ' + '{n} फ़ोटो '.replace('{n}', String(ok)) + ext.toUpperCase() + ((ok > 1) ? ' में बदली गईं.' : ' में बदली गई.');
         resultBox.classList.add('show');
       }
       FWT.setStatus(statusEl, fails ? (fails + ' ' + 'फ़ाइल' + ' बदली नहीं जा सकीं. वे खराब हो सकती हैं.') : '', fails ? 'err' : '');

@@ -221,7 +221,7 @@
       });
       var fails = results.length - ok;
       if (ok) {
-        resultLine.textContent = 'Fatto! ' + ((ok > 1) ? '{n} foto' : '{n} foto').replace('{n}', String(ok)) + ' convertite in ' + ext.toUpperCase() + '.';
+resultLine.textContent = 'Fatto! ' + ((ok > 1) ? '{n} foto convertite in ' : '{n} foto convertita in ').replace('{n}', String(ok)) + ext.toUpperCase() + '.';
         resultBox.classList.add('show');
       }
       FWT.setStatus(statusEl, fails ? (fails + ' ' + 'file' + ' non sono state convertite. Potrebbero essere corrotte.') : '', fails ? 'err' : '');

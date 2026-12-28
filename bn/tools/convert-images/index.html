@@ -221,7 +221,7 @@
       });
       var fails = results.length - ok;
       if (ok) {
-        resultLine.textContent = 'হয়ে গেছে! ' + ((ok > 1) ? '{n}টি ছবি' : '{n}টি ছবি').replace('{n}', String(ok)) + ' এ রূপান্তরিত ' + ext.toUpperCase() + '.';
+resultLine.textContent = 'হয়ে গেছে! ' + '{n}টি ছবি '.replace('{n}', String(ok)) + ext.toUpperCase() + ' তে রূপান্তরিত হয়েছে.';
         resultBox.classList.add('show');
       }
       FWT.setStatus(statusEl, fails ? (fails + ' ' + 'ফাইল' + ' রূপান্তর হয়নি. সেগুলি নষ্ট হতে পারে.') : '', fails ? 'err' : '');
