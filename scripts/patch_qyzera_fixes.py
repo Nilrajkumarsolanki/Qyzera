@@ -41,14 +41,14 @@ print('js_trans: Saved! set', ns, '| Merged! set', nm)
 
 # ---------- 3. tr_*.json: faq_mobile_q (15 dup langs), qr sub+desc (19), gu titles ----------
 faq_new = {
- 'ar':'هل تعمل موقع Qyzara كاملاً على هاتفي؟','bn':'Qyzara-র পুরো ওয়েবসাইট কি আমার ফোনে কাজ করে?',
- 'de':'Funktioniert die gesamte Qyzara-Website auch auf meinem Handy?','es':'¿Funciona todo el sitio web de Qyzara en mi móvil?',
- 'fr':'Tout le site Qyzara fonctionne-t-il aussi sur mon téléphone ?','id':'Apakah seluruh situs web Qyzara berjalan di ponsel saya?',
- 'it':'Tutto il sito Qyzara funziona anche sul mio telefono?','ja':'Qyzaraのサイト全体はスマホでも使えますか?',
- 'nl':'Werkt de hele Qyzara-website ook op mijn telefoon?','pt':'O site inteiro do Qyzara funciona no meu telemóvel?',
- 'ru':'Работает ли весь сайт Qyzara на моём телефоне?','th':'เว็บไซต์ Qyzara ทั้งหมดใช้ได้บนโทรศัพท์ของฉันไหม?',
- 'tr':'Qyzara web sitesinin tamamı telefonumda çalışır mı?','vi':'Toàn bộ website Qyzara có chạy trên điện thoại của tôi không?',
- 'zh':'Qyzara 整个网站在手机上也能用吗?',
+ 'ar':'هل تعمل موقع Qyzera كاملاً على هاتفي؟','bn':'Qyzera-র পুরো ওয়েবসাইট কি আমার ফোনে কাজ করে?',
+ 'de':'Funktioniert die gesamte Qyzera-Website auch auf meinem Handy?','es':'¿Funciona todo el sitio web de Qyzera en mi móvil?',
+ 'fr':'Tout le site Qyzera fonctionne-t-il aussi sur mon téléphone ?','id':'Apakah seluruh situs web Qyzera berjalan di ponsel saya?',
+ 'it':'Tutto il sito Qyzera funziona anche sul mio telefono?','ja':'Qyzeraのサイト全体はスマホでも使えますか?',
+ 'nl':'Werkt de hele Qyzera-website ook op mijn telefoon?','pt':'O site inteiro do Qyzera funciona no meu telemóvel?',
+ 'ru':'Работает ли весь сайт Qyzera на моём телефоне?','th':'เว็บไซต์ Qyzera ทั้งหมดใช้ได้บนโทรศัพท์ของฉันไหม?',
+ 'tr':'Qyzera web sitesinin tamamı telefonumda çalışır mı?','vi':'Toàn bộ website Qyzera có chạy trên điện thoại của tôi không?',
+ 'zh':'Qyzera 整个网站在手机上也能用吗?',
 }
 qr_sub = {
  'hi':'लिंक, टेक्स्ट, वाईफ़ाई, फ़ोन नंबर, UPI पेमेंट या व्हाट्सएप चैट के लिए हमेशा चलने वाला QR कोड बनाएं। मुफ़्त, हाई-रेज़ोल्यूशन PNG और SVG डाउनलोड, कोई एक्सपायरी नहीं, कोई वॉटरमार्क नहीं, कोई साइन-अप नहीं।',
@@ -93,17 +93,17 @@ qr_desc = {
  'ar':'أنشئ رموز QR للروابط والنصوص وشبكات Wi-Fi وأرقام الهواتف ومدفوعات UPI ومحادثات WhatsApp. مولد رموز QR مجاني مع تنزيل PNG و SVG، بدون انتهاء صلاحية، بدون علامة مائية، بدون تسجيل.',
 }
 gu_titles = {
- 'jpg-to-pdf':'JPG ને PDF માં બદલો — મફત, અપલોડ નહીં, વોટરમાર્ક નહીં | Qyzara',
- 'pdf-to-jpg':'PDF ને JPG માં બદલો — મફત, અપલોડ નહીં, વોટરમાર્ક નહીં | Qyzara',
- 'compress-pdf':'PDF કોમ્પ્રેસ કરો — મફત, અપલોડ નહીં, વોટરમાર્ક નહીં | Qyzara',
- 'compress-image':'ઈમેજ કોમ્પ્રેસ કરો — મફત, અપલોડ નહીં, વોટરમાર્ક નહીં | Qyzara',
- 'merge-pdf':'PDF મર્જ કરો — મફત, અપલોડ નહીં, વોટરમાર્ક નહીં | Qyzara',
- 'edit-pdf':'PDF એડિટ કરો — મફત, અપલોડ નહીં, વોટરમાર્ક નહીં | Qyzara',
- 'passport-photo':'પાસપોર્ટ ફોટો બનાવો — મફત, અપલોડ નહીં, વોટરમાર્ક નહીં | Qyzara',
- 'convert-images':'ઈમેજ કન્વર્ટ કરો — મફત, અપલોડ નહીં, વોટરમાર્ક નહીં | Qyzara',
- 'resume-builder':'રિઝ્યુમે બિલ્ડર — મફત, અપલોડ નહીં, વોટરમાર્ક નહીં | Qyzara',
- 'qr-generator':'QR કોડ બનાવો — મફત, અપલોડ નહીં, વોટરમાર્ક નહીં | Qyzara',
- 'invoice-generator':'ઈનવોઇસ બનાવો — મફત, અપલોડ નહીં, વોટરમાર્ક નહીં | Qyzara',
+ 'jpg-to-pdf':'JPG ને PDF માં બદલો — મફત, અપલોડ નહીં, વોટરમાર્ક નહીં | Qyzera',
+ 'pdf-to-jpg':'PDF ને JPG માં બદલો — મફત, અપલોડ નહીં, વોટરમાર્ક નહીં | Qyzera',
+ 'compress-pdf':'PDF કોમ્પ્રેસ કરો — મફત, અપલોડ નહીં, વોટરમાર્ક નહીં | Qyzera',
+ 'compress-image':'ઈમેજ કોમ્પ્રેસ કરો — મફત, અપલોડ નહીં, વોટરમાર્ક નહીં | Qyzera',
+ 'merge-pdf':'PDF મર્જ કરો — મફત, અપલોડ નહીં, વોટરમાર્ક નહીં | Qyzera',
+ 'edit-pdf':'PDF એડિટ કરો — મફત, અપલોડ નહીં, વોટરમાર્ક નહીં | Qyzera',
+ 'passport-photo':'પાસપોર્ટ ફોટો બનાવો — મફત, અપલોડ નહીં, વોટરમાર્ક નહીં | Qyzera',
+ 'convert-images':'ઈમેજ કન્વર્ટ કરો — મફત, અપલોડ નહીં, વોટરમાર્ક નહીં | Qyzera',
+ 'resume-builder':'રિઝ્યુમે બિલ્ડર — મફત, અપલોડ નહીં, વોટરમાર્ક નહીં | Qyzera',
+ 'qr-generator':'QR કોડ બનાવો — મફત, અપલોડ નહીં, વોટરમાર્ક નહીં | Qyzera',
+ 'invoice-generator':'ઈનવોઇસ બનાવો — મફત, અપલોડ નહીં, વોટરમાર્ક નહીં | Qyzera',
 }
 n_faq=n_sub=n_desc=n_tit=0
 for f in sorted(glob.glob('scripts/tr_*.json')):
@@ -181,7 +181,7 @@ new_cases = phone_case + '''
         var nm = document.getElementById('upiName').value.trim();
         var am = document.getElementById('upiAmt').value.trim();
         var note = document.getElementById('upiNote').value.trim();
-        var u = 'upi://pay?pa=' + encodeURIComponent(vpa) + '&pn=' + encodeURIComponent(nm || 'Qyzara') + '&cu=INR';
+        var u = 'upi://pay?pa=' + encodeURIComponent(vpa) + '&pn=' + encodeURIComponent(nm || 'Qyzera') + '&cu=INR';
         if (am && !isNaN(parseFloat(am))) u += '&am=' + am;
         if (note) u += '&tn=' + encodeURIComponent(note);
         return u;

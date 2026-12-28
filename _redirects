@@ -1,4 +1,4 @@
-# Qyzara: tools live under /tools/. Old root-level links 301 to the real pages.
+# Qyzera: tools live under /tools/. Old root-level links 301 to the real pages.
 /jpg-to-pdf/ /tools/jpg-to-pdf/ 301
 /pdf-to-jpg/ /tools/pdf-to-jpg/ 301
 /compress-pdf/ /tools/compress-pdf/ 301
