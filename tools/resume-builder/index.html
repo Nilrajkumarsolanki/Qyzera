@@ -281,7 +281,8 @@
     function finish(w) {
       return w.toPdf().get('pdf').then(function (pdf) { pdf.save(fname); });
     }
-    runWorker(null).then(function () {
+    FWT.loadLib('html2pdf').then(function () {
+    return runWorker(null).then(function () {
       var cv = this.prop.canvas;
       if (cv && !canvasIsBlank(cv)) return finish(this);
       return runWorker({ windowWidth: undefined, windowHeight: undefined }).then(function () {
@@ -289,6 +290,7 @@
         if (cv2 && !canvasIsBlank(cv2)) return finish(this);
         throw new Error('blank render');
       });
+    });
     }).then(function () {
       FWT.setStatus($('status'), 'Resume PDF downloaded.', 'ok');
     }).catch(function () {
