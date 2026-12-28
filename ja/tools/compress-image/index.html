@@ -259,7 +259,7 @@
         thumbsEl.appendChild(t);
       });
       if (okCount) {
-        resultLine.textContent = '完了！ ' + ((okCount > 1) ? '写真 {n} 枚 圧縮済み \\u00b7 ' : '写真 {n} 枚 圧縮済み \\u00b7 ') + FWT.formatBytes(beforeTotal) + ' \u2192 ' + FWT.formatBytes(afterTotal);
+        resultLine.textContent = '完了！ ' + ((okCount > 1) ? '写真 {n} 枚 圧縮済み · ' : '写真 {n} 枚 圧縮済み · ').replace('{n}', String(okCount)) + FWT.formatBytes(beforeTotal) + ' \u2192 ' + FWT.formatBytes(afterTotal);
         resultBox.classList.add('show');
       }
       var fails = results.length - okCount;

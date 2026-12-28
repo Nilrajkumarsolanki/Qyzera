@@ -259,7 +259,7 @@
         thumbsEl.appendChild(t);
       });
       if (okCount) {
-        resultLine.textContent = 'تم! ' + ((okCount > 1) ? 'صورتان مضغوطة \\u00b7 ' : 'صورة واحدة مضغوطة \\u00b7 ') + FWT.formatBytes(beforeTotal) + ' \u2192 ' + FWT.formatBytes(afterTotal);
+        resultLine.textContent = 'تم! ' + ((okCount > 1) ? 'صورتان مضغوطة · ' : 'صورة واحدة مضغوطة · ').replace('{n}', String(okCount)) + FWT.formatBytes(beforeTotal) + ' \u2192 ' + FWT.formatBytes(afterTotal);
         resultBox.classList.add('show');
       }
       var fails = results.length - okCount;

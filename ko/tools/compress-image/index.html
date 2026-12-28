@@ -259,7 +259,7 @@
         thumbsEl.appendChild(t);
       });
       if (okCount) {
-        resultLine.textContent = '완료! ' + ((okCount > 1) ? '사진 {n}장 압축됨 \\u00b7 ' : '사진 {n}장 압축됨 \\u00b7 ') + FWT.formatBytes(beforeTotal) + ' \u2192 ' + FWT.formatBytes(afterTotal);
+        resultLine.textContent = '완료! ' + ((okCount > 1) ? '사진 {n}장 압축됨 · ' : '사진 {n}장 압축됨 · ').replace('{n}', String(okCount)) + FWT.formatBytes(beforeTotal) + ' \u2192 ' + FWT.formatBytes(afterTotal);
         resultBox.classList.add('show');
       }
       var fails = results.length - okCount;

@@ -259,7 +259,7 @@
         thumbsEl.appendChild(t);
       });
       if (okCount) {
-        resultLine.textContent = 'Hepsi bu! ' + ((okCount > 1) ? '{n} fotoğraf sıkıştırıldı \\u00b7 ' : '{n} fotoğraf sıkıştırıldı \\u00b7 ') + FWT.formatBytes(beforeTotal) + ' \u2192 ' + FWT.formatBytes(afterTotal);
+        resultLine.textContent = 'Hepsi bu! ' + ((okCount > 1) ? '{n} fotoğraf sıkıştırıldı · ' : '{n} fotoğraf sıkıştırıldı · ').replace('{n}', String(okCount)) + FWT.formatBytes(beforeTotal) + ' \u2192 ' + FWT.formatBytes(afterTotal);
         resultBox.classList.add('show');
       }
       var fails = results.length - okCount;

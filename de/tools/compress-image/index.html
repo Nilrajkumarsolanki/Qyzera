@@ -259,7 +259,7 @@
         thumbsEl.appendChild(t);
       });
       if (okCount) {
-        resultLine.textContent = 'Fertig! ' + ((okCount > 1) ? '{n} Fotos komprimiert \\u00b7 ' : '{n} Foto komprimiert \\u00b7 ') + FWT.formatBytes(beforeTotal) + ' \u2192 ' + FWT.formatBytes(afterTotal);
+        resultLine.textContent = 'Fertig! ' + ((okCount > 1) ? '{n} Fotos komprimiert · ' : '{n} Foto komprimiert · ').replace('{n}', String(okCount)) + FWT.formatBytes(beforeTotal) + ' \u2192 ' + FWT.formatBytes(afterTotal);
         resultBox.classList.add('show');
       }
       var fails = results.length - okCount;

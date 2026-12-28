@@ -211,10 +211,9 @@ def apply_js(t, lang):
                           _pair(lang, "1 image created.", "2 images created.", "out.length"))
         comp = m["compressed"]
         seg = seg.replace("okCount + ' photo' + (okCount > 1 ? 's' : '') + ' compressed \\u00b7 '",
-                          _compose(lang, "2 photos", " " + comp + " \\u00b7 ", "okCount").replace("{n}", "okCount", 1) if False else
-                          "((okCount > 1) ? '%s' : '%s')" % (
-                              _jsesc(m["2 photos"].replace("2", "{n}", 1) + " " + comp + " \\u00b7 ", "'"),
-                              _jsesc(m["1 photo"].replace("1", "{n}", 1) + " " + comp + " \\u00b7 ", "'")))
+                          "((okCount > 1) ? '%s' : '%s').replace('{n}', String(okCount))" % (
+                              _jsesc(m["2 photos"].replace("2", "{n}", 1) + " " + comp + " · ", "'"),
+                              _jsesc(m["1 photo"].replace("1", "{n}", 1) + " " + comp + " · ", "'")))
         seg = re.sub(re.escape("okCount + ' photo' + (okCount > 1 ? 's' : '') + ' compressed \\u00b7 '"),
                      "MARKER1", seg)
         seg = seg.replace("MARKER1", _pair(lang, "1 photo", "2 photos", "okCount") + " + ' " + _jsesc(comp, "'") + " \\u00b7 '")

@@ -259,7 +259,7 @@
         thumbsEl.appendChild(t);
       });
       if (okCount) {
-        resultLine.textContent = 'เสร็จแล้ว! ' + ((okCount > 1) ? 'รูป {n} บีบอัดแล้ว \\u00b7 ' : 'รูป {n} บีบอัดแล้ว \\u00b7 ') + FWT.formatBytes(beforeTotal) + ' \u2192 ' + FWT.formatBytes(afterTotal);
+        resultLine.textContent = 'เสร็จแล้ว! ' + ((okCount > 1) ? 'รูป {n} บีบอัดแล้ว · ' : 'รูป {n} บีบอัดแล้ว · ').replace('{n}', String(okCount)) + FWT.formatBytes(beforeTotal) + ' \u2192 ' + FWT.formatBytes(afterTotal);
         resultBox.classList.add('show');
       }
       var fails = results.length - okCount;

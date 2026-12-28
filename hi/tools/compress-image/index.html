@@ -259,7 +259,7 @@
         thumbsEl.appendChild(t);
       });
       if (okCount) {
-        resultLine.textContent = 'हो गया! ' + ((okCount > 1) ? '{n} फ़ोटो कंप्रेस की गईं \\u00b7 ' : '{n} फ़ोटो कंप्रेस की गईं \\u00b7 ') + FWT.formatBytes(beforeTotal) + ' \u2192 ' + FWT.formatBytes(afterTotal);
+        resultLine.textContent = 'हो गया! ' + ((okCount > 1) ? '{n} फ़ोटो कंप्रेस की गईं · ' : '{n} फ़ोटो कंप्रेस की गईं · ').replace('{n}', String(okCount)) + FWT.formatBytes(beforeTotal) + ' \u2192 ' + FWT.formatBytes(afterTotal);
         resultBox.classList.add('show');
       }
       var fails = results.length - okCount;

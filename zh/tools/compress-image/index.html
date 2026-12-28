@@ -259,7 +259,7 @@
         thumbsEl.appendChild(t);
       });
       if (okCount) {
-        resultLine.textContent = '完成！ ' + ((okCount > 1) ? '{n} 张照片 已压缩 \\u00b7 ' : '{n} 张照片 已压缩 \\u00b7 ') + FWT.formatBytes(beforeTotal) + ' \u2192 ' + FWT.formatBytes(afterTotal);
+        resultLine.textContent = '完成！ ' + ((okCount > 1) ? '{n} 张照片 已压缩 · ' : '{n} 张照片 已压缩 · ').replace('{n}', String(okCount)) + FWT.formatBytes(beforeTotal) + ' \u2192 ' + FWT.formatBytes(afterTotal);
         resultBox.classList.add('show');
       }
       var fails = results.length - okCount;

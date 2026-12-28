@@ -259,7 +259,7 @@
         thumbsEl.appendChild(t);
       });
       if (okCount) {
-        resultLine.textContent = 'Gereed! ' + ((okCount > 1) ? '{n} foto\'s gecomprimeerd \\u00b7 ' : '{n} foto gecomprimeerd \\u00b7 ') + FWT.formatBytes(beforeTotal) + ' \u2192 ' + FWT.formatBytes(afterTotal);
+        resultLine.textContent = 'Gereed! ' + ((okCount > 1) ? '{n} foto\'s gecomprimeerd · ' : '{n} foto gecomprimeerd · ').replace('{n}', String(okCount)) + FWT.formatBytes(beforeTotal) + ' \u2192 ' + FWT.formatBytes(afterTotal);
         resultBox.classList.add('show');
       }
       var fails = results.length - okCount;
