@@ -135,6 +135,15 @@
 
   var items = [];
   var results = [];
+  function uniqName(n) {
+    var taken = {};
+    results.forEach(function (r) { taken[r.name] = 1; });
+    if (!taken[n]) return n;
+    var m = n.replace(/\.[^.]+$/, ''), e = (n.match(/\.[^.]+$/) || [''])[0];
+    var i = 2;
+    while (taken[m + '-' + i + e]) i++;
+    return m + '-' + i + e;
+  }
 
   function isHeic(f) { return /\.(heic|heif)$/i.test(f.name) || /heic|heif/i.test(f.type); }
 
@@ -205,7 +214,7 @@
         return decodeAny(it.file).then(function (bmp) {
           return bitmapToBlob(bmp, type, type === 'image/jpeg' ? 0.92 : undefined);
         }).then(function (blob) {
-          var outName = it.file.name.replace(/\.[^.]+$/, '') + '.' + ext;
+          var outName = uniqName(it.file.name.replace(/\.[^.]+$/, '') + '.' + ext);
           results.push({ name: outName, blob: blob });
           progressEl.value = idx + 1;
         }).catch(function () {

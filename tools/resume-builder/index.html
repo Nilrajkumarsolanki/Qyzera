@@ -249,6 +249,10 @@
   }
 
   $('pdfBtn').addEventListener('click', function () {
+    if (!$('rName').value.trim()) {
+      FWT.setStatus($('status'), 'Add your name first, then download the PDF.', 'err');
+      return;
+    }
     FWT.setStatus($('status'), 'Preparing your PDF\u2026', 'info');
     var paper = $('resumePaper');
     var fname = ($('rName').value.trim() || 'resume').replace(/\s+/g, '-').toLowerCase() + '-resume.pdf';

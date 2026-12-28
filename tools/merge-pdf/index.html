@@ -22,8 +22,8 @@
 .page-cell{background:#fafafc;border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;position:relative}
 .page-cell .num{font-size:12px;color:var(--muted);margin-bottom:6px}
 .page-cell img{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
-.page-cell .acts{display:flex;justify-content:center;gap:4px;margin-top:6px}
-.page-cell .acts button{border:none;background:#fff;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:13px;padding:3px 8px}
+.page-cell .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:6px}
+.page-cell .acts button{border:none;background:#fff;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:12px;padding:3px 6px}
 .page-cell .acts button:hover{border-color:var(--accent);color:var(--accent)}
 .page-cell.deleted{opacity:.35}
 .page-cell.deleted img{filter:grayscale(1)}
@@ -271,9 +271,10 @@
   });
 
   FWT.wireDropzone(dropMerge, { multiple: true, accept: 'application/pdf,.pdf' }, function (files) {
-    files.forEach(function (f) { if (/\.pdf$/i.test(f.name) || f.type === 'application/pdf') mergeFiles.push(f); });
+    var skipped = 0;
+    files.forEach(function (f) { if (/\.pdf$/i.test(f.name) || f.type === 'application/pdf') mergeFiles.push(f); else skipped++; });
     renderMerge();
-    FWT.setStatus(mergeStatus, mergeFiles.length + ' PDF' + (mergeFiles.length === 1 ? '' : 's') + ' added.', 'info');
+    FWT.setStatus(mergeStatus, mergeFiles.length + ' PDF' + (mergeFiles.length === 1 ? '' : 's') + ' added.' + (skipped ? ' ' + skipped + ' file' + (skipped > 1 ? 's' : '') + ' skipped (PDF only).' : ''), 'info');
   });
 
   /* ---------- SPLIT ---------- */
@@ -345,6 +346,8 @@
       splitBlob = null;
       renderSplit();
       FWT.setStatus(splitStatus, '', '');
+    } else {
+      FWT.setStatus(splitStatus, 'That is not a PDF file. Please add a PDF.', 'err');
     }
   });
 
@@ -542,7 +545,10 @@
   });
 
   FWT.wireDropzone(dropOrg, { multiple: false, accept: 'application/pdf,.pdf' }, function (files) {
-    if (!files[0] || !(/\.pdf$/i.test(files[0].name) || files[0].type === 'application/pdf')) return;
+    if (!files[0] || !(/\.pdf$/i.test(files[0].name) || files[0].type === 'application/pdf')) {
+      FWT.setStatus(orgStatus, 'That is not a PDF file. Please add a PDF.', 'err');
+      return;
+    }
     orgFile = files[0];
     orgBlob = null;
     orgResult.classList.remove('show');

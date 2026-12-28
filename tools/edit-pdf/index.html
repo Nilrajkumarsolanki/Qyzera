@@ -262,7 +262,12 @@
 
   function endStroke() {
     if (curRect) {
-      if (curRect.w > 3 && curRect.h > 3) actions.push(curRect);
+      if (curRect.w > 3 || curRect.h > 3) {
+        // A thin drag along one text line still deserves a visible highlight.
+        if (curRect.h < 12) { curRect.y -= (12 - curRect.h) / 2; curRect.h = 12; }
+        if (curRect.w < 12) { curRect.x -= (12 - curRect.w) / 2; curRect.w = 12; }
+        actions.push(curRect);
+      }
       curRect = null;
       redrawOverlay();
       return;

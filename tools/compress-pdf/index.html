@@ -66,6 +66,7 @@
           <label><input type="radio" name="target" value="500"> 500 KB</label>
           <label><input type="radio" name="target" value="1024"> 1 MB</label>
           <label><input type="radio" name="target" value="2048"> 2 MB</label>
+          <label><input type="radio" name="target" value="custom"> Custom <input type="number" id="customKB" min="10" max="50000" step="1" value="300" style="width:92px"> KB</label>
         </div>
       </fieldset>
 
@@ -181,7 +182,12 @@
     convertBtn.disabled = true;
     clearBtn.disabled = true;
     resultBox.classList.remove('show');
-    var targetKB = parseFloat(document.querySelector('input[name=target]:checked').value);
+    var targetSel = document.querySelector('input[name=target]:checked');
+    var targetKB = targetSel.value === 'custom' ? parseFloat(document.getElementById('customKB').value) : parseFloat(targetSel.value);
+    if (!targetKB || targetKB < 5) {
+      FWT.setStatus(statusEl, 'Enter a custom target size of at least 5 KB.', 'err');
+      return;
+    }
     var targetBytes = targetKB * 1024;
 
     if (file.size <= targetBytes) {
@@ -202,8 +208,10 @@
       return file.arrayBuffer().then(function (buf) {
         return pdfjsLib.getDocument({ data: buf.slice(0) }).promise.then(function (pdf) {
           var ladder = [
-            [2.0, 0.85], [2.0, 0.65], [1.5, 0.70], [1.5, 0.50],
-            [1.0, 0.55], [1.0, 0.40], [0.75, 0.45], [0.60, 0.35],
+            [2.0, 0.85], [2.0, 0.75], [2.0, 0.65], [1.75, 0.70],
+            [1.5, 0.70], [1.5, 0.60], [1.5, 0.50], [1.25, 0.55],
+            [1.0, 0.55], [1.0, 0.45], [1.0, 0.40], [0.85, 0.45],
+            [0.75, 0.45], [0.65, 0.40], [0.60, 0.35], [0.50, 0.32],
             [0.45, 0.30], [0.35, 0.25]
           ];
           var canvas = document.createElement('canvas');
@@ -292,7 +300,7 @@
 
   downloadBtn.addEventListener('click', function () {
     if (outBlob) {
-      var n = passThrough ? file.name : file.name.replace(/\.pdf$/i, '') + '-' + document.querySelector('input[name=target]:checked').value + 'kb.pdf';
+      var n = passThrough ? file.name : file.name.replace(/\.pdf$/i, '') + '-' + Math.round(targetKB) + 'kb.pdf';
       FWT.downloadBlob(outBlob, n);
     }
   });
