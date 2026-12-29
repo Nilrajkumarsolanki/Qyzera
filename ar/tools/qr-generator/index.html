@@ -225,7 +225,12 @@
       }
       case 'Phone': {
         var n = document.getElementById('phoneNum').value.trim();
-        return n ? ('tel:' + n) : null;
+
+        if (!n) return null;
+
+        if (n.replace(/[^0-9]/g, '').length < 6) return null;
+
+        return 'tel:' + n;
       }
       case 'Upi': {
         var vpa = document.getElementById('upiId').value.trim();
@@ -251,9 +256,12 @@
   genBtn.addEventListener('click', function () {
     var text = payload();
     if (!text) {
-      FWT.setStatus(statusEl, curMode === 'Link' && document.getElementById('linkUrl').value.trim()
-        ? 'هذا لا يبدو عنوان موقع. جرّب https://example.com'
-        : 'املأ التفاصيل أعلاه أولًا.', 'err');
+      var msg = 'املأ التفاصيل أعلاه أولًا.';
+      if (curMode === 'Link' && document.getElementById('linkUrl').value.trim())
+        msg = 'هذا لا يبدو عنوان موقع. جرّب https://example.com';
+      else if (curMode === 'Phone' && document.getElementById('phoneNum').value.trim())
+        msg = 'يبدو رقم الهاتف قصيرًا جدًا. أدرج رمز الدولة، مثل +1 555 000 1234.';
+      FWT.setStatus(statusEl, msg, 'err');
       return;
     }
     FWT.setStatus(statusEl, 'Generating\u2026', 'info');

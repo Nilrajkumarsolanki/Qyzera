@@ -225,7 +225,12 @@
       }
       case 'Phone': {
         var n = document.getElementById('phoneNum').value.trim();
-        return n ? ('tel:' + n) : null;
+
+        if (!n) return null;
+
+        if (n.replace(/[^0-9]/g, '').length < 6) return null;
+
+        return 'tel:' + n;
       }
       case 'Upi': {
         var vpa = document.getElementById('upiId').value.trim();
@@ -251,9 +256,12 @@
   genBtn.addEventListener('click', function () {
     var text = payload();
     if (!text) {
-      FWT.setStatus(statusEl, curMode === 'Link' && document.getElementById('linkUrl').value.trim()
-        ? 'यह वेबसाइट का पता नहीं लगता। https://example.com आज़माएं'
-        : 'पहले ऊपर दिए विवरण भरें.', 'err');
+      var msg = 'पहले ऊपर दिए विवरण भरें.';
+      if (curMode === 'Link' && document.getElementById('linkUrl').value.trim())
+        msg = 'यह वेबसाइट का पता नहीं लगता। https://example.com आज़माएं';
+      else if (curMode === 'Phone' && document.getElementById('phoneNum').value.trim())
+        msg = 'यह फ़ोन नंबर बहुत छोटा लगता है। देश का कोड शामिल करें, जैसे +1 555 000 1234.';
+      FWT.setStatus(statusEl, msg, 'err');
       return;
     }
     FWT.setStatus(statusEl, 'Generating\u2026', 'info');

@@ -225,7 +225,12 @@
       }
       case 'Phone': {
         var n = document.getElementById('phoneNum').value.trim();
-        return n ? ('tel:' + n) : null;
+
+        if (!n) return null;
+
+        if (n.replace(/[^0-9]/g, '').length < 6) return null;
+
+        return 'tel:' + n;
       }
       case 'Upi': {
         var vpa = document.getElementById('upiId').value.trim();
@@ -251,9 +256,12 @@
   genBtn.addEventListener('click', function () {
     var text = payload();
     if (!text) {
-      FWT.setStatus(statusEl, curMode === 'Link' && document.getElementById('linkUrl').value.trim()
-        ? 'Eso no parece una dirección web. Prueba con https://example.com'
-        : 'Rellena primero los datos de arriba.', 'err');
+      var msg = 'Rellena primero los datos de arriba.';
+      if (curMode === 'Link' && document.getElementById('linkUrl').value.trim())
+        msg = 'Eso no parece una dirección web. Prueba con https://example.com';
+      else if (curMode === 'Phone' && document.getElementById('phoneNum').value.trim())
+        msg = 'Ese número de teléfono parece demasiado corto. Incluye el código de país, como +1 555 000 1234.';
+      FWT.setStatus(statusEl, msg, 'err');
       return;
     }
     FWT.setStatus(statusEl, 'Generating\u2026', 'info');

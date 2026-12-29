@@ -168,7 +168,7 @@
   <div class="wrap cols">
     <div>© 2026 QYZERA. প্রতিটি টুল চিরকাল ফ্রি থাকবে।</div>
     <div class="related">
-      <a href="/about/">আমাদের সম্পর্কে</a><a href="/privacy/">প্রাইভেসি</a><a href="/terms/">শর্তাবলি</a><a href="/contact/">যোগাযোগ</a>
+      <a href="/bn/about/">আমাদের সম্পর্কে</a><a href="/bn/privacy/">প্রাইভেসি</a><a href="/bn/terms/">শর্তাবলি</a><a href="/bn/contact/">যোগাযোগ</a>
     </div>
   </div>
 </footer>
@@ -225,7 +225,12 @@
       }
       case 'Phone': {
         var n = document.getElementById('phoneNum').value.trim();
-        return n ? ('tel:' + n) : null;
+
+        if (!n) return null;
+
+        if (n.replace(/[^0-9]/g, '').length < 6) return null;
+
+        return 'tel:' + n;
       }
       case 'Upi': {
         var vpa = document.getElementById('upiId').value.trim();
@@ -251,9 +256,12 @@
   genBtn.addEventListener('click', function () {
     var text = payload();
     if (!text) {
-      FWT.setStatus(statusEl, curMode === 'Link' && document.getElementById('linkUrl').value.trim()
-        ? 'এটা ওয়েবসাইটের ঠিকানা মনে হচ্ছে না। https://example.com দেখুন'
-        : 'আগে উপরের বিবরণগুলি পূরণ করুন.', 'err');
+      var msg = 'আগে উপরের বিবরণগুলি পূরণ করুন.';
+      if (curMode === 'Link' && document.getElementById('linkUrl').value.trim())
+        msg = 'এটা ওয়েবসাইটের ঠিকানা মনে হচ্ছে না। https://example.com দেখুন';
+      else if (curMode === 'Phone' && document.getElementById('phoneNum').value.trim())
+        msg = 'ফোন নম্বরটি খুব ছোট মনে হচ্ছে। দেশের কোডসহ লিখুন, যেমন +1 555 000 1234।';
+      FWT.setStatus(statusEl, msg, 'err');
       return;
     }
     FWT.setStatus(statusEl, 'Generating\u2026', 'info');

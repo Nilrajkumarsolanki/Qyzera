@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ব্যবহারের শর্তাবলি — QYZERA</title>
+<meta name="description" content="QYZERA-র ব্যবহারের শর্তাবলি: ফ্রি ব্রাউজার-ভিত্তিক টুল, আপনার ফাইলের সব অধিকার আপনার।">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://qyzera.pages.dev/bn/terms/">
+<link rel="stylesheet" href="/assets/css/main.css?v=38">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap"><a class="logo" href="/bn/"><span class="mark">Q</span>QYZERA</a></div>
+</header>
+<main class="wrap section" style="max-width:720px">
+  <h1>ব্যবহারের শর্তাবলি</h1>
+  <p>সর্বশেষ হালনাগাদ: ২৬ ডিসেম্বর ২০২৬</p>
+  <h2>টুল ব্যবহার</h2>
+  <p>QYZERA ফ্রি ব্রাউজার-ভিত্তিক টুল দেয়। ব্যক্তিগত বা পেশাগত কাজে যত খুশি, বিনা মূল্যে ব্যবহার করতে পারেন। অ্যাকাউন্ট লাগে না।</p>
+  <h2>আপনার ফাইল</h2>
+  <p>আপনি প্রসেস করা ফাইলের প্রতিটি অধিকার আপনারই থাকে। প্রসেসিং ব্রাউজারের ভেতরেই হয়, তাই আপনার ফাইল বা তার ভেতরের কিছুর উপর এই সাইট কোনো অধিকার পায় না, কিছু জমা রাখেও না।</p>
+  <h2>গ্রহণযোগ্য ব্যবহার</h2>
+  <p>টুল দিয়ে আইন ভাঙবেন না, যে ফাইল ব্যবহারের অধিকার আপনার নেই সেগুলো প্রসেস করবেন না, এবং সাইটের চলার ক্ষমতায় ব্যাঘাত ঘটাবেন না। অন্যদের ক্ষতি করার মতো স্বয়ংক্রিয় অপব্যবহার হোস্টিং প্রদানকারী রেট-লিমিট করতে পারে।</p>
+  <h2>কোনো ওয়ারেন্টি নেই</h2>
+  <p>টুলগুলো বিনা মূল্যে, "যেমন আছে তেমনই" দেওয়া হচ্ছে। প্রতিটি টুল সঠিক ও নির্ভরযোগ্য রাখতে আমরা পরিশ্রম করি, তবু ফলাফল সম্পূর্ণ ভুলমুক্ত বা সার্ভিস বাধাহীন থাকবে বলে প্রতিশ্রুতি দেওয়া সম্ভব নয়। রূপান্তর বা এডিটের আগে গুরুত্বপূর্ণ ফাইলের নিজের কপি অবশ্যই রাখবেন।</p>
+  <h2>দায় সীমিতকরণ</h2>
+  <p>আইন যত দূর পর্যন্ত অনুমতি দেয়, সাইট বা এর টুল ব্যবহারের ফলে হওয়া কোনো ক্ষতির জন্য QYZERA দায়ী নয়।</p>
+  <h2>পরিবর্তন</h2>
+  <p>এই শর্তাবলি মাঝে মাঝে হালনাগাদ হতে পারে। বর্তমান সংস্করণ সবসময় এই পাতায় থাকে।</p>
+</main>
+<footer class="site-footer"><div class="wrap cols"><div>&copy; 2026 QYZERA.</div><div class="related"><a href="/bn/about/">আমাদের সম্পর্কে</a><a href="/bn/privacy/">প্রাইভেসি</a><a href="/bn/contact/">যোগাযোগ</a></div></div></footer>
+<script id="qyzera-prefetch">
+(function () {
+  var conn = navigator.connection || {};
+  if (conn.saveData) return;
+  var done = {};
+  function warm(u) {
+    if (done[u]) return; done[u] = 1;
+    try { fetch(u, { credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+  }
+  var links = document.querySelectorAll('a[href]');
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || a.target === '_blank') return;
+      if (!/^(https?:\/\/qyzera\.pages\.dev\/|\/)/.test(a.href)) return;
+      if (a.href.indexOf('#') !== -1 && a.pathname === location.pathname) return;
+      a.addEventListener('pointerenter', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('touchstart', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('mousedown', function () { warm(a.href); }, { passive: true });
+    })(links[i]);
+  }
+})();
+</script>
+</body>
+</html>

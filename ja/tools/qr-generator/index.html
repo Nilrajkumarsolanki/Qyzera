@@ -225,7 +225,12 @@
       }
       case 'Phone': {
         var n = document.getElementById('phoneNum').value.trim();
-        return n ? ('tel:' + n) : null;
+
+        if (!n) return null;
+
+        if (n.replace(/[^0-9]/g, '').length < 6) return null;
+
+        return 'tel:' + n;
       }
       case 'Upi': {
         var vpa = document.getElementById('upiId').value.trim();
@@ -251,9 +256,12 @@
   genBtn.addEventListener('click', function () {
     var text = payload();
     if (!text) {
-      FWT.setStatus(statusEl, curMode === 'Link' && document.getElementById('linkUrl').value.trim()
-        ? 'ウェブサイトのアドレスではないようです。https://example.com をお試しください'
-        : '先に上記の項目を入力してください。', 'err');
+      var msg = '先に上記の項目を入力してください。';
+      if (curMode === 'Link' && document.getElementById('linkUrl').value.trim())
+        msg = 'ウェブサイトのアドレスではないようです。https://example.com をお試しください';
+      else if (curMode === 'Phone' && document.getElementById('phoneNum').value.trim())
+        msg = '電話番号が短すぎるようです。国コードを含めてください（例：+1 555 000 1234）。';
+      FWT.setStatus(statusEl, msg, 'err');
       return;
     }
     FWT.setStatus(statusEl, 'Generating\u2026', 'info');

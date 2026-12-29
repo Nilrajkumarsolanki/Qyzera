@@ -225,7 +225,12 @@
       }
       case 'Phone': {
         var n = document.getElementById('phoneNum').value.trim();
-        return n ? ('tel:' + n) : null;
+
+        if (!n) return null;
+
+        if (n.replace(/[^0-9]/g, '').length < 6) return null;
+
+        return 'tel:' + n;
       }
       case 'Upi': {
         var vpa = document.getElementById('upiId').value.trim();
@@ -251,9 +256,12 @@
   genBtn.addEventListener('click', function () {
     var text = payload();
     if (!text) {
-      FWT.setStatus(statusEl, curMode === 'Link' && document.getElementById('linkUrl').value.trim()
-        ? '这看起来不像网址。请试试 https://example.com'
-        : '请先填写上面的信息。', 'err');
+      var msg = '请先填写上面的信息。';
+      if (curMode === 'Link' && document.getElementById('linkUrl').value.trim())
+        msg = '这看起来不像网址。请试试 https://example.com';
+      else if (curMode === 'Phone' && document.getElementById('phoneNum').value.trim())
+        msg = '这个电话号码看起来太短。请加上国家区号，例如 +1 555 000 1234。';
+      FWT.setStatus(statusEl, msg, 'err');
       return;
     }
     FWT.setStatus(statusEl, 'Generating\u2026', 'info');

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QYZERA সম্পর্কে — আপনার গোপনীয়তা সম্মান করে এমন ফ্রি টুল</title>
+<meta name="description" content="QYZERA হলো ফ্রি ব্রাউজার-ভিত্তিক টুলের সংগ্রহ। কোনো অ্যাকাউন্ট নেই, কোনো আপলোড নেই, কোনো ওয়াটারমার্ক নেই — সবকিছু আপনার ডিভাইসেই চলে।">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://qyzera.pages.dev/bn/about/">
+<link rel="stylesheet" href="/assets/css/main.css?v=38">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap"><a class="logo" href="/bn/"><span class="mark">Q</span>QYZERA</a></div>
+</header>
+<main class="wrap section" style="max-width:720px">
+  <h1>QYZERA সম্পর্কে</h1>
+  <p>QYZERA একটি কারণেই তৈরি: মানুষের রোজকার কাজে লাগা টুলগুলো অ্যাকাউন্ট, পেমেন্ট বা ওয়াটারমার্কের পেছনে বন্দি থাকা উচিত নয়। বেশিরভাগ "ফ্রি টুল" সাইট আপনাকে দু-একটা কাজ করার পর সাইন-আপ বা সাবস্ক্রিপশন চায়, বা আপনার ফাইলে ওয়াটারমার্ক বসিয়ে দেয়। আমরা মনে করি এই চুক্তিটাই ভুল, তাই সঠিক চুক্তি বানিয়েছি।</p>
+  <h2>টুলগুলো কীভাবে কাজ করে</h2>
+  <p>এই সাইটের প্রতিটি টুল পুরোপুরি আপনার ব্রাউজারেই চলে। JPG ছবি PDF-এ রূপান্তর বা ছবি কমপ্রেস করার সময় প্রসেসিং হয় আপনার ডিভাইসেই, JavaScript দিয়ে। আপনার ফাইল কখনো আমাদের সার্ভারে যায় না, কারণ শুরু থেকেই কোনো ফাইল-সার্ভার নেই। ট্যাব বন্ধ করলে সব মুছে যায়।</p>
+  <h2>সাইট কীভাবে ফ্রি থাকে</h2>
+  <p>বিজ্ঞাপন থেকেই হোস্টিংয়ের খরচ ওঠে। এটাই একমাত্র ব্যবসায়িক মডেল: টুল ফ্রি ব্যবহার করুন, বিজ্ঞাপন সাইট চালু রাখে, আর কারও ফাইল কারও কাছে বিক্রি হয় না কারণ আমরা ফাইলই পাই না।</p>
+  <h2>আমাদের প্রতিশ্রুতি</h2>
+  <ol class="steps">
+    <li>প্রতিটি টুল ফ্রি — কোনো দৈনিক সীমা, সাইন-আপ বা ওয়াটারমার্ক নেই।</li>
+    <li>আপনার ফাইল কখনো আপনার ডিভাইস ছাড়ে না।</li>
+    <li>ফোন, ল্যাপটপ বা ডেস্কটপ — সব জায়গায় টুল একইভাবে কাজ করে।</li>
+  </ol>
+  <p class="related" style="margin-top:24px"><a href="/bn/">সব ফ্রি টুল দেখুন</a></p>
+</main>
+<footer class="site-footer"><div class="wrap cols"><div>&copy; 2026 QYZERA.</div><div class="related"><a href="/bn/privacy/">প্রাইভেসি</a><a href="/bn/terms/">শর্তাবলি</a><a href="/bn/contact/">যোগাযোগ</a></div></div></footer>
+<script id="qyzera-prefetch">
+(function () {
+  var conn = navigator.connection || {};
+  if (conn.saveData) return;
+  var done = {};
+  function warm(u) {
+    if (done[u]) return; done[u] = 1;
+    try { fetch(u, { credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+  }
+  var links = document.querySelectorAll('a[href]');
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || a.target === '_blank') return;
+      if (!/^(https?:\/\/qyzera\.pages\.dev\/|\/)/.test(a.href)) return;
+      if (a.href.indexOf('#') !== -1 && a.pathname === location.pathname) return;
+      a.addEventListener('pointerenter', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('touchstart', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('mousedown', function () { warm(a.href); }, { passive: true });
+    })(links[i]);
+  }
+})();
+</script>
+</body>
+</html>
