@@ -299,9 +299,7 @@
     if (!f) { FWT.setStatus(statusEl, 'Please add a photo. JPG, PNG or HEIC works.', 'err'); return; }
     var load = createImageBitmap(f).catch(function () {
       return FWT.loadLib('heic2any').then(function (heic2any) {
-        return f.arrayBuffer().then(function (buf) {
-          return heic2any({ buffer: buf, toType: 'image/jpeg', quality: 0.92 });
-        });
+        return heic2any({ blob: f, toType: 'image/jpeg', quality: 0.92 });
       }).then(function (out) {
         var blob = Array.isArray(out) ? out[0] : out;
         return createImageBitmap(blob);
