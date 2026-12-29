@@ -65,7 +65,6 @@
           <legend>Standard size</legend>
           <div class="size-grid" id="sizeGrid"></div>
           <div class="opt-row" style="margin-top:10px">
-            <label>Background color <input type="color" id="bgColor" value="#ffffff"></label>
             <label><input type="checkbox" id="makeSheet" checked> Also make a 4x6 inch print sheet</label>
           </div>
         </fieldset>
@@ -101,7 +100,7 @@
       <h2>Questions people ask</h2>
       <details open><summary>Does my photo get uploaded anywhere?</summary><p>No. Everything happens inside your browser. Your photo never leaves your device.</p></details>
       <details><summary>Are the output sizes exact?</summary><p>Yes. Each standard produces the official pixel dimensions at 300 DPI (for example 600x600 pixels for the US 2x2 inch standard), plus a 1200x1800 pixel 4x6 inch sheet that fits several copies for printing.</p></details>
-      <details><summary>Can I change the background?</summary><p>You can fill the area around your photo with white or another plain color. The tool does not remove people or objects from a busy background; take your photo against a plain wall for the best result.</p></details>
+      <details><summary>Can I change the background?</summary><p>The tool sizes and crops your photo; it does not recolour the background. Take your photo against a plain white or light wall so it meets the official rules on its own.</p></details>
       <details><summary>Does it work on my phone?</summary><p>Yes. Drag the crop with your finger. Works on Android and iPhone browsers, plus Windows, Mac and Linux.</p></details>
     </section>
 
@@ -147,7 +146,6 @@
   var sizeGrid = document.getElementById('sizeGrid');
   var cropCanvas = document.getElementById('cropCanvas');
   var ctx = cropCanvas.getContext('2d');
-  var bgColor = document.getElementById('bgColor');
   var makeSheet = document.getElementById('makeSheet');
   var saveBtn = document.getElementById('saveBtn');
   var sheetBtn = document.getElementById('sheetBtn');
@@ -256,8 +254,6 @@
     var c = document.createElement('canvas');
     c.width = out.w; c.height = out.h;
     var cx = c.getContext('2d');
-    cx.fillStyle = bgColor.value;
-    cx.fillRect(0, 0, out.w, out.h);
     cx.drawImage(bmp, crop.x, crop.y, crop.w, crop.h, 0, 0, out.w, out.h);
     return c;
   }
@@ -298,10 +294,20 @@
     }, 'image/jpeg', 0.95);
   });
 
-  FWT.wireDropzone(drop, { multiple: false, accept: 'image/*' }, function (files) {
-    var f = files.find(function (x) { return /^image\//.test(x.type) || /\.(jpe?g|png|webp)$/i.test(x.name); });
-    if (!f) { FWT.setStatus(statusEl, 'Please add a photo.', 'err'); return; }
-    createImageBitmap(f).then(function (b) {
+  FWT.wireDropzone(drop, { multiple: false, accept: 'image/*,.heic,.heif' }, function (files) {
+    var f = files.find(function (x) { return /^image\//.test(x.type) || /\.(jpe?g|png|webp|heic|heif)$/i.test(x.name); });
+    if (!f) { FWT.setStatus(statusEl, 'Please add a photo. JPG, PNG or HEIC works.', 'err'); return; }
+    var load = createImageBitmap(f).catch(function () {
+      return FWT.loadLib('heic2any').then(function (heic2any) {
+        return f.arrayBuffer().then(function (buf) {
+          return heic2any({ buffer: buf, toType: 'image/jpeg', quality: 0.92 });
+        });
+      }).then(function (out) {
+        var blob = Array.isArray(out) ? out[0] : out;
+        return createImageBitmap(blob);
+      });
+    });
+    load.then(function (b) {
       bmp = b;
       controls.style.display = 'block';
       fitDefaultCrop();
@@ -312,7 +318,6 @@
     });
   });
 
-  bgColor.addEventListener('input', draw);
   buildSizes();
 })();
 </script>

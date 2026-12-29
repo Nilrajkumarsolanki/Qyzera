@@ -204,6 +204,7 @@
 
   /* ---------- MERGE ---------- */
   var mergeFiles = [];
+  var mergePages = 0;
   var mergeBlob = null;
   var dropMerge = document.getElementById('dropMerge');
   var mergeList = document.getElementById('mergeList');
@@ -237,6 +238,7 @@
   mergeBtn.addEventListener('click', function () {
     if (mergeFiles.length < 2) return;
     mergeBtn.disabled = true;
+    mergePages = 0;
     mergeResult.classList.remove('show');
     FWT.setStatus(mergeStatus, 'Loading the PDF engine\u2026', 'info');
     FWT.loadLib('pdf-lib').then(function (PDFLib) {
@@ -247,6 +249,7 @@
             FWT.setStatus(mergeStatus, 'Adding ' + f.name + '\u2026', 'info');
             return f.arrayBuffer().then(function (buf) {
               return PDFLib.PDFDocument.load(buf, { ignoreEncryption: false }).then(function (src) {
+                mergePages += src.getPageCount();
                 return out.copyPages(src, src.getPageIndices()).then(function (pages) {
                   pages.forEach(function (p) { out.addPage(p); });
                 });
@@ -258,7 +261,7 @@
       });
     }).then(function (bytes) {
       mergeBlob = new Blob([bytes], { type: 'application/pdf' });
-      mergeLine.textContent = 'Merged! ' + mergeFiles.length + ' files \u00b7 ' + FWT.formatBytes(mergeBlob.size);
+      mergeLine.textContent = 'Merged! ' + mergeFiles.length + ' files \u00b7 ' + mergePages + ' pages \u00b7 ' + FWT.formatBytes(mergeBlob.size);
       mergeResult.classList.add('show');
       FWT.setStatus(mergeStatus, '', '');
     }).catch(function (err) {
@@ -374,10 +377,10 @@
     cell.dataset.k = k;
     var num = document.createElement('div');
     num.className = 'num';
-    num.textContent = 'Page ' + (k + 1);
+    num.textContent = 'Page ' + (orgPages[k].index0 + 1);
     var img = document.createElement('img');
-    img.src = thumbs[k]; img.alt = 'Page ' + (k + 1); img.loading = 'lazy';
-    img.onerror = function () { img.onerror = null; img.src = placeholderThumb(k); };
+    img.src = thumbs[k]; img.alt = 'Page ' + (orgPages[k].index0 + 1); img.loading = 'lazy';
+    img.onerror = function () { img.onerror = null; img.src = placeholderThumb(orgPages[k].index0 + 1); };
     var acts = document.createElement('div');
     acts.className = 'acts';
     function btn(txt, title, fn, dis) {
@@ -427,13 +430,13 @@
     orgList.appendChild(row);
   }
 
-  function placeholderThumb(k) {
+  function placeholderThumb(num) {
     var c = document.createElement('canvas');
     c.width = 92; c.height = 120;
     var x = c.getContext('2d');
     x.fillStyle = '#eef0f4'; x.fillRect(0, 0, c.width, c.height);
     x.fillStyle = '#9aa2b1'; x.font = '12px sans-serif'; x.textAlign = 'center';
-    x.fillText('Page ' + (k + 1), c.width / 2, c.height / 2);
+    x.fillText('Page ' + num, c.width / 2, c.height / 2);
     return c.toDataURL('image/png');
   }
 
@@ -469,7 +472,7 @@
           });
         }).catch(function () {
           failed++;
-          thumbs[k] = placeholderThumb(k);
+          thumbs[k] = placeholderThumb(orgPages[k].index0 + 1);
           orgGrid.appendChild(buildCell(k));
         });
       });

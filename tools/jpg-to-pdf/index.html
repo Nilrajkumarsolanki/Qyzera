@@ -170,6 +170,11 @@
       name.textContent = (idx + 1) + '. ' + it.file.name;
       row.appendChild(name);
 
+      var th = document.createElement('img');
+      th.src = URL.createObjectURL(it.file); th.alt = '';
+      th.style.cssText = 'width:34px;height:34px;object-fit:cover;border-radius:6px;flex-shrink:0';
+      row.appendChild(th);
+
       var size = document.createElement('span');
       size.className = 'size';
       size.textContent = fmt(it.file.size);

@@ -26,6 +26,7 @@
 </script>
 <!-- qyzera-preload -->
   <link rel="preload" as="script" href="/assets/js/vendor/jszip.min.js" crossorigin>
+  <link rel="preload" as="script" href="/assets/js/vendor/heic2any.min.js" crossorigin>
 </head>
 <body>
 <header class="site-header">
@@ -121,7 +122,7 @@
     </div>
   </div>
 </footer>
-<script>window.FWT_PRELOAD=['jszip'];</script>
+<script>window.FWT_PRELOAD=['jszip','heic2any'];</script>
 <script src="/assets/js/app.js"></script>
 
 <script>
@@ -168,7 +169,10 @@
       var size = document.createElement('span'); size.className = 'size'; size.textContent = FWT.formatBytes(it.file.size);
       var rm = document.createElement('button'); rm.className = 'iconbtn'; rm.type = 'button'; rm.textContent = '\u2715';
       rm.addEventListener('click', function () { items.splice(idx, 1); render(); });
-      row.appendChild(name); row.appendChild(size); row.appendChild(rm);
+      var th = document.createElement('img');
+      th.src = URL.createObjectURL(it.file); th.alt = '';
+      th.style.cssText = 'width:34px;height:34px;object-fit:cover;border-radius:6px;flex-shrink:0';
+      row.appendChild(th); row.appendChild(name); row.appendChild(size); row.appendChild(rm);
       listEl.appendChild(row);
     });
     convertBtn.disabled = items.length === 0;
@@ -189,8 +193,24 @@
     });
   }
 
+  function isHeic(f) { return /\.(heic|heif)$/i.test(f.name) || /heic|heif/i.test(f.type); }
+
+  function decodeAny(file) {
+    if (isHeic(file)) {
+      return FWT.loadLib('heic2any').then(function (heic2any) {
+        return file.arrayBuffer().then(function (buf) {
+          return heic2any({ buffer: buf, toType: 'image/jpeg', quality: 0.92 });
+        });
+      }).then(function (out) {
+        var blob = Array.isArray(out) ? out[0] : out;
+        return createImageBitmap(blob);
+      });
+    }
+    return createImageBitmap(file);
+  }
+
   function compressToTarget(file, targetBytes) {
-    return createImageBitmap(file).then(function (bmp0) {
+    return decodeAny(file).then(function (bmp0) {
       var W = bmp0.width, H = bmp0.height;
       var c = document.createElement('canvas');
       var ctx = c.getContext('2d');
@@ -312,8 +332,8 @@
 
   clearBtn.addEventListener('click', function () { items = []; render(); FWT.setStatus(statusEl, '', ''); });
   FWT.wireDropzone(drop, { multiple: true, accept: 'image/*' }, function (files) {
-    var imgs = files.filter(function (f) { return /^image\//.test(f.type) || /\.(jpe?g|png|webp)$/i.test(f.name); });
-    if (!imgs.length) { FWT.setStatus(statusEl, 'No image files found. Please add JPG or PNG photos.', 'err'); return; }
+    var imgs = files.filter(function (f) { return /^image\//.test(f.type) || /\.(jpe?g|png|webp|gif|avif|heic|heif)$/i.test(f.name); });
+    if (!imgs.length) { FWT.setStatus(statusEl, 'No image files found. Please add JPG, PNG, WebP or HEIC photos.', 'err'); return; }
     imgs.forEach(function (f) { items.push({ file: f }); });
     render();
     FWT.setStatus(statusEl, imgs.length + (imgs.length === 1 ? ' photo added.' : ' photos added.'), 'info');

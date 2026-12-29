@@ -153,6 +153,17 @@
   var exps = [];   // {role, org, start, end, desc}
   var edus = [];   // {degree, school, start, end}
 
+  function buildDescEditor(it) {
+    var w = document.createElement('div'); w.className = 'field';
+    var l = document.createElement('label'); l.textContent = 'Key points (one per line)';
+    var ta = document.createElement('textarea'); ta.rows = 3;
+    ta.value = it.desc || '';
+    ta.placeholder = 'Led a 5-person team\nGrew organic traffic 40%';
+    ta.addEventListener('input', function () { it.desc = ta.value; renderPreview(); });
+    w.appendChild(l); w.appendChild(ta);
+    return w;
+  }
+
   function entryEditor(kind, idx) {
     var d = document.createElement('div');
     d.className = 'entry-editor';
@@ -187,7 +198,9 @@
       renderEditors(kind);
       renderPreview();
     });
-    d.appendChild(row1); d.appendChild(row2); d.appendChild(del);
+    d.appendChild(row1); d.appendChild(row2);
+    if (kind === 'exp') d.appendChild(buildDescEditor(it));
+    d.appendChild(del);
     return d;
   }
 
@@ -216,7 +229,12 @@
     if (kind === 'exp') {
       var head = '<div class="ehead"><span>' + esc(it.role) + '</span><span class="edate">' + esc(it.start) + (it.start && it.end ? ' \u2013 ' : '') + esc(it.end) + '</span></div>';
       var sub = it.org ? '<div class="esub">' + esc(it.org) + '</div>' : '';
-      return '<div class="entry">' + head + sub + '</div>';
+      var bullets = '';
+      if (it.desc) {
+        var bl = String(it.desc).split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+        if (bl.length) bullets = '<ul style="margin:4px 0 0 16px;padding:0">' + bl.map(function (x) { return '<li style="margin:2px 0">' + esc(x) + '</li>'; }).join('') + '</ul>';
+      }
+      return '<div class="entry">' + head + sub + bullets + '</div>';
     }
     var h2 = '<div class="ehead"><span>' + esc(it.degree) + '</span><span class="edate">' + esc(it.start) + (it.start && it.end ? ' \u2013 ' : '') + esc(it.end) + '</span></div>';
     var s2 = it.school ? '<div class="esub">' + esc(it.school) + '</div>' : '';
