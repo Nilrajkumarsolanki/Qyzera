@@ -12,7 +12,7 @@
 <meta property="og:description" content="Combine PDFs or manage their pages right in your browser. 100% free and private.">
 <meta property="og:url" content="https://qyzera.pages.dev/tools/merge-pdf/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f46e5'/><text x='16' y='22' font-size='18' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'>Q</text></svg>">
-<link rel="stylesheet" href="/assets/css/main.css?v=37">
+<link rel="stylesheet" href="/assets/css/main.css?v=38">
 <style>
 .tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
 .tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font:inherit;font-weight:600;font-size:14px;cursor:pointer}
@@ -182,7 +182,7 @@
   </div>
 </footer>
 <script>window.FWT_PRELOAD=['pdfjs','pdf-lib'];</script>
-<script src="/assets/js/app.js?v=37"></script>
+<script src="/assets/js/app.js?v=38"></script>
 
 <script>
 (function () {
@@ -386,6 +386,7 @@
   var MAX_THUMBS = 60;
 
   var thumbs = [];
+  var orgPdf = null;   // pdfjs document kept so rotated previews can re-render
 
   function buildCell(k) {
     var cell = document.createElement('div');
@@ -411,10 +412,12 @@
     acts.appendChild(btn('\u21BA', 'Rotate left', function () {
       orgPages[k].rotation = (orgPages[k].rotation + 270) % 360;
       refreshCell(k);
+      rerenderThumb(k);
     }));
     acts.appendChild(btn('\u21BB', 'Rotate right', function () {
       orgPages[k].rotation = (orgPages[k].rotation + 90) % 360;
       refreshCell(k);
+      rerenderThumb(k);
     }));
     acts.appendChild(btn('\u2715', orgPages[k].deleted ? 'Restore page' : 'Delete page', function () {
       orgPages[k].deleted = !orgPages[k].deleted;
@@ -441,7 +444,7 @@
     var name = document.createElement('span'); name.className = 'name'; name.textContent = orgFile.name;
     var size = document.createElement('span'); size.className = 'size'; size.textContent = FWT.formatBytes(orgFile.size);
     var rm = document.createElement('button'); rm.className = 'iconbtn'; rm.type = 'button'; rm.textContent = '\u2715';
-    rm.addEventListener('click', function () { orgFile = null; orgPages = []; orgBtn.disabled = true; renderOrg(); });
+    rm.addEventListener('click', function () { orgFile = null; orgBlob = null; orgPdf = null; orgPages = []; orgBtn.disabled = true; orgGrid.textContent = ''; orgHint.textContent = ''; renderOrg(); });
     row.appendChild(name); row.appendChild(size); row.appendChild(rm);
     orgList.appendChild(row);
   }
@@ -457,6 +460,7 @@
   }
 
   function drawThumbs(pdf) {
+    orgPdf = pdf;
     orgGrid.textContent = '';
     thumbs = [];
     var count = Math.min(orgPages.length, MAX_THUMBS);
@@ -505,6 +509,36 @@
       }
       orgBtn.disabled = false;
     });
+  }
+
+  function rerenderThumb(k) {
+    if (!orgPdf || !orgPages[k]) return;
+    var p = orgPages[k];
+    orgPdf.getPage(p.index0 + 1).then(function (pg) {
+      var base = pg.getViewport({ scale: 1 });
+      var sc = 130 / Math.max(base.width, base.height);
+      var vp = pg.getViewport({ scale: sc, rotation: (base.rotation + p.rotation) % 360 });
+      var canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.floor(vp.width));
+      canvas.height = Math.max(1, Math.floor(vp.height));
+      var ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      return pg.render({ canvasContext: ctx, viewport: vp }).promise.then(function () {
+        return new Promise(function (res) {
+          try { if (canvas.toBlob) canvas.toBlob(function (b) { res(b); }, 'image/jpeg', 0.7); else res(null); }
+          catch (e) { res(null); }
+        });
+      }).then(function (b) {
+        if (thumbs[k] && thumbs[k].indexOf('data:') !== 0) { try { URL.revokeObjectURL(thumbs[k]); } catch (e) {} }
+        thumbs[k] = b ? URL.createObjectURL(b) : placeholderThumb(p.index0 + 1);
+        var cell = orgGrid.querySelector('[data-k="' + k + '"]');
+        if (cell) {
+          var img = cell.querySelector('img');
+          if (img) img.src = thumbs[k];
+        }
+      });
+    }).catch(function () { /* keep the last good preview; saving still rotates the real page */ });
   }
 
   function refreshCell(k) {
