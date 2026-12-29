@@ -56,6 +56,7 @@
         <button id="mWifi" type="button">Wi-fi</button>
         <button id="mPhone" type="button">Telefone</button>
         <button id="mUpi" type="button">Pagamento UPI</button>
+        <button id="mSepa" type="button">Transferência SEPA</button>
         <button id="mWhatsapp" type="button">WhatsApp</button>
       </div>
 
@@ -63,12 +64,12 @@
         <div class="field" style="max-width:480px"><label>URL do site</label><input type="url" id="linkUrl" placeholder="https://example.com"></div>
       </div>
       <div id="pText" class="qr-mode">
-        <div class="field" style="max-width:480px"><label>Texto</label><textarea id="textContent" rows="3" placeholder="Any text message"></textarea></div>
+        <div class="field" style="max-width:480px"><label>Texto</label><textarea id="textContent" rows="3" placeholder="Qualquer mensagem de texto"></textarea></div>
       </div>
       <div id="pWifi" class="qr-mode">
         <div class="wifi-fields" style="max-width:480px">
-          <div class="field full"><label>Nome da rede (SSID)</label><input type="text" id="wifiSsid" placeholder="Home WiFi"></div>
-          <div class="field"><label>Senha</label><input type="password" id="wifiPass" placeholder="WiFi password" autocomplete="new-password"></div>
+          <div class="field full"><label>Nome da rede (SSID)</label><input type="text" id="wifiSsid" placeholder="WiFi de casa"></div>
+          <div class="field"><label>Senha</label><input type="password" id="wifiPass" placeholder="Senha do WiFi" autocomplete="new-password"></div>
           <div class="field"><label>Segurança</label>
             <select id="wifiSec">
               <option value="WPA" selected>WPA / WPA2 / WPA3</option>
@@ -87,11 +88,20 @@
           <div class="field"><label>Nome do beneficiário</label><input type="text" id="upiName" placeholder="Ravi Kumar"></div>
           <div class="field"><label>Valor (₹)</label><input type="number" id="upiAmt" min="1" step="0.01" placeholder="499"></div>
         </div>
-        <div class="field" style="max-width:480px"><label>Nota (opcional)</label><input type="text" id="upiNote" placeholder="Order 12"></div>
+        <div class="field" style="max-width:480px"><label>Nota (opcional)</label><input type="text" id="upiNote" placeholder="Pedido 12"></div>
+      </div>
+      <div id="pSepa" class="qr-mode">
+        <div class="wifi-fields" style="max-width:480px">
+          <div class="field full"><label>Nome do beneficiário</label><input type="text" id="sepName"></div>
+          <div class="field full"><label>IBAN</label><input type="text" id="sepIban"></div>
+          <div class="field"><label>BIC (opcional)</label><input type="text" id="sepBic"></div>
+          <div class="field"><label>Valor em EUR (opcional)</label><input type="number" id="sepAmt" min="0.01" step="0.01"></div>
+        </div>
+        <div class="field" style="max-width:480px"><label>Descrição (opcional)</label><input type="text" id="sepRef"></div>
       </div>
       <div id="pWhatsapp" class="qr-mode">
         <div class="field" style="max-width:480px"><label>Número de WhatsApp</label><input type="tel" id="waNum" placeholder="919876543210"></div>
-        <div class="field" style="max-width:480px"><label>Mensagem (opcional)</label><textarea id="waMsg" rows="3" placeholder="Hi! I saw your QR code."></textarea></div>
+        <div class="field" style="max-width:480px"><label>Mensagem (opcional)</label><textarea id="waMsg" rows="3" placeholder="Olá! Vi o seu código QR."></textarea></div>
       </div>
 
       <fieldset class="opts" style="max-width:480px">
@@ -178,7 +188,7 @@
 <script>
 (function () {
   'use strict';
-  var MODES = ['Link', 'Text', 'Wifi', 'Phone', 'Upi', 'Whatsapp'];
+  var MODES = ['Link', 'Text', 'Wifi', 'Phone', 'Upi', 'Sepa', 'Whatsapp'];
   var curMode = 'Link';
   MODES.forEach(function (m) {
     document.getElementById('m' + m).addEventListener('click', function () {
@@ -243,6 +253,17 @@
         if (note) u += '&tn=' + encodeURIComponent(note);
         return u;
       }
+      case 'Sepa': {
+        var sName = document.getElementById('sepName').value.trim();
+        var sIban = document.getElementById('sepIban').value.replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+        var sBic = document.getElementById('sepBic').value.replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+        var sAmt = document.getElementById('sepAmt').value.trim();
+        var sRef = document.getElementById('sepRef').value.trim();
+        if (!sName || !/^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$/.test(sIban)) return null;
+        var amtp = parseFloat(sAmt);
+        var amt = (!isNaN(amtp) && amtp > 0) ? 'EUR' + amtp.toFixed(2) : '';
+        return ['BCD', '002', '1', 'SCT', sBic, sName, sIban, amt, '', '', sRef].join('\n');
+      }
       case 'Whatsapp': {
         var num = document.getElementById('waNum').value.replace(/[^0-9]/g, '');
         if (!num || num.length < 8) return null;
@@ -261,10 +282,12 @@
         msg = 'Isso não parece um endereço de site. Tente https://example.com';
       else if (curMode === 'Phone' && document.getElementById('phoneNum').value.trim())
         msg = 'Esse número de telefone parece curto demais. Inclua o código do país, como +1 555 000 1234.';
+            else if (curMode === 'Sepa' && (document.getElementById('sepName').value.trim() || document.getElementById('sepIban').value.trim()))
+        msg = 'Verifique o nome do beneficiário e o IBAN (ex. PT50 0002 0123 1234 5678 9015 4).';
       FWT.setStatus(statusEl, msg, 'err');
       return;
     }
-    FWT.setStatus(statusEl, 'Generating\u2026', 'info');
+    FWT.setStatus(statusEl, 'A gerar…', 'info');
     FWT.loadLib('qrcode').then(function (QRCode) {
       var size = parseInt(document.getElementById('qrSize').value, 10);
       var opts = {

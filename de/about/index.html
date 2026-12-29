@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Über QYZERA — Kostenlose Werkzeuge, die Ihre Privatsphäre respektieren</title>
+<meta name="description" content="QYZERA ist eine Sammlung kostenloser Browser-Werkzeuge. Kein Konto, kein Upload, kein Wasserzeichen — alles läuft auf Ihrem Gerät.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://qyzera.pages.dev/de/about/">
+<link rel="stylesheet" href="/assets/css/main.css?v=38">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap"><a class="logo" href="/de/"><span class="mark">Q</span>QYZERA</a></div>
+</header>
+<main class="wrap section" style="max-width:720px">
+  <h1>Über QYZERA</h1>
+  <p>QYZERA ist aus einem Grund entstanden: Werkzeuge für die tägliche Arbeit gehören nicht hinter Konten, Bezahlschranken oder Wasserzeichen. Die meisten „kostenlosen Tool“-Websites lassen Sie nach ein, zwei Aufgaben ein Konto anlegen oder ein Abo abschließen oder versehen Ihre Datei mit einem Wasserzeichen. Wir finden, dieser Deal ist falsch, und haben deshalb den richtigen gebaut.</p>
+  <h2>Wie die Werkzeuge arbeiten</h2>
+  <p>Jedes Werkzeug auf dieser Seite läuft vollständig in Ihrem Browser. Beim Konvertieren eines JPG zu PDF oder beim Komprimieren eines Bildes geschieht die Verarbeitung auf Ihrem eigenen Gerät, in JavaScript. Ihre Dateien erreichen unsere Server nie, weil es von Anfang an keine Datei-Server gibt. Schließen Sie den Tab, und alles ist weg.</p>
+  <h2>Wie die Seite kostenlos bleibt</h2>
+  <p>Die Werbung deckt die Hosting-Kosten. Das ist das gesamte Geschäftsmodell: Werkzeuge kostenlos nutzen, die Werbung hält die Seite am Laufen, und Dateien werden nie weitergegeben oder verkauft, weil wir sie nie erhalten.</p>
+  <h2>Unser Versprechen</h2>
+  <ol class="steps">
+    <li>Jedes Werkzeug kostenlos — ohne Tageslimit, Anmeldung oder Wasserzeichen.</li>
+    <li>Ihre Dateien verlassen Ihr Gerät nie.</li>
+    <li>Telefon, Laptop oder Desktop — die Werkzeuge arbeiten überall gleich.</li>
+  </ol>
+  <p class="related" style="margin-top:24px"><a href="/de/">Alle kostenlosen Werkzeuge ansehen</a></p>
+</main>
+<footer class="site-footer"><div class="wrap cols"><div>&copy; 2026 QYZERA.</div><div class="related"><a href="/de/privacy/">Datenschutz</a><a href="/de/terms/">Nutzungsbedingungen</a><a href="/de/contact/">Kontakt</a></div></div></footer>
+<script id="qyzera-prefetch">
+(function () {
+  var conn = navigator.connection || {};
+  if (conn.saveData) return;
+  var done = {};
+  function warm(u) {
+    if (done[u]) return; done[u] = 1;
+    try { fetch(u, { credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+  }
+  var links = document.querySelectorAll('a[href]');
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || a.target === '_blank') return;
+      if (!/^(https?:\/\/qyzera\.pages\.dev\/|\/)/.test(a.href)) return;
+      if (a.href.indexOf('#') !== -1 && a.pathname === location.pathname) return;
+      a.addEventListener('pointerenter', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('touchstart', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('mousedown', function () { warm(a.href); }, { passive: true });
+    })(links[i]);
+  }
+})();
+</script>
+</body>
+</html>

@@ -51,13 +51,14 @@
       <div class="form-grid">
         <div class="field full"><label>Tu negocio/nombre</label><input type="text" id="fromName" placeholder="Sharma Design Studio"></div>
         <div class="field full"><label>Su dirección/detalles</label><input type="text" id="fromDetails" placeholder="42 MG Road, Mumbai &#183; hello@studio.com"></div>
+        <div class="field full"><label>NIF / número de IVA (opcional)</label><input type="text" id="fromVat" placeholder="ESX9999999X"></div>
+        <div class="field full"><label>IBAN (opcional)</label><input type="text" id="fromIban" placeholder="ES91 2100 0418 4502 0005 1332"></div>
         <div class="field"><label>Facturar a (cliente)</label><input type="text" id="toName" placeholder="Acme Ltd"></div>
         <div class="field"><label>Dirección/detalles del cliente</label><input type="text" id="toDetails" placeholder="10 Park Ave, New York"></div>
         <div class="field"><label>Número de factura</label><input type="text" id="invNo" placeholder="INV-001"></div>
         <div class="field"><label>Divisa</label>
           <select id="currency">
-            <option value="$|USD" selected>$ — dólar estadounidense</option>
-            <option value="€|EUR">€ — Euro</option>
+            <option value="$|USD">$ — dólar estadounidense</option>
             <option value="£|GBP">£ — Libra británica</option>
             <option value="₹|INR">₹ — rupia india</option>
             <option value="AED|AED">AED — Dírham de los Emiratos Árabes Unidos</option>
@@ -69,6 +70,7 @@
             <option value="৳|BDT">৳ — Taka bangladesí</option>
             <option value="A$|AUD">A$ — dólar australiano</option>
             <option value="C$|CAD">C$ — Dólar canadiense</option>
+            <option selected value="€|EUR">€ — Euro</option>
           </select>
         </div>
         <div class="field"><label>fecha de factura</label><input type="date" id="invDate"></div>
@@ -78,7 +80,7 @@
         <div class="field"><label>Importe pagado</label><input type="number" id="paidAmt" value="0" min="0" step="0.01"></div>
         <div class="field"><label>Tu logotipo (opcional)</label><input type="file" id="logoFile" accept="image/*"></div>
         <div class="field"><label>Imagen de firma (opcional)</label><input type="file" id="sigFile" accept="image/*"></div>
-        <div class="field"><label>Condiciones de pago</label><input type="text" id="terms" placeholder="Payment due within 15 days"></div>
+        <div class="field"><label>Condiciones de pago</label><input type="text" id="terms" placeholder="Pago en 15 días"></div>
       </div>
 
       <h4 style="margin:18px 0 8px">Líneas de pedido<button class="minibtn" id="addItem" type="button">+ Añadir elemento</button></h4>
@@ -89,7 +91,7 @@
       <div class="totals" id="totalsBox"></div>
       <div id="invPreview" style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:18px;margin-top:16px;max-width:640px;overflow:auto"></div>
 
-      <div class="field full" style="margin-top:14px"><label>Notas (impresas en la factura)</label><input type="text" id="notes" placeholder="Thank you for your business!"></div>
+      <div class="field full" style="margin-top:14px"><label>Notas (impresas en la factura)</label><input type="text" id="notes" placeholder="¡Gracias por su confianza!"></div>
 
       <div class="btn-row">
         <button id="pdfBtn" class="btn primary" type="button">Descargar factura en PDF</button>
@@ -188,7 +190,7 @@
     itemsWrap.textContent = '';
     var head = document.createElement('div');
     head.className = 'inv-line head';
-    head.innerHTML = '<span>Description</span><span>Qty</span><span>Rate</span><span></span>';
+    head.innerHTML = '<span>Description</span><span>Qty</span><span>Precio</span><span></span>';
     itemsWrap.appendChild(head);
     items.forEach(function (_, i) { itemsWrap.appendChild(itemRow(i)); });
     refresh();
@@ -278,10 +280,10 @@
     if (!box) return;
     var c = calc();
     var h = '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">';
-    h += '<div><div style="font-size:21px;font-weight:800;letter-spacing:.5px">INVOICE</div><div style="color:#555;font-size:12px">' + escHtml($('invNo').value.trim() || 'INV-001') + '</div></div>';
+    h += '<div><div style="font-size:21px;font-weight:800;letter-spacing:.5px">FACTURA</div><div style="color:#555;font-size:12px">' + escHtml($('invNo').value.trim() || 'INV-001') + '</div></div>';
     if (logoData) h += '<img src="' + logoData.data + '" style="max-height:52px;max-width:140px;object-fit:contain">';
     h += '</div>';
-    h += '<div style="margin-top:12px;font-size:13px"><strong>' + escHtml($('fromName').value) + '</strong><br><span style="color:#555">' + escHtml($('fromDetails').value) + '</span></div>';
+    h += '<div style="margin-top:12px;font-size:13px"><strong>' + escHtml($('fromName').value) + '</strong><br><span style="color:#555">' + escHtml($('fromDetails').value) + (($('fromVat').value || '').trim() ? '</span><br><span style="color:#555">NIF:: ' + escHtml($('fromVat').value.trim()) : '') + (($('fromIban').value || '').trim() ? '</span><br><span style="color:#555">IBAN: ' + escHtml($('fromIban').value.trim()) : '') + '</span></div>';
     h += '<div style="display:flex;justify-content:space-between;margin-top:12px;font-size:13px;gap:10px;flex-wrap:wrap">';
     h += '<div><strong>Facturar a:</strong> ' + escHtml($('toName').value) + '<br><span style="color:#555">' + escHtml($('toDetails').value) + '</span></div>';
     h += '<div style="text-align:right;color:#444">Fecha de factura: ' + escHtml($('invDate').value) + '<br>Fecha de vencimiento: ' + escHtml($('dueDate').value) + '</div>';
@@ -314,7 +316,7 @@
       FWT.setStatus($('status'), 'Añade al menos un concepto con descripción.', 'err');
       return;
     }
-    FWT.setStatus($('status'), 'Preparing your invoice PDF\u2026', 'info');
+    FWT.setStatus($('status'), 'Preparando tu factura en PDF\u2026', 'info');
     FWT.loadLib('jspdf').then(function (jspdf) {
       var jsPDF = jspdf.jsPDF;
       var doc = new jsPDF({ unit: 'mm', format: 'a4' });
@@ -368,10 +370,10 @@
 
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(9.5);
-      doc.text('Description', M + 1, y);
-      doc.text('Qty', 118, y, { align: 'right' });
-      doc.text('Rate', 148, y, { align: 'right' });
-      doc.text('Amount', W - M, y, { align: 'right' });
+      doc.text('Descripción', M + 1, y);
+      doc.text('Cant.', 118, y, { align: 'right' });
+      doc.text('Precio', 148, y, { align: 'right' });
+      doc.text('Importe', W - M, y, { align: 'right' });
       y += 2;
       doc.line(M, y, W - M, y);
       y += 6;
@@ -398,11 +400,11 @@
       doc.text(pdfMoney(c.sub), W - M, y, { align: 'right' });
       y += 6;
       if (c.discPct > 0) {
-        doc.text('Discount (' + c.discPct + '%)', 148, y, { align: 'right' });
+        doc.text('Descuento (' + c.discPct + '%)', 148, y, { align: 'right' });
         doc.text('-' + pdfMoney(c.disc), W - M, y, { align: 'right' });
         y += 6;
       }
-      doc.text('Tax (' + c.pct + '%)', 148, y, { align: 'right' });
+      doc.text('Impuesto (' + c.pct + '%)', 148, y, { align: 'right' });
       doc.text(pdfMoney(c.tax), W - M, y, { align: 'right' });
       y += 3;
       doc.line(120, y, W - M, y);
@@ -415,7 +417,7 @@
       if (c.paid > 0) {
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(9.5);
-        doc.text('Amount paid', 148, y, { align: 'right' });
+        doc.text('Pagado', 148, y, { align: 'right' });
         doc.text('-' + pdfMoney(c.paid), W - M, y, { align: 'right' });
         y += 6;
         doc.setFont('helvetica', 'bold');
@@ -429,7 +431,9 @@
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(9.5);
       if ($('terms').value.trim()) { doc.text('Condiciones de pago: ' + $('terms').value.trim(), M, y); y += 5; }
-      if ($('notes').value.trim()) { doc.text($('notes').value.trim(), M, y, { maxWidth: W - 2 * M }); }
+      if ($('notes').value.trim()) { doc.text($('notes').value.trim(), M, y, { maxWidth: W - 2 * M }); y += 5; }
+      if ($('fromVat').value.trim()) { doc.text('NIF: ' + $('fromVat').value.trim(), M, y); y += 5; }
+      if ($('fromIban').value.trim()) { doc.text('IBAN: ' + $('fromIban').value.trim(), M, y); y += 5; }
 
       if (sigData) {
         var swR = (sigData.w / sigData.h) || 1, maxSw = 40, maxSh = 16;

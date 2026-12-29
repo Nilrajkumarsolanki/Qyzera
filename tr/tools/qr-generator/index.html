@@ -63,12 +63,12 @@
         <div class="field" style="max-width:480px"><label>Web sitesi URL'si</label><input type="url" id="linkUrl" placeholder="https://example.com"></div>
       </div>
       <div id="pText" class="qr-mode">
-        <div class="field" style="max-width:480px"><label>Metin</label><textarea id="textContent" rows="3" placeholder="Any text message"></textarea></div>
+        <div class="field" style="max-width:480px"><label>Metin</label><textarea id="textContent" rows="3" placeholder="Herhangi bir metin mesajı"></textarea></div>
       </div>
       <div id="pWifi" class="qr-mode">
         <div class="wifi-fields" style="max-width:480px">
-          <div class="field full"><label>Ağ adı (SSID)</label><input type="text" id="wifiSsid" placeholder="Home WiFi"></div>
-          <div class="field"><label>Şifre</label><input type="password" id="wifiPass" placeholder="WiFi password" autocomplete="new-password"></div>
+          <div class="field full"><label>Ağ adı (SSID)</label><input type="text" id="wifiSsid" placeholder="Ev WiFi"></div>
+          <div class="field"><label>Şifre</label><input type="password" id="wifiPass" placeholder="WiFi şifresi" autocomplete="new-password"></div>
           <div class="field"><label>Güvenlik</label>
             <select id="wifiSec">
               <option value="WPA" selected>WPA / WPA2 / WPA3</option>
@@ -87,11 +87,11 @@
           <div class="field"><label>Alıcının adı</label><input type="text" id="upiName" placeholder="Ravi Kumar"></div>
           <div class="field"><label>Tutar (₹)</label><input type="number" id="upiAmt" min="1" step="0.01" placeholder="499"></div>
         </div>
-        <div class="field" style="max-width:480px"><label>Not (isteğe bağlı)</label><input type="text" id="upiNote" placeholder="Order 12"></div>
+        <div class="field" style="max-width:480px"><label>Not (isteğe bağlı)</label><input type="text" id="upiNote" placeholder="Sipariş 12"></div>
       </div>
       <div id="pWhatsapp" class="qr-mode">
         <div class="field" style="max-width:480px"><label>WhatsApp numarası</label><input type="tel" id="waNum" placeholder="919876543210"></div>
-        <div class="field" style="max-width:480px"><label>Mesaj (isteğe bağlı)</label><textarea id="waMsg" rows="3" placeholder="Hi! I saw your QR code."></textarea></div>
+        <div class="field" style="max-width:480px"><label>Mesaj (isteğe bağlı)</label><textarea id="waMsg" rows="3" placeholder="Merhaba! QR kodunuzu gördüm."></textarea></div>
       </div>
 
       <fieldset class="opts" style="max-width:480px">
@@ -264,7 +264,7 @@
       FWT.setStatus(statusEl, msg, 'err');
       return;
     }
-    FWT.setStatus(statusEl, 'Generating\u2026', 'info');
+    FWT.setStatus(statusEl, 'Oluşturuluyor…', 'info');
     FWT.loadLib('qrcode').then(function (QRCode) {
       var size = parseInt(document.getElementById('qrSize').value, 10);
       var opts = {

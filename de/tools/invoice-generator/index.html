@@ -51,13 +51,14 @@
       <div class="form-grid">
         <div class="field full"><label>Ihr Unternehmen/Name</label><input type="text" id="fromName" placeholder="Sharma Design Studio"></div>
         <div class="field full"><label>Ihre Adresse/Daten</label><input type="text" id="fromDetails" placeholder="42 MG Road, Mumbai &#183; hello@studio.com"></div>
+        <div class="field full"><label>USt-IdNr. / Steuernummer (optional)</label><input type="text" id="fromVat" placeholder="DE123456789"></div>
+        <div class="field full"><label>IBAN (optional)</label><input type="text" id="fromIban" placeholder="DE89 3704 0044 0532 0130 00"></div>
         <div class="field"><label>Rechnung an (Kunde)</label><input type="text" id="toName" placeholder="Acme Ltd"></div>
         <div class="field"><label>Kundenadresse/-details</label><input type="text" id="toDetails" placeholder="10 Park Ave, New York"></div>
         <div class="field"><label>Rechnungsnummer</label><input type="text" id="invNo" placeholder="INV-001"></div>
         <div class="field"><label>Währung</label>
           <select id="currency">
-            <option value="$|USD" selected>$ — US-Dollar</option>
-            <option value="€|EUR">€ — Euro</option>
+            <option value="$|USD">$ — US-Dollar</option>
             <option value="£|GBP">£ — Britisches Pfund</option>
             <option value="₹|INR">₹ — Indische Rupie</option>
             <option value="AED|AED">AED — VAE-Dirham</option>
@@ -69,6 +70,7 @@
             <option value="৳|BDT">৳ — Bangladeschischer Taka</option>
             <option value="A$|AUD">A$ — Australischer Dollar</option>
             <option value="C$|CAD">C$ — Kanadischer Dollar</option>
+            <option selected value="€|EUR">€ — Euro</option>
           </select>
         </div>
         <div class="field"><label>Rechnungsdatum</label><input type="date" id="invDate"></div>
@@ -78,18 +80,18 @@
         <div class="field"><label>Bezahlter Betrag</label><input type="number" id="paidAmt" value="0" min="0" step="0.01"></div>
         <div class="field"><label>Ihr Logo (optional)</label><input type="file" id="logoFile" accept="image/*"></div>
         <div class="field"><label>Unterschriftsbild (optional)</label><input type="file" id="sigFile" accept="image/*"></div>
-        <div class="field"><label>Zahlungsbedingungen</label><input type="text" id="terms" placeholder="Payment due within 15 days"></div>
+        <div class="field"><label>Zahlungsbedingungen</label><input type="text" id="terms" placeholder="Zahlung innerhalb von 15 Tagen fällig"></div>
       </div>
 
-      <h4 style="margin:18px 0 8px">Werbebuchungen<button class="minibtn" id="addItem" type="button">+ Position hinzufügen</button></h4>
+      <h4 style="margin:18px 0 8px">Rechnungspositionen<button class="minibtn" id="addItem" type="button">+ Position hinzufügen</button></h4>
       <div id="itemsWrap">
-        <div class="inv-line head"><span>Beschreibung</span><span>Menge</span><span>Rate</span><span></span></div>
+        <div class="inv-line head"><span>Beschreibung</span><span>Menge</span><span>Einzelpreis</span><span></span></div>
       </div>
 
       <div class="totals" id="totalsBox"></div>
       <div id="invPreview" style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:18px;margin-top:16px;max-width:640px;overflow:auto"></div>
 
-      <div class="field full" style="margin-top:14px"><label>Notizen (auf Rechnung gedruckt)</label><input type="text" id="notes" placeholder="Thank you for your business!"></div>
+      <div class="field full" style="margin-top:14px"><label>Notizen (auf Rechnung gedruckt)</label><input type="text" id="notes" placeholder="Vielen Dank für Ihren Auftrag!"></div>
 
       <div class="btn-row">
         <button id="pdfBtn" class="btn primary" type="button">PDF-Rechnung herunterladen</button>
@@ -137,7 +139,7 @@
   <div class="wrap cols">
     <div>© 2026 QYZERA. Jedes Tool bleibt für immer kostenlos.</div>
     <div class="related">
-      <a href="/about/">Über uns</a><a href="/privacy/">Datenschutz</a><a href="/terms/">Nutzungsbedingungen</a><a href="/contact/">Kontakt</a>
+      <a href="/de/about/">Über uns</a><a href="/de/privacy/">Datenschutz</a><a href="/de/terms/">Nutzungsbedingungen</a><a href="/de/contact/">Kontakt</a>
     </div>
   </div>
 </footer>
@@ -188,7 +190,7 @@
     itemsWrap.textContent = '';
     var head = document.createElement('div');
     head.className = 'inv-line head';
-    head.innerHTML = '<span>Description</span><span>Qty</span><span>Rate</span><span></span>';
+    head.innerHTML = '<span>Description</span><span>Qty</span><span>Einzelpreis</span><span></span>';
     itemsWrap.appendChild(head);
     items.forEach(function (_, i) { itemsWrap.appendChild(itemRow(i)); });
     refresh();
@@ -278,16 +280,16 @@
     if (!box) return;
     var c = calc();
     var h = '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">';
-    h += '<div><div style="font-size:21px;font-weight:800;letter-spacing:.5px">INVOICE</div><div style="color:#555;font-size:12px">' + escHtml($('invNo').value.trim() || 'INV-001') + '</div></div>';
+    h += '<div><div style="font-size:21px;font-weight:800;letter-spacing:.5px">RECHNUNG</div><div style="color:#555;font-size:12px">' + escHtml($('invNo').value.trim() || 'INV-001') + '</div></div>';
     if (logoData) h += '<img src="' + logoData.data + '" style="max-height:52px;max-width:140px;object-fit:contain">';
     h += '</div>';
-    h += '<div style="margin-top:12px;font-size:13px"><strong>' + escHtml($('fromName').value) + '</strong><br><span style="color:#555">' + escHtml($('fromDetails').value) + '</span></div>';
+    h += '<div style="margin-top:12px;font-size:13px"><strong>' + escHtml($('fromName').value) + '</strong><br><span style="color:#555">' + escHtml($('fromDetails').value) + (($('fromVat').value || '').trim() ? '</span><br><span style="color:#555">USt-IdNr.: ' + escHtml($('fromVat').value.trim()) : '') + (($('fromIban').value || '').trim() ? '</span><br><span style="color:#555">IBAN: ' + escHtml($('fromIban').value.trim()) : '') + '</span></div>';
     h += '<div style="display:flex;justify-content:space-between;margin-top:12px;font-size:13px;gap:10px;flex-wrap:wrap">';
     h += '<div><strong>Rechnung an:</strong> ' + escHtml($('toName').value) + '<br><span style="color:#555">' + escHtml($('toDetails').value) + '</span></div>';
     h += '<div style="text-align:right;color:#444">Rechnungsdatum: ' + escHtml($('invDate').value) + '<br>Fälligkeitsdatum: ' + escHtml($('dueDate').value) + '</div>';
     h += '</div>';
     h += '<table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:14px">';
-    h += '<tr style="border-bottom:1.5px solid #111"><th style="text-align:left;padding:6px 2px">Beschreibung</th><th style="text-align:right;padding:6px 2px">Menge</th><th style="text-align:right;padding:6px 2px">Preis</th><th style="text-align:right;padding:6px 2px">Betrag</th></tr>';
+    h += '<tr style="border-bottom:1.5px solid #111"><th style="text-align:left;padding:6px 2px">Beschreibung</th><th style="text-align:right;padding:6px 2px">Menge</th><th style="text-align:right;padding:6px 2px">Einzelpreis</th><th style="text-align:right;padding:6px 2px">Betrag</th></tr>';
     items.forEach(function (it) {
       if (!(it.desc || '').trim()) return;
       h += '<tr style="border-bottom:1px solid #e5e7eb"><td style="padding:6px 2px">' + escHtml(it.desc) + '</td><td style="text-align:right;padding:6px 2px">' + escHtml(String(it.qty || 0)) + '</td><td style="text-align:right;padding:6px 2px">' + escHtml(money(it.rate)) + '</td><td style="text-align:right;padding:6px 2px">' + escHtml(money((it.qty || 0) * (it.rate || 0))) + '</td></tr>';
@@ -314,7 +316,7 @@
       FWT.setStatus($('status'), 'Füge mindestens eine Position mit Beschreibung hinzu.', 'err');
       return;
     }
-    FWT.setStatus($('status'), 'Preparing your invoice PDF\u2026', 'info');
+    FWT.setStatus($('status'), 'Ihre Rechnung wird als PDF erstellt\u2026', 'info');
     FWT.loadLib('jspdf').then(function (jspdf) {
       var jsPDF = jspdf.jsPDF;
       var doc = new jsPDF({ unit: 'mm', format: 'a4' });
@@ -329,7 +331,7 @@
 
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(18);
-      doc.text('INVOICE', W - M, y, { align: 'right' });
+      doc.text('RECHNUNG', W - M, y, { align: 'right' });
       doc.setFontSize(11);
       doc.text(invNo, W - M, y + 7, { align: 'right' });
 
@@ -368,10 +370,10 @@
 
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(9.5);
-      doc.text('Description', M + 1, y);
-      doc.text('Qty', 118, y, { align: 'right' });
-      doc.text('Rate', 148, y, { align: 'right' });
-      doc.text('Amount', W - M, y, { align: 'right' });
+      doc.text('Beschreibung', M + 1, y);
+      doc.text('Menge', 118, y, { align: 'right' });
+      doc.text('Einzelpreis', 148, y, { align: 'right' });
+      doc.text('Betrag', W - M, y, { align: 'right' });
       y += 2;
       doc.line(M, y, W - M, y);
       y += 6;
@@ -394,28 +396,28 @@
       y += 6;
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(10);
-      doc.text('Subtotal', 148, y, { align: 'right' });
+      doc.text('Zwischensumme', 148, y, { align: 'right' });
       doc.text(pdfMoney(c.sub), W - M, y, { align: 'right' });
       y += 6;
       if (c.discPct > 0) {
-        doc.text('Discount (' + c.discPct + '%)', 148, y, { align: 'right' });
+        doc.text('Rabatt (' + c.discPct + '%)', 148, y, { align: 'right' });
         doc.text('-' + pdfMoney(c.disc), W - M, y, { align: 'right' });
         y += 6;
       }
-      doc.text('Tax (' + c.pct + '%)', 148, y, { align: 'right' });
+      doc.text('Steuer (' + c.pct + '%)', 148, y, { align: 'right' });
       doc.text(pdfMoney(c.tax), W - M, y, { align: 'right' });
       y += 3;
       doc.line(120, y, W - M, y);
       y += 6;
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(11);
-      doc.text('Total', 148, y, { align: 'right' });
+      doc.text('Gesamt', 148, y, { align: 'right' });
       doc.text(pdfMoney(c.total), W - M, y, { align: 'right' });
       y += 6;
       if (c.paid > 0) {
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(9.5);
-        doc.text('Amount paid', 148, y, { align: 'right' });
+        doc.text('Bezahlter Betrag', 148, y, { align: 'right' });
         doc.text('-' + pdfMoney(c.paid), W - M, y, { align: 'right' });
         y += 6;
         doc.setFont('helvetica', 'bold');
@@ -429,7 +431,9 @@
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(9.5);
       if ($('terms').value.trim()) { doc.text('Zahlungsbedingungen: ' + $('terms').value.trim(), M, y); y += 5; }
-      if ($('notes').value.trim()) { doc.text($('notes').value.trim(), M, y, { maxWidth: W - 2 * M }); }
+      if ($('notes').value.trim()) { doc.text($('notes').value.trim(), M, y, { maxWidth: W - 2 * M }); y += 5; }
+      if ($('fromVat').value.trim()) { doc.text('USt-IdNr.: ' + $('fromVat').value.trim(), M, y); y += 5; }
+      if ($('fromIban').value.trim()) { doc.text('IBAN: ' + $('fromIban').value.trim(), M, y); y += 5; }
 
       if (sigData) {
         var swR = (sigData.w / sigData.h) || 1, maxSw = 40, maxSh = 16;

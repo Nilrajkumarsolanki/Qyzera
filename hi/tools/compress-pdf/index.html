@@ -298,7 +298,7 @@
     }).then(function (blob) {
       if (blob) {
         outBlob = blob;
-        resultLine.textContent = 'Compressed: ' + FWT.formatBytes(file.size) + ' \u2192 ' + FWT.formatBytes(blob.size) + ' (target: ' + targetKB + ' KB)';
+        resultLine.textContent = 'कॉम्प्रेस हुआ: ' + FWT.formatBytes(file.size) + ' \u2192 ' + FWT.formatBytes(blob.size) + '(लक्ष्य: ' + targetKB + ' KB)';
         resultBox.classList.add('show');
         FWT.setStatus(statusEl, '', '');
       } else {

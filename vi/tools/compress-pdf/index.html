@@ -298,7 +298,7 @@
     }).then(function (blob) {
       if (blob) {
         outBlob = blob;
-        resultLine.textContent = 'Compressed: ' + FWT.formatBytes(file.size) + ' \u2192 ' + FWT.formatBytes(blob.size) + ' (target: ' + targetKB + ' KB)';
+        resultLine.textContent = 'Đã nén: ' + FWT.formatBytes(file.size) + ' \u2192 ' + FWT.formatBytes(blob.size) + '(mục tiêu: ' + targetKB + ' KB)';
         resultBox.classList.add('show');
         FWT.setStatus(statusEl, '', '');
       } else {

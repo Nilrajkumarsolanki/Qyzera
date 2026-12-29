@@ -264,7 +264,7 @@
       FWT.setStatus(statusEl, msg, 'err');
       return;
     }
-    FWT.setStatus(statusEl, 'Generating\u2026', 'info');
+    FWT.setStatus(statusEl, 'جارٍ الإنشاء…', 'info');
     FWT.loadLib('qrcode').then(function (QRCode) {
       var size = parseInt(document.getElementById('qrSize').value, 10);
       var opts = {

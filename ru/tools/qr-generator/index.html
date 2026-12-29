@@ -63,12 +63,12 @@
         <div class="field" style="max-width:480px"><label>URL-адрес веб-сайта</label><input type="url" id="linkUrl" placeholder="https://example.com"></div>
       </div>
       <div id="pText" class="qr-mode">
-        <div class="field" style="max-width:480px"><label>Текст</label><textarea id="textContent" rows="3" placeholder="Any text message"></textarea></div>
+        <div class="field" style="max-width:480px"><label>Текст</label><textarea id="textContent" rows="3" placeholder="Любое текстовое сообщение"></textarea></div>
       </div>
       <div id="pWifi" class="qr-mode">
         <div class="wifi-fields" style="max-width:480px">
-          <div class="field full"><label>Имя сети (SSID)</label><input type="text" id="wifiSsid" placeholder="Home WiFi"></div>
-          <div class="field"><label>Пароль</label><input type="password" id="wifiPass" placeholder="WiFi password" autocomplete="new-password"></div>
+          <div class="field full"><label>Имя сети (SSID)</label><input type="text" id="wifiSsid" placeholder="Домашний WiFi"></div>
+          <div class="field"><label>Пароль</label><input type="password" id="wifiPass" placeholder="Пароль WiFi" autocomplete="new-password"></div>
           <div class="field"><label>Безопасность</label>
             <select id="wifiSec">
               <option value="WPA" selected>WPA / WPA2 / WPA3</option>
@@ -87,11 +87,11 @@
           <div class="field"><label>Имя получателя</label><input type="text" id="upiName" placeholder="Ravi Kumar"></div>
           <div class="field"><label>Сумма (₹)</label><input type="number" id="upiAmt" min="1" step="0.01" placeholder="499"></div>
         </div>
-        <div class="field" style="max-width:480px"><label>Примечание (необязательно)</label><input type="text" id="upiNote" placeholder="Order 12"></div>
+        <div class="field" style="max-width:480px"><label>Примечание (необязательно)</label><input type="text" id="upiNote" placeholder="Заказ 12"></div>
       </div>
       <div id="pWhatsapp" class="qr-mode">
         <div class="field" style="max-width:480px"><label>Номер WhatsApp</label><input type="tel" id="waNum" placeholder="919876543210"></div>
-        <div class="field" style="max-width:480px"><label>Сообщение (необязательно)</label><textarea id="waMsg" rows="3" placeholder="Hi! I saw your QR code."></textarea></div>
+        <div class="field" style="max-width:480px"><label>Сообщение (необязательно)</label><textarea id="waMsg" rows="3" placeholder="Привет! Вижу ваш QR-код."></textarea></div>
       </div>
 
       <fieldset class="opts" style="max-width:480px">
@@ -264,7 +264,7 @@
       FWT.setStatus(statusEl, msg, 'err');
       return;
     }
-    FWT.setStatus(statusEl, 'Generating\u2026', 'info');
+    FWT.setStatus(statusEl, 'Создание…', 'info');
     FWT.loadLib('qrcode').then(function (QRCode) {
       var size = parseInt(document.getElementById('qrSize').value, 10);
       var opts = {

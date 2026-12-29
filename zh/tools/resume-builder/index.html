@@ -251,11 +251,11 @@
       html += '<h3>个人简介</h3><p class="summary">' + esc($('rSummary').value) + '</p>';
     }
     if (exps.length) {
-      html += '<h3>Experience</h3>';
+      html += '<h3>工作经历</h3>';
       exps.forEach(function (it) { html += entryHTML('exp', it); });
     }
     if (edus.length) {
-      html += '<h3>Education</h3>';
+      html += '<h3>教育经历</h3>';
       edus.forEach(function (it) { html += entryHTML('edu', it); });
     }
     if (skills.length) {

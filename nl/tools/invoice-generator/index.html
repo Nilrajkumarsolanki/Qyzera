@@ -51,13 +51,14 @@
       <div class="form-grid">
         <div class="field full"><label>Uw bedrijf/naam</label><input type="text" id="fromName" placeholder="Sharma Design Studio"></div>
         <div class="field full"><label>Uw adres/gegevens</label><input type="text" id="fromDetails" placeholder="42 MG Road, Mumbai &#183; hello@studio.com"></div>
+        <div class="field full"><label>BTW-nummer (optioneel)</label><input type="text" id="fromVat" placeholder="NL123456789B01"></div>
+        <div class="field full"><label>IBAN (optioneel)</label><input type="text" id="fromIban" placeholder="NL91 ABNA 0417 1643 00"></div>
         <div class="field"><label>Factureren aan (klant)</label><input type="text" id="toName" placeholder="Acme Ltd"></div>
         <div class="field"><label>Klantadres/gegevens</label><input type="text" id="toDetails" placeholder="10 Park Ave, New York"></div>
         <div class="field"><label>Factuurnummer</label><input type="text" id="invNo" placeholder="INV-001"></div>
         <div class="field"><label>Munteenheid</label>
           <select id="currency">
-            <option value="$|USD" selected>$ — Amerikaanse dollar</option>
-            <option value="€|EUR">€ — Euro</option>
+            <option value="$|USD">$ — Amerikaanse dollar</option>
             <option value="£|GBP">£ — Brits pond</option>
             <option value="₹|INR">₹ — Indiase Roepie</option>
             <option value="AED|AED">AED — VAE Dirham</option>
@@ -69,6 +70,7 @@
             <option value="৳|BDT">৳ — Bengalese taka</option>
             <option value="A$|AUD">A$ — Australische dollar</option>
             <option value="C$|CAD">C$ — Canadese dollar</option>
+            <option selected value="€|EUR">€ — Euro</option>
           </select>
         </div>
         <div class="field"><label>Factuurdatum</label><input type="date" id="invDate"></div>
@@ -78,7 +80,7 @@
         <div class="field"><label>Betaald bedrag</label><input type="number" id="paidAmt" value="0" min="0" step="0.01"></div>
         <div class="field"><label>Jouw logo (optioneel)</label><input type="file" id="logoFile" accept="image/*"></div>
         <div class="field"><label>Handtekeningafbeelding (optioneel)</label><input type="file" id="sigFile" accept="image/*"></div>
-        <div class="field"><label>Betalingsvoorwaarden</label><input type="text" id="terms" placeholder="Payment due within 15 days"></div>
+        <div class="field"><label>Betalingsvoorwaarden</label><input type="text" id="terms" placeholder="Betaling binnen 15 dagen"></div>
       </div>
 
       <h4 style="margin:18px 0 8px">Regelitems<button class="minibtn" id="addItem" type="button">+ Artikel toevoegen</button></h4>
@@ -89,7 +91,7 @@
       <div class="totals" id="totalsBox"></div>
       <div id="invPreview" style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:18px;margin-top:16px;max-width:640px;overflow:auto"></div>
 
-      <div class="field full" style="margin-top:14px"><label>Opmerkingen (afgedrukt op factuur)</label><input type="text" id="notes" placeholder="Thank you for your business!"></div>
+      <div class="field full" style="margin-top:14px"><label>Opmerkingen (afgedrukt op factuur)</label><input type="text" id="notes" placeholder="Bedankt voor uw opdracht!"></div>
 
       <div class="btn-row">
         <button id="pdfBtn" class="btn primary" type="button">PDF-factuur downloaden</button>
@@ -188,7 +190,7 @@
     itemsWrap.textContent = '';
     var head = document.createElement('div');
     head.className = 'inv-line head';
-    head.innerHTML = '<span>Description</span><span>Qty</span><span>Rate</span><span></span>';
+    head.innerHTML = '<span>Description</span><span>Qty</span><span>Prijs</span><span></span>';
     itemsWrap.appendChild(head);
     items.forEach(function (_, i) { itemsWrap.appendChild(itemRow(i)); });
     refresh();
@@ -278,10 +280,10 @@
     if (!box) return;
     var c = calc();
     var h = '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">';
-    h += '<div><div style="font-size:21px;font-weight:800;letter-spacing:.5px">INVOICE</div><div style="color:#555;font-size:12px">' + escHtml($('invNo').value.trim() || 'INV-001') + '</div></div>';
+    h += '<div><div style="font-size:21px;font-weight:800;letter-spacing:.5px">FACTUUR</div><div style="color:#555;font-size:12px">' + escHtml($('invNo').value.trim() || 'INV-001') + '</div></div>';
     if (logoData) h += '<img src="' + logoData.data + '" style="max-height:52px;max-width:140px;object-fit:contain">';
     h += '</div>';
-    h += '<div style="margin-top:12px;font-size:13px"><strong>' + escHtml($('fromName').value) + '</strong><br><span style="color:#555">' + escHtml($('fromDetails').value) + '</span></div>';
+    h += '<div style="margin-top:12px;font-size:13px"><strong>' + escHtml($('fromName').value) + '</strong><br><span style="color:#555">' + escHtml($('fromDetails').value) + (($('fromVat').value || '').trim() ? '</span><br><span style="color:#555">BTW:: ' + escHtml($('fromVat').value.trim()) : '') + (($('fromIban').value || '').trim() ? '</span><br><span style="color:#555">IBAN: ' + escHtml($('fromIban').value.trim()) : '') + '</span></div>';
     h += '<div style="display:flex;justify-content:space-between;margin-top:12px;font-size:13px;gap:10px;flex-wrap:wrap">';
     h += '<div><strong>Factureren aan:</strong> ' + escHtml($('toName').value) + '<br><span style="color:#555">' + escHtml($('toDetails').value) + '</span></div>';
     h += '<div style="text-align:right;color:#444">Factuurdatum: ' + escHtml($('invDate').value) + '<br>Vervaldatum: ' + escHtml($('dueDate').value) + '</div>';
@@ -314,7 +316,7 @@
       FWT.setStatus($('status'), 'Voeg minstens één regel met omschrijving toe.', 'err');
       return;
     }
-    FWT.setStatus($('status'), 'Preparing your invoice PDF\u2026', 'info');
+    FWT.setStatus($('status'), 'Uw factuur wordt als PDF voorbereid\u2026', 'info');
     FWT.loadLib('jspdf').then(function (jspdf) {
       var jsPDF = jspdf.jsPDF;
       var doc = new jsPDF({ unit: 'mm', format: 'a4' });
@@ -368,10 +370,10 @@
 
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(9.5);
-      doc.text('Description', M + 1, y);
-      doc.text('Qty', 118, y, { align: 'right' });
-      doc.text('Rate', 148, y, { align: 'right' });
-      doc.text('Amount', W - M, y, { align: 'right' });
+      doc.text('Omschrijving', M + 1, y);
+      doc.text('Aantal', 118, y, { align: 'right' });
+      doc.text('Prijs', 148, y, { align: 'right' });
+      doc.text('Bedrag', W - M, y, { align: 'right' });
       y += 2;
       doc.line(M, y, W - M, y);
       y += 6;
@@ -394,28 +396,28 @@
       y += 6;
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(10);
-      doc.text('Subtotal', 148, y, { align: 'right' });
+      doc.text('Subtotaal', 148, y, { align: 'right' });
       doc.text(pdfMoney(c.sub), W - M, y, { align: 'right' });
       y += 6;
       if (c.discPct > 0) {
-        doc.text('Discount (' + c.discPct + '%)', 148, y, { align: 'right' });
+        doc.text('Korting (' + c.discPct + '%)', 148, y, { align: 'right' });
         doc.text('-' + pdfMoney(c.disc), W - M, y, { align: 'right' });
         y += 6;
       }
-      doc.text('Tax (' + c.pct + '%)', 148, y, { align: 'right' });
+      doc.text('BTW (' + c.pct + '%)', 148, y, { align: 'right' });
       doc.text(pdfMoney(c.tax), W - M, y, { align: 'right' });
       y += 3;
       doc.line(120, y, W - M, y);
       y += 6;
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(11);
-      doc.text('Total', 148, y, { align: 'right' });
+      doc.text('Totaal', 148, y, { align: 'right' });
       doc.text(pdfMoney(c.total), W - M, y, { align: 'right' });
       y += 6;
       if (c.paid > 0) {
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(9.5);
-        doc.text('Amount paid', 148, y, { align: 'right' });
+        doc.text('Betaald', 148, y, { align: 'right' });
         doc.text('-' + pdfMoney(c.paid), W - M, y, { align: 'right' });
         y += 6;
         doc.setFont('helvetica', 'bold');
@@ -429,7 +431,9 @@
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(9.5);
       if ($('terms').value.trim()) { doc.text('Betaalvoorwaarden: ' + $('terms').value.trim(), M, y); y += 5; }
-      if ($('notes').value.trim()) { doc.text($('notes').value.trim(), M, y, { maxWidth: W - 2 * M }); }
+      if ($('notes').value.trim()) { doc.text($('notes').value.trim(), M, y, { maxWidth: W - 2 * M }); y += 5; }
+      if ($('fromVat').value.trim()) { doc.text('BTW: ' + $('fromVat').value.trim(), M, y); y += 5; }
+      if ($('fromIban').value.trim()) { doc.text('IBAN: ' + $('fromIban').value.trim(), M, y); y += 5; }
 
       if (sigData) {
         var swR = (sigData.w / sigData.h) || 1, maxSw = 40, maxSh = 16;
