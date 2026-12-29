@@ -12,3 +12,11 @@ cimg*.zip
 *.local
 __pycache__/
 badtest.txt
+
+# keep build/test artifacts and scratch files out of the site
+*.zip
+bigtest*
+test2page.pdf
+testimg*.png
+*_j2p.html
+home.html

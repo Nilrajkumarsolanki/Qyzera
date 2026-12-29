@@ -69,12 +69,12 @@
           <div class="form-section">
             <h4>Vos coordonnées</h4>
             <div class="form-grid">
-              <div class="field"><label>Nom et prénom</label><input type="text" id="rName" placeholder="Priya Sharma"></div>
-              <div class="field"><label>Titre d'emploi</label><input type="text" id="rTitle" placeholder="Marketing Manager"></div>
-              <div class="field"><label>E-mail</label><input type="email" id="rEmail" placeholder="you@email.com"></div>
-              <div class="field"><label>Téléphone</label><input type="tel" id="rPhone" placeholder="+1 555 000 1234"></div>
-              <div class="field full"><label>Ville, pays</label><input type="text" id="rLocation" placeholder="Mumbai, India"></div>
-              <div class="field full"><label>Résumé professionnel</label><textarea id="rSummary" rows="3" placeholder="2-3 lines about your experience and strengths"></textarea></div>
+              <div class="field"><label>Nom et prénom</label><input type="text" id="rName" placeholder="Sophie Martin"></div>
+              <div class="field"><label>Titre d'emploi</label><input type="text" id="rTitle" placeholder="Chef de projet"></div>
+              <div class="field"><label>E-mail</label><input type="email" id="rEmail" placeholder="vous@exemple.fr"></div>
+              <div class="field"><label>Téléphone</label><input type="tel" id="rPhone" placeholder="+33 6 12 34 56 78"></div>
+              <div class="field full"><label>Ville, pays</label><input type="text" id="rLocation" placeholder="Paris, France"></div>
+              <div class="field full"><label>Résumé professionnel</label><textarea id="rSummary" rows="3" placeholder="2-3 lignes sur votre expérience et vos points forts"></textarea></div>
             </div>
           </div>
 
@@ -90,7 +90,7 @@
 
           <div class="form-section">
             <h4>Compétences</h4>
-            <div class="field"><input type="text" id="rSkills" placeholder="Comma separated: Excel, SEO, Copywriting"></div>
+            <div class="field"><input type="text" id="rSkills" placeholder="Séparées par des virgules : Excel, SEO, Rédaction"></div>
           </div>
 
           <div class="btn-row">
@@ -137,7 +137,7 @@
   <div class="wrap cols">
     <div>© 2026 QYZERA. Chaque outil reste gratuit pour toujours.</div>
     <div class="related">
-      <a href="/about/">À propos</a><a href="/privacy/">Confidentialité</a><a href="/terms/">Conditions</a><a href="/contact/">Contact</a>
+      <a href="/fr/about/">À propos</a><a href="/fr/privacy/">Confidentialité</a><a href="/fr/terms/">Conditions</a><a href="/fr/contact/">Contact</a>
     </div>
   </div>
 </footer>
@@ -153,10 +153,10 @@
 
   function buildDescEditor(it) {
     var w = document.createElement('div'); w.className = 'field';
-    var l = document.createElement('label'); l.textContent = 'Key points (one per line)';
+    var l = document.createElement('label'); l.textContent = 'Points clés (un par ligne)';
     var ta = document.createElement('textarea'); ta.rows = 3;
     ta.value = it.desc || '';
-    ta.placeholder = 'Led a 5-person team\nGrew organic traffic 40%';
+    ta.placeholder = 'Animé une équipe de 5 personnes\n+40% de trafic organique';
     ta.addEventListener('input', function () { it.desc = ta.value; renderPreview(); });
     w.appendChild(l); w.appendChild(ta);
     return w;
@@ -180,17 +180,17 @@
     var row2 = document.createElement('div'); row2.className = 'row';
     if (kind === 'exp') {
       row1.appendChild(field('Intitulé du poste', 'role', it.role, 'Responsable marketing'));
-      row1.appendChild(field('Company', 'org', it.org, 'Acme Corp'));
-      row2.appendChild(field('From', 'start', it.start, 'Jan 2022'));
-      row2.appendChild(field('To', 'end', it.end, 'Present'));
+      row1.appendChild(field('Entreprise', 'org', it.org, 'Entreprise ABC'));
+      row2.appendChild(field('De', 'start', it.start, 'janv. 2022'));
+      row2.appendChild(field('À', 'end', it.end, 'Présent'));
     } else {
-      row1.appendChild(field('Degree', 'degree', it.degree, 'Licence informatique'));
+      row1.appendChild(field('Diplôme', 'degree', it.degree, 'Licence informatique'));
       row1.appendChild(field('École / Université', 'school', it.school, 'Université d\'État'));
-      row2.appendChild(field('From', 'start', it.start, '2019'));
-      row2.appendChild(field('To', 'end', it.end, '2023'));
+      row2.appendChild(field('De', 'start', it.start, '2019'));
+      row2.appendChild(field('À', 'end', it.end, '2023'));
     }
     var del = document.createElement('button');
-    del.className = 'minibtn del'; del.type = 'button'; del.textContent = 'Remove';
+    del.className = 'minibtn del'; del.type = 'button'; del.textContent = 'Supprimer';
     del.addEventListener('click', function () {
       list.splice(idx, 1);
       renderEditors(kind);
@@ -269,7 +269,7 @@
       FWT.setStatus($('status'), 'Ajoutez d\'abord votre nom, puis téléchargez le PDF.', 'err');
       return;
     }
-    FWT.setStatus($('status'), 'Preparing your PDF\u2026', 'info');
+    FWT.setStatus($('status'), 'Préparation du PDF\u2026', 'info');
     var paper = $('resumePaper');
     var fname = ($('rName').value.trim() || 'resume').replace(/\s+/g, '-').toLowerCase() + '-resume.pdf';
     function canvasIsBlank(cv) {

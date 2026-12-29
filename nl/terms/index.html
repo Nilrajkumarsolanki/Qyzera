@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gebruiksvoorwaarden — QYZERA</title>
+<meta name="description" content="De voorwaarden voor het gebruik van de gratis tools van QYZERA: geen accounts, je bestanden blijven altijd op je eigen apparaat.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://qyzera.pages.dev/nl/terms/">
+<link rel="stylesheet" href="/assets/css/main.css?v=38">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap"><a class="logo" href="/nl/"><span class="mark">Q</span>QYZERA</a></div>
+</header>
+<main class="wrap section" style="max-width:720px">
+  <p>Laatst bijgewerkt: 26 december 2026</p>
+  <h2>Gebruik van de tools</h2>
+  <p>QYZERA biedt gratis browsertools aan. Je kunt ze zo vaak gebruiken als je wilt, voor persoonlijke of zakelijke taken. Een account is niet nodig.</p>
+  <h2>Jouw bestanden</h2>
+  <p>Op de bestanden die je verwerkt, heb je alle rechten. De verwerking gebeurt in je browser, dus deze site verkrijgt geen enkel recht op je bestanden of de inhoud ervan en slaat niets op.</p>
+  <h2>Gebruik dat is toegestaan</h2>
+  <p>Gebruik de tools niet in strijd met de geldende wet, verwerk geen bestanden waarop je geen rechten hebt en verstoor de werking van de site niet. Geautomatiseerd misbruik kan door de hostingpartij worden afgeremd met snelheidslimieten.</p>
+  <h2>Geen garantie</h2>
+  <p>De tools worden gratis en "zoals ze zijn" aangeboden. We werken zorgvuldig aan correcte en betrouwbare tools, maar we kunnen niet garanderen dat resultaten volledig foutloos zijn of dat de dienst ononderbroken beschikbaar is. Bewaar vóór belangrijke conversies of bewerkingen een eigen kopie van belangrijke bestanden.</p>
+  <h2>Aansprakelijkheid</h2>
+  <p>Voor zover de wet dat toelaat, is QYZERA niet aansprakelijk voor schade die voortkomt uit het gebruik van de site of de tools.</p>
+  <h2>Wijzigingen</h2>
+  <p>Deze voorwaarden kunnen af en toe worden bijgewerkt. De actuele versie staat altijd op deze pagina.</p>
+</main>
+<footer class="site-footer"><div class="wrap cols"><div>&copy; 2026 QYZERA.</div><div class="related"><a href="/nl/privacy/">Privacy</a><a href="/nl/terms/">Gebruiksvoorwaarden</a><a href="/nl/contact/">Contact</a></div></div></footer>
+<script id="qyzera-prefetch">
+(function () {
+  var conn = navigator.connection || {};
+  if (conn.saveData) return;
+  var done = {};
+  function warm(u) {
+    if (done[u]) return; done[u] = 1;
+    try { fetch(u, { credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+  }
+  var links = document.querySelectorAll('a[href]');
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || a.target === '_blank') return;
+      if (!/^(https?:\/\/qyzera\.pages\.dev\/|\/)/.test(a.href)) return;
+      if (a.href.indexOf('#') !== -1 && a.pathname === location.pathname) return;
+      a.addEventListener('pointerenter', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('touchstart', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('mousedown', function () { warm(a.href); }, { passive: true });
+    })(links[i]);
+  }
+})();
+</script>
+</body>
+</html>

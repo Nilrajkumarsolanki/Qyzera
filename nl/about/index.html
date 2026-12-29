@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Over QYZERA — Gratis tools die je privacy respecteren</title>
+<meta name="description" content="QYZERA is een verzameling gratis browsertools. Geen account, geen uploads, geen watermerk: alles werkt op jouw eigen apparaat.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://qyzera.pages.dev/nl/about/">
+<link rel="stylesheet" href="/assets/css/main.css?v=38">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap"><a class="logo" href="/nl/"><span class="mark">Q</span>QYZERA</a></div>
+</header>
+<main class="wrap section" style="max-width:720px">
+  <p>QYZERA is om één reden ontstaan: tools voor het dagelijkse werk horen niet achter accounts, betaalmuren of watermerken. De meeste "gratis tool"-websites vragen je na een of twee taken een account aan te maken, een abonnement te nemen of zetten een watermerk op je bestand. Wij vinden die deal verkeerd, en hebben daarom de juiste gebouwd.</p>
+  <h2>Hoe de tools werken</h2>
+  <p>Elke tool op deze site draait volledig in je browser. Als je een JPG naar PDF omzet of een afbeelding comprimeert, gebeurt de verwerking op jouw eigen apparaat, in JavaScript. Je bestanden bereiken onze servers nooit, want er zijn vanaf het begin geen bestandsservers. Sluit het tabblad en alles is weg.</p>
+  <h2>Hoe de site gratis blijft</h2>
+  <p>De advertenties dekken de hostingkosten. Dat is het hele verdienmodel: tools gratis gebruiken, de advertenties houden de site draaiend, en bestanden worden nooit gedeeld of verkocht omdat we ze nooit ontvangen.</p>
+  <h2>Onze belofte</h2>
+  <ol class="steps">
+    <li>Elke tool gratis — zonder daglimiet, aanmelding of watermerk.</li>
+    <li>Je bestanden verlaten je apparaat nooit.</li>
+    <li>Telefoon, laptop of desktop — de tools werken overal hetzelfde.</li>
+  </ol>
+  <p class="related" style="margin-top:24px"><a href="/nl/">Alle gratis tools bekijken</a></p>
+</main>
+<footer class="site-footer"><div class="wrap cols"><div>&copy; 2026 QYZERA.</div><div class="related"><a href="/nl/privacy/">Privacy</a><a href="/nl/terms/">Gebruiksvoorwaarden</a><a href="/nl/contact/">Contact</a></div></div></footer>
+<script id="qyzera-prefetch">
+(function () {
+  var conn = navigator.connection || {};
+  if (conn.saveData) return;
+  var done = {};
+  function warm(u) {
+    if (done[u]) return; done[u] = 1;
+    try { fetch(u, { credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+  }
+  var links = document.querySelectorAll('a[href]');
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || a.target === '_blank') return;
+      if (!/^(https?:\/\/qyzera\.pages\.dev\/|\/)/.test(a.href)) return;
+      if (a.href.indexOf('#') !== -1 && a.pathname === location.pathname) return;
+      a.addEventListener('pointerenter', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('touchstart', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('mousedown', function () { warm(a.href); }, { passive: true });
+    })(links[i]);
+  }
+})();
+</script>
+</body>
+</html>

@@ -69,12 +69,12 @@
           <div class="form-section">
             <h4>Detail Anda</h4>
             <div class="form-grid">
-              <div class="field"><label>Nama lengkap</label><input type="text" id="rName" placeholder="Priya Sharma"></div>
-              <div class="field"><label>Judul pekerjaan</label><input type="text" id="rTitle" placeholder="Marketing Manager"></div>
-              <div class="field"><label>E-mail</label><input type="email" id="rEmail" placeholder="you@email.com"></div>
-              <div class="field"><label>Telepon</label><input type="tel" id="rPhone" placeholder="+1 555 000 1234"></div>
-              <div class="field full"><label>Kota, negara</label><input type="text" id="rLocation" placeholder="Mumbai, India"></div>
-              <div class="field full"><label>Ringkasan profesional</label><textarea id="rSummary" rows="3" placeholder="2-3 lines about your experience and strengths"></textarea></div>
+              <div class="field"><label>Nama lengkap</label><input type="text" id="rName" placeholder="Budi Santoso"></div>
+              <div class="field"><label>Judul pekerjaan</label><input type="text" id="rTitle" placeholder="Manajer Pemasaran"></div>
+              <div class="field"><label>E-mail</label><input type="email" id="rEmail" placeholder="budi@contoh.com"></div>
+              <div class="field"><label>Telepon</label><input type="tel" id="rPhone" placeholder="+62 812 3456 7890"></div>
+              <div class="field full"><label>Kota, negara</label><input type="text" id="rLocation" placeholder="Jakarta, Indonesia"></div>
+              <div class="field full"><label>Ringkasan profesional</label><textarea id="rSummary" rows="3" placeholder="2-3 baris tentang pengalaman dan keunggulan Anda"></textarea></div>
             </div>
           </div>
 
@@ -90,7 +90,7 @@
 
           <div class="form-section">
             <h4>Keterampilan</h4>
-            <div class="field"><input type="text" id="rSkills" placeholder="Comma separated: Excel, SEO, Copywriting"></div>
+            <div class="field"><input type="text" id="rSkills" placeholder="Pisahkan dengan koma: Excel, SEO, Copywriting"></div>
           </div>
 
           <div class="btn-row">
@@ -137,7 +137,7 @@
   <div class="wrap cols">
     <div>© 2026 QYZERA. Setiap alat tetap gratis selamanya.</div>
     <div class="related">
-      <a href="/about/">Tentang</a><a href="/privacy/">Privasi</a><a href="/terms/">Ketentuan</a><a href="/contact/">Kontak</a>
+      <a href="/id/about/">Tentang</a><a href="/id/privacy/">Privasi</a><a href="/id/terms/">Ketentuan</a><a href="/id/contact/">Kontak</a>
     </div>
   </div>
 </footer>
@@ -153,10 +153,10 @@
 
   function buildDescEditor(it) {
     var w = document.createElement('div'); w.className = 'field';
-    var l = document.createElement('label'); l.textContent = 'Key points (one per line)';
+    var l = document.createElement('label'); l.textContent = 'Poin utama (satu per baris)';
     var ta = document.createElement('textarea'); ta.rows = 3;
     ta.value = it.desc || '';
-    ta.placeholder = 'Led a 5-person team\nGrew organic traffic 40%';
+    ta.placeholder = 'Memimpin tim 5 orang\nTrafik organik naik 40%';
     ta.addEventListener('input', function () { it.desc = ta.value; renderPreview(); });
     w.appendChild(l); w.appendChild(ta);
     return w;
@@ -180,17 +180,17 @@
     var row2 = document.createElement('div'); row2.className = 'row';
     if (kind === 'exp') {
       row1.appendChild(field('Jabatan', 'role', it.role, 'Manajer pemasaran'));
-      row1.appendChild(field('Company', 'org', it.org, 'Acme Corp'));
-      row2.appendChild(field('From', 'start', it.start, 'Jan 2022'));
-      row2.appendChild(field('To', 'end', it.end, 'Present'));
+      row1.appendChild(field('Perusahaan', 'org', it.org, 'Perusahaan ABC'));
+      row2.appendChild(field('Dari', 'start', it.start, 'Jan 2022'));
+      row2.appendChild(field('Sampai', 'end', it.end, 'Sekarang'));
     } else {
-      row1.appendChild(field('Degree', 'degree', it.degree, 'S1 Ilmu Komputer'));
+      row1.appendChild(field('Jurusan', 'degree', it.degree, 'S1 Ilmu Komputer'));
       row1.appendChild(field('Sekolah / Universitas', 'school', it.school, 'Universitas Negeri'));
-      row2.appendChild(field('From', 'start', it.start, '2019'));
-      row2.appendChild(field('To', 'end', it.end, '2023'));
+      row2.appendChild(field('Dari', 'start', it.start, '2019'));
+      row2.appendChild(field('Sampai', 'end', it.end, '2023'));
     }
     var del = document.createElement('button');
-    del.className = 'minibtn del'; del.type = 'button'; del.textContent = 'Remove';
+    del.className = 'minibtn del'; del.type = 'button'; del.textContent = 'Hapus';
     del.addEventListener('click', function () {
       list.splice(idx, 1);
       renderEditors(kind);
@@ -269,7 +269,7 @@
       FWT.setStatus($('status'), 'Tambahkan nama Anda dulu, lalu unduh PDF-nya.', 'err');
       return;
     }
-    FWT.setStatus($('status'), 'Preparing your PDF\u2026', 'info');
+    FWT.setStatus($('status'), 'Menyiapkan PDF Anda\u2026', 'info');
     var paper = $('resumePaper');
     var fname = ($('rName').value.trim() || 'resume').replace(/\s+/g, '-').toLowerCase() + '-resume.pdf';
     function canvasIsBlank(cv) {

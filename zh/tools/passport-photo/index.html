@@ -116,7 +116,7 @@
   <div class="wrap cols">
     <div>© 2026 QYZERA. 每个工具永远免费。</div>
     <div class="related">
-      <a href="/about/">关于我们</a><a href="/privacy/">隐私</a><a href="/terms/">条款</a><a href="/contact/">联系</a>
+      <a href="/zh/about/">关于我们</a><a href="/zh/privacy/">隐私</a><a href="/zh/terms/">条款</a><a href="/zh/contact/">联系</a>
     </div>
   </div>
 </footer>
@@ -126,15 +126,15 @@
 (function () {
   'use strict';
   var SIZES = [
-    { id: 'us',      name: '美国护照 / 签证',   wmm: 50.8, hmm: 50.8, note: '2 x 2 inch' },
-    { id: 'eu',      name: '欧盟 / 申根签证',   wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'in',      name: '印度护照 / OCI', wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'uk',      name: '英国护照',          wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'ca',      name: '加拿大护照',      wmm: 50,   hmm: 70,   note: '50 x 70 mm' },
-    { id: 'cn',      name: '中国签证',           wmm: 33,   hmm: 48,   note: '33 x 48 mm' },
-    { id: 'jp',      name: '日本护照',       wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'au',      name: '澳大利亚护照',   wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'square',  name: '方形证件照', wmm: 35,   hmm: 35,   note: '1 x 1 ratio' }
+    { id: 'cn',      name: '中国签证',           wmm: 33,   hmm: 48,   note: '33 x 48 mm' },,
+    { id: 'us',      name: '美国护照 / 签证',   wmm: 50.8, hmm: 50.8, note: '2 x 2 英寸' },,
+    { id: 'eu',      name: '欧盟 / 申根签证',   wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'in',      name: '印度护照 / OCI', wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'uk',      name: '英国护照',          wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'ca',      name: '加拿大护照',      wmm: 50,   hmm: 70,   note: '50 x 70 mm' },,
+    { id: 'jp',      name: '日本护照',       wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'au',      name: '澳大利亚护照',   wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'square',  name: '方形证件照', wmm: 35,   hmm: 35,   note: '1 x 1 比例' },
   ];
   var DPI = 300;
 
@@ -150,7 +150,7 @@
   var cropLabel = document.getElementById('cropLabel');
 
   var bmp = null;          // ImageBitmap of the source photo
-  var cur = SIZES[1];      // selected size
+  var cur = SIZES[0];      // selected size
   var crop = { x: 0, y: 0, w: 100, h: 100 };  // in source pixels
   var drag = null;
   var DISPLAY = 300;       // max displayed canvas dimension

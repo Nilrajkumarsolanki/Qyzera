@@ -69,12 +69,12 @@
           <div class="form-section">
             <h4>รายละเอียดของคุณ</h4>
             <div class="form-grid">
-              <div class="field"><label>ชื่อเต็ม</label><input type="text" id="rName" placeholder="Priya Sharma"></div>
-              <div class="field"><label>ชื่องาน</label><input type="text" id="rTitle" placeholder="Marketing Manager"></div>
-              <div class="field"><label>อีเมล</label><input type="email" id="rEmail" placeholder="you@email.com"></div>
-              <div class="field"><label>โทรศัพท์</label><input type="tel" id="rPhone" placeholder="+1 555 000 1234"></div>
-              <div class="field full"><label>เมืองประเทศ</label><input type="text" id="rLocation" placeholder="Mumbai, India"></div>
-              <div class="field full"><label>สรุปแบบมืออาชีพ</label><textarea id="rSummary" rows="3" placeholder="2-3 lines about your experience and strengths"></textarea></div>
+              <div class="field"><label>ชื่อเต็ม</label><input type="text" id="rName" placeholder="สมชาย ใจดี"></div>
+              <div class="field"><label>ชื่องาน</label><input type="text" id="rTitle" placeholder="ผู้จัดการการตลาด"></div>
+              <div class="field"><label>อีเมล</label><input type="email" id="rEmail" placeholder="somchai@example.com"></div>
+              <div class="field"><label>โทรศัพท์</label><input type="tel" id="rPhone" placeholder="081-234-5678"></div>
+              <div class="field full"><label>เมืองประเทศ</label><input type="text" id="rLocation" placeholder="กรุงเทพฯ, ประเทศไทย"></div>
+              <div class="field full"><label>สรุปแบบมืออาชีพ</label><textarea id="rSummary" rows="3" placeholder="สรุปประสบการณ์และจุดแข็งของคุณ 2-3 บรรทัด"></textarea></div>
             </div>
           </div>
 
@@ -90,7 +90,7 @@
 
           <div class="form-section">
             <h4>ทักษะ</h4>
-            <div class="field"><input type="text" id="rSkills" placeholder="Comma separated: Excel, SEO, Copywriting"></div>
+            <div class="field"><input type="text" id="rSkills" placeholder="คั่นด้วยจุลภาค: Excel, SEO, การเขียนโฆษณา"></div>
           </div>
 
           <div class="btn-row">
@@ -137,7 +137,7 @@
   <div class="wrap cols">
     <div>© 2026 QYZERA. ทุกเครื่องมือฟรีตลอดไป</div>
     <div class="related">
-      <a href="/about/">เกี่ยวกับเรา</a><a href="/privacy/">ความเป็นส่วนตัว</a><a href="/terms/">ข้อกำหนด</a><a href="/contact/">ติดต่อ</a>
+      <a href="/th/about/">เกี่ยวกับเรา</a><a href="/th/privacy/">ความเป็นส่วนตัว</a><a href="/th/terms/">ข้อกำหนด</a><a href="/th/contact/">ติดต่อ</a>
     </div>
   </div>
 </footer>
@@ -153,10 +153,10 @@
 
   function buildDescEditor(it) {
     var w = document.createElement('div'); w.className = 'field';
-    var l = document.createElement('label'); l.textContent = 'Key points (one per line)';
+    var l = document.createElement('label'); l.textContent = 'ประเด็นสำคัญ (บรรทัดละ 1 ข้อ)';
     var ta = document.createElement('textarea'); ta.rows = 3;
     ta.value = it.desc || '';
-    ta.placeholder = 'Led a 5-person team\nGrew organic traffic 40%';
+    ta.placeholder = 'นำทีม 5 คน\nทราฟฟิกออร์แกนิกเพิ่ม 40%';
     ta.addEventListener('input', function () { it.desc = ta.value; renderPreview(); });
     w.appendChild(l); w.appendChild(ta);
     return w;
@@ -180,17 +180,17 @@
     var row2 = document.createElement('div'); row2.className = 'row';
     if (kind === 'exp') {
       row1.appendChild(field('ตำแหน่งงาน', 'role', it.role, 'ผู้จัดการการตลาด'));
-      row1.appendChild(field('Company', 'org', it.org, 'Acme Corp'));
-      row2.appendChild(field('From', 'start', it.start, 'Jan 2022'));
-      row2.appendChild(field('To', 'end', it.end, 'Present'));
+      row1.appendChild(field('บริษัท', 'org', it.org, 'บริษัท ABC'));
+      row2.appendChild(field('จาก', 'start', it.start, 'ม.ค. 2022'));
+      row2.appendChild(field('ถึง', 'end', it.end, 'ปัจจุบัน'));
     } else {
-      row1.appendChild(field('Degree', 'degree', it.degree, 'วิศวกรรมคอมพิวเตอร์'));
+      row1.appendChild(field('สาขา', 'degree', it.degree, 'วิศวกรรมคอมพิวเตอร์'));
       row1.appendChild(field('โรงเรียน / มหาวิทยาลัย', 'school', it.school, 'มหาวิทยาลัยรัฐ'));
-      row2.appendChild(field('From', 'start', it.start, '2019'));
-      row2.appendChild(field('To', 'end', it.end, '2023'));
+      row2.appendChild(field('จาก', 'start', it.start, '2019'));
+      row2.appendChild(field('ถึง', 'end', it.end, '2023'));
     }
     var del = document.createElement('button');
-    del.className = 'minibtn del'; del.type = 'button'; del.textContent = 'Remove';
+    del.className = 'minibtn del'; del.type = 'button'; del.textContent = 'ลบ';
     del.addEventListener('click', function () {
       list.splice(idx, 1);
       renderEditors(kind);
@@ -269,7 +269,7 @@
       FWT.setStatus($('status'), 'ใส่ชื่อของคุณก่อน แล้วค่อยดาวน์โหลด PDF', 'err');
       return;
     }
-    FWT.setStatus($('status'), 'Preparing your PDF\u2026', 'info');
+    FWT.setStatus($('status'), 'กำลังเตรียม PDF\u2026', 'info');
     var paper = $('resumePaper');
     var fname = ($('rName').value.trim() || 'resume').replace(/\s+/g, '-').toLowerCase() + '-resume.pdf';
     function canvasIsBlank(cv) {

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>利用規約 — QYZERA</title>
+<meta name="description" content="QYZERAの利用規約：無料のブラウザツール、アカウント不要。ファイルの権利はあなたにあります。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://qyzera.pages.dev/ja/terms/">
+<link rel="stylesheet" href="/assets/css/main.css?v=38">
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="logo" href="/ja/"><span class="mark">Q</span>QYZERA</a></div></header>
+<main class="wrap section" style="max-width:720px">
+  <p>最終更新：2026年12月26日</p>
+  <h2>ツールの利用</h2>
+  <p>QYZERAは無料のブラウザツールを提供します。個人也業務でも、何度でもご利用いただけます。アカウントは不要です。</p>
+  <h2>あなたのファイル</h2>
+  <p>処理するファイルのすべての権利はあなたにあります。処理はブラウザ内で行われるため、サイトはファイルやその内容について一切の権利を得ず、何も保存しません。</p>
+  <h2>許容される利用</h2>
+  <p>法律に反する用途に使わないでください。権利を持たないファイルを処理しないでください。サイトの運営を妨げないでください。自動化された悪用は、ホスティング提供者のリクエスト制限で制限されることがあります。</p>
+  <h2>無保証</h2>
+  <p>ツールは無料で「現状のまま」提供されます。正確さと信頼性に努めていますが、完全に誤りのない結果や途切れない提供を保証することはできません。大切な変換や編集の前には、重要なファイルのコピーを自分で保存してください。</p>
+  <h2>責任の制限</h2>
+  <p>法律で認められる範囲で、QYZERAは本サイトまたはツールの利用に関連して生じた損害について責任を負いません。</p>
+  <h2>変更</h2>
+  <p>本規約は随時更新されることがあります。最新版は常にこのページにあります。</p>
+  <p class="related" style="margin-top:24px"><a href="/ja/">すべての無料ツールを見る</a></p>
+</main>
+<footer class="site-footer"><div class="wrap cols"><div>&copy; 2026 QYZERA.</div><div class="related"><a href="/ja/privacy/">プライバシー</a><a href="/ja/terms/">利用規約</a><a href="/ja/contact/">お問い合わせ</a></div></div></footer>
+<script id="qyzera-prefetch">
+(function () {
+  var conn = navigator.connection || {};
+  if (conn.saveData) return;
+  var done = {};
+  function warm(u) {
+    if (done[u]) return; done[u] = 1;
+    try { fetch(u, { credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+  }
+  var links = document.querySelectorAll('a[href]');
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || a.target === '_blank') return;
+      if (!/^(https?:\/\/qyzera\.pages\.dev\/|\/)/.test(a.href)) return;
+      if (a.href.indexOf('#') !== -1 && a.pathname === location.pathname) return;
+      a.addEventListener('pointerenter', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('touchstart', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('mousedown', function () { warm(a.href); }, { passive: true });
+    })(links[i]);
+  }
+})();
+</script>
+</body>
+</html>

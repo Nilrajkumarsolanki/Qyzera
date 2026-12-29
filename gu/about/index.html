@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QYZERA વિશે — તમારી ગોપનીયતાનું સન્માન કરતાં મફત ટૂલ્સ</title>
+<meta name="description" content="QYZERA — બ્રાઉઝર માટે મફત ટૂલ્સ. કોઈ એકાઉન્ટ નહીં, કોઈ અપલોડ નહીં, કોઈ વોટરમાર્ક નહીં: બધું તમારા ડિવાઇસ પર ચાલે છે.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://qyzera.pages.dev/gu/about/">
+<link rel="stylesheet" href="/assets/css/main.css?v=38">
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="logo" href="/gu/"><span class="mark">Q</span>QYZERA</a></div></header>
+<main class="wrap section" style="max-width:720px">
+  <p>QYZERA એક જ કારણથી બન્યું: રોજિંદા ટૂલ્સ એકાઉન્ટ, પેવોલ અને વોટરમાર્ક પાછળ છુપાવવા જોઈએ નહીં. મોટાભાગની "મફત ટૂલ્સ" સાઇટો એક-બે કામ પછી એકાઉન્ટ કે સબસ્ક્રિપ્શન માંગે છે કે તમારી ફાઇલ પર વોટરમાર્ક મૂકી દે છે. અમને આ સોદો ખોટો લાગ્યો, એટલે અમે સાચો બનાવ્યો.</p>
+  <h2>ટૂલ્સ કેવી રીતે કામ કરે છે</h2>
+  <p>દરેક ટૂલ સંપૂર્ણપણે તમારા બ્રાઉઝરમાં ચાલે છે. JPG ને PDF બનાવવું હોય કે ઇમેજ કોમ્પ્રેસ કરવી, બધી પ્રોસેસિંગ તમારા જ ડિવાઇસ પર JavaScript થી થાય છે. તમારી ફાઇલો ક્યારેય અમારા સર્વર પર નથી જતી, કારણ કે ફાઇલ સર્વર છે જ નહીં. ટેબ બંધ કરો, બધું ભરાઈ જાય છે.</p>
+  <h2>સાઇટ મફત કેવી રીતે ચાલે છે</h2>
+  <p>જાહેરાતો હોસ્ટિંગનો ખર્ચ ઉઠાવે છે. બસ આ જ બિઝનેસ મોડેલ છે: ટૂલ્સ મફત, જાહેરાતો સાઇટ ચલાવે છે, અને ફાઇલો ક્યારેય મોકલવામાં કે વેચાતી નથી, કારણ કે અમને મળતી જ નથી.</p>
+  <h2>અમારું વચન</h2>
+  <ol class="steps">
+    <li>દરેક ટૂલ મફત — કોઈ ડેઇલી લિમિટ નહીં, કોઈ રજિસ્ટ્રેશન નહીં, કોઈ વોટરમાર્ક નહીં.</li>
+    <li>તમારી ફાઇલો ક્યારેય તમારું ડિવાઇસ નથી છોડતી.</li>
+    <li>ફોન, લેપટોપ કે કમ્પ્યુટર — ટૂલ્સ બધે એક જેવા ચાલે છે.</li>
+  </ol>
+  <p class="related" style="margin-top:24px"><a href="/gu/">બધા મફત ટૂલ્સ જુઓ</a></p>
+</main>
+<footer class="site-footer"><div class="wrap cols"><div>&copy; 2026 QYZERA.</div><div class="related"><a href="/gu/privacy/">ગોપનીયતા</a><a href="/gu/terms/">ઉપયોગની શરતો</a><a href="/gu/contact/">સંપર્ક</a></div></div></footer>
+<script id="qyzera-prefetch">
+(function () {
+  var conn = navigator.connection || {};
+  if (conn.saveData) return;
+  var done = {};
+  function warm(u) {
+    if (done[u]) return; done[u] = 1;
+    try { fetch(u, { credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+  }
+  var links = document.querySelectorAll('a[href]');
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || a.target === '_blank') return;
+      if (!/^(https?:\/\/qyzera\.pages\.dev\/|\/)/.test(a.href)) return;
+      if (a.href.indexOf('#') !== -1 && a.pathname === location.pathname) return;
+      a.addEventListener('pointerenter', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('touchstart', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('mousedown', function () { warm(a.href); }, { passive: true });
+    })(links[i]);
+  }
+})();
+</script>
+</body>
+</html>

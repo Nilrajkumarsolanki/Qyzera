@@ -124,7 +124,7 @@
   <div class="wrap cols">
     <div>© 2026 QYZERA. हर टूल हमेशा मुफ़्त।</div>
     <div class="related">
-      <a href="/about/">हमारे बारे में</a><a href="/privacy/">गोपनीयता</a><a href="/terms/">शर्तें</a><a href="/contact/">संपर्क</a>
+      <a href="/hi/about/">हमारे बारे में</a><a href="/hi/privacy/">गोपनीयता</a><a href="/hi/terms/">शर्तें</a><a href="/hi/contact/">संपर्क</a>
     </div>
   </div>
 </footer>
@@ -165,7 +165,7 @@
       row.appendChild(name);
 
       var th = document.createElement('img');
-      th.src = URL.createObjectURL(it.file); th.alt = '';
+      th.src = /\.(heic|heif)$/i.test(it.file.name) ? HEIC_ICON : URL.createObjectURL(it.file); th.alt = '';
       th.style.cssText = 'width:34px;height:34px;object-fit:cover;border-radius:6px;flex-shrink:0';
       row.appendChild(th);
 
@@ -186,7 +186,7 @@
       }
       row.appendChild(mkBtn('\u2191', 'ऊपर ले जाएँ', function () { swap(idx, -1); }, idx === 0));
       row.appendChild(mkBtn('\u2193', 'नीचे ले जाएँ', function () { swap(idx, 1); }, idx === items.length - 1));
-      row.appendChild(mkBtn('\u2715', 'Remove', function () { items.splice(idx, 1); render(); }));
+      row.appendChild(mkBtn('\u2715', 'हटाएँ', function () { items.splice(idx, 1); render(); }));
 
       listEl.appendChild(row);
     });

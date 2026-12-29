@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>उपयोग की शर्तें — QYZERA</title>
+<meta name="description" content="QYZERA की उपयोग शर्तें: मुफ़्त ब्राउज़र टूल, कोई अकाउंट नहीं। आपकी फ़ाइलों पर आपके अधिकार।">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://qyzera.pages.dev/hi/terms/">
+<link rel="stylesheet" href="/assets/css/main.css?v=38">
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="logo" href="/hi/"><span class="mark">Q</span>QYZERA</a></div></header>
+<main class="wrap section" style="max-width:720px">
+  <p>आख़िरी अपडेट: 26 दिसंबर 2026</p>
+  <h2>टूल का उपयोग</h2>
+  <p>QYZERA ब्राउज़र के लिए मुफ़्त टूल देता है। जितनी बार चाहें, निजी और काम के इस्तेमाल के लिए। अकाउंट की ज़रूरत नहीं।</p>
+  <h2>आपकी फ़ाइलें</h2>
+  <p>आपकी प्रोसेस की गई फ़ाइलों पर सारे अधिकार आपके हैं। प्रोसेसिंग आपके ब्राउज़र में होती है, इसलिए साइट आपकी फ़ाइलों या उनकी सामग्री पर कोई अधिकार नहीं लेती और कुछ सेव नहीं करती।</p>
+  <h2>उचित उपयोग</h2>
+  <p>टूल क़ानून के ख़िलाफ़ इस्तेमाल न करें, ऐसी फ़ाइलें प्रोसेस न करें जिन पर आपका अधिकार नहीं, और साइट के काम में बाधा न डालें। ऑटोमेटेड दुरुपयोग होस्टिंग प्रोवाइडर की रिक्वेस्ट लिमिट से रुक सकता है।</p>
+  <h2>कोई गारंटी नहीं</h2>
+  <p>टूल मुफ़्त में “जैसे हैं” दिए जाते हैं। हम हर टूल को सही और भरोसेमंद बनाने में पूरी मेहनत करते हैं, पर बिल्कुल बिना ग़लती नतीजे और बिना रुकावट सेवा की गारंटी नहीं दे सकते। कोई ज़रूरी बदलाव करने से पहले अपनी ज़रूरी फ़ाइलों की अपनी कॉपी सेव कर लें।</p>
+  <h2>दायित्व की सीमा</h2>
+  <p>क़ानून की इजाज़त की हद तक, QYZERA साइट या उसके टूल इस्तेमाल से जुड़े नुक़सान के लिए ज़िम्मेदार नहीं है।</p>
+  <h2>बदलाव</h2>
+  <p>ये शर्तें समय-समय पर अपडेट हो सकती हैं। ताज़ा वर्ज़न हमेशा इसी पेज पर रहेगा।</p>
+  <p class="related" style="margin-top:24px"><a href="/hi/">सभी मुफ़्त टूल देखें</a></p>
+</main>
+<footer class="site-footer"><div class="wrap cols"><div>&copy; 2026 QYZERA.</div><div class="related"><a href="/hi/privacy/">गोपनीयता</a><a href="/hi/terms/">उपयोग की शर्तें</a><a href="/hi/contact/">संपर्क</a></div></div></footer>
+<script id="qyzera-prefetch">
+(function () {
+  var conn = navigator.connection || {};
+  if (conn.saveData) return;
+  var done = {};
+  function warm(u) {
+    if (done[u]) return; done[u] = 1;
+    try { fetch(u, { credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+  }
+  var links = document.querySelectorAll('a[href]');
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || a.target === '_blank') return;
+      if (!/^(https?:\/\/qyzera\.pages\.dev\/|\/)/.test(a.href)) return;
+      if (a.href.indexOf('#') !== -1 && a.pathname === location.pathname) return;
+      a.addEventListener('pointerenter', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('touchstart', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('mousedown', function () { warm(a.href); }, { passive: true });
+    })(links[i]);
+  }
+})();
+</script>
+</body>
+</html>

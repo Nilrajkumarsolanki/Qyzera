@@ -69,12 +69,12 @@
           <div class="form-section">
             <h4>您的详细信息</h4>
             <div class="form-grid">
-              <div class="field"><label>姓名</label><input type="text" id="rName" placeholder="Priya Sharma"></div>
-              <div class="field"><label>职称</label><input type="text" id="rTitle" placeholder="Marketing Manager"></div>
-              <div class="field"><label>电子邮件</label><input type="email" id="rEmail" placeholder="you@email.com"></div>
-              <div class="field"><label>电话</label><input type="tel" id="rPhone" placeholder="+1 555 000 1234"></div>
-              <div class="field full"><label>城市、国家</label><input type="text" id="rLocation" placeholder="Mumbai, India"></div>
-              <div class="field full"><label>专业总结</label><textarea id="rSummary" rows="3" placeholder="2-3 lines about your experience and strengths"></textarea></div>
+              <div class="field"><label>姓名</label><input type="text" id="rName" placeholder="王伟"></div>
+              <div class="field"><label>职称</label><input type="text" id="rTitle" placeholder="项目经理"></div>
+              <div class="field"><label>电子邮件</label><input type="email" id="rEmail" placeholder="wang@example.com"></div>
+              <div class="field"><label>电话</label><input type="tel" id="rPhone" placeholder="138 0013 8000"></div>
+              <div class="field full"><label>城市、国家</label><input type="text" id="rLocation" placeholder="北京, 中国"></div>
+              <div class="field full"><label>专业总结</label><textarea id="rSummary" rows="3" placeholder="用2-3行介绍您的经验和优势"></textarea></div>
             </div>
           </div>
 
@@ -90,7 +90,7 @@
 
           <div class="form-section">
             <h4>技能</h4>
-            <div class="field"><input type="text" id="rSkills" placeholder="Comma separated: Excel, SEO, Copywriting"></div>
+            <div class="field"><input type="text" id="rSkills" placeholder="逗号分隔: Excel, SEO, 文案"></div>
           </div>
 
           <div class="btn-row">
@@ -137,7 +137,7 @@
   <div class="wrap cols">
     <div>© 2026 QYZERA. 每个工具永远免费。</div>
     <div class="related">
-      <a href="/about/">关于我们</a><a href="/privacy/">隐私</a><a href="/terms/">条款</a><a href="/contact/">联系</a>
+      <a href="/zh/about/">关于我们</a><a href="/zh/privacy/">隐私</a><a href="/zh/terms/">条款</a><a href="/zh/contact/">联系</a>
     </div>
   </div>
 </footer>
@@ -153,10 +153,10 @@
 
   function buildDescEditor(it) {
     var w = document.createElement('div'); w.className = 'field';
-    var l = document.createElement('label'); l.textContent = 'Key points (one per line)';
+    var l = document.createElement('label'); l.textContent = '要点（每行一个）';
     var ta = document.createElement('textarea'); ta.rows = 3;
     ta.value = it.desc || '';
-    ta.placeholder = 'Led a 5-person team\nGrew organic traffic 40%';
+    ta.placeholder = '带领5人团队\n自然流量增长40%';
     ta.addEventListener('input', function () { it.desc = ta.value; renderPreview(); });
     w.appendChild(l); w.appendChild(ta);
     return w;
@@ -180,17 +180,17 @@
     var row2 = document.createElement('div'); row2.className = 'row';
     if (kind === 'exp') {
       row1.appendChild(field('职位', 'role', it.role, '市场经理'));
-      row1.appendChild(field('Company', 'org', it.org, 'Acme Corp'));
-      row2.appendChild(field('From', 'start', it.start, 'Jan 2022'));
-      row2.appendChild(field('To', 'end', it.end, 'Present'));
+      row1.appendChild(field('公司', 'org', it.org, 'ABC公司'));
+      row2.appendChild(field('开始', 'start', it.start, '2022年1月'));
+      row2.appendChild(field('结束', 'end', it.end, '至今'));
     } else {
-      row1.appendChild(field('Degree', 'degree', it.degree, '计算机科学学士'));
+      row1.appendChild(field('专业', 'degree', it.degree, '计算机科学学士'));
       row1.appendChild(field('学校 / 大学', 'school', it.school, '州立大学'));
-      row2.appendChild(field('From', 'start', it.start, '2019'));
-      row2.appendChild(field('To', 'end', it.end, '2023'));
+      row2.appendChild(field('开始', 'start', it.start, '2019'));
+      row2.appendChild(field('结束', 'end', it.end, '2023'));
     }
     var del = document.createElement('button');
-    del.className = 'minibtn del'; del.type = 'button'; del.textContent = 'Remove';
+    del.className = 'minibtn del'; del.type = 'button'; del.textContent = '删除';
     del.addEventListener('click', function () {
       list.splice(idx, 1);
       renderEditors(kind);
@@ -269,7 +269,7 @@
       FWT.setStatus($('status'), '请先填写你的名字，然后再下载 PDF。', 'err');
       return;
     }
-    FWT.setStatus($('status'), 'Preparing your PDF\u2026', 'info');
+    FWT.setStatus($('status'), '正在准备PDF\u2026', 'info');
     var paper = $('resumePaper');
     var fname = ($('rName').value.trim() || 'resume').replace(/\s+/g, '-').toLowerCase() + '-resume.pdf';
     function canvasIsBlank(cv) {

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chi è QYZERA — Strumenti gratuiti che rispettano la tua privacy</title>
+<meta name="description" content="QYZERA è una raccolta di strumenti gratuiti per il browser. Nessun account, nessun upload, nessun watermark: tutto gira sul tuo dispositivo.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://qyzera.pages.dev/it/about/">
+<link rel="stylesheet" href="/assets/css/main.css?v=38">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap"><a class="logo" href="/it/"><span class="mark">Q</span>QYZERA</a></div>
+</header>
+<main class="wrap section" style="max-width:720px">
+  <p>QYZERA nasce per un motivo: gli strumenti di tutti i giorni non devono stare dietro account, paywall o watermark. La maggior parte dei siti di «strumenti gratis» ti chiede di creare un account dopo una o due attività, di prendere un abbonamento oppure ti appone un watermark sul file. Pensiamo che questo patto sia sbagliato, e per questo abbiamo costruito quello giusto.</p>
+  <h2>Come funzionano gli strumenti</h2>
+  <p>Ogni strumento di questo sito gira interamente nel tuo browser. Quando converti un JPG in PDF o comprimi un'immagine, l'elaborazione avviene sul tuo dispositivo, in JavaScript. I tuoi file non raggiungono mai i nostri server, perché fin dall'inizio non ci sono server di file. Chiudi la scheda e tutto scompare.</p>
+  <h2>Come il sito resta gratuito</h2>
+  <p>La pubblicità copre i costi di hosting. È tutto il modello di business: usi gli strumenti gratis, gli annunci tengono in piedi il sito, e i file non vengono mai condivisi o venduti perché non li riceviamo mai.</p>
+  <h2>La nostra promessa</h2>
+  <ol class="steps">
+    <li>Ogni strumento gratuito — senza limite giornaliero, registrazione o watermark.</li>
+    <li>I tuoi file non lasciano mai il tuo dispositivo.</li>
+    <li>Telefono, portatile o fisso — gli strumenti funzionano allo stesso modo ovunque.</li>
+  </ol>
+  <p class="related" style="margin-top:24px"><a href="/it/">Vedi tutti gli strumenti gratuiti</a></p>
+</main>
+<footer class="site-footer"><div class="wrap cols"><div>&copy; 2026 QYZERA.</div><div class="related"><a href="/it/privacy/">Privacy</a><a href="/it/terms/">Termini di utilizzo</a><a href="/it/contact/">Contatti</a></div></div></footer>
+<script id="qyzera-prefetch">
+(function () {
+  var conn = navigator.connection || {};
+  if (conn.saveData) return;
+  var done = {};
+  function warm(u) {
+    if (done[u]) return; done[u] = 1;
+    try { fetch(u, { credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+  }
+  var links = document.querySelectorAll('a[href]');
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || a.target === '_blank') return;
+      if (!/^(https?:\/\/qyzera\.pages\.dev\/|\/)/.test(a.href)) return;
+      if (a.href.indexOf('#') !== -1 && a.pathname === location.pathname) return;
+      a.addEventListener('pointerenter', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('touchstart', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('mousedown', function () { warm(a.href); }, { passive: true });
+    })(links[i]);
+  }
+})();
+</script>
+</body>
+</html>

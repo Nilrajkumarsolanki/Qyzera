@@ -116,7 +116,7 @@
   <div class="wrap cols">
     <div>© 2026 QYZERA. Her araç sonsuza dek ücretsiz kalır.</div>
     <div class="related">
-      <a href="/about/">Hakkımızda</a><a href="/privacy/">Gizlilik</a><a href="/terms/">Şartlar</a><a href="/contact/">İletişim</a>
+      <a href="/tr/about/">Hakkımızda</a><a href="/tr/privacy/">Gizlilik</a><a href="/tr/terms/">Şartlar</a><a href="/tr/contact/">İletişim</a>
     </div>
   </div>
 </footer>
@@ -126,15 +126,16 @@
 (function () {
   'use strict';
   var SIZES = [
-    { id: 'us',      name: 'ABD pasaportu / vize',   wmm: 50.8, hmm: 50.8, note: '2 x 2 inch' },
-    { id: 'eu',      name: 'AB / Schengen vizesi',   wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'in',      name: 'Hindistan pasaportu / OCI', wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'uk',      name: 'İngiltere pasaportu',          wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'ca',      name: 'Kanada pasaportu',      wmm: 50,   hmm: 70,   note: '50 x 70 mm' },
-    { id: 'cn',      name: 'Çin vizesi',           wmm: 33,   hmm: 48,   note: '33 x 48 mm' },
-    { id: 'jp',      name: 'Japonya pasaportu',       wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'au',      name: 'Avustralya pasaportu',   wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'square',  name: 'Kare profil fotoğrafı', wmm: 35,   hmm: 35,   note: '1 x 1 ratio' }
+    { id: 'tr', name: 'Türkiye Pasaportu', wmm: 50, hmm: 60, note: '50 x 60 mm' },,
+    { id: 'us',      name: 'ABD pasaportu / vize',   wmm: 50.8, hmm: 50.8, note: '2 x 2 inç' },,
+    { id: 'eu',      name: 'AB / Schengen vizesi',   wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'in',      name: 'Hindistan pasaportu / OCI', wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'uk',      name: 'İngiltere pasaportu',          wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'ca',      name: 'Kanada pasaportu',      wmm: 50,   hmm: 70,   note: '50 x 70 mm' },,
+    { id: 'cn',      name: 'Çin vizesi',           wmm: 33,   hmm: 48,   note: '33 x 48 mm' },,
+    { id: 'jp',      name: 'Japonya pasaportu',       wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'au',      name: 'Avustralya pasaportu',   wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'square',  name: 'Kare profil fotoğrafı', wmm: 35,   hmm: 35,   note: '1 x 1 oran' },
   ];
   var DPI = 300;
 
@@ -150,7 +151,7 @@
   var cropLabel = document.getElementById('cropLabel');
 
   var bmp = null;          // ImageBitmap of the source photo
-  var cur = SIZES[1];      // selected size
+  var cur = SIZES[0];      // selected size
   var crop = { x: 0, y: 0, w: 100, h: 100 };  // in source pixels
   var drag = null;
   var DISPLAY = 300;       // max displayed canvas dimension

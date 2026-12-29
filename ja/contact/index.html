@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>お問い合わせ — QYZERA</title>
+<meta name="description" content="QYZERAチームへのお問い合わせと、よくある質問へのすぐわかる回答。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://qyzera.pages.dev/ja/contact/">
+<link rel="stylesheet" href="/assets/css/main.css?v=38">
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="logo" href="/ja/"><span class="mark">Q</span>QYZERA</a></div></header>
+<main class="wrap section" style="max-width:720px">
+  <p>QYZERAは小さな独立系の無料ツールサイトです。最速の答えは、各ツールページ下部のFAQにあります：ツールの動き方、適用されるプライバシーポリシー、扱えるファイルサイズなど。</p>
+  <h2>すぐ答えがある質問</h2>
+  <ol class="steps">
+    <li><strong>本当に無料ですか？</strong> はい、すべて — 制限も透かしもありません。</li>
+    <li><strong>ファイルはどこへ？</strong> どこへも行きません。処理はブラウザ内で行われます。</li>
+    <li><strong>サイズの上限は？</strong> 多くのブラウザで1ファイル約50MBまで。処理はあなたのデバイス上で行われます。</li>
+  </ol>
+  <p>人と話したい場合は <a href="mailto:solankinilrajlalitbhai@gmail.com">solankinilrajlalitbhai@gmail.com</a> まで。通常は1日以内に返信します。</p>
+  <p>プライバシーや法的事項については <a href="/ja/privacy/">プライバシーポリシー</a> と <a href="/ja/terms/">利用規約</a> をご覧ください。サイトの仕組みが詳しく書かれています。</p>
+  <p class="related" style="margin-top:24px"><a href="/ja/">すべての無料ツールを見る</a></p>
+</main>
+<footer class="site-footer"><div class="wrap cols"><div>&copy; 2026 QYZERA.</div><div class="related"><a href="/ja/privacy/">プライバシー</a><a href="/ja/terms/">利用規約</a><a href="/ja/contact/">お問い合わせ</a></div></div></footer>
+<script id="qyzera-prefetch">
+(function () {
+  var conn = navigator.connection || {};
+  if (conn.saveData) return;
+  var done = {};
+  function warm(u) {
+    if (done[u]) return; done[u] = 1;
+    try { fetch(u, { credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+  }
+  var links = document.querySelectorAll('a[href]');
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || a.target === '_blank') return;
+      if (!/^(https?:\/\/qyzera\.pages\.dev\/|\/)/.test(a.href)) return;
+      if (a.href.indexOf('#') !== -1 && a.pathname === location.pathname) return;
+      a.addEventListener('pointerenter', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('touchstart', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('mousedown', function () { warm(a.href); }, { passive: true });
+    })(links[i]);
+  }
+})();
+</script>
+</body>
+</html>

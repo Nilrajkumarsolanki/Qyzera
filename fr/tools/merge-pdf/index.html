@@ -161,7 +161,7 @@
   <div class="wrap cols">
     <div>© 2026 QYZERA. Chaque outil reste gratuit pour toujours.</div>
     <div class="related">
-      <a href="/about/">À propos</a><a href="/privacy/">Confidentialité</a><a href="/terms/">Conditions</a><a href="/contact/">Contact</a>
+      <a href="/fr/about/">À propos</a><a href="/fr/privacy/">Confidentialité</a><a href="/fr/terms/">Conditions</a><a href="/fr/contact/">Contact</a>
     </div>
   </div>
 </footer>
@@ -261,7 +261,7 @@
       });
     }).then(function (bytes) {
       mergeBlob = new Blob([bytes], { type: 'application/pdf' });
-      mergeLine.textContent = 'Fusionné ! ' + mergeFiles.length + ' files \u00b7 ' + mergePages + ' pages \u00b7 ' + FWT.formatBytes(mergeBlob.size);
+      mergeLine.textContent = 'Fusionné ! ' + mergeFiles.length + ' fichiers · ' + mergePages + ' pages · ' + FWT.formatBytes(mergeBlob.size);
       mergeResult.classList.add('show');
       FWT.setStatus(mergeStatus, '', '');
     }).catch(function (err) {
@@ -277,7 +277,7 @@
     var skipped = 0;
     files.forEach(function (f) { if (/\.pdf$/i.test(f.name) || f.type === 'application/pdf') mergeFiles.push(f); else skipped++; });
     renderMerge();
-    FWT.setStatus(mergeStatus, ((mergeFiles.length > 1) ? '{n} PDF ajoutés.' : '{n} PDF ajouté.').replace('{n}', String(mergeFiles.length)) + (skipped ? ' ' + skipped + ' fichier' + (skipped > 1 ? 's' : '') + ' skipped (PDF only).' : ''), 'info');
+    FWT.setStatus(mergeStatus, ((mergeFiles.length > 1) ? '{n} PDF ajoutés.' : '{n} PDF ajouté.').replace('{n}', String(mergeFiles.length)) + (skipped ? ' ' + skipped + ' fichier'  + ' ignorées (PDF uniquement).' : ''), 'info');
   });
 
   /* ---------- SPLIT ---------- */
@@ -535,7 +535,7 @@
     }).then(function (bytes) {
       orgBlob = new Blob([bytes], { type: 'application/pdf' });
       var kept = orgPages.filter(function (p) { return !p.deleted; }).length;
-      orgLine.textContent = 'Enregistré ! ' + kept + ' sur ' + orgPages.length + ' pages \u00b7 ' + FWT.formatBytes(orgBlob.size);
+      orgLine.textContent = 'Enregistré ! ' + kept + ' sur ' + orgPages.length + ' pages · ' + FWT.formatBytes(orgBlob.size);
       orgResult.classList.add('show');
       FWT.setStatus(orgStatus, '', '');
     }).catch(function (err) {

@@ -161,7 +161,7 @@
   <div class="wrap cols">
     <div>© 2026 QYZERA. すべてのツールは永久に無料です。</div>
     <div class="related">
-      <a href="/about/">私たちについて</a><a href="/privacy/">プライバシー</a><a href="/terms/">利用規約</a><a href="/contact/">お問い合わせ</a>
+      <a href="/ja/about/">私たちについて</a><a href="/ja/privacy/">プライバシー</a><a href="/ja/terms/">利用規約</a><a href="/ja/contact/">お問い合わせ</a>
     </div>
   </div>
 </footer>
@@ -261,7 +261,7 @@
       });
     }).then(function (bytes) {
       mergeBlob = new Blob([bytes], { type: 'application/pdf' });
-      mergeLine.textContent = '結合しました！ ' + mergeFiles.length + ' files \u00b7 ' + mergePages + ' pages \u00b7 ' + FWT.formatBytes(mergeBlob.size);
+      mergeLine.textContent = '結合しました！ ' + mergeFiles.length + ' ファイル · ' + mergePages + ' ページ · ' + FWT.formatBytes(mergeBlob.size);
       mergeResult.classList.add('show');
       FWT.setStatus(mergeStatus, '', '');
     }).catch(function (err) {
@@ -277,7 +277,7 @@
     var skipped = 0;
     files.forEach(function (f) { if (/\.pdf$/i.test(f.name) || f.type === 'application/pdf') mergeFiles.push(f); else skipped++; });
     renderMerge();
-    FWT.setStatus(mergeStatus, ((mergeFiles.length > 1) ? 'PDFを{n}つ追加しました。' : 'PDFを{n}つ追加しました。').replace('{n}', String(mergeFiles.length)) + (skipped ? ' ' + skipped + ' ファイル' + (skipped > 1 ? 's' : '') + ' skipped (PDF only).' : ''), 'info');
+    FWT.setStatus(mergeStatus, ((mergeFiles.length > 1) ? 'PDFを{n}つ追加しました。' : 'PDFを{n}つ追加しました。').replace('{n}', String(mergeFiles.length)) + (skipped ? ' ' + skipped + ' ファイル'  + ' をスキップ（PDFのみ）' : ''), 'info');
   });
 
   /* ---------- SPLIT ---------- */
@@ -377,9 +377,9 @@
     cell.dataset.k = k;
     var num = document.createElement('div');
     num.className = 'num';
-    num.textContent = 'Page ' + (orgPages[k].index0 + 1);
+    num.textContent = 'ページ ' + (orgPages[k].index0 + 1);
     var img = document.createElement('img');
-    img.src = thumbs[k]; img.alt = 'Page ' + (orgPages[k].index0 + 1); img.loading = 'lazy';
+    img.src = thumbs[k]; img.alt = 'ページ ' + (orgPages[k].index0 + 1); img.loading = 'lazy';
     img.onerror = function () { img.onerror = null; img.src = placeholderThumb(orgPages[k].index0 + 1); };
     var acts = document.createElement('div');
     acts.className = 'acts';
@@ -436,7 +436,7 @@
     var x = c.getContext('2d');
     x.fillStyle = '#eef0f4'; x.fillRect(0, 0, c.width, c.height);
     x.fillStyle = '#9aa2b1'; x.font = '12px sans-serif'; x.textAlign = 'center';
-    x.fillText('Page ' + num, c.width / 2, c.height / 2);
+    x.fillText('ページ ' + num, c.width / 2, c.height / 2);
     return c.toDataURL('image/png');
   }
 
@@ -535,7 +535,7 @@
     }).then(function (bytes) {
       orgBlob = new Blob([bytes], { type: 'application/pdf' });
       var kept = orgPages.filter(function (p) { return !p.deleted; }).length;
-      orgLine.textContent = '保存しました！ ' + kept + ' / ' + orgPages.length + ' pages \u00b7 ' + FWT.formatBytes(orgBlob.size);
+      orgLine.textContent = '保存しました！ ' + kept + ' / ' + orgPages.length + ' ページ · ' + FWT.formatBytes(orgBlob.size);
       orgResult.classList.add('show');
       FWT.setStatus(orgStatus, '', '');
     }).catch(function (err) {

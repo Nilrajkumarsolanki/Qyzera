@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ઉપયોગની શરતો — QYZERA</title>
+<meta name="description" content="QYZERA ની ઉપયોગ શરતો: મફત બ્રાઉઝર ટૂલ્સ, કોઈ એકાઉન્ટ નહીં. તમારી ફાઇલો પર તમારા અધિકાર.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://qyzera.pages.dev/gu/terms/">
+<link rel="stylesheet" href="/assets/css/main.css?v=38">
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="logo" href="/gu/"><span class="mark">Q</span>QYZERA</a></div></header>
+<main class="wrap section" style="max-width:720px">
+  <p>છેલ્લે અપડેટ: 26 ડિસેમ્બર 2026</p>
+  <h2>ટૂલ્સનો ઉપયોગ</h2>
+  <p>QYZERA બ્રાઉઝર માટે મફત ટૂલ્સ આપે છે. જેટલી વાર ઇચ્છો, ખાનગી અને કામના ઉપયોગ માટે. એકાઉન્ટની જરૂર નથી.</p>
+  <h2>તમારી ફાઇલો</h2>
+  <p>તમે પ્રોસેસ કરેલી ફાઇલો પર બધા અધિકાર તમારા છે. પ્રોસેસિંગ તમારા બ્રાઉઝરમાં થાય છે, એટલે સાઇટ તમારી ફાઇલો પર કોઈ અધિકાર લેતી નથી અને કંઈ સેવ કરતી નથી.</p>
+  <h2>યોગ્ય ઉપયોગ</h2>
+  <p>ટૂલ્સ કાયદાના ઉલ્લંઘનમાં વાપરશો નહીં, જે ફાઇલો પર તમારો અધિકાર નથી તે પ્રોસેસ કરશો નહીં, અને સાઇટના કામમાં અડચણ આપશો નહીં. ઓટોમેટેડ દુરુપયોગ હોસ્ટિંગ પ્રોવાઇડરની રિક્વેસ્ટ લિમિટથી અટકી શકે છે.</p>
+  <h2>કોઈ વોરંટી નહીં</h2>
+  <p>ટૂલ્સ મફતમાં "જેમ છે તેમ" આપવામાં આવે છે. અમે દરેક ટૂલ સાચો અને ભરોસાપાત્ર બનાવવામાં પૂરી મહેનત કરીએ છીએ, પણ સંપૂણ ભૂલરહિત પરિણામ અને અવિરત સેવાની વોરંટી આપી શકતા નથી. કોઈ અગત્યના ફેરફાર પહેલાં તમારી અગત્યની ફાઇલોની તમારી કૉપિ સેવ કરી લો.</p>
+  <h2>જવાબદારીની મર્યાદા</h2>
+  <p>કાયદાની મંજૂર હદ સુધી, QYZERA સાઇટ કે તેના ટૂલ્સના ઉપયોગથી થયેલા નુકસાન માટે જવાબદાર નથી.</p>
+  <h2>ફેરફાર</h2>
+  <p>આ શરતો સમયાંતરે અપડેટ થઈ શકે છે. તાજું વર્ઝન હંમેશાં આ પેજ પર રહેશે.</p>
+  <p class="related" style="margin-top:24px"><a href="/gu/">બધા મફત ટૂલ્સ જુઓ</a></p>
+</main>
+<footer class="site-footer"><div class="wrap cols"><div>&copy; 2026 QYZERA.</div><div class="related"><a href="/gu/privacy/">ગોપનીયતા</a><a href="/gu/terms/">ઉપયોગની શરતો</a><a href="/gu/contact/">સંપર્ક</a></div></div></footer>
+<script id="qyzera-prefetch">
+(function () {
+  var conn = navigator.connection || {};
+  if (conn.saveData) return;
+  var done = {};
+  function warm(u) {
+    if (done[u]) return; done[u] = 1;
+    try { fetch(u, { credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+  }
+  var links = document.querySelectorAll('a[href]');
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || a.target === '_blank') return;
+      if (!/^(https?:\/\/qyzera\.pages\.dev\/|\/)/.test(a.href)) return;
+      if (a.href.indexOf('#') !== -1 && a.pathname === location.pathname) return;
+      a.addEventListener('pointerenter', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('touchstart', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('mousedown', function () { warm(a.href); }, { passive: true });
+    })(links[i]);
+  }
+})();
+</script>
+</body>
+</html>

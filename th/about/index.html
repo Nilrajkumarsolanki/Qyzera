@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เกี่ยวกับ QYZERA — เครื่องมือฟรีที่เคารพความเป็นส่วนตัวของคุณ</title>
+<meta name="description" content="QYZERA คือชุดเครื่องมือฟรีที่ทำงานในเบราว์เซอร์ ไม่มีบัญชี ไม่มีการอัปโหลด ไม่มีลายน้ำ: ทุกอย่างทำงานบนอุปกรณ์ของคุณ">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://qyzera.pages.dev/th/about/">
+<link rel="stylesheet" href="/assets/css/main.css?v=38">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap"><a class="logo" href="/th/"><span class="mark">Q</span>QYZERA</a></div>
+</header>
+<main class="wrap section" style="max-width:720px">
+  <p>QYZERA เกิดขึ้นจากเหตุผลเดียว: เครื่องมือสำหรับงานประจำวันไม่ควรถูกซ่อนอยู่หลังบัญชี กำแพงการชำระเงิน หรือลายน้ำ เว็บ "เครื่องมือฟรี" ส่วนใหญ่มักให้คุณสร้างบัญชีหลังใช้งานหนึ่งสองงาน สมัครแพ็กเกจรายเดือน หรือประทับลายน้ำลงบนไฟล์ของคุณ เรามองว่าข้อตกลงแบบนั้นผิด จึงสร้างแบบที่ถูกขึ้นมา</p>
+  <h2>เครื่องมือเหล่านี้ทำงานอย่างไร</h2>
+  <p>ทุกเครื่องมือบนเว็บนี้ทำงานอยู่ในเบราว์เซอร์ของคุณทั้งหมด เมื่อคุณแปลง JPG เป็น PDF หรือบีบอัดรูปภาพ การประมวลผลเกิดขึ้นบนอุปกรณ์ของคุณเองด้วย JavaScript ไฟล์ของคุณไม่เคยไปถึงเซิร์ฟเวอร์ของเรา เพราะตั้งแต่ต้นก็ไม่มีเซิร์ฟเวอร์ไฟล์อยู่เลย ปิดแท็บแล้วทุกอย่างก็หายไป</p>
+  <h2>เว็บนี้ฟรีได้อย่างไร</h2>
+  <p>โฆษณาช่วยจ่ายค่าโฮสติ้ง นั่นคือโมเดลธุรกิจทั้งหมด: ใช้เครื่องมือฟรี โฆษณาคอยหล่อเลี้ยงเว็บ และไฟล์ไม่เคยถูกแบ่งปันหรือขายต่อ เพราะเราไม่เคยได้รับมันเลย</p>
+  <h2>คำสัญญาของเรา</h2>
+  <ol class="steps">
+    <li>ทุกเครื่องมือฟรี — ไม่มีโควตารายวัน ไม่ต้องสมัครสมาชิก ไม่มีลายน้ำ</li>
+    <li>ไฟล์ของคุณไม่เคยออกจากอุปกรณ์ของคุณ</li>
+    <li>มือถือ แล็ปท็อป หรือคอมพิวเตอร์ตั้งโต๊ะ — เครื่องมือทำงานเหมือนกันทุกที่</li>
+  </ol>
+  <p class="related" style="margin-top:24px"><a href="/th/">ดูเครื่องมือฟรีทั้งหมด</a></p>
+</main>
+<footer class="site-footer"><div class="wrap cols"><div>&copy; 2026 QYZERA.</div><div class="related"><a href="/th/privacy/">ความเป็นส่วนตัว</a><a href="/th/terms/">ข้อกำหนดการใช้งาน</a><a href="/th/contact/">ติดต่อเรา</a></div></div></footer>
+<script id="qyzera-prefetch">
+(function () {
+  var conn = navigator.connection || {};
+  if (conn.saveData) return;
+  var done = {};
+  function warm(u) {
+    if (done[u]) return; done[u] = 1;
+    try { fetch(u, { credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+  }
+  var links = document.querySelectorAll('a[href]');
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || a.target === '_blank') return;
+      if (!/^(https?:\/\/qyzera\.pages\.dev\/|\/)/.test(a.href)) return;
+      if (a.href.indexOf('#') !== -1 && a.pathname === location.pathname) return;
+      a.addEventListener('pointerenter', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('touchstart', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('mousedown', function () { warm(a.href); }, { passive: true });
+    })(links[i]);
+  }
+})();
+</script>
+</body>
+</html>

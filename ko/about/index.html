@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QYZERA 소개 — 개인정보를 존중하는 무료 도구</title>
+<meta name="description" content="QYZERA — 브라우저에서 작동하는 무료 도구 모음. 계정 없음, 업로드 없음, 워터마크 없음: 모든 것이 사용자의 기기에서 처리됩니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://qyzera.pages.dev/ko/about/">
+<link rel="stylesheet" href="/assets/css/main.css?v=38">
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="logo" href="/ko/"><span class="mark">Q</span>QYZERA</a></div></header>
+<main class="wrap section" style="max-width:720px">
+  <p>QYZERA가 만들어진 이유는 하나입니다. 일상적인 도구가 계정, 유료 결제 벽, 워터마크 뒤에 숨어 있으면 안 되기 때문입니다. 대부분의 "무료 도구" 사이트는 한두 번 쓰고 나면 계정이나 구독을 요구하거나 파일에 워터마크를 넣습니다. 우리는 그런 거래가 잘못됐다고 보고 올바른 방식을 만들었습니다.</p>
+  <h2>도구가 작동하는 방식</h2>
+  <p>모든 도구는 완전히 브라우저 안에서 작동합니다. JPG를 PDF로 바꾸든 이미지를 압축하든, 처리는 전부 사용자의 기기에서 JavaScript로 이루어집니다. 파일이 서버로 전송되는 길 자체가 없습니다. 탭을 닫으면 모두 사라집니다.</p>
+  <h2>사이트를 무료로 유지하는 방법</h2>
+  <p>광고가 호스팅 비용을 충당합니다. 비즈니스 모델은 이것이 전부입니다. 도구는 무료, 광고가 사이트를 지탱하고, 파일은 전송되거나 판매되지 않습니다. 우리가 애초에 받지 않으니까요.</p>
+  <h2>우리의 약속</h2>
+  <ol class="steps">
+    <li>모든 도구가 무료 — 일일 제한, 가입, 워터마크 없음.</li>
+    <li>사용자의 파일은 기기를 떠나지 않습니다.</li>
+    <li>휴대폰, 노트북, 데스크톱 — 어디서든 똑같이 작동합니다.</li>
+  </ol>
+  <p class="related" style="margin-top:24px"><a href="/ko/">모든 무료 도구 보기</a></p>
+</main>
+<footer class="site-footer"><div class="wrap cols"><div>&copy; 2026 QYZERA.</div><div class="related"><a href="/ko/privacy/">개인정보처리방침</a><a href="/ko/terms/">이용약관</a><a href="/ko/contact/">문의</a></div></div></footer>
+<script id="qyzera-prefetch">
+(function () {
+  var conn = navigator.connection || {};
+  if (conn.saveData) return;
+  var done = {};
+  function warm(u) {
+    if (done[u]) return; done[u] = 1;
+    try { fetch(u, { credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+  }
+  var links = document.querySelectorAll('a[href]');
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || a.target === '_blank') return;
+      if (!/^(https?:\/\/qyzera\.pages\.dev\/|\/)/.test(a.href)) return;
+      if (a.href.indexOf('#') !== -1 && a.pathname === location.pathname) return;
+      a.addEventListener('pointerenter', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('touchstart', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('mousedown', function () { warm(a.href); }, { passive: true });
+    })(links[i]);
+  }
+})();
+</script>
+</body>
+</html>

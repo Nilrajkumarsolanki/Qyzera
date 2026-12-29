@@ -116,7 +116,7 @@
   <div class="wrap cols">
     <div>© 2026 QYZERA. हर टूल हमेशा मुफ़्त।</div>
     <div class="related">
-      <a href="/about/">हमारे बारे में</a><a href="/privacy/">गोपनीयता</a><a href="/terms/">शर्तें</a><a href="/contact/">संपर्क</a>
+      <a href="/hi/about/">हमारे बारे में</a><a href="/hi/privacy/">गोपनीयता</a><a href="/hi/terms/">शर्तें</a><a href="/hi/contact/">संपर्क</a>
     </div>
   </div>
 </footer>
@@ -126,15 +126,15 @@
 (function () {
   'use strict';
   var SIZES = [
-    { id: 'us',      name: 'अमेरिकी पासपोर्ट / वीज़ा',   wmm: 50.8, hmm: 50.8, note: '2 x 2 inch' },
-    { id: 'eu',      name: 'यूरोपीय संघ / शेंगेन वीज़ा',   wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'in',      name: 'भारतीय पासपोर्ट / OCI', wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'uk',      name: 'ब्रिटिश पासपोर्ट',          wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'ca',      name: 'कनाडाई पासपोर्ट',      wmm: 50,   hmm: 70,   note: '50 x 70 mm' },
-    { id: 'cn',      name: 'चीन वीज़ा',           wmm: 33,   hmm: 48,   note: '33 x 48 mm' },
-    { id: 'jp',      name: 'जापानी पासपोर्ट',       wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'au',      name: 'ऑस्ट्रेलियाई पासपोर्ट',   wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'square',  name: 'वर्गाकार प्रोफ़ाइल फ़ोटो', wmm: 35,   hmm: 35,   note: '1 x 1 ratio' }
+    { id: 'in',      name: 'भारतीय पासपोर्ट / OCI', wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'us',      name: 'अमेरिकी पासपोर्ट / वीज़ा',   wmm: 50.8, hmm: 50.8, note: '2 x 2 इंच' },,
+    { id: 'eu',      name: 'यूरोपीय संघ / शेंगेन वीज़ा',   wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'uk',      name: 'ब्रिटिश पासपोर्ट',          wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'ca',      name: 'कनाडाई पासपोर्ट',      wmm: 50,   hmm: 70,   note: '50 x 70 mm' },,
+    { id: 'cn',      name: 'चीन वीज़ा',           wmm: 33,   hmm: 48,   note: '33 x 48 mm' },,
+    { id: 'jp',      name: 'जापानी पासपोर्ट',       wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'au',      name: 'ऑस्ट्रेलियाई पासपोर्ट',   wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'square',  name: 'वर्गाकार प्रोफ़ाइल फ़ोटो', wmm: 35,   hmm: 35,   note: '1 x 1 अनुपात' },
   ];
   var DPI = 300;
 
@@ -150,7 +150,7 @@
   var cropLabel = document.getElementById('cropLabel');
 
   var bmp = null;          // ImageBitmap of the source photo
-  var cur = SIZES[1];      // selected size
+  var cur = SIZES[0];      // selected size
   var crop = { x: 0, y: 0, w: 100, h: 100 };  // in source pixels
   var drag = null;
   var DISPLAY = 300;       // max displayed canvas dimension

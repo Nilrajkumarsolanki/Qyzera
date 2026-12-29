@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이용약관 — QYZERA</title>
+<meta name="description" content="QYZERA 이용약관: 무료 브라우저 도구, 계정 없음. 파일에 대한 권리는 사용자에게 있습니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://qyzera.pages.dev/ko/terms/">
+<link rel="stylesheet" href="/assets/css/main.css?v=38">
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="logo" href="/ko/"><span class="mark">Q</span>QYZERA</a></div></header>
+<main class="wrap section" style="max-width:720px">
+  <p>마지막 업데이트: 2026년 12월 26일</p>
+  <h2>도구의 이용</h2>
+  <p>QYZERA는 무료 브라우저 도구를 제공합니다. 개인 용도든 업무든 몇 번이든 사용할 수 있습니다. 계정이 필요 없습니다.</p>
+  <h2>사용자의 파일</h2>
+  <p>처리하는 파일에 대한 모든 권리는 사용자에게 있습니다. 처리는 브라우저에서 이루어지므로 사이트는 파일이나 그 내용에 대한 권리를 취득하지 않고 아무것도 저장하지 않습니다.</p>
+  <h2>적법한 이용</h2>
+  <p>법을 위반하는 용도로 사용하지 마십시오. 권리가 없는 파일을 처리하지 마십시오. 사이트 운영을 방해하지 마십시오. 자동화된 남용은 호스팅 제공자의 요청 제한으로 차단될 수 있습니다.</p>
+  <h2>무보증</h2>
+  <p>도구는 무료로 "있는 그대로" 제공됩니다. 정확성과 신뢰성을 위해 노력하지만, 완전히 오류 없는 결과와 중단 없는 서비스를 보증할 수는 없습니다. 중요한 변환이나 편집 전에 중요한 파일의 사본을 직접 저장해 두십시오.</p>
+  <h2>책임의 제한</h2>
+  <p>법이 허용하는 범위 내에서 QYZERA는 본 사이트나 도구의 이용과 관련해 발생한 손해에 대해 책임지지 않습니다.</p>
+  <h2>변경</h2>
+  <p>이 약관은 수시로 업데이트될 수 있습니다. 최신 버전은 항상 이 페이지에 있습니다.</p>
+  <p class="related" style="margin-top:24px"><a href="/ko/">모든 무료 도구 보기</a></p>
+</main>
+<footer class="site-footer"><div class="wrap cols"><div>&copy; 2026 QYZERA.</div><div class="related"><a href="/ko/privacy/">개인정보처리방침</a><a href="/ko/terms/">이용약관</a><a href="/ko/contact/">문의</a></div></div></footer>
+<script id="qyzera-prefetch">
+(function () {
+  var conn = navigator.connection || {};
+  if (conn.saveData) return;
+  var done = {};
+  function warm(u) {
+    if (done[u]) return; done[u] = 1;
+    try { fetch(u, { credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+  }
+  var links = document.querySelectorAll('a[href]');
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || a.target === '_blank') return;
+      if (!/^(https?:\/\/qyzera\.pages\.dev\/|\/)/.test(a.href)) return;
+      if (a.href.indexOf('#') !== -1 && a.pathname === location.pathname) return;
+      a.addEventListener('pointerenter', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('touchstart', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('mousedown', function () { warm(a.href); }, { passive: true });
+    })(links[i]);
+  }
+})();
+</script>
+</body>
+</html>

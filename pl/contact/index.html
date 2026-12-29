@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kontakt — QYZERA</title>
+<meta name="description" content="Jak skontaktować się z zespołem QYZERA oraz szybkie odpowiedzi na najczęstsze pytania.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://qyzera.pages.dev/pl/contact/">
+<link rel="stylesheet" href="/assets/css/main.css?v=38">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap"><a class="logo" href="/pl/"><span class="mark">Q</span>QYZERA</a></div>
+</header>
+<main class="wrap section" style="max-width:720px">
+  <p>QYZERA to mała, niezależna strona z darmowymi narzędziami. Najszybciej odpowiedzi znajdziesz w FAQ na dole każdej strony narzędzia: jak narzędzie działa, jakie obowiązują zasady prywatności i jakie rozmiary plików są możliwe.</p>
+  <h2>Pytania, na które odpowiedź jest już tutaj</h2>
+  <ol class="steps">
+    <li><strong>Czy narzędzia są naprawdę darmowe?</strong> Tak, wszystkie — bez limitów i znaków wodnych.</li>
+    <li><strong>Dokąd trafiają moje pliki?</strong> Nigdzie. Przetwarzanie odbywa się w Twojej przeglądarce.</li>
+    <li><strong>Czy jest limit rozmiaru?</strong> W większości przeglądarek około 50 MB na plik, bo przetwarzanie dzieje się na Twoim urządzeniu.</li>
+  </ol>
+  <p>Wolisz jednak rozmowę z człowiekiem? Napisz na <a href="mailto:solankinilrajlalitbhai@gmail.com">solankinilrajlalitbhai@gmail.com</a>, zwykle odpowiadamy w ciągu jednego dnia.</p>
+  <p>W sprawach prywatności lub prawnych zajrzyj do naszej <a href="/pl/privacy/">polityki prywatności</a> i <a href="/pl/terms/">regulaminu</a> — znajdziesz tam szczegółowy opis działania strony.</p>
+</main>
+<footer class="site-footer"><div class="wrap cols"><div>&copy; 2026 QYZERA.</div><div class="related"><a href="/pl/privacy/">Prywatność</a><a href="/pl/terms/">Regulamin</a><a href="/pl/contact/">Kontakt</a></div></div></footer>
+<script id="qyzera-prefetch">
+(function () {
+  var conn = navigator.connection || {};
+  if (conn.saveData) return;
+  var done = {};
+  function warm(u) {
+    if (done[u]) return; done[u] = 1;
+    try { fetch(u, { credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+  }
+  var links = document.querySelectorAll('a[href]');
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || a.target === '_blank') return;
+      if (!/^(https?:\/\/qyzera\.pages\.dev\/|\/)/.test(a.href)) return;
+      if (a.href.indexOf('#') !== -1 && a.pathname === location.pathname) return;
+      a.addEventListener('pointerenter', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('touchstart', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('mousedown', function () { warm(a.href); }, { passive: true });
+    })(links[i]);
+  }
+})();
+</script>
+</body>
+</html>

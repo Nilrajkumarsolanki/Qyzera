@@ -69,12 +69,12 @@
           <div class="form-section">
             <h4>Thông tin chi tiết của bạn</h4>
             <div class="form-grid">
-              <div class="field"><label>Tên đầy đủ</label><input type="text" id="rName" placeholder="Priya Sharma"></div>
-              <div class="field"><label>Chức danh</label><input type="text" id="rTitle" placeholder="Marketing Manager"></div>
-              <div class="field"><label>E-mail</label><input type="email" id="rEmail" placeholder="you@email.com"></div>
-              <div class="field"><label>Điện thoại</label><input type="tel" id="rPhone" placeholder="+1 555 000 1234"></div>
-              <div class="field full"><label>Thành phố, đất nước</label><input type="text" id="rLocation" placeholder="Mumbai, India"></div>
-              <div class="field full"><label>Tóm tắt chuyên môn</label><textarea id="rSummary" rows="3" placeholder="2-3 lines about your experience and strengths"></textarea></div>
+              <div class="field"><label>Tên đầy đủ</label><input type="text" id="rName" placeholder="Nguyễn Văn An"></div>
+              <div class="field"><label>Chức danh</label><input type="text" id="rTitle" placeholder="Quản lý dự án"></div>
+              <div class="field"><label>E-mail</label><input type="email" id="rEmail" placeholder="an@example.com"></div>
+              <div class="field"><label>Điện thoại</label><input type="tel" id="rPhone" placeholder="0912 345 678"></div>
+              <div class="field full"><label>Thành phố, đất nước</label><input type="text" id="rLocation" placeholder="Hà Nội, Việt Nam"></div>
+              <div class="field full"><label>Tóm tắt chuyên môn</label><textarea id="rSummary" rows="3" placeholder="2-3 dòng về kinh nghiệm và điểm mạnh của bạn"></textarea></div>
             </div>
           </div>
 
@@ -90,7 +90,7 @@
 
           <div class="form-section">
             <h4>Kỹ năng</h4>
-            <div class="field"><input type="text" id="rSkills" placeholder="Comma separated: Excel, SEO, Copywriting"></div>
+            <div class="field"><input type="text" id="rSkills" placeholder="Phân tách bằng dấu phẩy: Excel, SEO, Viết nội dung"></div>
           </div>
 
           <div class="btn-row">
@@ -137,7 +137,7 @@
   <div class="wrap cols">
     <div>© 2026 QYZERA. Mọi công cụ luôn miễn phí mãi mãi.</div>
     <div class="related">
-      <a href="/about/">Giới thiệu</a><a href="/privacy/">Quyền riêng tư</a><a href="/terms/">Điều khoản</a><a href="/contact/">Liên hệ</a>
+      <a href="/vi/about/">Giới thiệu</a><a href="/vi/privacy/">Quyền riêng tư</a><a href="/vi/terms/">Điều khoản</a><a href="/vi/contact/">Liên hệ</a>
     </div>
   </div>
 </footer>
@@ -153,10 +153,10 @@
 
   function buildDescEditor(it) {
     var w = document.createElement('div'); w.className = 'field';
-    var l = document.createElement('label'); l.textContent = 'Key points (one per line)';
+    var l = document.createElement('label'); l.textContent = 'Điểm chính (mỗi dòng một ý)';
     var ta = document.createElement('textarea'); ta.rows = 3;
     ta.value = it.desc || '';
-    ta.placeholder = 'Led a 5-person team\nGrew organic traffic 40%';
+    ta.placeholder = 'Dẫn dắt đội nhóm 5 người\nTăng 40% lưu lượng tự nhiên';
     ta.addEventListener('input', function () { it.desc = ta.value; renderPreview(); });
     w.appendChild(l); w.appendChild(ta);
     return w;
@@ -180,17 +180,17 @@
     var row2 = document.createElement('div'); row2.className = 'row';
     if (kind === 'exp') {
       row1.appendChild(field('Chức danh', 'role', it.role, 'Quản lý marketing'));
-      row1.appendChild(field('Company', 'org', it.org, 'Acme Corp'));
-      row2.appendChild(field('From', 'start', it.start, 'Jan 2022'));
-      row2.appendChild(field('To', 'end', it.end, 'Present'));
+      row1.appendChild(field('Công ty', 'org', it.org, 'Công ty ABC'));
+      row2.appendChild(field('Từ', 'start', it.start, 'T1 2022'));
+      row2.appendChild(field('Đến', 'end', it.end, 'nay'));
     } else {
-      row1.appendChild(field('Degree', 'degree', it.degree, 'Cử nhân Công nghệ thông tin'));
+      row1.appendChild(field('Chuyên ngành', 'degree', it.degree, 'Cử nhân Công nghệ thông tin'));
       row1.appendChild(field('Trường / Đại học', 'school', it.school, 'Đại học Tổng hợp'));
-      row2.appendChild(field('From', 'start', it.start, '2019'));
-      row2.appendChild(field('To', 'end', it.end, '2023'));
+      row2.appendChild(field('Từ', 'start', it.start, '2019'));
+      row2.appendChild(field('Đến', 'end', it.end, '2023'));
     }
     var del = document.createElement('button');
-    del.className = 'minibtn del'; del.type = 'button'; del.textContent = 'Remove';
+    del.className = 'minibtn del'; del.type = 'button'; del.textContent = 'Xóa';
     del.addEventListener('click', function () {
       list.splice(idx, 1);
       renderEditors(kind);
@@ -269,7 +269,7 @@
       FWT.setStatus($('status'), 'Thêm tên của bạn trước rồi mới tải PDF.', 'err');
       return;
     }
-    FWT.setStatus($('status'), 'Preparing your PDF\u2026', 'info');
+    FWT.setStatus($('status'), 'Đang chuẩn bị PDF\u2026', 'info');
     var paper = $('resumePaper');
     var fname = ($('rName').value.trim() || 'resume').replace(/\s+/g, '-').toLowerCase() + '-resume.pdf';
     function canvasIsBlank(cv) {

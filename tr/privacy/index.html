@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gizlilik Politikası — QYZERA</title>
+<meta name="description" content="Dosyalarınız cihazınızdan asla çıkmaz. Hesap yok, izleme yok: QYZERA'da gizlilik böyle çalışır.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://qyzera.pages.dev/tr/privacy/">
+<link rel="stylesheet" href="/assets/css/main.css?v=38">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap"><a class="logo" href="/tr/"><span class="mark">Q</span>QYZERA</a></div>
+</header>
+<main class="wrap section" style="max-width:720px">
+  <p>Son güncelleme: 26 Aralık 2026</p>
+  <h2>Kısaca</h2>
+  <p>Dosyalarınız cihazınızdan asla çıkmaz. Hesabımız yok, dolayısıyla hesap verisi de yok. İşlediğiniz dosyaları görmüyor, saklamıyor ve almıyoruz. Tarayıcı sekmesini kapattığınızda her şey silinir.</p>
+  <h2>İşlediğiniz dosyalar</h2>
+  <p>Tüm QYZERA araçları tarayıcıda çalışır. Dosyayı dönüştürürken, sıkıştırırken, birleştirirken ya da düzenlerken işleme kendi cihazınızda olur. Hiçbir dosya bu site üzerinden bize ya da üçüncü taraflara gönderilmez.</p>
+  <h2>Toplamadıklarımız</h2>
+  <p>İsim, e-posta adresi, telefon numarası, ödeme bilgisi ya da dosyalarınızın içeriğini toplamıyoruz. Burada hesap ve giriş yok, bu site sizi izlemek için çerez de kurmuyor.</p>
+  <h2>Reklamlar</h2>
+  <p>Bu site reklamlarla finanse edilir. Reklam ortaklarımız reklam gösterebilir ve — çoğu sitede olduğu gibi — reklamlarını ölçmek ve geliştirmek için çerez ya da benzer teknolojiler kullanabilir. Bu ortaklar kendi gizlilik politikalarına uyar. Kişiselleştirilmiş reklam genellikle tarayıcı ya da reklam ağı ayarlarından kapatılabilir.</p>
+  <h2>Sunucu kayıtları</h2>
+  <p>Neredeyse her sitede olduğu gibi barındırma sağlayıcımız güvenlik ve güvenilirlik için teknik kayıtlar tutabilir (örneğin IP adresi, sayfa görüntülemeleri). Biz bunlara kişisel veri eklemiyor ve ziyaretçi profili oluşturmuyoruz.</p>
+  <h2>Çocuklar</h2>
+  <p>Bu genel amaçlı bir araç sitesidir; kimsenin, çocuklar dâhil, kişisel verisini bilerek toplamıyoruz.</p>
+  <h2>Bu politikanın değişmesi</h2>
+  <p>Politika değişirse bu belgeyi yeni tarihle güncelleriz.</p>
+</main>
+<footer class="site-footer"><div class="wrap cols"><div>&copy; 2026 QYZERA.</div><div class="related"><a href="/tr/privacy/">Gizlilik</a><a href="/tr/terms/">Kullanım koşulları</a><a href="/tr/contact/">İletişim</a></div></div></footer>
+<script id="qyzera-prefetch">
+(function () {
+  var conn = navigator.connection || {};
+  if (conn.saveData) return;
+  var done = {};
+  function warm(u) {
+    if (done[u]) return; done[u] = 1;
+    try { fetch(u, { credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+  }
+  var links = document.querySelectorAll('a[href]');
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || a.target === '_blank') return;
+      if (!/^(https?:\/\/qyzera\.pages\.dev\/|\/)/.test(a.href)) return;
+      if (a.href.indexOf('#') !== -1 && a.pathname === location.pathname) return;
+      a.addEventListener('pointerenter', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('touchstart', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('mousedown', function () { warm(a.href); }, { passive: true });
+    })(links[i]);
+  }
+})();
+</script>
+</body>
+</html>

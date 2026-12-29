@@ -116,7 +116,7 @@
   <div class="wrap cols">
     <div>© 2026 QYZERA. 모든 도구는 영원히 무료입니다.</div>
     <div class="related">
-      <a href="/about/">회사 소개</a><a href="/privacy/">개인정보 보호</a><a href="/terms/">약관</a><a href="/contact/">문의</a>
+      <a href="/ko/about/">회사 소개</a><a href="/ko/privacy/">개인정보 보호</a><a href="/ko/terms/">약관</a><a href="/ko/contact/">문의</a>
     </div>
   </div>
 </footer>
@@ -126,15 +126,16 @@
 (function () {
   'use strict';
   var SIZES = [
-    { id: 'us',      name: '미국 여권 / 비자',   wmm: 50.8, hmm: 50.8, note: '2 x 2 inch' },
-    { id: 'eu',      name: 'EU / 셴겐 비자',   wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'in',      name: '인도 여권 / OCI', wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'uk',      name: '영국 여권',          wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'ca',      name: '캐나다 여권',      wmm: 50,   hmm: 70,   note: '50 x 70 mm' },
-    { id: 'cn',      name: '중국 비자',           wmm: 33,   hmm: 48,   note: '33 x 48 mm' },
-    { id: 'jp',      name: '일본 여권',       wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'au',      name: '호주 여권',   wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'square',  name: '정사각형 프로필 사진', wmm: 35,   hmm: 35,   note: '1 x 1 ratio' }
+    { id: 'kr', name: '한국 여권 / 비자', wmm: 35, hmm: 45, note: '35 x 45 mm' },,
+    { id: 'us',      name: '미국 여권 / 비자',   wmm: 50.8, hmm: 50.8, note: '2 x 2 인치' },,
+    { id: 'eu',      name: 'EU / 셴겐 비자',   wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'in',      name: '인도 여권 / OCI', wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'uk',      name: '영국 여권',          wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'ca',      name: '캐나다 여권',      wmm: 50,   hmm: 70,   note: '50 x 70 mm' },,
+    { id: 'cn',      name: '중국 비자',           wmm: 33,   hmm: 48,   note: '33 x 48 mm' },,
+    { id: 'jp',      name: '일본 여권',       wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'au',      name: '호주 여권',   wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'square',  name: '정사각형 프로필 사진', wmm: 35,   hmm: 35,   note: '1 x 1 비율' },
   ];
   var DPI = 300;
 
@@ -150,7 +151,7 @@
   var cropLabel = document.getElementById('cropLabel');
 
   var bmp = null;          // ImageBitmap of the source photo
-  var cur = SIZES[1];      // selected size
+  var cur = SIZES[0];      // selected size
   var crop = { x: 0, y: 0, w: 100, h: 100 };  // in source pixels
   var drag = null;
   var DISPLAY = 300;       // max displayed canvas dimension

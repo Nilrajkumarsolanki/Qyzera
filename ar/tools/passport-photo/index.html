@@ -126,15 +126,16 @@
 (function () {
   'use strict';
   var SIZES = [
-    { id: 'us',      name: 'جواز أمريكا / تأشيرة',   wmm: 50.8, hmm: 50.8, note: '2 x 2 inch' },
-    { id: 'eu',      name: 'تأشيرة الاتحاد الأوروبي / شنغن',   wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'in',      name: 'جواز الهند / OCI', wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'uk',      name: 'جواز بريطانيا',          wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'ca',      name: 'جواز كندا',      wmm: 50,   hmm: 70,   note: '50 x 70 mm' },
-    { id: 'cn',      name: 'تأشيرة الصين',           wmm: 33,   hmm: 48,   note: '33 x 48 mm' },
-    { id: 'jp',      name: 'جواز اليابان',       wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'au',      name: 'جواز أستراليا',   wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'square',  name: 'صورة مربعة للملف الشخصي', wmm: 35,   hmm: 35,   note: '1 x 1 ratio' }
+    { id: 'sa', name: 'جواز السفر السعودي', wmm: 35, hmm: 45, note: '35 x 45 ملم' },,
+    { id: 'us',      name: 'جواز أمريكا / تأشيرة',   wmm: 50.8, hmm: 50.8, note: '2 x 2 بوصة' },,
+    { id: 'eu',      name: 'تأشيرة الاتحاد الأوروبي / شنغن',   wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'in',      name: 'جواز الهند / OCI', wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'uk',      name: 'جواز بريطانيا',          wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'ca',      name: 'جواز كندا',      wmm: 50,   hmm: 70,   note: '50 x 70 mm' },,
+    { id: 'cn',      name: 'تأشيرة الصين',           wmm: 33,   hmm: 48,   note: '33 x 48 mm' },,
+    { id: 'jp',      name: 'جواز اليابان',       wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'au',      name: 'جواز أستراليا',   wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'square',  name: 'صورة مربعة للملف الشخصي', wmm: 35,   hmm: 35,   note: '1 x 1 نسبة' },
   ];
   var DPI = 300;
 
@@ -150,7 +151,7 @@
   var cropLabel = document.getElementById('cropLabel');
 
   var bmp = null;          // ImageBitmap of the source photo
-  var cur = SIZES[1];      // selected size
+  var cur = SIZES[0];      // selected size
   var crop = { x: 0, y: 0, w: 100, h: 100 };  // in source pixels
   var drag = null;
   var DISPLAY = 300;       // max displayed canvas dimension

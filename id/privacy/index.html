@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kebijakan Privasi — QYZERA</title>
+<meta name="description" content="Berkas Anda tidak pernah meninggalkan perangkat Anda. Tanpa akun dan tanpa pelacakan: begitulah privasi bekerja di QYZERA.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://qyzera.pages.dev/id/privacy/">
+<link rel="stylesheet" href="/assets/css/main.css?v=38">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap"><a class="logo" href="/id/"><span class="mark">Q</span>QYZERA</a></div>
+</header>
+<main class="wrap section" style="max-width:720px">
+  <p>Terakhir diperbarui: 26 Desember 2026</p>
+  <h2>Ringkasnya</h2>
+  <p>Berkas Anda tidak pernah meninggalkan perangkat Anda. Kami tidak punya akun, jadi tidak ada data akun. Berkas yang Anda proses tidak kami lihat, tidak kami simpan, dan tidak kami terima. Tutup tab browser, dan semuanya terhapus.</p>
+  <h2>Berkas yang Anda proses</h2>
+  <p>Semua alat QYZERA berjalan di browser. Saat mengonversi, memampatkan, menggabungkan, atau mengedit berkas, pemrosesan terjadi di perangkat Anda sendiri. Tidak ada berkas yang dikirim ke kami atau pihak ketiga melalui situs ini.</p>
+  <h2>Yang tidak kami kumpulkan</h2>
+  <p>Kami tidak mengumpulkan nama, alamat email, nomor telepon, data pembayaran, atau isi berkas Anda. Tidak ada akun dan tidak ada login di sini, dan situs ini tidak memasang cookie untuk melacak Anda.</p>
+  <h2>Iklan</h2>
+  <p>Situs ini dibiayai iklan. Mitra iklan kami dapat menampilkan iklan dan menggunakan — seperti kebanyakan situs — cookie atau teknologi serupa untuk mengukur dan memperbaiki iklan mereka. Mitra-mitra ini mengikuti kebijakan privasi mereka sendiri. Iklan yang dipersonalisasi biasanya bisa dimatikan lewat pengaturan browser atau jaringan iklan Anda.</p>
+  <h2>Log server</h2>
+  <p>Seperti di hampir semua situs, penyedia hosting kami dapat menyimpan log teknis (misalnya alamat IP, tampilan halaman) demi keamanan dan keandalan. Kami tidak menambahkan data pribadi ke dalamnya dan tidak membangun profil pengunjung.</p>
+  <h2>Anak-anak</h2>
+  <p>Ini situs alat untuk keperluan umum; kami tidak dengan sengaja mengumpulkan data pribadi dari siapa pun, termasuk anak-anak.</p>
+  <h2>Perubahan kebijakan ini</h2>
+  <p>Jika kebijakan ini berubah, kami memperbarui dokumen ini dengan tanggal baru.</p>
+</main>
+<footer class="site-footer"><div class="wrap cols"><div>&copy; 2026 QYZERA.</div><div class="related"><a href="/id/privacy/">Privasi</a><a href="/id/terms/">Ketentuan penggunaan</a><a href="/id/contact/">Kontak</a></div></div></footer>
+<script id="qyzera-prefetch">
+(function () {
+  var conn = navigator.connection || {};
+  if (conn.saveData) return;
+  var done = {};
+  function warm(u) {
+    if (done[u]) return; done[u] = 1;
+    try { fetch(u, { credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+  }
+  var links = document.querySelectorAll('a[href]');
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || a.target === '_blank') return;
+      if (!/^(https?:\/\/qyzera\.pages\.dev\/|\/)/.test(a.href)) return;
+      if (a.href.indexOf('#') !== -1 && a.pathname === location.pathname) return;
+      a.addEventListener('pointerenter', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('touchstart', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('mousedown', function () { warm(a.href); }, { passive: true });
+    })(links[i]);
+  }
+})();
+</script>
+</body>
+</html>

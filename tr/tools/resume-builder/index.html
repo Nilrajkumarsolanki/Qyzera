@@ -69,12 +69,12 @@
           <div class="form-section">
             <h4>Bilgileriniz</h4>
             <div class="form-grid">
-              <div class="field"><label>Ad Soyad</label><input type="text" id="rName" placeholder="Priya Sharma"></div>
-              <div class="field"><label>İş unvanı</label><input type="text" id="rTitle" placeholder="Marketing Manager"></div>
-              <div class="field"><label>E-posta</label><input type="email" id="rEmail" placeholder="you@email.com"></div>
-              <div class="field"><label>Telefon</label><input type="tel" id="rPhone" placeholder="+1 555 000 1234"></div>
-              <div class="field full"><label>Şehir, ülke</label><input type="text" id="rLocation" placeholder="Mumbai, India"></div>
-              <div class="field full"><label>Profesyonel özet</label><textarea id="rSummary" rows="3" placeholder="2-3 lines about your experience and strengths"></textarea></div>
+              <div class="field"><label>Ad Soyad</label><input type="text" id="rName" placeholder="Ahmet Yılmaz"></div>
+              <div class="field"><label>İş unvanı</label><input type="text" id="rTitle" placeholder="Proje Yöneticisi"></div>
+              <div class="field"><label>E-posta</label><input type="email" id="rEmail" placeholder="ahmet@ornek.com"></div>
+              <div class="field"><label>Telefon</label><input type="tel" id="rPhone" placeholder="0532 123 45 67"></div>
+              <div class="field full"><label>Şehir, ülke</label><input type="text" id="rLocation" placeholder="İstanbul, Türkiye"></div>
+              <div class="field full"><label>Profesyonel özet</label><textarea id="rSummary" rows="3" placeholder="Deneyiminiz ve güçlü yönleriniz hakkında 2-3 satır"></textarea></div>
             </div>
           </div>
 
@@ -90,7 +90,7 @@
 
           <div class="form-section">
             <h4>Yetenekler</h4>
-            <div class="field"><input type="text" id="rSkills" placeholder="Comma separated: Excel, SEO, Copywriting"></div>
+            <div class="field"><input type="text" id="rSkills" placeholder="Virgülle ayırın: Excel, SEO, Metin yazarlığı"></div>
           </div>
 
           <div class="btn-row">
@@ -137,7 +137,7 @@
   <div class="wrap cols">
     <div>© 2026 QYZERA. Her araç sonsuza dek ücretsiz kalır.</div>
     <div class="related">
-      <a href="/about/">Hakkımızda</a><a href="/privacy/">Gizlilik</a><a href="/terms/">Şartlar</a><a href="/contact/">İletişim</a>
+      <a href="/tr/about/">Hakkımızda</a><a href="/tr/privacy/">Gizlilik</a><a href="/tr/terms/">Şartlar</a><a href="/tr/contact/">İletişim</a>
     </div>
   </div>
 </footer>
@@ -153,10 +153,10 @@
 
   function buildDescEditor(it) {
     var w = document.createElement('div'); w.className = 'field';
-    var l = document.createElement('label'); l.textContent = 'Key points (one per line)';
+    var l = document.createElement('label'); l.textContent = 'Önemli noktalar (her satıra bir)';
     var ta = document.createElement('textarea'); ta.rows = 3;
     ta.value = it.desc || '';
-    ta.placeholder = 'Led a 5-person team\nGrew organic traffic 40%';
+    ta.placeholder = '5 kişilik ekibi yönetti\nOrganik trafik %40 arttı';
     ta.addEventListener('input', function () { it.desc = ta.value; renderPreview(); });
     w.appendChild(l); w.appendChild(ta);
     return w;
@@ -180,17 +180,17 @@
     var row2 = document.createElement('div'); row2.className = 'row';
     if (kind === 'exp') {
       row1.appendChild(field('İş unvanı', 'role', it.role, 'Pazarlama müdürü'));
-      row1.appendChild(field('Company', 'org', it.org, 'Acme Corp'));
-      row2.appendChild(field('From', 'start', it.start, 'Jan 2022'));
-      row2.appendChild(field('To', 'end', it.end, 'Present'));
+      row1.appendChild(field('Şirket', 'org', it.org, 'ABC Şirketi'));
+      row2.appendChild(field('Başlangıç', 'start', it.start, 'Oca 2022'));
+      row2.appendChild(field('Bitiş', 'end', it.end, 'Halen'));
     } else {
-      row1.appendChild(field('Degree', 'degree', it.degree, 'Bilgisayar Mühendisliği'));
+      row1.appendChild(field('Bölüm', 'degree', it.degree, 'Bilgisayar Mühendisliği'));
       row1.appendChild(field('Okul / Üniversite', 'school', it.school, 'Devlet Üniversitesi'));
-      row2.appendChild(field('From', 'start', it.start, '2019'));
-      row2.appendChild(field('To', 'end', it.end, '2023'));
+      row2.appendChild(field('Başlangıç', 'start', it.start, '2019'));
+      row2.appendChild(field('Bitiş', 'end', it.end, '2023'));
     }
     var del = document.createElement('button');
-    del.className = 'minibtn del'; del.type = 'button'; del.textContent = 'Remove';
+    del.className = 'minibtn del'; del.type = 'button'; del.textContent = 'Kaldır';
     del.addEventListener('click', function () {
       list.splice(idx, 1);
       renderEditors(kind);
@@ -269,7 +269,7 @@
       FWT.setStatus($('status'), 'Önce adınızı ekleyin, sonra PDF\'i indirin.', 'err');
       return;
     }
-    FWT.setStatus($('status'), 'Preparing your PDF\u2026', 'info');
+    FWT.setStatus($('status'), 'PDF hazırlanıyor\u2026', 'info');
     var paper = $('resumePaper');
     var fname = ($('rName').value.trim() || 'resume').replace(/\s+/g, '-').toLowerCase() + '-resume.pdf';
     function canvasIsBlank(cv) {

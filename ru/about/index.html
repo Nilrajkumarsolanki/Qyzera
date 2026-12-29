@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>О QYZERA — Бесплатные инструменты, которые уважают вашу приватность</title>
+<meta name="description" content="QYZERA — набор бесплатных инструментов для браузера. Без аккаунта, без загрузки на сервер, без водяных знаков: всё работает на вашем устройстве.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://qyzera.pages.dev/ru/about/">
+<link rel="stylesheet" href="/assets/css/main.css?v=38">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap"><a class="logo" href="/ru/"><span class="mark">Q</span>QYZERA</a></div>
+</header>
+<main class="wrap section" style="max-width:720px">
+  <p>QYZERA появился по одной причине: повседневные инструменты не должны прятаться за аккаунтами, платными стенами и водяными знаками. Большинство сайтов с «бесплатными инструментами» после одной-двух задач просят завести аккаунт, оформить подписку или ставят водяной знак на ваш файл. Мы считаем такую сделку нечестной и построили правильную.</p>
+  <h2>Как работают инструменты</h2>
+  <p>Каждый инструмент на сайте полностью работает в вашем браузере. Когда вы конвертируете JPG в PDF или сжимаете изображение, обработка происходит на вашем собственном устройстве, на JavaScript. Ваши файлы никогда не попадают на наши серверы, потому что файловых серверов просто нет. Закройте вкладку — и всё исчезнет.</p>
+  <h2>Как сайт остаётся бесплатным</h2>
+  <p>Реклама покрывает расходы на хостинг. Это вся бизнес-модель: инструментами пользуются бесплатно, реклама держит сайт на плаву, а файлы никогда не передаются и не продаются, потому что мы их никогда не получаем.</p>
+  <h2>Наше обещание</h2>
+  <ol class="steps">
+    <li>Каждый инструмент бесплатный — без дневных лимитов, регистрации и водяных знаков.</li>
+    <li>Ваши файлы никогда не покидают ваше устройство.</li>
+    <li>Телефон, ноутбук или компьютер — инструменты работают везде одинаково.</li>
+  </ol>
+  <p class="related" style="margin-top:24px"><a href="/ru/">Посмотреть все бесплатные инструменты</a></p>
+</main>
+<footer class="site-footer"><div class="wrap cols"><div>&copy; 2026 QYZERA.</div><div class="related"><a href="/ru/privacy/">Конфиденциальность</a><a href="/ru/terms/">Условия использования</a><a href="/ru/contact/">Контакты</a></div></div></footer>
+<script id="qyzera-prefetch">
+(function () {
+  var conn = navigator.connection || {};
+  if (conn.saveData) return;
+  var done = {};
+  function warm(u) {
+    if (done[u]) return; done[u] = 1;
+    try { fetch(u, { credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+  }
+  var links = document.querySelectorAll('a[href]');
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || a.target === '_blank') return;
+      if (!/^(https?:\/\/qyzera\.pages\.dev\/|\/)/.test(a.href)) return;
+      if (a.href.indexOf('#') !== -1 && a.pathname === location.pathname) return;
+      a.addEventListener('pointerenter', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('touchstart', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('mousedown', function () { warm(a.href); }, { passive: true });
+    })(links[i]);
+  }
+})();
+</script>
+</body>
+</html>

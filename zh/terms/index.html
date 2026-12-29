@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>使用条款 — QYZERA</title>
+<meta name="description" content="使用 QYZERA 免费工具的条款：没有账号，你的文件始终留在你自己的设备上。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://qyzera.pages.dev/zh/terms/">
+<link rel="stylesheet" href="/assets/css/main.css?v=38">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap"><a class="logo" href="/zh/"><span class="mark">Q</span>QYZERA</a></div>
+</header>
+<main class="wrap section" style="max-width:720px">
+  <p>最后更新：2026 年 12 月 26 日</p>
+  <h2>工具的使用</h2>
+  <p>QYZERA 提供免费的浏览器工具。想用多少次都可以，用于个人或工作事务。不需要注册账号。</p>
+  <h2>你的文件</h2>
+  <p>你对自己处理的文件拥有全部权利。处理在你的浏览器里进行，因此本网站不会获得对你文件或其内容的任何权利，也不存储任何东西。</p>
+  <h2>可接受的使用</h2>
+  <p>请不要用这些工具做违法的事，不要处理你没有权利处理的文件，也不要干扰网站的正常运行。自动化滥用可能会被托管服务商通过限流加以限制。</p>
+  <h2>不提供担保</h2>
+  <p>这些工具免费提供、"按原样"使用。我们用心让每个工具都正确可靠，但无法保证结果完全没有错误，也无法保证服务永不中断。在进行重要的转换或编辑之前，请自己保存一份重要文件的副本。</p>
+  <h2>责任限制</h2>
+  <p>在法律允许的范围内，QYZERA 对因使用本网站或其工具而产生的损害不承担责任。</p>
+  <h2>变更</h2>
+  <p>这些条款可能会不时更新。最新版本始终在本页面。</p>
+</main>
+<footer class="site-footer"><div class="wrap cols"><div>&copy; 2026 QYZERA.</div><div class="related"><a href="/zh/privacy/">隐私政策</a><a href="/zh/terms/">使用条款</a><a href="/zh/contact/">联系我们</a></div></div></footer>
+<script id="qyzera-prefetch">
+(function () {
+  var conn = navigator.connection || {};
+  if (conn.saveData) return;
+  var done = {};
+  function warm(u) {
+    if (done[u]) return; done[u] = 1;
+    try { fetch(u, { credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+  }
+  var links = document.querySelectorAll('a[href]');
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || a.target === '_blank') return;
+      if (!/^(https?:\/\/qyzera\.pages\.dev\/|\/)/.test(a.href)) return;
+      if (a.href.indexOf('#') !== -1 && a.pathname === location.pathname) return;
+      a.addEventListener('pointerenter', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('touchstart', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('mousedown', function () { warm(a.href); }, { passive: true });
+    })(links[i]);
+  }
+})();
+</script>
+</body>
+</html>

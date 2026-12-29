@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — QYZERA</title>
+<meta name="description" content="Comment contacter l'équipe de QYZERA et réponses rapides aux questions les plus fréquentes.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://qyzera.pages.dev/fr/contact/">
+<link rel="stylesheet" href="/assets/css/main.css?v=38">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap"><a class="logo" href="/fr/"><span class="mark">Q</span>QYZERA</a></div>
+</header>
+<main class="wrap section" style="max-width:720px">
+  <p>QYZERA est un site indépendant et modeste d'outils gratuits. Le moyen le plus rapide d'obtenir une réponse — sur le fonctionnement d'un outil, les règles de confidentialité ou les tailles de fichiers possibles — reste la FAQ au bas de chaque page d'outil.</p>
+  <h2>Questions déjà traitées ici</h2>
+  <ol class="steps">
+    <li><strong>Les outils sont-ils vraiment gratuits ?</strong> Oui, tous — sans limites ni filigranes.</li>
+    <li><strong>Où vont mes fichiers ?</strong> Nulle part. Le traitement se fait dans votre navigateur.</li>
+    <li><strong>Y a-t-il une limite de taille ?</strong> Dans la plupart des navigateurs, environ 50 Mo par fichier, car le traitement a lieu sur votre appareil.</li>
+  </ol>
+  <p>Vous préférez parler à une personne ? Écrivez à <a href="mailto:solankinilrajlalitbhai@gmail.com">solankinilrajlalitbhai@gmail.com</a>, nous répondons en général sous un jour.</p>
+  <p>Pour les questions de confidentialité ou légales, consultez notre <a href="/fr/privacy/">Politique de confidentialité</a> et les <a href="/fr/terms/">Conditions d'utilisation</a> — tout y est expliqué en détail.</p>
+</main>
+<footer class="site-footer"><div class="wrap cols"><div>&copy; 2026 QYZERA.</div><div class="related"><a href="/fr/privacy/">Confidentialité</a><a href="/fr/terms/">Conditions d'utilisation</a><a href="/fr/contact/">Contact</a></div></div></footer>
+<script id="qyzera-prefetch">
+(function () {
+  var conn = navigator.connection || {};
+  if (conn.saveData) return;
+  var done = {};
+  function warm(u) {
+    if (done[u]) return; done[u] = 1;
+    try { fetch(u, { credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+  }
+  var links = document.querySelectorAll('a[href]');
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || a.target === '_blank') return;
+      if (!/^(https?:\/\/qyzera\.pages\.dev\/|\/)/.test(a.href)) return;
+      if (a.href.indexOf('#') !== -1 && a.pathname === location.pathname) return;
+      a.addEventListener('pointerenter', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('touchstart', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('mousedown', function () { warm(a.href); }, { passive: true });
+    })(links[i]);
+  }
+})();
+</script>
+</body>
+</html>

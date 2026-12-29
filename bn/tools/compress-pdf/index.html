@@ -177,15 +177,15 @@
 
   convertBtn.addEventListener('click', function () {
     if (!file) return;
-    convertBtn.disabled = true;
-    clearBtn.disabled = true;
-    resultBox.classList.remove('show');
     var targetSel = document.querySelector('input[name=target]:checked');
     targetKB = targetSel.value === 'custom' ? parseFloat(document.getElementById('customKB').value) : parseFloat(targetSel.value);
     if (!targetKB || targetKB < 5) {
       FWT.setStatus(statusEl, 'কমপক্ষে 5 KB-এর কাস্টম টার্গেট সাইজ দিন।', 'err');
       return;
     }
+    convertBtn.disabled = true;
+    clearBtn.disabled = true;
+    resultBox.classList.remove('show');
     var targetBytes = targetKB * 1024;
 
     if (file.size <= targetBytes) {

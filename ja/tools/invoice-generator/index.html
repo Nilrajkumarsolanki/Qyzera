@@ -49,14 +49,15 @@
   <div class="wrap">
     <div class="tool-panel" style="max-width:none">
       <div class="form-grid">
-        <div class="field full"><label>あなたのビジネス/お名前</label><input type="text" id="fromName" placeholder="Sharma Design Studio"></div>
-        <div class="field full"><label>あなたの住所/詳細</label><input type="text" id="fromDetails" placeholder="42 MG Road, Mumbai &#183; hello@studio.com"></div>
-        <div class="field"><label>請求先（クライアント）</label><input type="text" id="toName" placeholder="Acme Ltd"></div>
-        <div class="field"><label>クライアントの住所/詳細</label><input type="text" id="toDetails" placeholder="10 Park Ave, New York"></div>
+        <div class="field full"><label>あなたのビジネス/お名前</label><input type="text" id="fromName" placeholder="サンプル株式会社"></div>
+        <div class="field full"><label>あなたの住所/詳細</label><input type="text" id="fromDetails" placeholder="東京都港区1-2-3 &#183; hello@sample.co.jp"></div>
+        <div class="field"><label>請求先（クライアント）</label><input type="text" id="toName" placeholder="株式会社ABC"></div>
+        <div class="field"><label>クライアントの住所/詳細</label><input type="text" id="toDetails" placeholder="大阪市北区4-5-6"></div>
         <div class="field"><label>請求書番号</label><input type="text" id="invNo" placeholder="INV-001"></div>
         <div class="field"><label>通貨</label>
-          <select id="currency">
-            <option value="$|USD" selected>$ — 米ドル</option>
+          <select id="currency"><option selected value="¥|JPY">¥ — 日本円</option>
+            
+            <option value="$|USD">$ — 米ドル</option>
             <option value="€|EUR">€ — ユーロ</option>
             <option value="£|GBP">£ — 英国ポンド</option>
             <option value="₹|INR">₹ — インドルピー</option>
@@ -137,7 +138,7 @@
   <div class="wrap cols">
     <div>© 2026 QYZERA. すべてのツールは永久に無料です。</div>
     <div class="related">
-      <a href="/about/">私たちについて</a><a href="/privacy/">プライバシー</a><a href="/terms/">利用規約</a><a href="/contact/">お問い合わせ</a>
+      <a href="/ja/about/">私たちについて</a><a href="/ja/privacy/">プライバシー</a><a href="/ja/terms/">利用規約</a><a href="/ja/contact/">お問い合わせ</a>
     </div>
   </div>
 </footer>
@@ -154,7 +155,7 @@
   function money(n) {
     var parts = $('currency').value.split('|');
     var sym = parts[0];
-    return sym + Number(n || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return sym + Number(n || 0).toLocaleString(document.documentElement.lang || undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
   // jsPDF's built-in fonts have no rupee glyph, so the PDF gets "Rs." instead
   // of a broken character. Screen totals still show the real symbol.
@@ -188,7 +189,7 @@
     itemsWrap.textContent = '';
     var head = document.createElement('div');
     head.className = 'inv-line head';
-    head.innerHTML = '<span>Description</span><span>Qty</span><span>単価</span><span></span>';
+    head.innerHTML = '<span>品目</span><span>数量</span><span>単価</span><span></span>';
     itemsWrap.appendChild(head);
     items.forEach(function (_, i) { itemsWrap.appendChild(itemRow(i)); });
     refresh();
@@ -199,18 +200,19 @@
   function calc() {
     var sub = 0;
     items.forEach(function (it) { sub += (it.qty || 0) * (it.rate || 0); });
+    sub = Math.round(sub * 100) / 100;
     var pct = parseFloat($('taxPct').value);
     if (isNaN(pct)) pct = 0;
     pct = Math.min(99, Math.max(0, pct));
     var discPct = parseFloat($('discPct').value);
     if (isNaN(discPct)) discPct = 0;
     discPct = Math.min(99, Math.max(0, discPct));
-    var disc = sub * discPct / 100;
-    var tax = (sub - disc) * pct / 100;
-    var total = sub - disc + tax;
+    var disc = Math.round(sub * discPct / 100 * 100) / 100;
+    var tax = Math.round((sub - disc) * pct / 100 * 100) / 100;
+    var total = Math.round((sub - disc + tax) * 100) / 100;
     var paid = parseFloat($('paidAmt').value);
     if (isNaN(paid) || paid < 0) paid = 0;
-    return { sub: sub, tax: tax, total: total, pct: pct, disc: disc, discPct: discPct, paid: paid, balance: total - paid };
+    return { sub: sub, tax: tax, total: total, pct: pct, disc: disc, discPct: discPct, paid: paid, balance: Math.round((total - paid) * 100) / 100 };
   }
 
   function refresh() {
@@ -329,7 +331,7 @@
 
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(18);
-      doc.text('INVOICE', W - M, y, { align: 'right' });
+      doc.text('請求書', W - M, y, { align: 'right' });
       doc.setFontSize(11);
       doc.text(invNo, W - M, y + 7, { align: 'right' });
 

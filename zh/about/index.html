@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>关于 QYZERA — 尊重你隐私的免费工具</title>
+<meta name="description" content="QYZERA 是一套在浏览器里运行的免费工具。没有账号，没有上传，没有水印：一切都运行在你自己的设备上。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://qyzera.pages.dev/zh/about/">
+<link rel="stylesheet" href="/assets/css/main.css?v=38">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap"><a class="logo" href="/zh/"><span class="mark">Q</span>QYZERA</a></div>
+</header>
+<main class="wrap section" style="max-width:720px">
+  <p>QYZERA 因一个理由而生：日常用的工具不该藏在账号、付费墙或水印后面。大多数"免费工具"网站在你用了一两次之后就让你注册账号、购买订阅，或者在你的文件上盖上水印。我们认为这样的交易不对，所以做了一个对的。</p>
+  <h2>工具是怎么工作的</h2>
+  <p>这个网站上的每个工具都完全在你的浏览器里运行。当你把 JPG 转成 PDF 或压缩一张图片时，处理发生在你自己的设备上，用的是 JavaScript。你的文件永远不会到达我们的服务器，因为从一开始就不存在文件服务器。关掉标签页，一切就消失了。</p>
+  <h2>网站怎么保持免费</h2>
+  <p>广告支付托管费用。这就是全部的商业模式：免费使用工具，广告维持网站运转，而文件永远不会被分享或出售，因为我们从未收到过它们。</p>
+  <h2>我们的承诺</h2>
+  <ol class="steps">
+    <li>每个工具都免费——没有每日限额、没有注册、没有水印。</li>
+    <li>你的文件永远不会离开你的设备。</li>
+    <li>手机、笔记本还是台式机——工具在任何地方都一样工作。</li>
+  </ol>
+  <p class="related" style="margin-top:24px"><a href="/zh/">查看全部免费工具</a></p>
+</main>
+<footer class="site-footer"><div class="wrap cols"><div>&copy; 2026 QYZERA.</div><div class="related"><a href="/zh/privacy/">隐私政策</a><a href="/zh/terms/">使用条款</a><a href="/zh/contact/">联系我们</a></div></div></footer>
+<script id="qyzera-prefetch">
+(function () {
+  var conn = navigator.connection || {};
+  if (conn.saveData) return;
+  var done = {};
+  function warm(u) {
+    if (done[u]) return; done[u] = 1;
+    try { fetch(u, { credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+  }
+  var links = document.querySelectorAll('a[href]');
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || a.target === '_blank') return;
+      if (!/^(https?:\/\/qyzera\.pages\.dev\/|\/)/.test(a.href)) return;
+      if (a.href.indexOf('#') !== -1 && a.pathname === location.pathname) return;
+      a.addEventListener('pointerenter', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('touchstart', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('mousedown', function () { warm(a.href); }, { passive: true });
+    })(links[i]);
+  }
+})();
+</script>
+</body>
+</html>

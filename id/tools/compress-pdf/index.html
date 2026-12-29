@@ -114,7 +114,7 @@
   <div class="wrap cols">
     <div>© 2026 QYZERA. Setiap alat tetap gratis selamanya.</div>
     <div class="related">
-      <a href="/about/">Tentang</a><a href="/privacy/">Privasi</a><a href="/terms/">Ketentuan</a><a href="/contact/">Kontak</a>
+      <a href="/id/about/">Tentang</a><a href="/id/privacy/">Privasi</a><a href="/id/terms/">Ketentuan</a><a href="/id/contact/">Kontak</a>
     </div>
   </div>
 </footer>
@@ -177,15 +177,15 @@
 
   convertBtn.addEventListener('click', function () {
     if (!file) return;
-    convertBtn.disabled = true;
-    clearBtn.disabled = true;
-    resultBox.classList.remove('show');
     var targetSel = document.querySelector('input[name=target]:checked');
     targetKB = targetSel.value === 'custom' ? parseFloat(document.getElementById('customKB').value) : parseFloat(targetSel.value);
     if (!targetKB || targetKB < 5) {
       FWT.setStatus(statusEl, 'Masukkan ukuran target kustom minimal 5 KB.', 'err');
       return;
     }
+    convertBtn.disabled = true;
+    clearBtn.disabled = true;
+    resultBox.classList.remove('show');
     var targetBytes = targetKB * 1024;
 
     if (file.size <= targetBytes) {

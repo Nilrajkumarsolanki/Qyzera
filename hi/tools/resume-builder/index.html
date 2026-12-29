@@ -69,12 +69,12 @@
           <div class="form-section">
             <h4>आपका विवरण</h4>
             <div class="form-grid">
-              <div class="field"><label>पूरा नाम</label><input type="text" id="rName" placeholder="Priya Sharma"></div>
-              <div class="field"><label>नौकरी का शीर्षक</label><input type="text" id="rTitle" placeholder="Marketing Manager"></div>
-              <div class="field"><label>ईमेल</label><input type="email" id="rEmail" placeholder="you@email.com"></div>
-              <div class="field"><label>फ़ोन</label><input type="tel" id="rPhone" placeholder="+1 555 000 1234"></div>
-              <div class="field full"><label>शहर देश</label><input type="text" id="rLocation" placeholder="Mumbai, India"></div>
-              <div class="field full"><label>व्यावसायिक सारांश</label><textarea id="rSummary" rows="3" placeholder="2-3 lines about your experience and strengths"></textarea></div>
+              <div class="field"><label>पूरा नाम</label><input type="text" id="rName" placeholder="प्रिया शर्मा"></div>
+              <div class="field"><label>नौकरी का शीर्षक</label><input type="text" id="rTitle" placeholder="मार्केटिंग मैनेजर"></div>
+              <div class="field"><label>ईमेल</label><input type="email" id="rEmail" placeholder="priya@example.com"></div>
+              <div class="field"><label>फ़ोन</label><input type="tel" id="rPhone" placeholder="+91 98765 43210"></div>
+              <div class="field full"><label>शहर देश</label><input type="text" id="rLocation" placeholder="मुंबई, भारत"></div>
+              <div class="field full"><label>व्यावसायिक सारांश</label><textarea id="rSummary" rows="3" placeholder="अपने अनुभव और खूबियों के बारे में 2-3 लाइन"></textarea></div>
             </div>
           </div>
 
@@ -90,7 +90,7 @@
 
           <div class="form-section">
             <h4>कौशल</h4>
-            <div class="field"><input type="text" id="rSkills" placeholder="Comma separated: Excel, SEO, Copywriting"></div>
+            <div class="field"><input type="text" id="rSkills" placeholder="कॉमा से अलग: Excel, SEO, कॉपीराइटिंग"></div>
           </div>
 
           <div class="btn-row">
@@ -137,7 +137,7 @@
   <div class="wrap cols">
     <div>© 2026 QYZERA. हर टूल हमेशा मुफ़्त।</div>
     <div class="related">
-      <a href="/about/">हमारे बारे में</a><a href="/privacy/">गोपनीयता</a><a href="/terms/">शर्तें</a><a href="/contact/">संपर्क</a>
+      <a href="/hi/about/">हमारे बारे में</a><a href="/hi/privacy/">गोपनीयता</a><a href="/hi/terms/">शर्तें</a><a href="/hi/contact/">संपर्क</a>
     </div>
   </div>
 </footer>
@@ -153,10 +153,10 @@
 
   function buildDescEditor(it) {
     var w = document.createElement('div'); w.className = 'field';
-    var l = document.createElement('label'); l.textContent = 'Key points (one per line)';
+    var l = document.createElement('label'); l.textContent = 'मुख्य बातें (हर लाइन में एक)';
     var ta = document.createElement('textarea'); ta.rows = 3;
     ta.value = it.desc || '';
-    ta.placeholder = 'Led a 5-person team\nGrew organic traffic 40%';
+    ta.placeholder = '5 लोगों की टीम का नेतृत्व\nऑर्गेनिक ट्रैफिक 40% बढ़ाया';
     ta.addEventListener('input', function () { it.desc = ta.value; renderPreview(); });
     w.appendChild(l); w.appendChild(ta);
     return w;
@@ -180,17 +180,17 @@
     var row2 = document.createElement('div'); row2.className = 'row';
     if (kind === 'exp') {
       row1.appendChild(field('पद का नाम', 'role', it.role, 'मार्केटिंग मैनेजर'));
-      row1.appendChild(field('Company', 'org', it.org, 'Acme Corp'));
-      row2.appendChild(field('From', 'start', it.start, 'Jan 2022'));
-      row2.appendChild(field('To', 'end', it.end, 'Present'));
+      row1.appendChild(field('कंपनी', 'org', it.org, 'कंपनी ABC'));
+      row2.appendChild(field('से', 'start', it.start, 'जन 2022'));
+      row2.appendChild(field('तक', 'end', it.end, 'अभी'));
     } else {
-      row1.appendChild(field('Degree', 'degree', it.degree, 'B.Tech, कंप्यूटर साइंस'));
+      row1.appendChild(field('डिग्री', 'degree', it.degree, 'B.Tech, कंप्यूटर साइंस'));
       row1.appendChild(field('स्कूल / विश्वविद्यालय', 'school', it.school, 'स्टेट यूनिवर्सिटी'));
-      row2.appendChild(field('From', 'start', it.start, '2019'));
-      row2.appendChild(field('To', 'end', it.end, '2023'));
+      row2.appendChild(field('से', 'start', it.start, '2019'));
+      row2.appendChild(field('तक', 'end', it.end, '2023'));
     }
     var del = document.createElement('button');
-    del.className = 'minibtn del'; del.type = 'button'; del.textContent = 'Remove';
+    del.className = 'minibtn del'; del.type = 'button'; del.textContent = 'हटाएँ';
     del.addEventListener('click', function () {
       list.splice(idx, 1);
       renderEditors(kind);
@@ -269,7 +269,7 @@
       FWT.setStatus($('status'), 'पहले अपना नाम डालें, फिर PDF डाउनलोड करें।', 'err');
       return;
     }
-    FWT.setStatus($('status'), 'Preparing your PDF\u2026', 'info');
+    FWT.setStatus($('status'), 'PDF तैयार हो रहा है\u2026', 'info');
     var paper = $('resumePaper');
     var fname = ($('rName').value.trim() || 'resume').replace(/\s+/g, '-').toLowerCase() + '-resume.pdf';
     function canvasIsBlank(cv) {

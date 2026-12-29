@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Điều khoản sử dụng — QYZERA</title>
+<meta name="description" content="Điều khoản sử dụng các công cụ miễn phí của QYZERA: không tài khoản, tệp của bạn luôn ở lại thiết bị của bạn.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://qyzera.pages.dev/vi/terms/">
+<link rel="stylesheet" href="/assets/css/main.css?v=38">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap"><a class="logo" href="/vi/"><span class="mark">Q</span>QYZERA</a></div>
+</header>
+<main class="wrap section" style="max-width:720px">
+  <p>Cập nhật lần cuối: 26 tháng 12 năm 2026</p>
+  <h2>Sử dụng công cụ</h2>
+  <p>QYZERA cung cấp công cụ miễn phí chạy trên trình duyệt. Bạn có thể dùng bao nhiêu lần tùy thích, cho việc riêng hay công việc. Không cần tạo tài khoản.</p>
+  <h2>Tệp của bạn</h2>
+  <p>Bạn giữ toàn bộ quyền đối với các tệp mình xử lý. Việc xử lý diễn ra trong trình duyệt của bạn, nên trang này không có được bất kỳ quyền nào trên tệp hay nội dung của chúng, và không lưu giữ gì cả.</p>
+  <h2>Sử dụng hợp lệ</h2>
+  <p>Đừng dùng công cụ trái pháp luật hiện hành, đừng xử lý tệp mà bạn không có quyền, và đừng cản trở hoạt động của trang. Lạm dụng tự động có thể bị nhà cung cấp lưu trữ hạn chế bằng giới hạn tần suất.</p>
+  <h2>Không bảo hành</h2>
+  <p>Các công cụ được cung cấp miễn phí và "nguyên trạng". Chúng tôi chăm chút để mỗi công cụ đúng đắn và đáng tin, nhưng không thể đảm bảo kết quả hoàn toàn không lỗi hay dịch vụ luôn sẵn có. Hãy giữ bản sao riêng của các tệp quan trọng trước khi chuyển đổi hay chỉnh sửa quan trọng.</p>
+  <h2>Giới hạn trách nhiệm</h2>
+  <p>Trong phạm vi pháp luật cho phép, QYZERA không chịu trách nhiệm về thiệt hại phát sinh từ việc sử dụng trang hay công cụ của trang.</p>
+  <h2>Thay đổi</h2>
+  <p>Các điều khoản này thỉnh thoảng có thể được cập nhật. Phiên bản hiện hành luôn ở trên trang này.</p>
+</main>
+<footer class="site-footer"><div class="wrap cols"><div>&copy; 2026 QYZERA.</div><div class="related"><a href="/vi/privacy/">Quyền riêng tư</a><a href="/vi/terms/">Điều khoản sử dụng</a><a href="/vi/contact/">Liên hệ</a></div></div></footer>
+<script id="qyzera-prefetch">
+(function () {
+  var conn = navigator.connection || {};
+  if (conn.saveData) return;
+  var done = {};
+  function warm(u) {
+    if (done[u]) return; done[u] = 1;
+    try { fetch(u, { credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+  }
+  var links = document.querySelectorAll('a[href]');
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || a.target === '_blank') return;
+      if (!/^(https?:\/\/qyzera\.pages\.dev\/|\/)/.test(a.href)) return;
+      if (a.href.indexOf('#') !== -1 && a.pathname === location.pathname) return;
+      a.addEventListener('pointerenter', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('touchstart', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('mousedown', function () { warm(a.href); }, { passive: true });
+    })(links[i]);
+  }
+})();
+</script>
+</body>
+</html>

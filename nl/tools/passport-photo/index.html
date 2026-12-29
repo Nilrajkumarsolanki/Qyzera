@@ -116,7 +116,7 @@
   <div class="wrap cols">
     <div>© 2026 QYZERA. Elke tool blijft voor altijd gratis.</div>
     <div class="related">
-      <a href="/about/">Over ons</a><a href="/privacy/">Privacy</a><a href="/terms/">Voorwaarden</a><a href="/contact/">Contact</a>
+      <a href="/nl/about/">Over ons</a><a href="/nl/privacy/">Privacy</a><a href="/nl/terms/">Voorwaarden</a><a href="/nl/contact/">Contact</a>
     </div>
   </div>
 </footer>
@@ -126,15 +126,15 @@
 (function () {
   'use strict';
   var SIZES = [
-    { id: 'us',      name: 'VS-paspoort / visum',   wmm: 50.8, hmm: 50.8, note: '2 x 2 inch' },
-    { id: 'eu',      name: 'EU-/Schengenvisum',   wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'in',      name: 'Indisch paspoort / OCI', wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'uk',      name: 'Brits paspoort',          wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'ca',      name: 'Canadees paspoort',      wmm: 50,   hmm: 70,   note: '50 x 70 mm' },
-    { id: 'cn',      name: 'China-visum',           wmm: 33,   hmm: 48,   note: '33 x 48 mm' },
-    { id: 'jp',      name: 'Japans paspoort',       wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'au',      name: 'Australisch paspoort',   wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'square',  name: 'Vierkante profielfoto', wmm: 35,   hmm: 35,   note: '1 x 1 ratio' }
+    { id: 'eu',      name: 'EU-/Schengenvisum',   wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'us',      name: 'VS-paspoort / visum',   wmm: 50.8, hmm: 50.8, note: '2 x 2 inch' },,
+    { id: 'in',      name: 'Indisch paspoort / OCI', wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'uk',      name: 'Brits paspoort',          wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'ca',      name: 'Canadees paspoort',      wmm: 50,   hmm: 70,   note: '50 x 70 mm' },,
+    { id: 'cn',      name: 'China-visum',           wmm: 33,   hmm: 48,   note: '33 x 48 mm' },,
+    { id: 'jp',      name: 'Japans paspoort',       wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'au',      name: 'Australisch paspoort',   wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'square',  name: 'Vierkante profielfoto', wmm: 35,   hmm: 35,   note: '1 x 1 verhouding' },
   ];
   var DPI = 300;
 
@@ -150,7 +150,7 @@
   var cropLabel = document.getElementById('cropLabel');
 
   var bmp = null;          // ImageBitmap of the source photo
-  var cur = SIZES[1];      // selected size
+  var cur = SIZES[0];      // selected size
   var crop = { x: 0, y: 0, w: 100, h: 100 };  // in source pixels
   var drag = null;
   var DISPLAY = 300;       // max displayed canvas dimension

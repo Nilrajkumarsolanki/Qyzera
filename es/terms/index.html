@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Condiciones de uso — QYZERA</title>
+<meta name="description" content="Las condiciones para usar las herramientas gratuitas de QYZERA: sin cuentas, con tus archivos siempre en tu dispositivo.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://qyzera.pages.dev/es/terms/">
+<link rel="stylesheet" href="/assets/css/main.css?v=38">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap"><a class="logo" href="/es/"><span class="mark">Q</span>QYZERA</a></div>
+</header>
+<main class="wrap section" style="max-width:720px">
+  <p>Última actualización: 26 de diciembre de 2026</p>
+  <h2>Uso de las herramientas</h2>
+  <p>QYZERA ofrece herramientas gratuitas para el navegador. Puedes usarlas todas las veces que quieras, para tareas personales o profesionales. No hace falta crear una cuenta.</p>
+  <h2>Tus archivos</h2>
+  <p>Sobre los archivos que procesas tienes todos los derechos. El procesamiento ocurre en tu navegador, así que esta web no adquiere ningún derecho sobre tus archivos ni su contenido, y no guarda nada.</p>
+  <h2>Uso aceptable</h2>
+  <p>No uses las herramientas contra la ley vigente, no proceses archivos sobre los que no tengas derechos y no interrumpas el funcionamiento de la web. El abuso automatizado puede ser limitado por el proveedor de alojamiento mediante control de frecuencia.</p>
+  <h2>Sin garantía</h2>
+  <p>Las herramientas se ofrecen gratis y «tal cual». Trabajamos con esmero para que cada herramienta sea correcta y fiable, pero no podemos garantizar que los resultados estén totalmente libres de errores ni que el servicio esté disponible sin interrupciones. Guarda una copia propia de los archivos importantes antes de conversiones o ediciones importantes.</p>
+  <h2>Limitación de responsabilidad</h2>
+  <p>En la medida en que la ley lo permita, QYZERA no se responsabiliza de los daños derivados del uso de esta web o sus herramientas.</p>
+  <h2>Cambios</h2>
+  <p>Estas condiciones pueden actualizarse de vez en cuando. La versión vigente siempre está en esta página.</p>
+</main>
+<footer class="site-footer"><div class="wrap cols"><div>&copy; 2026 QYZERA.</div><div class="related"><a href="/es/privacy/">Privacidad</a><a href="/es/terms/">Condiciones de uso</a><a href="/es/contact/">Contacto</a></div></div></footer>
+<script id="qyzera-prefetch">
+(function () {
+  var conn = navigator.connection || {};
+  if (conn.saveData) return;
+  var done = {};
+  function warm(u) {
+    if (done[u]) return; done[u] = 1;
+    try { fetch(u, { credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+  }
+  var links = document.querySelectorAll('a[href]');
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || a.target === '_blank') return;
+      if (!/^(https?:\/\/qyzera\.pages\.dev\/|\/)/.test(a.href)) return;
+      if (a.href.indexOf('#') !== -1 && a.pathname === location.pathname) return;
+      a.addEventListener('pointerenter', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('touchstart', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('mousedown', function () { warm(a.href); }, { passive: true });
+    })(links[i]);
+  }
+})();
+</script>
+</body>
+</html>

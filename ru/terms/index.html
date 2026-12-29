@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Условия использования — QYZERA</title>
+<meta name="description" content="Условия использования бесплатных инструментов QYZERA: без аккаунтов, ваши файлы всегда остаются на вашем устройстве.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://qyzera.pages.dev/ru/terms/">
+<link rel="stylesheet" href="/assets/css/main.css?v=38">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap"><a class="logo" href="/ru/"><span class="mark">Q</span>QYZERA</a></div>
+</header>
+<main class="wrap section" style="max-width:720px">
+  <p>Последнее обновление: 26 декабря 2026 года</p>
+  <h2>Использование инструментов</h2>
+  <p>QYZERA предлагает бесплатные инструменты для браузера. Пользуйтесь ими сколько угодно часто, для личных и рабочих задач. Аккаунт не нужен.</p>
+  <h2>Ваши файлы</h2>
+  <p>На обрабатываемые вами файлы у вас все права. Обработка идёт в вашем браузере, поэтому сайт не приобретает никаких прав на ваши файлы и их содержимое и ничего не хранит.</p>
+  <h2>Допустимое использование</h2>
+  <p>Не используйте инструменты в нарушение закона, не обрабатывайте файлы, на которые у вас нет прав, и не мешайте работе сайта. Автоматизированные злоупотребления могут быть ограничены хостинг-провайдером лимитами запросов.</p>
+  <h2>Без гарантий</h2>
+  <p>Инструменты предоставляются бесплатно «как есть». Мы аккуратно работаем над тем, чтобы каждый инструмент был корректным и надёжным, но не можем гарантировать результаты полностью без ошибок и бесперебойную доступность сервиса. Перед важным преобразованием или редактированием сохраняйте собственную копию важных файлов.</p>
+  <h2>Ограничение ответственности</h2>
+  <p>В пределах, допускаемых законом, QYZERA не несёт ответственности за ущерб, возникший в связи с использованием сайта или его инструментов.</p>
+  <h2>Изменения</h2>
+  <p>Эти условия могут время от времени обновляться. Актуальная версия всегда на этой странице.</p>
+</main>
+<footer class="site-footer"><div class="wrap cols"><div>&copy; 2026 QYZERA.</div><div class="related"><a href="/ru/privacy/">Конфиденциальность</a><a href="/ru/terms/">Условия использования</a><a href="/ru/contact/">Контакты</a></div></div></footer>
+<script id="qyzera-prefetch">
+(function () {
+  var conn = navigator.connection || {};
+  if (conn.saveData) return;
+  var done = {};
+  function warm(u) {
+    if (done[u]) return; done[u] = 1;
+    try { fetch(u, { credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+  }
+  var links = document.querySelectorAll('a[href]');
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || a.target === '_blank') return;
+      if (!/^(https?:\/\/qyzera\.pages\.dev\/|\/)/.test(a.href)) return;
+      if (a.href.indexOf('#') !== -1 && a.pathname === location.pathname) return;
+      a.addEventListener('pointerenter', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('touchstart', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('mousedown', function () { warm(a.href); }, { passive: true });
+    })(links[i]);
+  }
+})();
+</script>
+</body>
+</html>

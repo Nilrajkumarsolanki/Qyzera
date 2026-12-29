@@ -49,10 +49,10 @@
   <div class="wrap">
     <div class="tool-panel" style="max-width:none">
       <div class="form-grid">
-        <div class="field full"><label>आपका व्यवसाय/नाम</label><input type="text" id="fromName" placeholder="Sharma Design Studio"></div>
-        <div class="field full"><label>आपका पता/विवरण</label><input type="text" id="fromDetails" placeholder="42 MG Road, Mumbai &#183; hello@studio.com"></div>
-        <div class="field"><label>(ग्राहक को) बिल</label><input type="text" id="toName" placeholder="Acme Ltd"></div>
-        <div class="field"><label>ग्राहक का पता/विवरण</label><input type="text" id="toDetails" placeholder="10 Park Ave, New York"></div>
+        <div class="field full"><label>आपका व्यवसाय/नाम</label><input type="text" id="fromName" placeholder="शर्मा डिज़ाइन स्टूडियो"></div>
+        <div class="field full"><label>आपका पता/विवरण</label><input type="text" id="fromDetails" placeholder="42 एमजी रोड, मुंबई &#183; hello@studio.in"></div>
+        <div class="field"><label>(ग्राहक को) बिल</label><input type="text" id="toName" placeholder="ग्राहक कंपनी"></div>
+        <div class="field"><label>ग्राहक का पता/विवरण</label><input type="text" id="toDetails" placeholder="12 आंधेरी वेस्ट, मुंबई"></div>
         <div class="field"><label>चालान संख्या</label><input type="text" id="invNo" placeholder="INV-001"></div>
         <div class="field"><label>मुद्रा</label>
           <select id="currency">
@@ -137,7 +137,7 @@
   <div class="wrap cols">
     <div>© 2026 QYZERA. हर टूल हमेशा मुफ़्त।</div>
     <div class="related">
-      <a href="/about/">हमारे बारे में</a><a href="/privacy/">गोपनीयता</a><a href="/terms/">शर्तें</a><a href="/contact/">संपर्क</a>
+      <a href="/hi/about/">हमारे बारे में</a><a href="/hi/privacy/">गोपनीयता</a><a href="/hi/terms/">शर्तें</a><a href="/hi/contact/">संपर्क</a>
     </div>
   </div>
 </footer>
@@ -154,7 +154,7 @@
   function money(n) {
     var parts = $('currency').value.split('|');
     var sym = parts[0];
-    return sym + Number(n || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return sym + Number(n || 0).toLocaleString(document.documentElement.lang || undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
   // jsPDF's built-in fonts have no rupee glyph, so the PDF gets "Rs." instead
   // of a broken character. Screen totals still show the real symbol.
@@ -188,7 +188,7 @@
     itemsWrap.textContent = '';
     var head = document.createElement('div');
     head.className = 'inv-line head';
-    head.innerHTML = '<span>Description</span><span>Qty</span><span>दर</span><span></span>';
+    head.innerHTML = '<span>विवरण</span><span>मात्रा</span><span>दर</span><span></span>';
     itemsWrap.appendChild(head);
     items.forEach(function (_, i) { itemsWrap.appendChild(itemRow(i)); });
     refresh();
@@ -199,18 +199,19 @@
   function calc() {
     var sub = 0;
     items.forEach(function (it) { sub += (it.qty || 0) * (it.rate || 0); });
+    sub = Math.round(sub * 100) / 100;
     var pct = parseFloat($('taxPct').value);
     if (isNaN(pct)) pct = 0;
     pct = Math.min(99, Math.max(0, pct));
     var discPct = parseFloat($('discPct').value);
     if (isNaN(discPct)) discPct = 0;
     discPct = Math.min(99, Math.max(0, discPct));
-    var disc = sub * discPct / 100;
-    var tax = (sub - disc) * pct / 100;
-    var total = sub - disc + tax;
+    var disc = Math.round(sub * discPct / 100 * 100) / 100;
+    var tax = Math.round((sub - disc) * pct / 100 * 100) / 100;
+    var total = Math.round((sub - disc + tax) * 100) / 100;
     var paid = parseFloat($('paidAmt').value);
     if (isNaN(paid) || paid < 0) paid = 0;
-    return { sub: sub, tax: tax, total: total, pct: pct, disc: disc, discPct: discPct, paid: paid, balance: total - paid };
+    return { sub: sub, tax: tax, total: total, pct: pct, disc: disc, discPct: discPct, paid: paid, balance: Math.round((total - paid) * 100) / 100 };
   }
 
   function refresh() {
@@ -329,7 +330,7 @@
 
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(18);
-      doc.text('INVOICE', W - M, y, { align: 'right' });
+      doc.text('इनवॉइस', W - M, y, { align: 'right' });
       doc.setFontSize(11);
       doc.text(invNo, W - M, y + 7, { align: 'right' });
 

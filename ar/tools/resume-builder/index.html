@@ -69,11 +69,11 @@
           <div class="form-section">
             <h4>التفاصيل الخاصة بك</h4>
             <div class="form-grid">
-              <div class="field"><label>الاسم الكامل</label><input type="text" id="rName" placeholder="Priya Sharma"></div>
-              <div class="field"><label>مسمى وظيفي</label><input type="text" id="rTitle" placeholder="Marketing Manager"></div>
-              <div class="field"><label>بريد إلكتروني</label><input type="email" id="rEmail" placeholder="you@email.com"></div>
-              <div class="field"><label>هاتف</label><input type="tel" id="rPhone" placeholder="+1 555 000 1234"></div>
-              <div class="field full"><label>المدينة، البلد</label><input type="text" id="rLocation" placeholder="Mumbai, India"></div>
+              <div class="field"><label>الاسم الكامل</label><input type="text" id="rName" placeholder="علي حسن"></div>
+              <div class="field"><label>مسمى وظيفي</label><input type="text" id="rTitle" placeholder="مدير تسويق"></div>
+              <div class="field"><label>بريد إلكتروني</label><input type="email" id="rEmail" placeholder="ali@example.com"></div>
+              <div class="field"><label>هاتف</label><input type="tel" id="rPhone" placeholder="+971 50 123 4567"></div>
+              <div class="field full"><label>المدينة، البلد</label><input type="text" id="rLocation" placeholder="دبي، الإمارات"></div>
               <div class="field full"><label>ملخص احترافي</label><textarea id="rSummary" rows="3" placeholder="سطران إلى ثلاثة عن خبرتك ونقاط قوتك"></textarea></div>
             </div>
           </div>
@@ -156,7 +156,7 @@
     var l = document.createElement('label'); l.textContent = 'النقاط الرئيسية (نقطة في كل سطر)';
     var ta = document.createElement('textarea'); ta.rows = 3;
     ta.value = it.desc || '';
-    ta.placeholder = 'Led a 5-person team\nGrew organic traffic 40%';
+    ta.placeholder = 'قدت فريقا من 5 أشخاص\nزادت الزيارات المجانية 40%';
     ta.addEventListener('input', function () { it.desc = ta.value; renderPreview(); });
     w.appendChild(l); w.appendChild(ta);
     return w;
@@ -180,17 +180,17 @@
     var row2 = document.createElement('div'); row2.className = 'row';
     if (kind === 'exp') {
       row1.appendChild(field('المسمى الوظيفي', 'role', it.role, 'مدير التسويق'));
-      row1.appendChild(field('Company', 'org', it.org, 'Acme Corp'));
-      row2.appendChild(field('From', 'start', it.start, 'Jan 2022'));
-      row2.appendChild(field('To', 'end', it.end, 'Present'));
+      row1.appendChild(field('الشركة', 'org', it.org, 'شركة الأعمال'));
+      row2.appendChild(field('من', 'start', it.start, 'يناير 2022'));
+      row2.appendChild(field('إلى', 'end', it.end, 'حتى الآن'));
     } else {
-      row1.appendChild(field('Degree', 'degree', it.degree, 'بكالوريوس علوم الحاسب'));
+      row1.appendChild(field('التخصص', 'degree', it.degree, 'بكالوريوس علوم الحاسب'));
       row1.appendChild(field('مدرسة / جامعة', 'school', it.school, 'جامعة حكومية'));
-      row2.appendChild(field('From', 'start', it.start, '2019'));
-      row2.appendChild(field('To', 'end', it.end, '2023'));
+      row2.appendChild(field('من', 'start', it.start, '2019'));
+      row2.appendChild(field('إلى', 'end', it.end, '2023'));
     }
     var del = document.createElement('button');
-    del.className = 'minibtn del'; del.type = 'button'; del.textContent = 'Remove';
+    del.className = 'minibtn del'; del.type = 'button'; del.textContent = 'حذف';
     del.addEventListener('click', function () {
       list.splice(idx, 1);
       renderEditors(kind);
@@ -269,7 +269,7 @@
       FWT.setStatus($('status'), 'أضف اسمك أولاً ثم نزّل ملف PDF.', 'err');
       return;
     }
-    FWT.setStatus($('status'), 'Preparing your PDF\u2026', 'info');
+    FWT.setStatus($('status'), 'جارٍ تحضير ملف PDF\u2026', 'info');
     var paper = $('resumePaper');
     var fname = ($('rName').value.trim() || 'resume').replace(/\s+/g, '-').toLowerCase() + '-resume.pdf';
     function canvasIsBlank(cv) {

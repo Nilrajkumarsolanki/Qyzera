@@ -114,7 +114,7 @@
   <div class="wrap cols">
     <div>© 2026 QYZERA. Mọi công cụ luôn miễn phí mãi mãi.</div>
     <div class="related">
-      <a href="/about/">Giới thiệu</a><a href="/privacy/">Quyền riêng tư</a><a href="/terms/">Điều khoản</a><a href="/contact/">Liên hệ</a>
+      <a href="/vi/about/">Giới thiệu</a><a href="/vi/privacy/">Quyền riêng tư</a><a href="/vi/terms/">Điều khoản</a><a href="/vi/contact/">Liên hệ</a>
     </div>
   </div>
 </footer>
@@ -177,15 +177,15 @@
 
   convertBtn.addEventListener('click', function () {
     if (!file) return;
-    convertBtn.disabled = true;
-    clearBtn.disabled = true;
-    resultBox.classList.remove('show');
     var targetSel = document.querySelector('input[name=target]:checked');
     targetKB = targetSel.value === 'custom' ? parseFloat(document.getElementById('customKB').value) : parseFloat(targetSel.value);
     if (!targetKB || targetKB < 5) {
       FWT.setStatus(statusEl, 'Nhập kích thước mục tiêu tùy chỉnh ít nhất 5 KB.', 'err');
       return;
     }
+    convertBtn.disabled = true;
+    clearBtn.disabled = true;
+    resultBox.classList.remove('show');
     var targetBytes = targetKB * 1024;
 
     if (file.size <= targetBytes) {

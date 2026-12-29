@@ -116,7 +116,7 @@
   <div class="wrap cols">
     <div>© 2026 QYZERA. Cada ferramenta é gratuita para sempre.</div>
     <div class="related">
-      <a href="/about/">Sobre nós</a><a href="/privacy/">Privacidade</a><a href="/terms/">Termos</a><a href="/contact/">Contacto</a>
+      <a href="/pt/about/">Sobre nós</a><a href="/pt/privacy/">Privacidade</a><a href="/pt/terms/">Termos</a><a href="/pt/contact/">Contacto</a>
     </div>
   </div>
 </footer>
@@ -126,15 +126,15 @@
 (function () {
   'use strict';
   var SIZES = [
-    { id: 'us',      name: 'Passaporte EUA / visto',   wmm: 50.8, hmm: 50.8, note: '2 x 2 inch' },
-    { id: 'eu',      name: 'Visto UE / Schengen',   wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'in',      name: 'Passaporte Índia / OCI', wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'uk',      name: 'Passaporte Reino Unido',          wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'ca',      name: 'Passaporte Canadá',      wmm: 50,   hmm: 70,   note: '50 x 70 mm' },
-    { id: 'cn',      name: 'Visto China',           wmm: 33,   hmm: 48,   note: '33 x 48 mm' },
-    { id: 'jp',      name: 'Passaporte Japão',       wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'au',      name: 'Passaporte Austrália',   wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'square',  name: 'Foto de perfil quadrada', wmm: 35,   hmm: 35,   note: '1 x 1 ratio' }
+    { id: 'eu',      name: 'Visto UE / Schengen',   wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'us',      name: 'Passaporte EUA / visto',   wmm: 50.8, hmm: 50.8, note: '2 x 2 polegadas' },,
+    { id: 'in',      name: 'Passaporte Índia / OCI', wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'uk',      name: 'Passaporte Reino Unido',          wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'ca',      name: 'Passaporte Canadá',      wmm: 50,   hmm: 70,   note: '50 x 70 mm' },,
+    { id: 'cn',      name: 'Visto China',           wmm: 33,   hmm: 48,   note: '33 x 48 mm' },,
+    { id: 'jp',      name: 'Passaporte Japão',       wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'au',      name: 'Passaporte Austrália',   wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'square',  name: 'Foto de perfil quadrada', wmm: 35,   hmm: 35,   note: '1 x 1 proporção' },
   ];
   var DPI = 300;
 
@@ -150,7 +150,7 @@
   var cropLabel = document.getElementById('cropLabel');
 
   var bmp = null;          // ImageBitmap of the source photo
-  var cur = SIZES[1];      // selected size
+  var cur = SIZES[0];      // selected size
   var crop = { x: 0, y: 0, w: 100, h: 100 };  // in source pixels
   var drag = null;
   var DISPLAY = 300;       // max displayed canvas dimension

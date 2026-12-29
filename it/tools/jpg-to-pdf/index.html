@@ -124,7 +124,7 @@
   <div class="wrap cols">
     <div>© 2026 QYZERA. Ogni strumento resta gratuito per sempre.</div>
     <div class="related">
-      <a href="/about/">Chi siamo</a><a href="/privacy/">Privacy</a><a href="/terms/">Termini</a><a href="/contact/">Contatti</a>
+      <a href="/it/about/">Chi siamo</a><a href="/it/privacy/">Privacy</a><a href="/it/terms/">Termini</a><a href="/it/contact/">Contatti</a>
     </div>
   </div>
 </footer>
@@ -165,7 +165,7 @@
       row.appendChild(name);
 
       var th = document.createElement('img');
-      th.src = URL.createObjectURL(it.file); th.alt = '';
+      th.src = /\.(heic|heif)$/i.test(it.file.name) ? HEIC_ICON : URL.createObjectURL(it.file); th.alt = '';
       th.style.cssText = 'width:34px;height:34px;object-fit:cover;border-radius:6px;flex-shrink:0';
       row.appendChild(th);
 
@@ -186,7 +186,7 @@
       }
       row.appendChild(mkBtn('\u2191', 'Sposta su', function () { swap(idx, -1); }, idx === 0));
       row.appendChild(mkBtn('\u2193', 'Sposta giù', function () { swap(idx, 1); }, idx === items.length - 1));
-      row.appendChild(mkBtn('\u2715', 'Remove', function () { items.splice(idx, 1); render(); }));
+      row.appendChild(mkBtn('\u2715', 'Rimuovi', function () { items.splice(idx, 1); render(); }));
 
       listEl.appendChild(row);
     });

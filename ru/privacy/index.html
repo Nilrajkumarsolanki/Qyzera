@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Политика конфиденциальности — QYZERA</title>
+<meta name="description" content="Ваши файлы никогда не покидают ваше устройство. Без аккаунтов и слежки: так работает конфиденциальность на QYZERA.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://qyzera.pages.dev/ru/privacy/">
+<link rel="stylesheet" href="/assets/css/main.css?v=38">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap"><a class="logo" href="/ru/"><span class="mark">Q</span>QYZERA</a></div>
+</header>
+<main class="wrap section" style="max-width:720px">
+  <p>Последнее обновление: 26 декабря 2026 года</p>
+  <h2>Коротко</h2>
+  <p>Ваши файлы никогда не покидают ваше устройство. У нас нет аккаунтов, поэтому нет и данных аккаунтов. Файлы, которые вы обрабатываете, мы не видим, не храним и не получаем. Закройте вкладку браузера — и всё удалено.</p>
+  <h2>Файлы, которые вы обрабатываете</h2>
+  <p>Все инструменты QYZERA работают в браузере. При конвертации, сжатии, объединении или редактировании файла обработка происходит на вашем устройстве. Ни один файл не отправляется нам или третьим лицам через этот сайт.</p>
+  <h2>Что мы не собираем</h2>
+  <p>Мы не собираем имена, адреса электронной почты, номера телефонов, платёжные данные и содержимое ваших файлов. Здесь нет аккаунтов и входа, и этот сайт не устанавливает cookie для слежки за вами.</p>
+  <h2>Реклама</h2>
+  <p>Сайт финансируется за счёт рекламы. Наши рекламные партнёры могут показывать объявления и использовать — как на большинстве сайтов — cookie или похожие технологии, чтобы измерять и улучшать свои объявления. Эти партнёры действуют по собственным политикам конфиденциальности. Персонализированную рекламу обычно можно отключить в настройках браузера или рекламной сети.</p>
+  <h2>Серверные журналы</h2>
+  <p>Как почти на любом сайте, наш хостинг-провайдер может вести технические журналы (например, IP-адрес, просмотры страниц) ради безопасности и надёжности. Мы не добавляем в них персональные данные и не строим профили посетителей.</p>
+  <h2>Дети</h2>
+  <p>Это сайт универсальных инструментов; мы сознательно не собираем персональные данные ни у кого, включая детей.</p>
+  <h2>Изменения этой политики</h2>
+  <p>Если политика изменится, мы обновим этот документ и дату.</p>
+</main>
+<footer class="site-footer"><div class="wrap cols"><div>&copy; 2026 QYZERA.</div><div class="related"><a href="/ru/privacy/">Конфиденциальность</a><a href="/ru/terms/">Условия использования</a><a href="/ru/contact/">Контакты</a></div></div></footer>
+<script id="qyzera-prefetch">
+(function () {
+  var conn = navigator.connection || {};
+  if (conn.saveData) return;
+  var done = {};
+  function warm(u) {
+    if (done[u]) return; done[u] = 1;
+    try { fetch(u, { credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+  }
+  var links = document.querySelectorAll('a[href]');
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || a.target === '_blank') return;
+      if (!/^(https?:\/\/qyzera\.pages\.dev\/|\/)/.test(a.href)) return;
+      if (a.href.indexOf('#') !== -1 && a.pathname === location.pathname) return;
+      a.addEventListener('pointerenter', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('touchstart', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('mousedown', function () { warm(a.href); }, { passive: true });
+    })(links[i]);
+  }
+})();
+</script>
+</body>
+</html>

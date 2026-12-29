@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개인정보처리방침 — QYZERA</title>
+<meta name="description" content="QYZERA 개인정보처리방침: 파일은 기기를 떠나지 않습니다. 계정 없음, 추적 쿠키 없음.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://qyzera.pages.dev/ko/privacy/">
+<link rel="stylesheet" href="/assets/css/main.css?v=38">
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="logo" href="/ko/"><span class="mark">Q</span>QYZERA</a></div></header>
+<main class="wrap section" style="max-width:720px">
+  <p>마지막 업데이트: 2026년 12월 26일</p>
+  <h2>요약</h2>
+  <p>사용자의 파일은 기기를 떠나지 않습니다. 계정 제도가 없으므로 계정 데이터도 없습니다. 처리하는 파일을 우리는 보지도, 저장하지도, 받지도 않습니다. 탭을 닫으면 모두 지워집니다.</p>
+  <h2>처리하는 파일</h2>
+  <p>QYZERA의 모든 도구는 브라우저에서 작동합니다. 변환, 압축, 병합, 편집 처리는 모두 사용자의 기기에서 이루어집니다. 이 사이트를 통해 어떤 파일도 우리나 제3자에게 전송되지 않습니다.</p>
+  <h2>수집하지 않는 것</h2>
+  <p>이름, 이메일, 전화번호, 결제 정보, 파일 내용을 수집하지 않습니다. 계정과 로그인이 없고, 이 사이트는 추적용 쿠키를 설정하지 않습니다.</p>
+  <h2>광고</h2>
+  <p>사이트는 광고로 운영됩니다. 광고 파트너는 대부분의 사이트처럼 쿠키 등의 기술로 광고를 측정하고 개선할 수 있습니다. 이 파트너들은 자체 개인정보처리방침에 따릅니다. 맞춤형 광고는 보통 브라우저나 광고 네트워크 설정에서 끌 수 있습니다.</p>
+  <h2>서버 로그</h2>
+  <p>거의 모든 사이트와 마찬가지로 호스팅 제공자가 보안과 안정성을 위해 기술 로그(IP 주소, 페이지 뷰 등)를 기록할 수 있습니다. 우리는 여기에 개인 데이터를 추가하지 않고 방문자 프로필을 만들지 않습니다.</p>
+  <h2>아동</h2>
+  <p>이 사이트는 범용 도구 사이트입니다. 아동을 포함해 누구의 개인 데이터도 의도적으로 수집하지 않습니다.</p>
+  <h2>방침의 변경</h2>
+  <p>방침이 바뀌면 이 문서와 날짜를 업데이트합니다.</p>
+  <p class="related" style="margin-top:24px"><a href="/ko/">모든 무료 도구 보기</a></p>
+</main>
+<footer class="site-footer"><div class="wrap cols"><div>&copy; 2026 QYZERA.</div><div class="related"><a href="/ko/privacy/">개인정보처리방침</a><a href="/ko/terms/">이용약관</a><a href="/ko/contact/">문의</a></div></div></footer>
+<script id="qyzera-prefetch">
+(function () {
+  var conn = navigator.connection || {};
+  if (conn.saveData) return;
+  var done = {};
+  function warm(u) {
+    if (done[u]) return; done[u] = 1;
+    try { fetch(u, { credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+  }
+  var links = document.querySelectorAll('a[href]');
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || a.target === '_blank') return;
+      if (!/^(https?:\/\/qyzera\.pages\.dev\/|\/)/.test(a.href)) return;
+      if (a.href.indexOf('#') !== -1 && a.pathname === location.pathname) return;
+      a.addEventListener('pointerenter', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('touchstart', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('mousedown', function () { warm(a.href); }, { passive: true });
+    })(links[i]);
+  }
+})();
+</script>
+</body>
+</html>

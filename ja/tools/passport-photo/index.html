@@ -116,7 +116,7 @@
   <div class="wrap cols">
     <div>© 2026 QYZERA. すべてのツールは永久に無料です。</div>
     <div class="related">
-      <a href="/about/">私たちについて</a><a href="/privacy/">プライバシー</a><a href="/terms/">利用規約</a><a href="/contact/">お問い合わせ</a>
+      <a href="/ja/about/">私たちについて</a><a href="/ja/privacy/">プライバシー</a><a href="/ja/terms/">利用規約</a><a href="/ja/contact/">お問い合わせ</a>
     </div>
   </div>
 </footer>
@@ -126,15 +126,15 @@
 (function () {
   'use strict';
   var SIZES = [
-    { id: 'us',      name: '米国パスポート / ビザ',   wmm: 50.8, hmm: 50.8, note: '2 x 2 inch' },
-    { id: 'eu',      name: 'EU / シェンゲンビザ',   wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'in',      name: 'インドパスポート / OCI', wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'uk',      name: '英国パスポート',          wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'ca',      name: 'カナダパスポート',      wmm: 50,   hmm: 70,   note: '50 x 70 mm' },
-    { id: 'cn',      name: '中国ビザ',           wmm: 33,   hmm: 48,   note: '33 x 48 mm' },
-    { id: 'jp',      name: '日本パスポート',       wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'au',      name: 'オーストラリアパスポート',   wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'square',  name: '正方形の証明写真', wmm: 35,   hmm: 35,   note: '1 x 1 ratio' }
+    { id: 'jp',      name: '日本パスポート',       wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'us',      name: '米国パスポート / ビザ',   wmm: 50.8, hmm: 50.8, note: '2 x 2 インチ' },,
+    { id: 'eu',      name: 'EU / シェンゲンビザ',   wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'in',      name: 'インドパスポート / OCI', wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'uk',      name: '英国パスポート',          wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'ca',      name: 'カナダパスポート',      wmm: 50,   hmm: 70,   note: '50 x 70 mm' },,
+    { id: 'cn',      name: '中国ビザ',           wmm: 33,   hmm: 48,   note: '33 x 48 mm' },,
+    { id: 'au',      name: 'オーストラリアパスポート',   wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'square',  name: '正方形の証明写真', wmm: 35,   hmm: 35,   note: '1 x 1 比率' },
   ];
   var DPI = 300;
 
@@ -150,7 +150,7 @@
   var cropLabel = document.getElementById('cropLabel');
 
   var bmp = null;          // ImageBitmap of the source photo
-  var cur = SIZES[1];      // selected size
+  var cur = SIZES[0];      // selected size
   var crop = { x: 0, y: 0, w: 100, h: 100 };  // in source pixels
   var drag = null;
   var DISPLAY = 300;       // max displayed canvas dimension

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>À propos de QYZERA — Des outils gratuits qui respectent votre vie privée</title>
+<meta name="description" content="QYZERA est une collection d'outils gratuits pour le navigateur. Sans compte, sans téléversement, sans filigrane — tout s'exécute sur votre appareil.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://qyzera.pages.dev/fr/about/">
+<link rel="stylesheet" href="/assets/css/main.css?v=38">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap"><a class="logo" href="/fr/"><span class="mark">Q</span>QYZERA</a></div>
+</header>
+<main class="wrap section" style="max-width:720px">
+  <p>QYZERA est né d'une conviction : les outils du quotidien ne devraient pas être enfermés derrière des comptes, des payants ou des filigranes. La plupart des sites « d'outils gratuits » vous demandent de créer un compte après une ou deux tâches, de prendre un abonnement, ou apposent un filigrane sur votre fichier. Nous trouvons ce marché injuste, alors nous avons construit le bon.</p>
+  <h2>Comment fonctionnent les outils</h2>
+  <p>Chaque outil de ce site fonctionne entièrement dans votre navigateur. Quand vous convertissez un JPG en PDF ou compressez une image, le traitement se fait sur votre propre appareil, en JavaScript. Vos fichiers n'atteignent jamais nos serveurs, car il n'y a pas de serveurs de fichiers depuis le départ. Fermez l'onglet et tout disparaît.</p>
+  <h2>Comment le site reste gratuit</h2>
+  <p>La publicité couvre les frais d'hébergement. C'est tout le modèle économique : les outils sont gratuits, les annonces font tourner le site, et les fichiers ne sont jamais partagés ni vendus, car nous ne les recevons jamais.</p>
+  <h2>Notre promesse</h2>
+  <ol class="steps">
+    <li>Chaque outil gratuit — sans limite quotidienne, inscription ni filigrane.</li>
+    <li>Vos fichiers ne quittent jamais votre appareil.</li>
+    <li>Téléphone, ordinateur portable ou de bureau — les outils fonctionnent partout pareil.</li>
+  </ol>
+  <p class="related" style="margin-top:24px"><a href="/fr/">Voir tous les outils gratuits</a></p>
+</main>
+<footer class="site-footer"><div class="wrap cols"><div>&copy; 2026 QYZERA.</div><div class="related"><a href="/fr/privacy/">Confidentialité</a><a href="/fr/terms/">Conditions d'utilisation</a><a href="/fr/contact/">Contact</a></div></div></footer>
+<script id="qyzera-prefetch">
+(function () {
+  var conn = navigator.connection || {};
+  if (conn.saveData) return;
+  var done = {};
+  function warm(u) {
+    if (done[u]) return; done[u] = 1;
+    try { fetch(u, { credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+  }
+  var links = document.querySelectorAll('a[href]');
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || a.target === '_blank') return;
+      if (!/^(https?:\/\/qyzera\.pages\.dev\/|\/)/.test(a.href)) return;
+      if (a.href.indexOf('#') !== -1 && a.pathname === location.pathname) return;
+      a.addEventListener('pointerenter', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('touchstart', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('mousedown', function () { warm(a.href); }, { passive: true });
+    })(links[i]);
+  }
+})();
+</script>
+</body>
+</html>

@@ -116,7 +116,7 @@
   <div class="wrap cols">
     <div>© 2026 QYZERA. Setiap alat tetap gratis selamanya.</div>
     <div class="related">
-      <a href="/about/">Tentang</a><a href="/privacy/">Privasi</a><a href="/terms/">Ketentuan</a><a href="/contact/">Kontak</a>
+      <a href="/id/about/">Tentang</a><a href="/id/privacy/">Privasi</a><a href="/id/terms/">Ketentuan</a><a href="/id/contact/">Kontak</a>
     </div>
   </div>
 </footer>
@@ -126,15 +126,16 @@
 (function () {
   'use strict';
   var SIZES = [
-    { id: 'us',      name: 'Paspor AS / visa',   wmm: 50.8, hmm: 50.8, note: '2 x 2 inch' },
-    { id: 'eu',      name: 'Visa UE / Schengen',   wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'in',      name: 'Paspor India / OCI', wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'uk',      name: 'Paspor Inggris',          wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'ca',      name: 'Paspor Kanada',      wmm: 50,   hmm: 70,   note: '50 x 70 mm' },
-    { id: 'cn',      name: 'Visa Tiongkok',           wmm: 33,   hmm: 48,   note: '33 x 48 mm' },
-    { id: 'jp',      name: 'Paspor Jepang',       wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'au',      name: 'Paspor Australia',   wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'square',  name: 'Foto profil persegi', wmm: 35,   hmm: 35,   note: '1 x 1 ratio' }
+    { id: 'id', name: 'Paspor Indonesia', wmm: 30, hmm: 40, note: '3 x 4 cm' },,
+    { id: 'us',      name: 'Paspor AS / visa',   wmm: 50.8, hmm: 50.8, note: '2 x 2 inci' },,
+    { id: 'eu',      name: 'Visa UE / Schengen',   wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'in',      name: 'Paspor India / OCI', wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'uk',      name: 'Paspor Inggris',          wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'ca',      name: 'Paspor Kanada',      wmm: 50,   hmm: 70,   note: '50 x 70 mm' },,
+    { id: 'cn',      name: 'Visa Tiongkok',           wmm: 33,   hmm: 48,   note: '33 x 48 mm' },,
+    { id: 'jp',      name: 'Paspor Jepang',       wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'au',      name: 'Paspor Australia',   wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'square',  name: 'Foto profil persegi', wmm: 35,   hmm: 35,   note: '1 x 1 rasio' },
   ];
   var DPI = 300;
 
@@ -150,7 +151,7 @@
   var cropLabel = document.getElementById('cropLabel');
 
   var bmp = null;          // ImageBitmap of the source photo
-  var cur = SIZES[1];      // selected size
+  var cur = SIZES[0];      // selected size
   var crop = { x: 0, y: 0, w: 100, h: 100 };  // in source pixels
   var drag = null;
   var DISPLAY = 300;       // max displayed canvas dimension

@@ -116,7 +116,7 @@
   <div class="wrap cols">
     <div>© 2026 QYZERA. Mọi công cụ luôn miễn phí mãi mãi.</div>
     <div class="related">
-      <a href="/about/">Giới thiệu</a><a href="/privacy/">Quyền riêng tư</a><a href="/terms/">Điều khoản</a><a href="/contact/">Liên hệ</a>
+      <a href="/vi/about/">Giới thiệu</a><a href="/vi/privacy/">Quyền riêng tư</a><a href="/vi/terms/">Điều khoản</a><a href="/vi/contact/">Liên hệ</a>
     </div>
   </div>
 </footer>
@@ -126,15 +126,16 @@
 (function () {
   'use strict';
   var SIZES = [
-    { id: 'us',      name: 'Hộ chiếu Mỹ / thị thực',   wmm: 50.8, hmm: 50.8, note: '2 x 2 inch' },
-    { id: 'eu',      name: 'Thị thực EU / Schengen',   wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'in',      name: 'Hộ chiếu Ấn Độ / OCI', wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'uk',      name: 'Hộ chiếu Anh',          wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'ca',      name: 'Hộ chiếu Canada',      wmm: 50,   hmm: 70,   note: '50 x 70 mm' },
-    { id: 'cn',      name: 'Thị thực Trung Quốc',           wmm: 33,   hmm: 48,   note: '33 x 48 mm' },
-    { id: 'jp',      name: 'Hộ chiếu Nhật',       wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'au',      name: 'Hộ chiếu Úc',   wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'square',  name: 'Ảnh đại diện vuông', wmm: 35,   hmm: 35,   note: '1 x 1 ratio' }
+    { id: 'vn', name: 'Ảnh hộ chiếu / thị thực', wmm: 40, hmm: 60, note: '4 x 6 cm' },,
+    { id: 'us',      name: 'Hộ chiếu Mỹ / thị thực',   wmm: 50.8, hmm: 50.8, note: '2 x 2 inch' },,
+    { id: 'eu',      name: 'Thị thực EU / Schengen',   wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'in',      name: 'Hộ chiếu Ấn Độ / OCI', wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'uk',      name: 'Hộ chiếu Anh',          wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'ca',      name: 'Hộ chiếu Canada',      wmm: 50,   hmm: 70,   note: '50 x 70 mm' },,
+    { id: 'cn',      name: 'Thị thực Trung Quốc',           wmm: 33,   hmm: 48,   note: '33 x 48 mm' },,
+    { id: 'jp',      name: 'Hộ chiếu Nhật',       wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'au',      name: 'Hộ chiếu Úc',   wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'square',  name: 'Ảnh đại diện vuông', wmm: 35,   hmm: 35,   note: '1 x 1 tỷ lệ' },
   ];
   var DPI = 300;
 
@@ -150,7 +151,7 @@
   var cropLabel = document.getElementById('cropLabel');
 
   var bmp = null;          // ImageBitmap of the source photo
-  var cur = SIZES[1];      // selected size
+  var cur = SIZES[0];      // selected size
   var crop = { x: 0, y: 0, w: 100, h: 100 };  // in source pixels
   var drag = null;
   var DISPLAY = 300;       // max displayed canvas dimension

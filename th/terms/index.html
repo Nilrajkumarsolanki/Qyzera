@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ข้อกำหนดการใช้งาน — QYZERA</title>
+<meta name="description" content="ข้อกำหนดการใช้เครื่องมือฟรีของ QYZERA: ไม่มีบัญชี ไฟล์ของคุณอยู่บนอุปกรณ์ของคุณเสมอ">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://qyzera.pages.dev/th/terms/">
+<link rel="stylesheet" href="/assets/css/main.css?v=38">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap"><a class="logo" href="/th/"><span class="mark">Q</span>QYZERA</a></div>
+</header>
+<main class="wrap section" style="max-width:720px">
+  <p>อัปเดตล่าสุด: 26 ธันวาคม 2026</p>
+  <h2>การใช้เครื่องมือ</h2>
+  <p>QYZERA นำเสนอเครื่องมือฟรีที่ทำงานในเบราว์เซอร์ ใช้กี่ครั้งก็ได้ตามต้องการ ทั้งงานส่วนตัวและงานอาชีพ ไม่จำเป็นต้องสร้างบัญชี</p>
+  <h2>ไฟล์ของคุณ</h2>
+  <p>คุณถือสิทธิ์ครบทุกอย่างในไฟล์ที่คุณประมวลผล การประมวลผลเกิดขึ้นในเบราว์เซอร์ของคุณ เว็บนี้จึงไม่ได้รับสิทธิ์ใด ๆ ในไฟล์หรือเนื้อหาของคุณ และไม่เก็บอะไรเลย</p>
+  <h2>การใช้งานที่ยอมรับได้</h2>
+  <p>อย่าใช้เครื่องมือในทางที่ขัดกับกฎหมายที่มีผลบังคับ อย่าประมวลผลไฟล์ที่คุณไม่มีสิทธิ์ และอย่ารบกวนการทำงานของเว็บ การใช้ในทางที่ผิดโดยอัตโนมัติอาจถูกผู้ให้บริการโฮสติ้งจำกัดด้วยอัตราการเรียก</p>
+  <h2>ไม่มีการรับประกัน</h2>
+  <p>เครื่องมือทั้งหมดให้บริการฟรี "ตามสภาพ" เราทำงานอย่างละเอียดเพื่อให้ทุกเครื่องมือถูกต้องและเชื่อถือได้ แต่เราไม่สามารถรับประกันผลลัพธ์ที่ปราศจากข้อผิดพลาดทั้งหมดหรือบริการที่พร้อมใช้ตลอดเวลา โปรดเก็บสำเนาไฟล์สำคัญของคุณเองไว้ก่อนการแปลงหรือแก้ไขที่สำคัญ</p>
+  <h2>ข้อจำกัดความรับผิด</h2>
+  <p>ในขอบเขตที่กฎหมายอนุญาต QYZERA ไม่รับผิดต่อความเสียหายที่เกิดจากการใช้เว็บไซต์หรือเครื่องมือของเว็บ</p>
+  <h2>การเปลี่ยนแปลง</h2>
+  <p>ข้อกำหนดเหล่านี้อาจได้รับการปรับปรุงเป็นระยะ เวอร์ชันล่าสุดอยู่บนหน้านี้เสมอ</p>
+</main>
+<footer class="site-footer"><div class="wrap cols"><div>&copy; 2026 QYZERA.</div><div class="related"><a href="/th/privacy/">ความเป็นส่วนตัว</a><a href="/th/terms/">ข้อกำหนดการใช้งาน</a><a href="/th/contact/">ติดต่อเรา</a></div></div></footer>
+<script id="qyzera-prefetch">
+(function () {
+  var conn = navigator.connection || {};
+  if (conn.saveData) return;
+  var done = {};
+  function warm(u) {
+    if (done[u]) return; done[u] = 1;
+    try { fetch(u, { credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+  }
+  var links = document.querySelectorAll('a[href]');
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || a.target === '_blank') return;
+      if (!/^(https?:\/\/qyzera\.pages\.dev\/|\/)/.test(a.href)) return;
+      if (a.href.indexOf('#') !== -1 && a.pathname === location.pathname) return;
+      a.addEventListener('pointerenter', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('touchstart', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('mousedown', function () { warm(a.href); }, { passive: true });
+    })(links[i]);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ketentuan Penggunaan — QYZERA</title>
+<meta name="description" content="Ketentuan penggunaan alat gratis QYZERA: tanpa akun, berkas Anda selalu tetap di perangkat Anda.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://qyzera.pages.dev/id/terms/">
+<link rel="stylesheet" href="/assets/css/main.css?v=38">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap"><a class="logo" href="/id/"><span class="mark">Q</span>QYZERA</a></div>
+</header>
+<main class="wrap section" style="max-width:720px">
+  <p>Terakhir diperbarui: 26 Desember 2026</p>
+  <h2>Penggunaan alat</h2>
+  <p>QYZERA menawarkan alat gratis di browser. Gunakan seberapa sering Anda mau, untuk keperluan pribadi maupun pekerjaan. Tidak perlu membuat akun.</p>
+  <h2>Berkas Anda</h2>
+  <p>Atas berkas yang Anda proses, Anda memegang seluruh hak. Pemrosesan terjadi di browser Anda, jadi situs ini tidak memperoleh hak apa pun atas berkas Anda atau isinya, dan tidak menyimpan apa pun.</p>
+  <h2>Penggunaan yang diperbolehkan</h2>
+  <p>Jangan gunakan alat ini melanggar hukum yang berlaku, jangan memproses berkas yang tidak Anda kuasai haknya, dan jangan mengganggu jalannya situs. Penyalahgunaan otomatis dapat dibatasi penyedia hosting melalui pembatasan laju.</p>
+  <h2>Tanpa jaminan</h2>
+  <p>Alat-alat ini ditawarkan gratis dan "sebagaimana adanya". Kami bekerja sungguh-sungguh agar setiap alat benar dan andal, tetapi kami tidak dapat menjamin hasil yang sepenuhnya bebas kesalahan atau layanan yang selalu tersedia. Simpan salinan sendiri untuk berkas penting sebelum konversi atau penyuntingan penting.</p>
+  <h2>Batasan tanggung jawab</h2>
+  <p>Sepanjang diizinkan hukum, QYZERA tidak bertanggung jawab atas kerugian yang timbul dari penggunaan situs atau alat-alatnya.</p>
+  <h2>Perubahan</h2>
+  <p>Ketentuan ini dapat diperbarui dari waktu ke waktu. Versi terbaru selalu ada di halaman ini.</p>
+</main>
+<footer class="site-footer"><div class="wrap cols"><div>&copy; 2026 QYZERA.</div><div class="related"><a href="/id/privacy/">Privasi</a><a href="/id/terms/">Ketentuan penggunaan</a><a href="/id/contact/">Kontak</a></div></div></footer>
+<script id="qyzera-prefetch">
+(function () {
+  var conn = navigator.connection || {};
+  if (conn.saveData) return;
+  var done = {};
+  function warm(u) {
+    if (done[u]) return; done[u] = 1;
+    try { fetch(u, { credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+  }
+  var links = document.querySelectorAll('a[href]');
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || a.target === '_blank') return;
+      if (!/^(https?:\/\/qyzera\.pages\.dev\/|\/)/.test(a.href)) return;
+      if (a.href.indexOf('#') !== -1 && a.pathname === location.pathname) return;
+      a.addEventListener('pointerenter', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('touchstart', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('mousedown', function () { warm(a.href); }, { passive: true });
+    })(links[i]);
+  }
+})();
+</script>
+</body>
+</html>

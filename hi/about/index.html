@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QYZERA के बारे में — मुफ़्त टूल जो आपकी गोपनीयता का सम्मान करते हैं</title>
+<meta name="description" content="QYZERA — ब्राउज़र के लिए मुफ़्त टूल। कोई अकाउंट नहीं, कोई अपलोड नहीं, कोई वॉटरमार्क नहीं: सब कुछ आपके डिवाइस पर चलता है।">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://qyzera.pages.dev/hi/about/">
+<link rel="stylesheet" href="/assets/css/main.css?v=38">
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="logo" href="/hi/"><span class="mark">Q</span>QYZERA</a></div></header>
+<main class="wrap section" style="max-width:720px">
+  <p>QYZERA एक ही वजह से बना: रोज़मर्रा के टूल खातों, पेवॉल और वॉटरमार्क के पीछे नहीं छिपने चाहिए। ज़्यादातर “मुफ़्त टूल” वाली साइटें एक-दो काम के बाद अकाउंट या सब्सक्रिप्शन माँगती हैं या आपकी फ़ाइल पर वॉटरमार्क लगा देती हैं। हमें यह सौदा ग़लत लगा, इसलिए हमने सही वाला बनाया।</p>
+  <h2>टूल कैसे काम करते हैं</h2>
+  <p>हर टूल पूरी तरह आपके ब्राउज़र में चलता है। JPG को PDF बनाना हो या इमेज कंप्रेस करना, सारी प्रोसेसिंग आपके ही डिवाइस पर JavaScript से होती है। आपकी फ़ाइलें हमारे सर्वर पर कभी नहीं जातीं, क्योंकि फ़ाइल सर्वर है ही नहीं। टैब बंद कीजिए, सब मिट जाता है।</p>
+  <h2>साइट मुफ़्त कैसे चलती है</h2>
+  <p>विज्ञापन होस्टिंग का खर्च उठाते हैं। बस यही बिज़नेस मॉडल है: टूल मुफ़्त, विज्ञापन साइट चलाते हैं, और फ़ाइलें कभी भेजी या बेची नहीं जातीं, क्योंकि हमें वे मिलती ही नहीं।</p>
+  <h2>हमारा वादा</h2>
+  <ol class="steps">
+    <li>हर टूल मुफ़्त — कोई डेली लिमिट नहीं, कोई रजिस्ट्रेशन नहीं, कोई वॉटरमार्क नहीं।</li>
+    <li>आपकी फ़ाइलें कभी आपके डिवाइस नहीं छोड़तीं।</li>
+    <li>फ़ोन, लैपटॉप या कंप्यूटर — टूल हर जगह एक जैसे चलते हैं।</li>
+  </ol>
+  <p class="related" style="margin-top:24px"><a href="/hi/">सभी मुफ़्त टूल देखें</a></p>
+</main>
+<footer class="site-footer"><div class="wrap cols"><div>&copy; 2026 QYZERA.</div><div class="related"><a href="/hi/privacy/">गोपनीयता</a><a href="/hi/terms/">उपयोग की शर्तें</a><a href="/hi/contact/">संपर्क</a></div></div></footer>
+<script id="qyzera-prefetch">
+(function () {
+  var conn = navigator.connection || {};
+  if (conn.saveData) return;
+  var done = {};
+  function warm(u) {
+    if (done[u]) return; done[u] = 1;
+    try { fetch(u, { credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+  }
+  var links = document.querySelectorAll('a[href]');
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || a.target === '_blank') return;
+      if (!/^(https?:\/\/qyzera\.pages\.dev\/|\/)/.test(a.href)) return;
+      if (a.href.indexOf('#') !== -1 && a.pathname === location.pathname) return;
+      a.addEventListener('pointerenter', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('touchstart', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('mousedown', function () { warm(a.href); }, { passive: true });
+    })(links[i]);
+  }
+})();
+</script>
+</body>
+</html>

@@ -116,7 +116,7 @@
   <div class="wrap cols">
     <div>© 2026 QYZERA. દરેક ટૂલ હંમેશા મફત.</div>
     <div class="related">
-      <a href="/about/">અમારા વિશે</a><a href="/privacy/">ગોપનીયતા</a><a href="/terms/">શરતો</a><a href="/contact/">સંપર્ક</a>
+      <a href="/gu/about/">અમારા વિશે</a><a href="/gu/privacy/">ગોપનીયતા</a><a href="/gu/terms/">શરતો</a><a href="/gu/contact/">સંપર્ક</a>
     </div>
   </div>
 </footer>
@@ -126,15 +126,15 @@
 (function () {
   'use strict';
   var SIZES = [
-    { id: 'us',      name: 'અમેરિકન પાસપોર્ટ / વિઝા',   wmm: 50.8, hmm: 50.8, note: '2 x 2 inch' },
-    { id: 'eu',      name: 'યુરોપિયન સંઘ / શેન્જેન વિઝા',   wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'in',      name: 'ભારતીય પાસપોર્ટ / OCI', wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'uk',      name: 'બ્રિટિશ પાસપોર્ટ',          wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'ca',      name: 'કેનેડિયન પાસપોર્ટ',      wmm: 50,   hmm: 70,   note: '50 x 70 mm' },
-    { id: 'cn',      name: 'ચીન વિઝા',           wmm: 33,   hmm: 48,   note: '33 x 48 mm' },
-    { id: 'jp',      name: 'જાપાની પાસપોર્ટ',       wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'au',      name: 'ઑસ્ટ્રેલિયન પાસપોર્ટ',   wmm: 35,   hmm: 45,   note: '35 x 45 mm' },
-    { id: 'square',  name: 'ચોરસ પ્રોફાઇલ ફોટો', wmm: 35,   hmm: 35,   note: '1 x 1 ratio' }
+    { id: 'in',      name: 'ભારતીય પાસપોર્ટ / OCI', wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'us',      name: 'અમેરિકન પાસપોર્ટ / વિઝા',   wmm: 50.8, hmm: 50.8, note: '2 x 2 ઇંચ' },,
+    { id: 'eu',      name: 'યુરોપિયન સંઘ / શેન્જેન વિઝા',   wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'uk',      name: 'બ્રિટિશ પાસપોર્ટ',          wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'ca',      name: 'કેનેડિયન પાસપોર્ટ',      wmm: 50,   hmm: 70,   note: '50 x 70 mm' },,
+    { id: 'cn',      name: 'ચીન વિઝા',           wmm: 33,   hmm: 48,   note: '33 x 48 mm' },,
+    { id: 'jp',      name: 'જાપાની પાસપોર્ટ',       wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'au',      name: 'ઑસ્ટ્રેલિયન પાસપોર્ટ',   wmm: 35,   hmm: 45,   note: '35 x 45 mm' },,
+    { id: 'square',  name: 'ચોરસ પ્રોફાઇલ ફોટો', wmm: 35,   hmm: 35,   note: '1 x 1 ગુણોત્તર' },
   ];
   var DPI = 300;
 
@@ -150,7 +150,7 @@
   var cropLabel = document.getElementById('cropLabel');
 
   var bmp = null;          // ImageBitmap of the source photo
-  var cur = SIZES[1];      // selected size
+  var cur = SIZES[0];      // selected size
   var crop = { x: 0, y: 0, w: 100, h: 100 };  // in source pixels
   var drag = null;
   var DISPLAY = 300;       // max displayed canvas dimension

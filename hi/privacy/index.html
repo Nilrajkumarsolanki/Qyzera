@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>गोपनीयता नीति — QYZERA</title>
+<meta name="description" content="QYZERA की गोपनीयता नीति: आपकी फ़ाइलें कभी आपके डिवाइस नहीं छोड़तीं। कोई अकाउंट नहीं, कोई ट्रैकिंग कुकी नहीं।">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://qyzera.pages.dev/hi/privacy/">
+<link rel="stylesheet" href="/assets/css/main.css?v=38">
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="logo" href="/hi/"><span class="mark">Q</span>QYZERA</a></div></header>
+<main class="wrap section" style="max-width:720px">
+  <p>आख़िरी अपडेट: 26 दिसंबर 2026</p>
+  <h2>संक्षेप में</h2>
+  <p>आपकी फ़ाइलें कभी आपके डिवाइस नहीं छोड़तीं। हमारे पास अकाउंट नहीं हैं, इसलिए अकाउंट का कोई डेटा नहीं। आपकी प्रोसेस की जाने वाली फ़ाइलें हम नहीं देखते, न सेव करते हैं, न पाते हैं। टैब बंद कीजिए, सब मिट जाता है।</p>
+  <h2>आपकी प्रोसेस की जाने वाली फ़ाइलें</h2>
+  <p>सभी QYZERA टूल ब्राउज़र में चलते हैं। कन्वर्ट, कंप्रेस, मर्ज या एडिट — प्रोसेसिंग आपके डिवाइस पर होती है। इस साइट से कोई फ़ाइल हमें या किसी तीसरे पक्ष को नहीं भेजी जाती।</p>
+  <h2>हम क्या इकट्ठा नहीं करते</h2>
+  <p>हम नाम, ईमेल, फ़ोन नंबर, पेमेंट जानकारी और आपकी फ़ाइलों की सामग्री इकट्ठा नहीं करते। यहाँ अकाउंट या लॉगिन नहीं है, और यह साइट ट्रैकिंग के लिए कुकी नहीं लगाती।</p>
+  <h2>विज्ञापन</h2>
+  <p>साइट विज्ञापनों से चलती है। हमारे विज्ञापन पार्टनर ज़्यादातर साइटों की तरह कुकी या मिलती-जुलती तकनीक से अपने विज्ञापन माप और सुधार सकते हैं। ये पार्टनर अपनी गोपनीयता नीतियों के हिसाब से चलते हैं। पर्सनलाइज़्ड विज्ञापन आमतौर पर ब्राउज़र या विज्ञापन नेटवर्क की सेटिंग से बंद किए जा सकते हैं।</p>
+  <h2>सर्वर लॉग</h2>
+  <p>लगभग हर साइट की तरह, हमारा होस्टिंग प्रोवाइडर सुरक्षा और भरोसेमंद सेवा के लिए तकनीकी लॉग (जैसे IP पता, पेज व्यू) रख सकता है। हम उनमें पर्सनल डेटा जोड़ते नहीं और विज़िटर की प्रोफ़ाइल नहीं बनाते।</p>
+  <h2>बच्चे</h2>
+  <p>यह सामान्य टूल वाली साइट है; हम जान-बूझकर किसी से, बच्चों से भी, पर्सनल डेटा नहीं इकट्ठा करते।</p>
+  <h2>इस नीति में बदलाव</h2>
+  <p>नीति बदले तो यह दस्तावेज़ और तारीख अपडेट कर दी जाएगी।</p>
+  <p class="related" style="margin-top:24px"><a href="/hi/">सभी मुफ़्त टूल देखें</a></p>
+</main>
+<footer class="site-footer"><div class="wrap cols"><div>&copy; 2026 QYZERA.</div><div class="related"><a href="/hi/privacy/">गोपनीयता</a><a href="/hi/terms/">उपयोग की शर्तें</a><a href="/hi/contact/">संपर्क</a></div></div></footer>
+<script id="qyzera-prefetch">
+(function () {
+  var conn = navigator.connection || {};
+  if (conn.saveData) return;
+  var done = {};
+  function warm(u) {
+    if (done[u]) return; done[u] = 1;
+    try { fetch(u, { credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+  }
+  var links = document.querySelectorAll('a[href]');
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || a.target === '_blank') return;
+      if (!/^(https?:\/\/qyzera\.pages\.dev\/|\/)/.test(a.href)) return;
+      if (a.href.indexOf('#') !== -1 && a.pathname === location.pathname) return;
+      a.addEventListener('pointerenter', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('touchstart', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('mousedown', function () { warm(a.href); }, { passive: true });
+    })(links[i]);
+  }
+})();
+</script>
+</body>
+</html>

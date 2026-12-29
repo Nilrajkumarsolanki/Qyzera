@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chính sách quyền riêng tư — QYZERA</title>
+<meta name="description" content="Tệp của bạn không bao giờ rời thiết bị của bạn. Không tài khoản, không theo dõi: quyền riêng tư trên QYZERA hoạt động như thế.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://qyzera.pages.dev/vi/privacy/">
+<link rel="stylesheet" href="/assets/css/main.css?v=38">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap"><a class="logo" href="/vi/"><span class="mark">Q</span>QYZERA</a></div>
+</header>
+<main class="wrap section" style="max-width:720px">
+  <p>Cập nhật lần cuối: 26 tháng 12 năm 2026</p>
+  <h2>Ngắn gọn</h2>
+  <p>Tệp của bạn không bao giờ rời thiết bị của bạn. Chúng tôi không có tài khoản nên cũng không có dữ liệu tài khoản. Các tệp bạn xử lý, chúng tôi không nhìn thấy, không lưu trữ và không nhận. Đóng tab trình duyệt là mọi thứ bị xoá.</p>
+  <h2>Các tệp bạn xử lý</h2>
+  <p>Mọi công cụ QYZERA đều chạy trong trình duyệt. Khi chuyển đổi, nén, gộp hay chỉnh sửa tệp, việc xử lý diễn ra trên chính thiết bị của bạn. Không một tệp nào được gửi tới chúng tôi hay bên thứ ba qua trang này.</p>
+  <h2>Những gì chúng tôi không thu thập</h2>
+  <p>Chúng tôi không thu thập tên, địa chỉ email, số điện thoại, thông tin thanh toán hay nội dung tệp của bạn. Ở đây không có tài khoản và không có đăng nhập, và trang này không cài cookie để theo dõi bạn.</p>
+  <h2>Quảng cáo</h2>
+  <p>Trang này được tài trợ bằng quảng cáo. Đối tác quảng cáo của chúng tôi có thể hiển thị quảng cáo và dùng — như phần lớn các trang — cookie hoặc công nghệ tương tự để đo lường và cải thiện quảng cáo của họ. Các đối tác này tuân theo chính sách riêng của họ. Quảng cáo cá nhân hoá thường có thể tắt trong cài đặt trình duyệt hoặc mạng quảng cáo.</p>
+  <h2>Nhật ký máy chủ</h2>
+  <p>Như hầu hết các trang, nhà cung cấp lưu trữ của chúng tôi có thể giữ nhật ký kỹ thuật (ví dụ địa chỉ IP, lượt xem trang) vì an toàn và ổn định. Chúng tôi không thêm dữ liệu cá nhân vào đó và không lập hồ sơ người truy cập.</p>
+  <h2>Trẻ em</h2>
+  <p>Đây là trang công cụ dùng chung; chúng tôi không cố ý thu thập dữ liệu cá nhân của bất kỳ ai, kể cả trẻ em.</p>
+  <h2>Thay đổi chính sách này</h2>
+  <p>Nếu chính sách thay đổi, chúng tôi sẽ cập nhật tài liệu này với ngày mới.</p>
+</main>
+<footer class="site-footer"><div class="wrap cols"><div>&copy; 2026 QYZERA.</div><div class="related"><a href="/vi/privacy/">Quyền riêng tư</a><a href="/vi/terms/">Điều khoản sử dụng</a><a href="/vi/contact/">Liên hệ</a></div></div></footer>
+<script id="qyzera-prefetch">
+(function () {
+  var conn = navigator.connection || {};
+  if (conn.saveData) return;
+  var done = {};
+  function warm(u) {
+    if (done[u]) return; done[u] = 1;
+    try { fetch(u, { credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+  }
+  var links = document.querySelectorAll('a[href]');
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || a.target === '_blank') return;
+      if (!/^(https?:\/\/qyzera\.pages\.dev\/|\/)/.test(a.href)) return;
+      if (a.href.indexOf('#') !== -1 && a.pathname === location.pathname) return;
+      a.addEventListener('pointerenter', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('touchstart', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('mousedown', function () { warm(a.href); }, { passive: true });
+    })(links[i]);
+  }
+})();
+</script>
+</body>
+</html>

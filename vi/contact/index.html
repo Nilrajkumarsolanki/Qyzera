@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liên hệ — QYZERA</title>
+<meta name="description" content="Cách liên hệ đội QYZERA và câu trả lời nhanh cho những câu hỏi thường gặp nhất.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://qyzera.pages.dev/vi/contact/">
+<link rel="stylesheet" href="/assets/css/main.css?v=38">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap"><a class="logo" href="/vi/"><span class="mark">Q</span>QYZERA</a></div>
+</header>
+<main class="wrap section" style="max-width:720px">
+  <p>QYZERA là một trang nhỏ, độc lập với các công cụ miễn phí. Cách nhanh nhất để có câu trả lời — công cụ hoạt động thế nào, quy tắc riêng tư nào áp dụng, hay kích thước tệp bao nhiêu là khả thi — là phần Hỏi đáp ở cuối trang của từng công cụ.</p>
+  <h2>Câu hỏi đã có sẵn câu trả lời ở đây</h2>
+  <ol class="steps">
+    <li><strong>Các công cụ có thật sự miễn phí?</strong> Có, tất cả — không giới hạn và không watermark.</li>
+    <li><strong>Tệp của tôi đi đâu?</strong> Không đi đâu cả. Việc xử lý diễn ra trong trình duyệt của bạn.</li>
+    <li><strong>Có giới hạn kích thước không?</strong> Ở đa số trình duyệt khoảng 50 MB mỗi tệp, vì việc xử lý chạy trên thiết bị của bạn.</li>
+  </ol>
+  <p>Bạn vẫn muốn nói chuyện với một người? Hãy viết tới <a href="mailto:solankinilrajlalitbhai@gmail.com">solankinilrajlalitbhai@gmail.com</a>, thường chúng tôi trả lời trong một ngày.</p>
+  <p>Về câu hỏi quyền riêng tư hay pháp lý, xem <a href="/vi/privacy/">Chính sách quyền riêng tư</a> và <a href="/vi/terms/">Điều khoản sử dụng</a> của chúng tôi — ở đó giải thích chi tiết trang này hoạt động ra sao.</p>
+</main>
+<footer class="site-footer"><div class="wrap cols"><div>&copy; 2026 QYZERA.</div><div class="related"><a href="/vi/privacy/">Quyền riêng tư</a><a href="/vi/terms/">Điều khoản sử dụng</a><a href="/vi/contact/">Liên hệ</a></div></div></footer>
+<script id="qyzera-prefetch">
+(function () {
+  var conn = navigator.connection || {};
+  if (conn.saveData) return;
+  var done = {};
+  function warm(u) {
+    if (done[u]) return; done[u] = 1;
+    try { fetch(u, { credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+  }
+  var links = document.querySelectorAll('a[href]');
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || a.target === '_blank') return;
+      if (!/^(https?:\/\/qyzera\.pages\.dev\/|\/)/.test(a.href)) return;
+      if (a.href.indexOf('#') !== -1 && a.pathname === location.pathname) return;
+      a.addEventListener('pointerenter', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('touchstart', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('mousedown', function () { warm(a.href); }, { passive: true });
+    })(links[i]);
+  }
+})();
+</script>
+</body>
+</html>

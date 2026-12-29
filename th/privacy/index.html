@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>นโยบายความเป็นส่วนตัว — QYZERA</title>
+<meta name="description" content="ไฟล์ของคุณไม่เคยออกจากอุปกรณ์ของคุณ ไม่มีบัญชีและไม่มีการติดตาม: ความเป็นส่วนตัวบน QYZERA ทำงานแบบนี้">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://qyzera.pages.dev/th/privacy/">
+<link rel="stylesheet" href="/assets/css/main.css?v=38">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap"><a class="logo" href="/th/"><span class="mark">Q</span>QYZERA</a></div>
+</header>
+<main class="wrap section" style="max-width:720px">
+  <p>อัปเดตล่าสุด: 26 ธันวาคม 2026</p>
+  <h2>โดยย่อ</h2>
+  <p>ไฟล์ของคุณไม่เคยออกจากอุปกรณ์ของคุณ เราไม่มีบัญชี จึงไม่มีข้อมูลบัญชีด้วย ไฟล์ที่คุณประมวลผล เราไม่ได้เห็น ไม่ได้เก็บ และไม่ได้รับ ปิดแท็บเบราว์เซอร์แล้วทุกอย่างถูกลบ</p>
+  <h2>ไฟล์ที่คุณประมวลผล</h2>
+  <p>เครื่องมือทุกตัวของ QYZERA ทำงานในเบราว์เซอร์ เมื่อแปลง บีบอัด รวม หรือแก้ไขไฟล์ การประมวลผลเกิดขึ้นบนอุปกรณ์ของคุณเอง ไม่มีไฟล์ใดถูกส่งถึงเราหรือบุคคลที่สามผ่านเว็บไซต์นี้</p>
+  <h2>สิ่งที่เราไม่เก็บ</h2>
+  <p>เราไม่เก็บชื่อ ที่อยู่อีเมล เบอร์โทรศัพท์ ข้อมูลการชำระเงิน หรือเนื้อหาในไฟล์ของคุณ ที่นี่ไม่มีบัญชีและไม่มีการเข้าสู่ระบบ และเว็บไซต์นี้ไม่ติดตั้งคุกกี้เพื่อติดตามคุณ</p>
+  <h2>โฆษณา</h2>
+  <p>เว็บนี้ได้รับเงินสนับสนุนจากโฆษณา พันธมิตรโฆษณาของเราอาจแสดงโฆษณาและใช้ — เหมือนเว็บส่วนใหญ่ — คุกกี้หรือเทคโนโลยีที่คล้ายกันเพื่อวัดและปรับปรุงโฆษณาของตน พันธมิตรเหล่านี้ปฏิบัติตามนโยบายความเป็นส่วนตัวของตนเอง โฆษณาแบบปรับตามผู้ใช้มักปิดได้ในการตั้งค่าของเบราว์เซอร์หรือเครือข่ายโฆษณา</p>
+  <h2>บันทึกของเซิร์ฟเวอร์</h2>
+  <p>เช่นเดียวกับเว็บเกือบทุกแห่ง ผู้ให้บริการโฮสติ้งของเราอาจเก็บบันทึกทางเทคนิค (เช่น ที่อยู่ IP การเข้าชมหน้า) เพื่อความปลอดภัยและความเสถียร เราไม่เพิ่มข้อมูลส่วนบุคคลลงไปและไม่สร้างโปรไฟล์ผู้เข้าชม</p>
+  <h2>เด็ก</h2>
+  <p>นี่คือเว็บเครื่องมือสำหรับใช้งานทั่วไป เราไม่เก็บข้อมูลส่วนบุคคลของใครโดยเจตนา รวมถึงเด็กด้วย</p>
+  <h2>การเปลี่ยนแปลงนโยบายนี้</h2>
+  <p>หากนโยบายนี้เปลี่ยน เราจะอัปเดตเอกสารนี้พร้อมวันที่ใหม่</p>
+</main>
+<footer class="site-footer"><div class="wrap cols"><div>&copy; 2026 QYZERA.</div><div class="related"><a href="/th/privacy/">ความเป็นส่วนตัว</a><a href="/th/terms/">ข้อกำหนดการใช้งาน</a><a href="/th/contact/">ติดต่อเรา</a></div></div></footer>
+<script id="qyzera-prefetch">
+(function () {
+  var conn = navigator.connection || {};
+  if (conn.saveData) return;
+  var done = {};
+  function warm(u) {
+    if (done[u]) return; done[u] = 1;
+    try { fetch(u, { credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+  }
+  var links = document.querySelectorAll('a[href]');
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || a.target === '_blank') return;
+      if (!/^(https?:\/\/qyzera\.pages\.dev\/|\/)/.test(a.href)) return;
+      if (a.href.indexOf('#') !== -1 && a.pathname === location.pathname) return;
+      a.addEventListener('pointerenter', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('touchstart', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('mousedown', function () { warm(a.href); }, { passive: true });
+    })(links[i]);
+  }
+})();
+</script>
+</body>
+</html>

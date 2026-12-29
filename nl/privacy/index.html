@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacyverklaring — QYZERA</title>
+<meta name="description" content="Je bestanden verlaten je apparaat nooit. Geen accounts, geen tracking: zo werkt de privacy op QYZERA.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://qyzera.pages.dev/nl/privacy/">
+<link rel="stylesheet" href="/assets/css/main.css?v=38">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap"><a class="logo" href="/nl/"><span class="mark">Q</span>QYZERA</a></div>
+</header>
+<main class="wrap section" style="max-width:720px">
+  <p>Laatst bijgewerkt: 26 december 2026</p>
+  <h2>In het kort</h2>
+  <p>Je bestanden verlaten je apparaat nooit. We hebben geen accounts, dus er zijn ook geen accountgegevens. De bestanden die je verwerkt, zien we niet, slaan we niet op en ontvangen we niet. Sluit je browsertabblad en alles is gewist.</p>
+  <h2>De bestanden die je verwerkt</h2>
+  <p>Alle QYZERA-tools draaien in de browser. Bij het omzetten, comprimeren, samenvoegen of bewerken van een bestand gebeurt de verwerking op jouw eigen apparaat. Er wordt nooit een bestand via deze website naar ons of naar derden gestuurd.</p>
+  <h2>Wat we niet verzamelen</h2>
+  <p>We verzamelen geen namen, e-mailadressen, telefoonnummers, betaalgegevens of de inhoud van je bestanden. Er zijn hier geen accounts en geen aanmelding, en deze website plaatst geen cookies om je te volgen.</p>
+  <h2>Advertenties</h2>
+  <p>Deze site wordt gefinancierd met advertenties. Onze advertentiepartners kunnen advertenties tonen en gebruiken — zoals op de meeste sites — cookies of vergelijkbare technologieën om hun advertenties te meten en te verbeteren. Deze partners volgen hun eigen privacybeleid. Gepersonaliseerde advertenties kun je meestal uitzetten in de instellingen van je browser of van het advertentienetwerk.</p>
+  <h2>Serverlogboeken</h2>
+  <p>Zoals op bijna alle sites kan onze hostingpartij om veiligheids- en betrouwbaarheidsredenen technische logboeken bijhouden (zoals IP-adres, paginaweergaven). We voegen er geen persoonsgegevens aan toe en maken er geen bezoekersprofielen van.</p>
+  <h2>Kinderen</h2>
+  <p>Dit is een algemene toolsite; van niemand, ook niet van kinderen, verzamelen we bewust persoonsgegevens.</p>
+  <h2>Wijzigingen in deze verklaring</h2>
+  <p>Verandert dit beleid, dan updaten we dit document met een nieuwe datum.</p>
+</main>
+<footer class="site-footer"><div class="wrap cols"><div>&copy; 2026 QYZERA.</div><div class="related"><a href="/nl/privacy/">Privacy</a><a href="/nl/terms/">Gebruiksvoorwaarden</a><a href="/nl/contact/">Contact</a></div></div></footer>
+<script id="qyzera-prefetch">
+(function () {
+  var conn = navigator.connection || {};
+  if (conn.saveData) return;
+  var done = {};
+  function warm(u) {
+    if (done[u]) return; done[u] = 1;
+    try { fetch(u, { credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+  }
+  var links = document.querySelectorAll('a[href]');
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || a.target === '_blank') return;
+      if (!/^(https?:\/\/qyzera\.pages\.dev\/|\/)/.test(a.href)) return;
+      if (a.href.indexOf('#') !== -1 && a.pathname === location.pathname) return;
+      a.addEventListener('pointerenter', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('touchstart', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('mousedown', function () { warm(a.href); }, { passive: true });
+    })(links[i]);
+  }
+})();
+</script>
+</body>
+</html>

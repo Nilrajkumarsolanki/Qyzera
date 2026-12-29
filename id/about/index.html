@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tentang QYZERA — Alat gratis yang menghormati privasi Anda</title>
+<meta name="description" content="QYZERA adalah kumpulan alat gratis di browser. Tanpa akun, tanpa unggahan, tanpa watermark: semuanya berjalan di perangkat Anda.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://qyzera.pages.dev/id/about/">
+<link rel="stylesheet" href="/assets/css/main.css?v=38">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap"><a class="logo" href="/id/"><span class="mark">Q</span>QYZERA</a></div>
+</header>
+<main class="wrap section" style="max-width:720px">
+  <p>QYZERA lahir dari satu alasan: alat kerja sehari-hari tidak semestinya tersembunyi di balik akun, pembayaran, atau watermark. Sebagian besar situs "alat gratis" meminta Anda membuat akun setelah satu-dua pekerjaan, berlangganan, atau menempelkan watermark pada berkas Anda. Menurut kami kesepakatan itu keliru, maka kami membangun yang benar.</p>
+  <h2>Cara kerja alat-alat ini</h2>
+  <p>Setiap alat di situs ini berjalan sepenuhnya di browser Anda. Saat Anda mengonversi JPG ke PDF atau memampatkan gambar, pemrosesan terjadi di perangkat Anda sendiri, dengan JavaScript. Berkas Anda tidak pernah sampai ke server kami, karena dari awal memang tidak ada server berkas. Tutup tabnya, dan semuanya hilang.</p>
+  <h2>Cara situs ini tetap gratis</h2>
+  <p>Iklan menutup biaya hosting. Itulah seluruh model bisnisnya: pakai alatnya gratis, iklan menjaga situs tetap hidup, dan berkas tidak pernah dibagikan atau dijual karena kami tidak pernah menerimanya.</p>
+  <h2>Janji kami</h2>
+  <ol class="steps">
+    <li>Setiap alat gratis — tanpa batas harian, pendaftaran, atau watermark.</li>
+    <li>Berkas Anda tidak pernah meninggalkan perangkat Anda.</li>
+    <li>Ponsel, laptop, atau komputer — alat-alatnya bekerja sama di mana saja.</li>
+  </ol>
+  <p class="related" style="margin-top:24px"><a href="/id/">Lihat semua alat gratis</a></p>
+</main>
+<footer class="site-footer"><div class="wrap cols"><div>&copy; 2026 QYZERA.</div><div class="related"><a href="/id/privacy/">Privasi</a><a href="/id/terms/">Ketentuan penggunaan</a><a href="/id/contact/">Kontak</a></div></div></footer>
+<script id="qyzera-prefetch">
+(function () {
+  var conn = navigator.connection || {};
+  if (conn.saveData) return;
+  var done = {};
+  function warm(u) {
+    if (done[u]) return; done[u] = 1;
+    try { fetch(u, { credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+  }
+  var links = document.querySelectorAll('a[href]');
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || a.target === '_blank') return;
+      if (!/^(https?:\/\/qyzera\.pages\.dev\/|\/)/.test(a.href)) return;
+      if (a.href.indexOf('#') !== -1 && a.pathname === location.pathname) return;
+      a.addEventListener('pointerenter', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('touchstart', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('mousedown', function () { warm(a.href); }, { passive: true });
+    })(links[i]);
+  }
+})();
+</script>
+</body>
+</html>

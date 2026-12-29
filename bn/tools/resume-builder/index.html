@@ -69,11 +69,11 @@
           <div class="form-section">
             <h4>আপনার বিবরণ</h4>
             <div class="form-grid">
-              <div class="field"><label>পুরো নাম</label><input type="text" id="rName" placeholder="Priya Sharma"></div>
-              <div class="field"><label>চাকরির শিরোনাম</label><input type="text" id="rTitle" placeholder="Marketing Manager"></div>
-              <div class="field"><label>ইমেইল</label><input type="email" id="rEmail" placeholder="you@email.com"></div>
-              <div class="field"><label>ফোন</label><input type="tel" id="rPhone" placeholder="+1 555 000 1234"></div>
-              <div class="field full"><label>শহর, দেশ</label><input type="text" id="rLocation" placeholder="Mumbai, India"></div>
+              <div class="field"><label>পুরো নাম</label><input type="text" id="rName" placeholder="রফিক আহমেদ"></div>
+              <div class="field"><label>চাকরির শিরোনাম</label><input type="text" id="rTitle" placeholder="মার্কেটিং ম্যানেজার"></div>
+              <div class="field"><label>ইমেইল</label><input type="email" id="rEmail" placeholder="rafik@example.com"></div>
+              <div class="field"><label>ফোন</label><input type="tel" id="rPhone" placeholder="+880 1712 345678"></div>
+              <div class="field full"><label>শহর, দেশ</label><input type="text" id="rLocation" placeholder="ঢাকা, বাংলাদেশ"></div>
               <div class="field full"><label>পেশাগত সারাংশ</label><textarea id="rSummary" rows="3" placeholder="আপনার অভিজ্ঞতা ও দক্ষতা নিয়ে ২-৩ লাইন"></textarea></div>
             </div>
           </div>
@@ -156,7 +156,7 @@
     var l = document.createElement('label'); l.textContent = 'মূল পয়েন্ট (প্রতি লাইনে একটি)';
     var ta = document.createElement('textarea'); ta.rows = 3;
     ta.value = it.desc || '';
-    ta.placeholder = 'Led a 5-person team\nGrew organic traffic 40%';
+    ta.placeholder = '৫ জনের দলকে নেতৃত্ব\nঅর্গানিক ট্রাফিক ৪০% বৃদ্ধি';
     ta.addEventListener('input', function () { it.desc = ta.value; renderPreview(); });
     w.appendChild(l); w.appendChild(ta);
     return w;
@@ -180,17 +180,17 @@
     var row2 = document.createElement('div'); row2.className = 'row';
     if (kind === 'exp') {
       row1.appendChild(field('পদের নাম', 'role', it.role, 'মার্কেটিং ম্যানেজার'));
-      row1.appendChild(field('Company', 'org', it.org, 'Acme Corp'));
-      row2.appendChild(field('From', 'start', it.start, 'Jan 2022'));
-      row2.appendChild(field('To', 'end', it.end, 'Present'));
+      row1.appendChild(field('কোম্পানি', 'org', it.org, 'কোম্পানি ABC'));
+      row2.appendChild(field('শুরু', 'start', it.start, 'জানু ২০২২'));
+      row2.appendChild(field('শেষ', 'end', it.end, 'বর্তমান'));
     } else {
-      row1.appendChild(field('Degree', 'degree', it.degree, 'B.Tech, কম্পিউটার সায়েন্স'));
+      row1.appendChild(field('বিষয়', 'degree', it.degree, 'B.Tech, কম্পিউটার সায়েন্স'));
       row1.appendChild(field('স্কুল / বিশ্ববিদ্যালয়', 'school', it.school, 'স্টেট ইউনিভার্সিটি'));
-      row2.appendChild(field('From', 'start', it.start, '2019'));
-      row2.appendChild(field('To', 'end', it.end, '2023'));
+      row2.appendChild(field('শুরু', 'start', it.start, '2019'));
+      row2.appendChild(field('শেষ', 'end', it.end, '2023'));
     }
     var del = document.createElement('button');
-    del.className = 'minibtn del'; del.type = 'button'; del.textContent = 'Remove';
+    del.className = 'minibtn del'; del.type = 'button'; del.textContent = 'মুছুন';
     del.addEventListener('click', function () {
       list.splice(idx, 1);
       renderEditors(kind);
@@ -269,7 +269,7 @@
       FWT.setStatus($('status'), 'আগে নিজের নাম দিন, তারপর PDF ডাউনলোড করুন।', 'err');
       return;
     }
-    FWT.setStatus($('status'), 'Preparing your PDF\u2026', 'info');
+    FWT.setStatus($('status'), 'PDF তৈরি হচ্ছে\u2026', 'info');
     var paper = $('resumePaper');
     var fname = ($('rName').value.trim() || 'resume').replace(/\s+/g, '-').toLowerCase() + '-resume.pdf';
     function canvasIsBlank(cv) {

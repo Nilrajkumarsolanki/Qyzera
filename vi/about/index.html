@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Về QYZERA — Công cụ miễn phí tôn trọng quyền riêng tư của bạn</title>
+<meta name="description" content="QYZERA là bộ sưu tập công cụ miễn phí chạy trên trình duyệt. Không tài khoản, không tải lên, không watermark: mọi thứ chạy ngay trên thiết bị của bạn.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://qyzera.pages.dev/vi/about/">
+<link rel="stylesheet" href="/assets/css/main.css?v=38">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap"><a class="logo" href="/vi/"><span class="mark">Q</span>QYZERA</a></div>
+</header>
+<main class="wrap section" style="max-width:720px">
+  <p>QYZERA ra đời vì một lý do: những công cụ hằng ngày không nên bị giấu sau tài khoản, bức tường trả phí hay watermark. Phần lớn các trang "công cụ miễn phí" bắt bạn tạo tài khoản sau một hai việc, mua gói đăng ký, hoặc đóng dấu watermark lên tệp của bạn. Chúng tôi thấy thoả thuận đó là sai, nên đã xây dựng cái đúng.</p>
+  <h2>Các công cụ hoạt động thế nào</h2>
+  <p>Mọi công cụ trên trang này đều chạy hoàn toàn trong trình duyệt của bạn. Khi bạn chuyển JPG sang PDF hay nén ảnh, việc xử lý diễn ra ngay trên thiết bị của bạn, bằng JavaScript. Tệp của bạn không bao giờ đến máy chủ của chúng tôi, vì ngay từ đầu đã không có máy chủ tệp. Đóng tab đi và mọi thứ biến mất.</p>
+  <h2>Trang này giữ được miễn phí bằng cách nào</h2>
+  <p>Quảng cáo chi trả chi phí lưu trữ. Đó là toàn bộ mô hình kinh doanh: bạn dùng công cụ miễn phí, quảng cáo giữ cho trang sống, và tệp không bao giờ bị chia sẻ hay bán đi vì chúng tôi chưa bao giờ nhận chúng.</p>
+  <h2>Lời hứa của chúng tôi</h2>
+  <ol class="steps">
+    <li>Mọi công cụ miễn phí — không giới hạn hằng ngày, không đăng ký, không watermark.</li>
+    <li>Tệp của bạn không bao giờ rời thiết bị của bạn.</li>
+    <li>Điện thoại, laptop hay máy tính — công cụ chạy như nhau ở mọi nơi.</li>
+  </ol>
+  <p class="related" style="margin-top:24px"><a href="/vi/">Xem tất cả công cụ miễn phí</a></p>
+</main>
+<footer class="site-footer"><div class="wrap cols"><div>&copy; 2026 QYZERA.</div><div class="related"><a href="/vi/privacy/">Quyền riêng tư</a><a href="/vi/terms/">Điều khoản sử dụng</a><a href="/vi/contact/">Liên hệ</a></div></div></footer>
+<script id="qyzera-prefetch">
+(function () {
+  var conn = navigator.connection || {};
+  if (conn.saveData) return;
+  var done = {};
+  function warm(u) {
+    if (done[u]) return; done[u] = 1;
+    try { fetch(u, { credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+  }
+  var links = document.querySelectorAll('a[href]');
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || a.target === '_blank') return;
+      if (!/^(https?:\/\/qyzera\.pages\.dev\/|\/)/.test(a.href)) return;
+      if (a.href.indexOf('#') !== -1 && a.pathname === location.pathname) return;
+      a.addEventListener('pointerenter', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('touchstart', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('mousedown', function () { warm(a.href); }, { passive: true });
+    })(links[i]);
+  }
+})();
+</script>
+</body>
+</html>

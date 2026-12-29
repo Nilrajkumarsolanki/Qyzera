@@ -114,7 +114,7 @@
   <div class="wrap cols">
     <div>© 2026 QYZERA. Cada herramienta es gratis para siempre.</div>
     <div class="related">
-      <a href="/about/">Sobre nosotros</a><a href="/privacy/">Privacidad</a><a href="/terms/">Términos</a><a href="/contact/">Contacto</a>
+      <a href="/es/about/">Sobre nosotros</a><a href="/es/privacy/">Privacidad</a><a href="/es/terms/">Términos</a><a href="/es/contact/">Contacto</a>
     </div>
   </div>
 </footer>
@@ -177,15 +177,15 @@
 
   convertBtn.addEventListener('click', function () {
     if (!file) return;
-    convertBtn.disabled = true;
-    clearBtn.disabled = true;
-    resultBox.classList.remove('show');
     var targetSel = document.querySelector('input[name=target]:checked');
     targetKB = targetSel.value === 'custom' ? parseFloat(document.getElementById('customKB').value) : parseFloat(targetSel.value);
     if (!targetKB || targetKB < 5) {
       FWT.setStatus(statusEl, 'Introduce un tamaño objetivo personalizado de al menos 5 KB.', 'err');
       return;
     }
+    convertBtn.disabled = true;
+    clearBtn.disabled = true;
+    resultBox.classList.remove('show');
     var targetBytes = targetKB * 1024;
 
     if (file.size <= targetBytes) {

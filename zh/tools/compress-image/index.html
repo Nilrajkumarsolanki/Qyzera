@@ -114,7 +114,7 @@
   <div class="wrap cols">
     <div>© 2026 QYZERA. 每个工具永远免费。</div>
     <div class="related">
-      <a href="/about/">关于我们</a><a href="/privacy/">隐私</a><a href="/terms/">条款</a><a href="/contact/">联系</a>
+      <a href="/zh/about/">关于我们</a><a href="/zh/privacy/">隐私</a><a href="/zh/terms/">条款</a><a href="/zh/contact/">联系</a>
     </div>
   </div>
 </footer>
@@ -166,7 +166,7 @@
       var rm = document.createElement('button'); rm.className = 'iconbtn'; rm.type = 'button'; rm.textContent = '\u2715';
       rm.addEventListener('click', function () { items.splice(idx, 1); render(); });
       var th = document.createElement('img');
-      th.src = URL.createObjectURL(it.file); th.alt = '';
+      th.src = /\.(heic|heif)$/i.test(it.file.name) ? HEIC_ICON : URL.createObjectURL(it.file); th.alt = '';
       th.style.cssText = 'width:34px;height:34px;object-fit:cover;border-radius:6px;flex-shrink:0';
       row.appendChild(th); row.appendChild(name); row.appendChild(size); row.appendChild(rm);
       listEl.appendChild(row);

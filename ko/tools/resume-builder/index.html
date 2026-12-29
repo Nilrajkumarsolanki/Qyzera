@@ -69,12 +69,12 @@
           <div class="form-section">
             <h4>귀하의 세부 정보</h4>
             <div class="form-grid">
-              <div class="field"><label>이름</label><input type="text" id="rName" placeholder="Priya Sharma"></div>
-              <div class="field"><label>직위</label><input type="text" id="rTitle" placeholder="Marketing Manager"></div>
-              <div class="field"><label>이메일</label><input type="email" id="rEmail" placeholder="you@email.com"></div>
-              <div class="field"><label>핸드폰</label><input type="tel" id="rPhone" placeholder="+1 555 000 1234"></div>
-              <div class="field full"><label>도시, 국가</label><input type="text" id="rLocation" placeholder="Mumbai, India"></div>
-              <div class="field full"><label>전문 요약</label><textarea id="rSummary" rows="3" placeholder="2-3 lines about your experience and strengths"></textarea></div>
+              <div class="field"><label>이름</label><input type="text" id="rName" placeholder="김민수"></div>
+              <div class="field"><label>직위</label><input type="text" id="rTitle" placeholder="마케팅 매니저"></div>
+              <div class="field"><label>이메일</label><input type="email" id="rEmail" placeholder="kim@example.com"></div>
+              <div class="field"><label>핸드폰</label><input type="tel" id="rPhone" placeholder="010-1234-5678"></div>
+              <div class="field full"><label>도시, 국가</label><input type="text" id="rLocation" placeholder="서울, 대한민국"></div>
+              <div class="field full"><label>전문 요약</label><textarea id="rSummary" rows="3" placeholder="경력과 강점을 2-3줄로 적어주세요"></textarea></div>
             </div>
           </div>
 
@@ -90,7 +90,7 @@
 
           <div class="form-section">
             <h4>기술</h4>
-            <div class="field"><input type="text" id="rSkills" placeholder="Comma separated: Excel, SEO, Copywriting"></div>
+            <div class="field"><input type="text" id="rSkills" placeholder="쉼표로 구분: Excel, SEO, 카피라이팅"></div>
           </div>
 
           <div class="btn-row">
@@ -137,7 +137,7 @@
   <div class="wrap cols">
     <div>© 2026 QYZERA. 모든 도구는 영원히 무료입니다.</div>
     <div class="related">
-      <a href="/about/">회사 소개</a><a href="/privacy/">개인정보 보호</a><a href="/terms/">약관</a><a href="/contact/">문의</a>
+      <a href="/ko/about/">회사 소개</a><a href="/ko/privacy/">개인정보 보호</a><a href="/ko/terms/">약관</a><a href="/ko/contact/">문의</a>
     </div>
   </div>
 </footer>
@@ -153,10 +153,10 @@
 
   function buildDescEditor(it) {
     var w = document.createElement('div'); w.className = 'field';
-    var l = document.createElement('label'); l.textContent = 'Key points (one per line)';
+    var l = document.createElement('label'); l.textContent = '주요 성과 (한 줄에 하나)';
     var ta = document.createElement('textarea'); ta.rows = 3;
     ta.value = it.desc || '';
-    ta.placeholder = 'Led a 5-person team\nGrew organic traffic 40%';
+    ta.placeholder = '5인 팀 리더십\n오가닉 트래픽 40% 증가';
     ta.addEventListener('input', function () { it.desc = ta.value; renderPreview(); });
     w.appendChild(l); w.appendChild(ta);
     return w;
@@ -180,17 +180,17 @@
     var row2 = document.createElement('div'); row2.className = 'row';
     if (kind === 'exp') {
       row1.appendChild(field('직함', 'role', it.role, '마케팅 매니저'));
-      row1.appendChild(field('Company', 'org', it.org, 'Acme Corp'));
-      row2.appendChild(field('From', 'start', it.start, 'Jan 2022'));
-      row2.appendChild(field('To', 'end', it.end, 'Present'));
+      row1.appendChild(field('회사', 'org', it.org, 'ABC 회사'));
+      row2.appendChild(field('시작', 'start', it.start, '2022년 1월'));
+      row2.appendChild(field('종료', 'end', it.end, '현재'));
     } else {
-      row1.appendChild(field('Degree', 'degree', it.degree, '컴퓨터공학 학사'));
+      row1.appendChild(field('전공', 'degree', it.degree, '컴퓨터공학 학사'));
       row1.appendChild(field('학교 / 대학교', 'school', it.school, '주립 대학교'));
-      row2.appendChild(field('From', 'start', it.start, '2019'));
-      row2.appendChild(field('To', 'end', it.end, '2023'));
+      row2.appendChild(field('시작', 'start', it.start, '2019'));
+      row2.appendChild(field('종료', 'end', it.end, '2023'));
     }
     var del = document.createElement('button');
-    del.className = 'minibtn del'; del.type = 'button'; del.textContent = 'Remove';
+    del.className = 'minibtn del'; del.type = 'button'; del.textContent = '삭제';
     del.addEventListener('click', function () {
       list.splice(idx, 1);
       renderEditors(kind);
@@ -269,7 +269,7 @@
       FWT.setStatus($('status'), '먼저 이름을 입력한 뒤 PDF를 다운로드하세요.', 'err');
       return;
     }
-    FWT.setStatus($('status'), 'Preparing your PDF\u2026', 'info');
+    FWT.setStatus($('status'), 'PDF 준비 중\u2026', 'info');
     var paper = $('resumePaper');
     var fname = ($('rName').value.trim() || 'resume').replace(/\s+/g, '-').toLowerCase() + '-resume.pdf';
     function canvasIsBlank(cv) {

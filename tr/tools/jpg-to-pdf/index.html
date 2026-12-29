@@ -124,7 +124,7 @@
   <div class="wrap cols">
     <div>© 2026 QYZERA. Her araç sonsuza dek ücretsiz kalır.</div>
     <div class="related">
-      <a href="/about/">Hakkımızda</a><a href="/privacy/">Gizlilik</a><a href="/terms/">Şartlar</a><a href="/contact/">İletişim</a>
+      <a href="/tr/about/">Hakkımızda</a><a href="/tr/privacy/">Gizlilik</a><a href="/tr/terms/">Şartlar</a><a href="/tr/contact/">İletişim</a>
     </div>
   </div>
 </footer>
@@ -165,7 +165,7 @@
       row.appendChild(name);
 
       var th = document.createElement('img');
-      th.src = URL.createObjectURL(it.file); th.alt = '';
+      th.src = /\.(heic|heif)$/i.test(it.file.name) ? HEIC_ICON : URL.createObjectURL(it.file); th.alt = '';
       th.style.cssText = 'width:34px;height:34px;object-fit:cover;border-radius:6px;flex-shrink:0';
       row.appendChild(th);
 
@@ -186,7 +186,7 @@
       }
       row.appendChild(mkBtn('\u2191', 'Yukarı taşı', function () { swap(idx, -1); }, idx === 0));
       row.appendChild(mkBtn('\u2193', 'Aşağı taşı', function () { swap(idx, 1); }, idx === items.length - 1));
-      row.appendChild(mkBtn('\u2715', 'Remove', function () { items.splice(idx, 1); render(); }));
+      row.appendChild(mkBtn('\u2715', 'Kaldır', function () { items.splice(idx, 1); render(); }));
 
       listEl.appendChild(row);
     });
