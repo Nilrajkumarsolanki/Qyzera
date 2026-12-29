@@ -11,3 +11,4 @@
 /qr-generator/ /tools/qr-generator/ 301
 /resume-builder/ /tools/resume-builder/ 301
 /invoice /tools/invoice-generator/ 301
+/tools/organize-pdf/ /tools/merge-pdf/#organize 301

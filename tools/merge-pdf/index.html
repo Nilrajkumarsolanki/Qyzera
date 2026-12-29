@@ -184,6 +184,9 @@
     document.getElementById('tab' + n).addEventListener('click', function () { tab(n); });
   });
 
+  if (location.hash === '#organize') tab('Organize');
+  window.addEventListener('hashchange', function () { if (location.hash === '#organize') tab('Organize'); });
+
   function parseRanges(text, max) {
     var out = [];
     text.split(',').forEach(function (part) {

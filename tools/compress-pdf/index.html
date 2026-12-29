@@ -140,6 +140,7 @@
   var file = null;
   var outBlob = null;
   var passThrough = false;
+  var targetKB = 0;
 
   function renderFile() {
     listEl.textContent = '';
@@ -164,7 +165,7 @@
     FWT.setStatus(statusEl, '', '');
   }
 
-  function renderPage(pg, scale, canvas, ctx) {
+  function renderPage(pg, scale, canvas, ctx, q) {
     var vp = pg.getViewport({ scale: scale });
     canvas.width = Math.max(1, Math.floor(vp.width));
     canvas.height = Math.max(1, Math.floor(vp.height));
@@ -172,7 +173,7 @@
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     return pg.render({ canvasContext: ctx, viewport: vp }).promise.then(function () {
       return new Promise(function (resolve) {
-        canvas.toBlob(function (b) { resolve(b); }, 'image/jpeg', 0.92);
+        canvas.toBlob(function (b) { resolve(b); }, 'image/jpeg', q || 0.92);
       });
     });
   }
@@ -183,7 +184,7 @@
     clearBtn.disabled = true;
     resultBox.classList.remove('show');
     var targetSel = document.querySelector('input[name=target]:checked');
-    var targetKB = targetSel.value === 'custom' ? parseFloat(document.getElementById('customKB').value) : parseFloat(targetSel.value);
+    targetKB = targetSel.value === 'custom' ? parseFloat(document.getElementById('customKB').value) : parseFloat(targetSel.value);
     if (!targetKB || targetKB < 5) {
       FWT.setStatus(statusEl, 'Enter a custom target size of at least 5 KB.', 'err');
       return;
@@ -242,7 +243,7 @@
               FWT.setStatus(statusEl, 'Compressing page ' + i + ' of ' + pdf.numPages + '\u2026', 'info');
               return pdf.getPage(i).then(function (pg) {
                 var vp1 = pg.getViewport({ scale: 1 });
-                return renderPage(pg, scale, canvas, ctx).then(function (blob) {
+                return renderPage(pg, scale, canvas, ctx, q).then(function (blob) {
                   return blob.arrayBuffer().then(function (ab) {
                     jpegs.push({ bytes: ab, pageW: vp1.width, pageH: vp1.height });
                     total += ab.byteLength;
@@ -257,7 +258,7 @@
 
             return page().then(function (res) {
               progressEl.style.display = 'none';
-              return res;
+              return res === 'over' ? null : res;
             });
           }
 
