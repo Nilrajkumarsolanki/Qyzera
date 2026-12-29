@@ -416,6 +416,15 @@
   "Amount (₹)": "रकम (₹)",
   "Note (optional)": "नोट (वैकल्पिक)",
   "WhatsApp number": "व्हाट्सएप नंबर",
-  "Message (optional)": "मैसेज (वैकल्पिक)"
+  "Message (optional)": "मैसेज (वैकल्पिक)",
+  "Discount (%)": "छूट (%)",
+  "Amount paid": "भुगतान हो गया",
+  "Your logo (optional)": "आपका लोगो (वैकल्पिक)",
+  "Signature image (optional)": "सिग्नेचर इमेज (वैकल्पिक)",
+  "Key points (one per line)": "मुख्य बातें (हर लाइन में एक)",
+  "Custom": "कस्टम",
+  "Click to choose files or drag & drop. JPG, PNG, WebP, HEIC and AVIF supported.": "क्लिक करके फ़ाइल चुनें या ड्रैग एंड ड्रॉप करें। JPG, PNG, WebP, HEIC और AVIF चलती हैं।",
+  "Found a problem? Tell our team: one tap and it reaches us.": "कोई दिक्कत आई? हमारी टीम को बताइए: एक टैप में हम तक पहुंच जाएगी।",
+  "Report a problem": "समस्या बताएं"
  }
 }

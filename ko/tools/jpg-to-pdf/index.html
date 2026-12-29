@@ -107,6 +107,19 @@
   </div>
 </main>
 
+<div class="fb-bar"><div class="wrap fb-row"><span class="fb-text">문제를 발견하셨나요? 우리 팀에 알려주세요. 탭 한 번이면 전달됩니다.</span><button class="btn" id="fbBtn" type="button">문제 신고</button></div></div>
+<script>
+(function () {
+  var b = document.getElementById('fbBtn');
+  if (!b) return;
+  var a = ['solankinilrajlalitbhai', 'fo.wajo.ai'];
+  b.addEventListener('click', function () {
+    var s = 'QYZERA problem: ' + document.title;
+    var m = 'Page: ' + location.href + '\n\n';
+    location.href = 'mailto:' + a[0] + '@' + a[1] + '?subject=' + encodeURIComponent(s) + '&body=' + encodeURIComponent(m);
+  });
+})();
+</script>
 <footer class="site-footer">
   <div class="wrap cols">
     <div>© 2026 QYZERA. 모든 도구는 영원히 무료입니다.</div>
@@ -150,6 +163,11 @@
       name.className = 'name';
       name.textContent = (idx + 1) + '. ' + it.file.name;
       row.appendChild(name);
+
+      var th = document.createElement('img');
+      th.src = URL.createObjectURL(it.file); th.alt = '';
+      th.style.cssText = 'width:34px;height:34px;object-fit:cover;border-radius:6px;flex-shrink:0';
+      row.appendChild(th);
 
       var size = document.createElement('span');
       size.className = 'size';

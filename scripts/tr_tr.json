@@ -416,6 +416,15 @@
   "Amount (₹)": "Tutar (₹)",
   "Note (optional)": "Not (isteğe bağlı)",
   "WhatsApp number": "WhatsApp numarası",
-  "Message (optional)": "Mesaj (isteğe bağlı)"
+  "Message (optional)": "Mesaj (isteğe bağlı)",
+  "Discount (%)": "İndirim (%)",
+  "Amount paid": "Ödenen tutar",
+  "Your logo (optional)": "Logonuz (isteğe bağlı)",
+  "Signature image (optional)": "İmza görseli (isteğe bağlı)",
+  "Key points (one per line)": "Önemli noktalar (her satıra bir tane)",
+  "Custom": "Özel",
+  "Click to choose files or drag & drop. JPG, PNG, WebP, HEIC and AVIF supported.": "Dosyaları seçmek için tıklayın veya sürükleyip bırakın. JPG, PNG, WebP, HEIC ve AVIF desteklenir.",
+  "Found a problem? Tell our team: one tap and it reaches us.": "Bir sorun mu buldunuz? Ekibimize bildirin: tek dokunuşla bize ulaşır.",
+  "Report a problem": "Sorun bildir"
  }
 }

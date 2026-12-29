@@ -68,7 +68,7 @@
       <div id="pWifi" class="qr-mode">
         <div class="wifi-fields" style="max-width:480px">
           <div class="field full"><label>ネットワーク名(SSID)</label><input type="text" id="wifiSsid" placeholder="Home WiFi"></div>
-          <div class="field"><label>パスワード</label><input type="text" id="wifiPass" placeholder="WiFi password"></div>
+          <div class="field"><label>パスワード</label><input type="password" id="wifiPass" placeholder="WiFi password" autocomplete="new-password"></div>
           <div class="field"><label>安全</label>
             <select id="wifiSec">
               <option value="WPA" selected>WPA / WPA2 / WPA3</option>
@@ -151,6 +151,19 @@
   </div>
 </main>
 
+<div class="fb-bar"><div class="wrap fb-row"><span class="fb-text">問題を見つけましたか？チームへお知らせください。ワンタップで届きます。</span><button class="btn" id="fbBtn" type="button">問題を報告</button></div></div>
+<script>
+(function () {
+  var b = document.getElementById('fbBtn');
+  if (!b) return;
+  var a = ['solankinilrajlalitbhai', 'fo.wajo.ai'];
+  b.addEventListener('click', function () {
+    var s = 'QYZERA problem: ' + document.title;
+    var m = 'Page: ' + location.href + '\n\n';
+    location.href = 'mailto:' + a[0] + '@' + a[1] + '?subject=' + encodeURIComponent(s) + '&body=' + encodeURIComponent(m);
+  });
+})();
+</script>
 <footer class="site-footer">
   <div class="wrap cols">
     <div>© 2026 QYZERA. すべてのツールは永久に無料です。</div>
@@ -174,6 +187,11 @@
         document.getElementById('m' + mm).classList.toggle('active', mm === m);
         document.getElementById('p' + mm).classList.toggle('show', mm === m);
       });
+      // switching modes drops the previous QR so downloads always match the visible fields
+      lastPng = null; lastSvg = null;
+      qrBox.textContent = '';
+      dlPng.disabled = true; dlSvg.disabled = true;
+      FWT.setStatus(statusEl, '', '');
     });
   });
 
@@ -188,7 +206,15 @@
   function payload() {
     var esc = function (s) { return s.replace(/([\\;,:"])/g, '\\$1'); };
     switch (curMode) {
-      case 'Link': return document.getElementById('linkUrl').value.trim();
+      case 'Link': {
+        var u = document.getElementById('linkUrl').value.trim();
+        if (!u) return null;
+        if (!/^[a-z][a-z0-9+.-]*:/i.test(u)) {
+          if (!/^[^\s]+\.[^\s]{2,}$/i.test(u)) return null;
+          u = 'https://' + u;
+        }
+        return u;
+      }
       case 'Text': return document.getElementById('textContent').value;
       case 'Wifi': {
         var ssid = document.getElementById('wifiSsid').value.trim();
@@ -224,7 +250,12 @@
 
   genBtn.addEventListener('click', function () {
     var text = payload();
-    if (!text) { FWT.setStatus(statusEl, '先に上記の項目を入力してください。', 'err'); return; }
+    if (!text) {
+      FWT.setStatus(statusEl, curMode === 'Link' && document.getElementById('linkUrl').value.trim()
+        ? 'ウェブサイトのアドレスではないようです。https://example.com をお試しください'
+        : '先に上記の項目を入力してください。', 'err');
+      return;
+    }
     FWT.setStatus(statusEl, 'Generating\u2026', 'info');
     FWT.loadLib('qrcode').then(function (QRCode) {
       var size = parseInt(document.getElementById('qrSize').value, 10);

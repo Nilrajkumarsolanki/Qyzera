@@ -416,6 +416,15 @@
   "Amount (₹)": "Importe (₹)",
   "Note (optional)": "Nota (opcional)",
   "WhatsApp number": "Número de WhatsApp",
-  "Message (optional)": "Mensaje (opcional)"
+  "Message (optional)": "Mensaje (opcional)",
+  "Discount (%)": "Descuento (%)",
+  "Amount paid": "Importe pagado",
+  "Your logo (optional)": "Tu logotipo (opcional)",
+  "Signature image (optional)": "Imagen de firma (opcional)",
+  "Key points (one per line)": "Puntos clave (uno por línea)",
+  "Custom": "Personalizado",
+  "Click to choose files or drag & drop. JPG, PNG, WebP, HEIC and AVIF supported.": "Haz clic para elegir archivos o arrastra y suelta. Se admiten JPG, PNG, WebP, HEIC y AVIF.",
+  "Found a problem? Tell our team: one tap and it reaches us.": "¿Has encontrado un problema? Cuéntaselo a nuestro equipo: con un toque nos llega.",
+  "Report a problem": "Informar de un problema"
  }
 }

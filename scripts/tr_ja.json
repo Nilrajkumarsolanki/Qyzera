@@ -416,6 +416,15 @@
   "Amount (₹)": "金額 (₹)",
   "Note (optional)": "メモ (任意)",
   "WhatsApp number": "WhatsApp番号",
-  "Message (optional)": "メッセージ (任意)"
+  "Message (optional)": "メッセージ (任意)",
+  "Discount (%)": "割引 (%)",
+  "Amount paid": "支払済み金額",
+  "Your logo (optional)": "あなたのロゴ（任意）",
+  "Signature image (optional)": "署名画像（任意）",
+  "Key points (one per line)": "ポイント（1行に1つ）",
+  "Custom": "カスタム",
+  "Click to choose files or drag & drop. JPG, PNG, WebP, HEIC and AVIF supported.": "クリックしてファイルを選ぶか、ドラッグ＆ドロップ。JPG、PNG、WebP、HEIC、AVIF に対応。",
+  "Found a problem? Tell our team: one tap and it reaches us.": "問題を見つけましたか？チームへお知らせください。ワンタップで届きます。",
+  "Report a problem": "問題を報告"
  }
 }

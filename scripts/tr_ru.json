@@ -416,6 +416,15 @@
   "Amount (₹)": "Сумма (₹)",
   "Note (optional)": "Примечание (необязательно)",
   "WhatsApp number": "Номер WhatsApp",
-  "Message (optional)": "Сообщение (необязательно)"
+  "Message (optional)": "Сообщение (необязательно)",
+  "Discount (%)": "Скидка (%)",
+  "Amount paid": "Оплачено",
+  "Your logo (optional)": "Ваш логотип (необязательно)",
+  "Signature image (optional)": "Изображение подписи (необязательно)",
+  "Key points (one per line)": "Ключевые пункты (по одному в строке)",
+  "Custom": "Свой размер",
+  "Click to choose files or drag & drop. JPG, PNG, WebP, HEIC and AVIF supported.": "Нажмите, чтобы выбрать файлы, или перетащите их сюда. Поддерживаются JPG, PNG, WebP, HEIC и AVIF.",
+  "Found a problem? Tell our team: one tap and it reaches us.": "Нашли проблему? Напишите нашей команде: одно нажатие, и сообщение дойдёт до нас.",
+  "Report a problem": "Сообщить о проблеме"
  }
 }

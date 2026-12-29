@@ -107,6 +107,19 @@
   </div>
 </main>
 
+<div class="fb-bar"><div class="wrap fb-row"><span class="fb-text">કોઈ મુશ્કેલી આવી? અમારી ટીમને જણાવો: એક ટેપમાં અમારી પાસે પહોંચી જશે.</span><button class="btn" id="fbBtn" type="button">સમસ્યા જણાવો</button></div></div>
+<script>
+(function () {
+  var b = document.getElementById('fbBtn');
+  if (!b) return;
+  var a = ['solankinilrajlalitbhai', 'fo.wajo.ai'];
+  b.addEventListener('click', function () {
+    var s = 'QYZERA problem: ' + document.title;
+    var m = 'Page: ' + location.href + '\n\n';
+    location.href = 'mailto:' + a[0] + '@' + a[1] + '?subject=' + encodeURIComponent(s) + '&body=' + encodeURIComponent(m);
+  });
+})();
+</script>
 <footer class="site-footer">
   <div class="wrap cols">
     <div>© 2026 QYZERA. દરેક ટૂલ હંમેશા મફત.</div>
@@ -150,6 +163,11 @@
       name.className = 'name';
       name.textContent = (idx + 1) + '. ' + it.file.name;
       row.appendChild(name);
+
+      var th = document.createElement('img');
+      th.src = URL.createObjectURL(it.file); th.alt = '';
+      th.style.cssText = 'width:34px;height:34px;object-fit:cover;border-radius:6px;flex-shrink:0';
+      row.appendChild(th);
 
       var size = document.createElement('span');
       size.className = 'size';

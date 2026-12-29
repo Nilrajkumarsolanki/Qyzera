@@ -416,6 +416,15 @@
   "Amount (₹)": "રકમ (₹)",
   "Note (optional)": "નોંધ (વૈકલ્પિક)",
   "WhatsApp number": "વોટ્સએપ નંબર",
-  "Message (optional)": "સંદેશ (વૈકલ્પિક)"
+  "Message (optional)": "સંદેશ (વૈકલ્પિક)",
+  "Discount (%)": "ડિસ્કાઉન્ટ (%)",
+  "Amount paid": "ચૂકવેલ રકમ",
+  "Your logo (optional)": "તમારું લોગો (વૈકલ્પિક)",
+  "Signature image (optional)": "સહી ઇમેજ (વૈકલ્પિક)",
+  "Key points (one per line)": "મુખ્ય મુદ્દા (દરેક લાઇનમાં એક)",
+  "Custom": "કસ્ટમ",
+  "Click to choose files or drag & drop. JPG, PNG, WebP, HEIC and AVIF supported.": "ક્લિક કરીને ફાઇલ પસંદ કરો અથવા ડ્રેગ એન્ડ ડ્રોપ કરો. JPG, PNG, WebP, HEIC અને AVIF ચાલે છે.",
+  "Found a problem? Tell our team: one tap and it reaches us.": "કોઈ મુશ્કેલી આવી? અમારી ટીમને જણાવો: એક ટેપમાં અમારી પાસે પહોંચી જશે.",
+  "Report a problem": "સમસ્યા જણાવો"
  }
 }

@@ -18,6 +18,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type": "Question", "name": "क्या क्वालिटी खराब हो जाती है?", "acceptedAnswer": {"@type": "Answer", "text": "टूल लिमिट के अंदर सबसे अच्छी क्वालिटी देने की कोशिश करता है। बड़ी इमेज पहले डाइमेंशन में घटती हैं, फिर क्वालिटी में, ताकि नतीजा साफ़ दिखे।"}},{"@type": "Question", "name": "क्या EXIF डेटा हट जाता है?", "acceptedAnswer": {"@type": "Answer", "text": "हाँ। कंप्रेस करते समय लोकेशन और कैमरा की जानकारी जैसा मेटाडेटा हट जाता है — प्राइवेसी के लिए अच्छा।"}},{"@type": "Question", "name": "क्या साइज़ की गारंटी मिलती है?", "acceptedAnswer": {"@type": "Answer", "text": "टूल आपके टारगेट के अंदर की फ़ाइल देने तक कोशिश करता है; अगर इमेज पहले से छोटी है तो वही रखी जाती है, बड़ा नहीं किया जाता।"}},{"@type": "Question", "name": "क्या यह मेरे फ़ोन पर चलता है?", "acceptedAnswer": {"@type": "Answer", "text": "हाँ। टूल Android और iPhone के मोबाइल ब्राउज़र और Windows, Mac, Linux डेस्कटॉप पर चलता है। कोई ऐप इंस्टॉल नहीं चाहिए।"}}]} </script>
 <!-- qyzera-preload -->
   <link rel="preload" as="script" href="/assets/js/vendor/jszip.min.js" crossorigin>
+  <link rel="preload" as="script" href="/assets/js/vendor/heic2any.min.js" crossorigin>
 </head>
 <body>
 <header class="site-header">
@@ -41,7 +42,7 @@
     <div class="tool-panel">
       <div id="dropzone" class="dropzone">
         <div class="big">अपनी तस्वीरें जोड़ें</div>
-        <div class="small">फ़ाइलें चुनने या खींचने और छोड़ने के लिए क्लिक करें। जेपीजी, पीएनजी, वेबपी समर्थित।</div>
+        <div class="small">क्लिक करके फ़ाइल चुनें या ड्रैग एंड ड्रॉप करें। JPG, PNG, WebP, HEIC और AVIF चलती हैं।</div>
       </div>
 
       <div id="fileList" class="file-list"></div>
@@ -96,6 +97,19 @@
   </div>
 </main>
 
+<div class="fb-bar"><div class="wrap fb-row"><span class="fb-text">कोई दिक्कत आई? हमारी टीम को बताइए: एक टैप में हम तक पहुंच जाएगी।</span><button class="btn" id="fbBtn" type="button">समस्या बताएं</button></div></div>
+<script>
+(function () {
+  var b = document.getElementById('fbBtn');
+  if (!b) return;
+  var a = ['solankinilrajlalitbhai', 'fo.wajo.ai'];
+  b.addEventListener('click', function () {
+    var s = 'QYZERA problem: ' + document.title;
+    var m = 'Page: ' + location.href + '\n\n';
+    location.href = 'mailto:' + a[0] + '@' + a[1] + '?subject=' + encodeURIComponent(s) + '&body=' + encodeURIComponent(m);
+  });
+})();
+</script>
 <footer class="site-footer">
   <div class="wrap cols">
     <div>© 2026 QYZERA. हर टूल हमेशा मुफ़्त।</div>
@@ -104,7 +118,7 @@
     </div>
   </div>
 </footer>
-<script>window.FWT_PRELOAD=['jszip'];</script>
+<script>window.FWT_PRELOAD=['jszip','heic2any'];</script>
 <script src="/assets/js/app.js"></script>
 
 <script>
@@ -124,6 +138,15 @@
 
   var items = [];
   var results = [];
+  function uniqName(n) {
+    var taken = {};
+    results.forEach(function (r) { taken[r.name] = 1; });
+    if (!taken[n]) return n;
+    var m = n.replace(/\.[^.]+$/, ''), e = (n.match(/\.[^.]+$/) || [''])[0];
+    var i = 1;
+    while (taken[m + '-' + i + e]) i++;
+    return m + '-' + i + e;
+  }
 
   function getTargetKB() {
     var v = document.querySelector('input[name=target]:checked').value;
@@ -142,7 +165,10 @@
       var size = document.createElement('span'); size.className = 'size'; size.textContent = FWT.formatBytes(it.file.size);
       var rm = document.createElement('button'); rm.className = 'iconbtn'; rm.type = 'button'; rm.textContent = '\u2715';
       rm.addEventListener('click', function () { items.splice(idx, 1); render(); });
-      row.appendChild(name); row.appendChild(size); row.appendChild(rm);
+      var th = document.createElement('img');
+      th.src = URL.createObjectURL(it.file); th.alt = '';
+      th.style.cssText = 'width:34px;height:34px;object-fit:cover;border-radius:6px;flex-shrink:0';
+      row.appendChild(th); row.appendChild(name); row.appendChild(size); row.appendChild(rm);
       listEl.appendChild(row);
     });
     convertBtn.disabled = items.length === 0;
@@ -163,8 +189,23 @@
     });
   }
 
+  function isHeic(f) { return /\.(heic|heif)$/i.test(f.name) || /heic|heif/i.test(f.type); }
+
+  function decodeAny(file) {
+    var fail = function (e) { e = e instanceof Error ? e : new Error(String(e)); e.decodeFailed = true; throw e; };
+    if (isHeic(file)) {
+      return FWT.loadLib('heic2any').then(function (heic2any) {
+        return heic2any({ blob: file, toType: 'image/jpeg', quality: 0.92 });
+      }).then(function (out) {
+        var blob = Array.isArray(out) ? out[0] : out;
+        return createImageBitmap(blob);
+      }).catch(fail);
+    }
+    return createImageBitmap(file).catch(fail);
+  }
+
   function compressToTarget(file, targetBytes) {
-    return createImageBitmap(file).then(function (bmp0) {
+    return decodeAny(file).then(function (bmp0) {
       var W = bmp0.width, H = bmp0.height;
       var c = document.createElement('canvas');
       var ctx = c.getContext('2d');
@@ -221,16 +262,16 @@
       chain = chain.then(function () {
         FWT.setStatus(statusEl, 'कम्प्रेस हो रहा है ' + (idx + 1) + ' / ' + items.length + '\u2026', 'info');
         if (it.file.size <= targetBytes) {
-          results.push({ name: it.file.name, blob: it.file, before: it.file.size, after: it.file.size, kept: true });
+          results.push({ name: uniqName(it.file.name), blob: it.file, before: it.file.size, after: it.file.size, kept: true });
           progressEl.value = idx + 1;
           return;
         }
         return compressToTarget(it.file, targetBytes).then(function (blob) {
-          var outName = it.file.name.replace(/\.[^.]+$/, '') + '-' + targetKB + 'kb.jpg';
+          var outName = uniqName(it.file.name.replace(/\.[^.]+$/, '') + '-' + targetKB + 'kb.jpg');
           results.push({ name: outName, blob: blob, before: it.file.size, after: blob.size });
           progressEl.value = idx + 1;
-        }).catch(function () {
-          results.push({ name: it.file.name, blob: null, before: it.file.size, after: null });
+        }).catch(function (err) {
+          results.push({ name: it.file.name, blob: null, before: it.file.size, after: null, err: !!(err && err.decodeFailed) });
         });
       });
     });
@@ -249,7 +290,7 @@
         var line = document.createElement('div');
         line.style.cssText = 'font-size:11px;margin-top:6px';
         line.textContent = r.kept
-          ? 'पहले से इससे नीचे ' + targetKB + ' KB, ज्यों का त्यों रखा (' + FWT.formatBytes(r.before) + ')'
+          ? 'पहले से इससे नीचे ' + targetKB + ' KB के अंदर है, वैसा ही रखा (' + FWT.formatBytes(r.before) + ')'
           : FWT.formatBytes(r.before) + ' \u2192 ' + FWT.formatBytes(r.after);
         var a = document.createElement('a');
         a.href = r.url; a.download = r.name;
@@ -262,8 +303,13 @@
         resultLine.textContent = 'हो गया! ' + ((okCount > 1) ? '{n} फ़ोटो कंप्रेस की गईं · ' : '{n} फ़ोटो कंप्रेस की गई · ').replace('{n}', String(okCount)) + FWT.formatBytes(beforeTotal) + ' \u2192 ' + FWT.formatBytes(afterTotal);
         resultBox.classList.add('show');
       }
-      var fails = results.length - okCount;
-      FWT.setStatus(statusEl, fails ? (((fails > 1) ? '{n} फ़ोटो' : '{n} फ़ोटो').replace('{n}', String(fails)) + ' कंप्रेस नहीं हो सकीं. उनके लिए ज़्यादा टारगेट आज़माएँ.') : '', fails ? 'err' : '');
+      var failed = results.filter(function (r) { return !r.blob; });
+      if (failed.length) {
+        var badNames = failed.map(function (r) { return r.name + (r.err ? ' (पढ़ी नहीं जा सकी)' : ' (टारगेट साइज़ तक नहीं पहुंची)'); }).join(', ');
+        FWT.setStatus(statusEl, 'प्रोसेस नहीं हो सकी ' + (failed.length > 1 ? failed.length + ' फ़ोटो: ' : 'यह फ़ोटो: ') + badNames, 'err');
+      } else {
+        FWT.setStatus(statusEl, '', '');
+      }
     }).finally(function () {
       convertBtn.disabled = items.length === 0;
       clearBtn.disabled = items.length === 0;
@@ -286,8 +332,8 @@
 
   clearBtn.addEventListener('click', function () { items = []; render(); FWT.setStatus(statusEl, '', ''); });
   FWT.wireDropzone(drop, { multiple: true, accept: 'image/*' }, function (files) {
-    var imgs = files.filter(function (f) { return /^image\//.test(f.type) || /\.(jpe?g|png|webp)$/i.test(f.name); });
-    if (!imgs.length) { FWT.setStatus(statusEl, 'कोई इमेज फ़ाइल नहीं मिली. कृपया JPG या PNG फ़ोटो जोड़ें.', 'err'); return; }
+    var imgs = files.filter(function (f) { return /^image\//.test(f.type) || /\.(jpe?g|png|webp|gif|avif|heic|heif)$/i.test(f.name); });
+    if (!imgs.length) { FWT.setStatus(statusEl, 'कोई इमेज फ़ाइल नहीं मिली। कृपया JPG, PNG, WebP या HEIC फ़ोटो जोड़ें।', 'err'); return; }
     imgs.forEach(function (f) { items.push({ file: f }); });
     render();
     FWT.setStatus(statusEl, imgs.length + (imgs.length === 1 ? ' फ़ोटो जोड़ी गई.' : ' फ़ोटो जोड़ी गईं.'), 'info');

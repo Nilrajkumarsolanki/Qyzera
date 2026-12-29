@@ -18,6 +18,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type": "Question", "name": "Worden mijn foto's ergens geüpload?", "acceptedAnswer": {"@type": "Answer", "text": "Nee. De compressie gebeurt volledig in je browser. Je foto's worden van je apparaat gelezen, op je apparaat gecomprimeerd en door je browser opgeslagen."}},{"@type": "Question", "name": "Zien mijn foto's er nog goed uit?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, voor normaal gebruik. Om een strak doel als 50KB te halen, verlaagt de tool de resolutie iets samen met de kwaliteit. Voor formulieren, profielfoto's en documenten is dat meestal onzichtbaar. Moet een foto de volledige resolutie houden, kies dan een hoger doel."}},{"@type": "Question", "name": "Werkt het op mijn telefoon?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Het werkt in de mobiele browsers van Android en iPhone, en op Windows, Mac en Linux. Geen app nodig."}},{"@type": "Question", "name": "Werkt de hele QYZERA-website ook op mijn telefoon?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Het werkt in de mobiele browsers van Android en iPhone, en op Windows-, Mac- en Linux-desktops. Geen app nodig."}}]} </script>
 <!-- qyzera-preload -->
   <link rel="preload" as="script" href="/assets/js/vendor/jszip.min.js" crossorigin>
+  <link rel="preload" as="script" href="/assets/js/vendor/heic2any.min.js" crossorigin>
 </head>
 <body>
 <header class="site-header">
@@ -41,7 +42,7 @@
     <div class="tool-panel">
       <div id="dropzone" class="dropzone">
         <div class="big">Voeg uw foto's toe</div>
-        <div class="small">Klik om bestanden te kiezen of slepen en neerzetten. JPG, PNG, WebP ondersteund.</div>
+        <div class="small">Klik om bestanden te kiezen of sleep ze erin. JPG, PNG, WebP, HEIC en AVIF worden ondersteund.</div>
       </div>
 
       <div id="fileList" class="file-list"></div>
@@ -96,6 +97,19 @@
   </div>
 </main>
 
+<div class="fb-bar"><div class="wrap fb-row"><span class="fb-text">Probleem gevonden? Laat het ons team weten: één tik en het komt bij ons aan.</span><button class="btn" id="fbBtn" type="button">Probleem melden</button></div></div>
+<script>
+(function () {
+  var b = document.getElementById('fbBtn');
+  if (!b) return;
+  var a = ['solankinilrajlalitbhai', 'fo.wajo.ai'];
+  b.addEventListener('click', function () {
+    var s = 'QYZERA problem: ' + document.title;
+    var m = 'Page: ' + location.href + '\n\n';
+    location.href = 'mailto:' + a[0] + '@' + a[1] + '?subject=' + encodeURIComponent(s) + '&body=' + encodeURIComponent(m);
+  });
+})();
+</script>
 <footer class="site-footer">
   <div class="wrap cols">
     <div>© 2026 QYZERA. Elke tool blijft voor altijd gratis.</div>
@@ -104,7 +118,7 @@
     </div>
   </div>
 </footer>
-<script>window.FWT_PRELOAD=['jszip'];</script>
+<script>window.FWT_PRELOAD=['jszip','heic2any'];</script>
 <script src="/assets/js/app.js"></script>
 
 <script>
@@ -124,6 +138,15 @@
 
   var items = [];
   var results = [];
+  function uniqName(n) {
+    var taken = {};
+    results.forEach(function (r) { taken[r.name] = 1; });
+    if (!taken[n]) return n;
+    var m = n.replace(/\.[^.]+$/, ''), e = (n.match(/\.[^.]+$/) || [''])[0];
+    var i = 1;
+    while (taken[m + '-' + i + e]) i++;
+    return m + '-' + i + e;
+  }
 
   function getTargetKB() {
     var v = document.querySelector('input[name=target]:checked').value;
@@ -142,7 +165,10 @@
       var size = document.createElement('span'); size.className = 'size'; size.textContent = FWT.formatBytes(it.file.size);
       var rm = document.createElement('button'); rm.className = 'iconbtn'; rm.type = 'button'; rm.textContent = '\u2715';
       rm.addEventListener('click', function () { items.splice(idx, 1); render(); });
-      row.appendChild(name); row.appendChild(size); row.appendChild(rm);
+      var th = document.createElement('img');
+      th.src = URL.createObjectURL(it.file); th.alt = '';
+      th.style.cssText = 'width:34px;height:34px;object-fit:cover;border-radius:6px;flex-shrink:0';
+      row.appendChild(th); row.appendChild(name); row.appendChild(size); row.appendChild(rm);
       listEl.appendChild(row);
     });
     convertBtn.disabled = items.length === 0;
@@ -163,8 +189,23 @@
     });
   }
 
+  function isHeic(f) { return /\.(heic|heif)$/i.test(f.name) || /heic|heif/i.test(f.type); }
+
+  function decodeAny(file) {
+    var fail = function (e) { e = e instanceof Error ? e : new Error(String(e)); e.decodeFailed = true; throw e; };
+    if (isHeic(file)) {
+      return FWT.loadLib('heic2any').then(function (heic2any) {
+        return heic2any({ blob: file, toType: 'image/jpeg', quality: 0.92 });
+      }).then(function (out) {
+        var blob = Array.isArray(out) ? out[0] : out;
+        return createImageBitmap(blob);
+      }).catch(fail);
+    }
+    return createImageBitmap(file).catch(fail);
+  }
+
   function compressToTarget(file, targetBytes) {
-    return createImageBitmap(file).then(function (bmp0) {
+    return decodeAny(file).then(function (bmp0) {
       var W = bmp0.width, H = bmp0.height;
       var c = document.createElement('canvas');
       var ctx = c.getContext('2d');
@@ -221,16 +262,16 @@
       chain = chain.then(function () {
         FWT.setStatus(statusEl, 'Comprimeren ' + (idx + 1) + ' van ' + items.length + '\u2026', 'info');
         if (it.file.size <= targetBytes) {
-          results.push({ name: it.file.name, blob: it.file, before: it.file.size, after: it.file.size, kept: true });
+          results.push({ name: uniqName(it.file.name), blob: it.file, before: it.file.size, after: it.file.size, kept: true });
           progressEl.value = idx + 1;
           return;
         }
         return compressToTarget(it.file, targetBytes).then(function (blob) {
-          var outName = it.file.name.replace(/\.[^.]+$/, '') + '-' + targetKB + 'kb.jpg';
+          var outName = uniqName(it.file.name.replace(/\.[^.]+$/, '') + '-' + targetKB + 'kb.jpg');
           results.push({ name: outName, blob: blob, before: it.file.size, after: blob.size });
           progressEl.value = idx + 1;
-        }).catch(function () {
-          results.push({ name: it.file.name, blob: null, before: it.file.size, after: null });
+        }).catch(function (err) {
+          results.push({ name: it.file.name, blob: null, before: it.file.size, after: null, err: !!(err && err.decodeFailed) });
         });
       });
     });
@@ -249,7 +290,7 @@
         var line = document.createElement('div');
         line.style.cssText = 'font-size:11px;margin-top:6px';
         line.textContent = r.kept
-          ? 'Al onder ' + targetKB + ' KB, ongewijzigd gehouden (' + FWT.formatBytes(r.before) + ')'
+          ? 'Al onder ' + targetKB + ' KB, onveranderd gelaten (' + FWT.formatBytes(r.before) + ')'
           : FWT.formatBytes(r.before) + ' \u2192 ' + FWT.formatBytes(r.after);
         var a = document.createElement('a');
         a.href = r.url; a.download = r.name;
@@ -262,8 +303,13 @@
         resultLine.textContent = 'Gereed! ' + ((okCount > 1) ? '{n} foto\'s gecomprimeerd · ' : '{n} foto gecomprimeerd · ').replace('{n}', String(okCount)) + FWT.formatBytes(beforeTotal) + ' \u2192 ' + FWT.formatBytes(afterTotal);
         resultBox.classList.add('show');
       }
-      var fails = results.length - okCount;
-      FWT.setStatus(statusEl, fails ? (((fails > 1) ? '{n} foto\'s' : '{n} foto').replace('{n}', String(fails)) + ' konden niet worden gecomprimeerd. Probeer voor hen een hogere doelwaarde.') : '', fails ? 'err' : '');
+      var failed = results.filter(function (r) { return !r.blob; });
+      if (failed.length) {
+        var badNames = failed.map(function (r) { return r.name + (r.err ? ' (kon niet gelezen worden)' : ' (doelgrootte niet bereikt)'); }).join(', ');
+        FWT.setStatus(statusEl, 'Kon niet verwerken: ' + (failed.length > 1 ? failed.length + ' foto\'s: ' : 'deze foto: ') + badNames, 'err');
+      } else {
+        FWT.setStatus(statusEl, '', '');
+      }
     }).finally(function () {
       convertBtn.disabled = items.length === 0;
       clearBtn.disabled = items.length === 0;
@@ -286,8 +332,8 @@
 
   clearBtn.addEventListener('click', function () { items = []; render(); FWT.setStatus(statusEl, '', ''); });
   FWT.wireDropzone(drop, { multiple: true, accept: 'image/*' }, function (files) {
-    var imgs = files.filter(function (f) { return /^image\//.test(f.type) || /\.(jpe?g|png|webp)$/i.test(f.name); });
-    if (!imgs.length) { FWT.setStatus(statusEl, 'Geen afbeeldingsbestanden gevonden. Voeg JPG- of PNG-foto\'s toe.', 'err'); return; }
+    var imgs = files.filter(function (f) { return /^image\//.test(f.type) || /\.(jpe?g|png|webp|gif|avif|heic|heif)$/i.test(f.name); });
+    if (!imgs.length) { FWT.setStatus(statusEl, 'Geen afbeeldingen gevonden. Voeg JPG-, PNG-, WebP- of HEIC-foto\'s toe.', 'err'); return; }
     imgs.forEach(function (f) { items.push({ file: f }); });
     render();
     FWT.setStatus(statusEl, imgs.length + (imgs.length === 1 ? ' foto toegevoegd.' : ' foto\'s toegevoegd.'), 'info');

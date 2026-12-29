@@ -120,6 +120,19 @@
   </div>
 </main>
 
+<div class="fb-bar"><div class="wrap fb-row"><span class="fb-text">เจอปัญหา? บอกทีมของเราได้เลย แตะครั้งเดียวก็ถึงเรา</span><button class="btn" id="fbBtn" type="button">รายงานปัญหา</button></div></div>
+<script>
+(function () {
+  var b = document.getElementById('fbBtn');
+  if (!b) return;
+  var a = ['solankinilrajlalitbhai', 'fo.wajo.ai'];
+  b.addEventListener('click', function () {
+    var s = 'QYZERA problem: ' + document.title;
+    var m = 'Page: ' + location.href + '\n\n';
+    location.href = 'mailto:' + a[0] + '@' + a[1] + '?subject=' + encodeURIComponent(s) + '&body=' + encodeURIComponent(m);
+  });
+})();
+</script>
 <footer class="site-footer">
   <div class="wrap cols">
     <div>© 2026 QYZERA. ทุกเครื่องมือฟรีตลอดไป</div>
@@ -138,6 +151,17 @@
   var exps = [];   // {role, org, start, end, desc}
   var edus = [];   // {degree, school, start, end}
 
+  function buildDescEditor(it) {
+    var w = document.createElement('div'); w.className = 'field';
+    var l = document.createElement('label'); l.textContent = 'Key points (one per line)';
+    var ta = document.createElement('textarea'); ta.rows = 3;
+    ta.value = it.desc || '';
+    ta.placeholder = 'Led a 5-person team\nGrew organic traffic 40%';
+    ta.addEventListener('input', function () { it.desc = ta.value; renderPreview(); });
+    w.appendChild(l); w.appendChild(ta);
+    return w;
+  }
+
   function entryEditor(kind, idx) {
     var d = document.createElement('div');
     d.className = 'entry-editor';
@@ -155,13 +179,13 @@
     var row1 = document.createElement('div'); row1.className = 'row';
     var row2 = document.createElement('div'); row2.className = 'row';
     if (kind === 'exp') {
-      row1.appendChild(field('ตำแหน่งงาน', 'role', it.role, 'Marketing Manager'));
+      row1.appendChild(field('ตำแหน่งงาน', 'role', it.role, 'ผู้จัดการการตลาด'));
       row1.appendChild(field('Company', 'org', it.org, 'Acme Corp'));
       row2.appendChild(field('From', 'start', it.start, 'Jan 2022'));
       row2.appendChild(field('To', 'end', it.end, 'Present'));
     } else {
-      row1.appendChild(field('Degree', 'degree', it.degree, 'B.Tech, Computer Science'));
-      row1.appendChild(field('โรงเรียน / มหาวิทยาลัย', 'school', it.school, 'State University'));
+      row1.appendChild(field('Degree', 'degree', it.degree, 'วิศวกรรมคอมพิวเตอร์'));
+      row1.appendChild(field('โรงเรียน / มหาวิทยาลัย', 'school', it.school, 'มหาวิทยาลัยรัฐ'));
       row2.appendChild(field('From', 'start', it.start, '2019'));
       row2.appendChild(field('To', 'end', it.end, '2023'));
     }
@@ -172,7 +196,9 @@
       renderEditors(kind);
       renderPreview();
     });
-    d.appendChild(row1); d.appendChild(row2); d.appendChild(del);
+    d.appendChild(row1); d.appendChild(row2);
+    if (kind === 'exp') d.appendChild(buildDescEditor(it));
+    d.appendChild(del);
     return d;
   }
 
@@ -201,7 +227,12 @@
     if (kind === 'exp') {
       var head = '<div class="ehead"><span>' + esc(it.role) + '</span><span class="edate">' + esc(it.start) + (it.start && it.end ? ' \u2013 ' : '') + esc(it.end) + '</span></div>';
       var sub = it.org ? '<div class="esub">' + esc(it.org) + '</div>' : '';
-      return '<div class="entry">' + head + sub + '</div>';
+      var bullets = '';
+      if (it.desc) {
+        var bl = String(it.desc).split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+        if (bl.length) bullets = '<ul style="margin:4px 0 0 16px;padding:0">' + bl.map(function (x) { return '<li style="margin:2px 0">' + esc(x) + '</li>'; }).join('') + '</ul>';
+      }
+      return '<div class="entry">' + head + sub + bullets + '</div>';
     }
     var h2 = '<div class="ehead"><span>' + esc(it.degree) + '</span><span class="edate">' + esc(it.start) + (it.start && it.end ? ' \u2013 ' : '') + esc(it.end) + '</span></div>';
     var s2 = it.school ? '<div class="esub">' + esc(it.school) + '</div>' : '';
@@ -217,7 +248,7 @@
     html += '<p class="rtitle">' + esc($('rTitle').value) + '</p>';
     html += '<p class="rcontact">' + contact + '</p>';
     if ($('rSummary').value.trim()) {
-      html += '<h3>Summary</h3><p class="summary">' + esc($('rSummary').value) + '</p>';
+      html += '<h3>สรุป</h3><p class="summary">' + esc($('rSummary').value) + '</p>';
     }
     if (exps.length) {
       html += '<h3>Experience</h3>';
@@ -228,12 +259,16 @@
       edus.forEach(function (it) { html += entryHTML('edu', it); });
     }
     if (skills.length) {
-      html += '<h3>Skills</h3><div class="skills">' + skills.map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('') + '</div>';
+      html += '<h3>ทักษะ</h3><div class="skills">' + skills.map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('') + '</div>';
     }
     paper.innerHTML = html;
   }
 
   $('pdfBtn').addEventListener('click', function () {
+    if (!$('rName').value.trim()) {
+      FWT.setStatus($('status'), 'ใส่ชื่อของคุณก่อน แล้วค่อยดาวน์โหลด PDF', 'err');
+      return;
+    }
     FWT.setStatus($('status'), 'Preparing your PDF\u2026', 'info');
     var paper = $('resumePaper');
     var fname = ($('rName').value.trim() || 'resume').replace(/\s+/g, '-').toLowerCase() + '-resume.pdf';

@@ -68,6 +68,10 @@
         <div class="field"><label>วันที่ออกใบแจ้งหนี้</label><input type="date" id="invDate"></div>
         <div class="field"><label>วันครบกำหนด</label><input type="date" id="dueDate"></div>
         <div class="field"><label>ภาษี (%)</label><input type="number" id="taxPct" value="0" min="0" max="99" step="0.1"></div>
+        <div class="field"><label>ส่วนลด (%)</label><input type="number" id="discPct" value="0" min="0" max="99" step="0.1"></div>
+        <div class="field"><label>จำนวนที่ชำระแล้ว</label><input type="number" id="paidAmt" value="0" min="0" step="0.01"></div>
+        <div class="field"><label>โลโก้ของคุณ (ไม่บังคับ)</label><input type="file" id="logoFile" accept="image/*"></div>
+        <div class="field"><label>รูปลายเซ็น (ไม่บังคับ)</label><input type="file" id="sigFile" accept="image/*"></div>
         <div class="field"><label>เงื่อนไขการชำระเงิน</label><input type="text" id="terms" placeholder="Payment due within 15 days"></div>
       </div>
 
@@ -77,6 +81,7 @@
       </div>
 
       <div class="totals" id="totalsBox"></div>
+      <div id="invPreview" style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:18px;margin-top:16px;max-width:640px;overflow:auto"></div>
 
       <div class="field full" style="margin-top:14px"><label>หมายเหตุ (พิมพ์บนใบแจ้งหนี้)</label><input type="text" id="notes" placeholder="Thank you for your business!"></div>
 
@@ -109,6 +114,19 @@
   </div>
 </main>
 
+<div class="fb-bar"><div class="wrap fb-row"><span class="fb-text">เจอปัญหา? บอกทีมของเราได้เลย แตะครั้งเดียวก็ถึงเรา</span><button class="btn" id="fbBtn" type="button">รายงานปัญหา</button></div></div>
+<script>
+(function () {
+  var b = document.getElementById('fbBtn');
+  if (!b) return;
+  var a = ['solankinilrajlalitbhai', 'fo.wajo.ai'];
+  b.addEventListener('click', function () {
+    var s = 'QYZERA problem: ' + document.title;
+    var m = 'Page: ' + location.href + '\n\n';
+    location.href = 'mailto:' + a[0] + '@' + a[1] + '?subject=' + encodeURIComponent(s) + '&body=' + encodeURIComponent(m);
+  });
+})();
+</script>
 <footer class="site-footer">
   <div class="wrap cols">
     <div>© 2026 QYZERA. ทุกเครื่องมือฟรีตลอดไป</div>
@@ -175,21 +193,115 @@
   function calc() {
     var sub = 0;
     items.forEach(function (it) { sub += (it.qty || 0) * (it.rate || 0); });
-    var pct = parseFloat($('taxPct').value) || 0;
-    var tax = sub * pct / 100;
-    return { sub: sub, tax: tax, total: sub + tax };
+    var pct = parseFloat($('taxPct').value);
+    if (isNaN(pct)) pct = 0;
+    pct = Math.min(99, Math.max(0, pct));
+    var discPct = parseFloat($('discPct').value);
+    if (isNaN(discPct)) discPct = 0;
+    discPct = Math.min(99, Math.max(0, discPct));
+    var disc = sub * discPct / 100;
+    var tax = (sub - disc) * pct / 100;
+    var total = sub - disc + tax;
+    var paid = parseFloat($('paidAmt').value);
+    if (isNaN(paid) || paid < 0) paid = 0;
+    return { sub: sub, tax: tax, total: total, pct: pct, disc: disc, discPct: discPct, paid: paid, balance: total - paid };
   }
 
   function refresh() {
     var c = calc();
-    $('totalsBox').innerHTML =
-      '<div><span>ยอดรวมย่อย</span><strong>' + money(c.sub) + '</strong></div>' +
-      '<div><span>ภาษี (' + ($('taxPct').value || 0) + '%)</span><strong>' + money(c.tax) + '</strong></div>' +
+    var h =
+      '<div><span>ยอดรวมย่อย</span><strong>' + money(c.sub) + '</strong></div>';
+    if (c.discPct > 0) h += '<div><span>ส่วนลด (' + c.discPct + '%)</span><strong>-' + money(c.disc) + '</strong></div>';
+    h += '<div><span>ภาษี (' + c.pct + '%)</span><strong>' + money(c.tax) + '</strong></div>' +
       '<div class="grand"><span>รวมทั้งหมด</span><span>' + money(c.total) + '</span></div>';
+    if (c.paid > 0) h += '<div><span>จำนวนที่ชำระแล้ว</span><strong>-' + money(c.paid) + '</strong></div>' +
+      '<div class="grand"><span>ยอดค้างชำระ</span><span>' + money(c.balance) + '</span></div>';
+    $('totalsBox').innerHTML = h;
+    buildPreview();
   }
 
-  ['taxPct'].forEach(function (id) { $(id).addEventListener('input', refresh); });
+  ['taxPct', 'discPct', 'paidAmt'].forEach(function (id) { $(id).addEventListener('input', refresh); });
   $('currency').addEventListener('change', refresh);
+
+  var logoData = null, sigData = null;
+
+  function loadImageToDataUrl(file, maxW) {
+    return new Promise(function (resolve, reject) {
+      var img = new Image();
+      img.onload = function () {
+        var k = Math.min(1, maxW / img.naturalWidth);
+        var c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(img.naturalWidth * k));
+        c.height = Math.max(1, Math.round(img.naturalHeight * k));
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        resolve({ data: c.toDataURL('image/png'), w: img.naturalWidth, h: img.naturalHeight });
+      };
+      img.onerror = function () { reject(new Error('bad image')); };
+      img.src = URL.createObjectURL(file);
+    });
+  }
+
+  $('logoFile').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    loadImageToDataUrl(f, 400).then(function (r) {
+      logoData = r;
+      buildPreview();
+    }).catch(function () {
+      FWT.setStatus($('status'), 'อ่านรูปโลโก้นี้ไม่ได้ ลอง JPG หรือ PNG', 'err');
+    });
+  });
+
+  $('sigFile').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    loadImageToDataUrl(f, 500).then(function (r) {
+      sigData = r;
+      buildPreview();
+    }).catch(function () {
+      FWT.setStatus($('status'), 'อ่านรูปลายเซ็นนี้ไม่ได้ ลอง JPG หรือ PNG', 'err');
+    });
+  });
+
+  function escHtml(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function buildPreview() {
+    var box = $('invPreview');
+    if (!box) return;
+    var c = calc();
+    var h = '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">';
+    h += '<div><div style="font-size:21px;font-weight:800;letter-spacing:.5px">INVOICE</div><div style="color:#555;font-size:12px">' + escHtml($('invNo').value.trim() || 'INV-001') + '</div></div>';
+    if (logoData) h += '<img src="' + logoData.data + '" style="max-height:52px;max-width:140px;object-fit:contain">';
+    h += '</div>';
+    h += '<div style="margin-top:12px;font-size:13px"><strong>' + escHtml($('fromName').value) + '</strong><br><span style="color:#555">' + escHtml($('fromDetails').value) + '</span></div>';
+    h += '<div style="display:flex;justify-content:space-between;margin-top:12px;font-size:13px;gap:10px;flex-wrap:wrap">';
+    h += '<div><strong>ออกบิลให้:</strong> ' + escHtml($('toName').value) + '<br><span style="color:#555">' + escHtml($('toDetails').value) + '</span></div>';
+    h += '<div style="text-align:right;color:#444">วันที่ออกใบแจ้งหนี้: ' + escHtml($('invDate').value) + '<br>วันครบกำหนด: ' + escHtml($('dueDate').value) + '</div>';
+    h += '</div>';
+    h += '<table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:14px">';
+    h += '<tr style="border-bottom:1.5px solid #111"><th style="text-align:left;padding:6px 2px">รายละเอียด</th><th style="text-align:right;padding:6px 2px">จำนวน</th><th style="text-align:right;padding:6px 2px">ราคา</th><th style="text-align:right;padding:6px 2px">จำนวนเงิน</th></tr>';
+    items.forEach(function (it) {
+      if (!(it.desc || '').trim()) return;
+      h += '<tr style="border-bottom:1px solid #e5e7eb"><td style="padding:6px 2px">' + escHtml(it.desc) + '</td><td style="text-align:right;padding:6px 2px">' + escHtml(String(it.qty || 0)) + '</td><td style="text-align:right;padding:6px 2px">' + escHtml(money(it.rate)) + '</td><td style="text-align:right;padding:6px 2px">' + escHtml(money((it.qty || 0) * (it.rate || 0))) + '</td></tr>';
+    });
+    h += '</table>';
+    h += '<div style="margin-top:12px;margin-left:auto;max-width:260px;font-size:13px">';
+    h += '<div style="display:flex;justify-content:space-between"><span>ยอดรวมย่อย</span><span>' + escHtml(money(c.sub)) + '</span></div>';
+    if (c.discPct > 0) h += '<div style="display:flex;justify-content:space-between"><span>ส่วนลด (' + c.discPct + '%)</span><span>-' + escHtml(money(c.disc)) + '</span></div>';
+    h += '<div style="display:flex;justify-content:space-between"><span>ภาษี (' + c.pct + '%)</span><span>' + escHtml(money(c.tax)) + '</span></div>';
+    h += '<div style="display:flex;justify-content:space-between;font-weight:800;border-top:1.5px solid #111;padding-top:4px;margin-top:4px"><span>รวมทั้งหมด</span><span>' + escHtml(money(c.total)) + '</span></div>';
+    if (c.paid > 0) {
+      h += '<div style="display:flex;justify-content:space-between"><span>จำนวนที่ชำระแล้ว</span><span>-' + escHtml(money(c.paid)) + '</span></div>';
+      h += '<div style="display:flex;justify-content:space-between;font-weight:800;border-top:1.5px solid #111;padding-top:4px;margin-top:4px"><span>ยอดค้างชำระ</span><span>' + escHtml(money(c.balance)) + '</span></div>';
+    }
+    h += '</div>';
+    if (($('terms').value || '').trim()) h += '<div style="margin-top:12px;font-size:12px;color:#444">เงื่อนไขการชำระเงิน: ' + escHtml($('terms').value.trim()) + '</div>';
+    if (($('notes').value || '').trim()) h += '<div style="margin-top:6px;font-size:12px;color:#444">' + escHtml($('notes').value.trim()) + '</div>';
+    if (sigData) h += '<div style="margin-top:14px;text-align:right"><img src="' + sigData.data + '" style="max-height:46px;max-width:150px"><div style="font-size:11px;color:#666;border-top:1px solid #ccc;display:inline-block;padding-top:2px">ผู้มีอำนาจลงนาม</div></div>';
+    box.innerHTML = h;
+  }
 
   $('pdfBtn').addEventListener('click', function () {
     if (!items.some(function (it) { return (it.desc || '').trim(); })) {
@@ -215,13 +327,21 @@
       doc.setFontSize(11);
       doc.text(invNo, W - M, y + 7, { align: 'right' });
 
+      var topShift = 0;
+      if (logoData) {
+        var lwR = (logoData.w / logoData.h) || 1, maxLw = 30, maxLh = 14;
+        var lw2 = maxLw, lh2 = lw2 / lwR;
+        if (lh2 > maxLh) { lh2 = maxLh; lw2 = lh2 * lwR; }
+        try { doc.addImage(logoData.data, 'PNG', M, 12, lw2, lh2); } catch (e) {}
+        topShift = 16;
+      }
       doc.setFontSize(13);
-      doc.text($('fromName').value || '', M, y);
+      doc.text($('fromName').value || '', M, y + topShift);
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(9.5);
-      doc.text($('fromDetails').value || '', M, y + 5, { maxWidth: 90 });
+      doc.text($('fromDetails').value || '', M, y + 5 + topShift, { maxWidth: 90 });
 
-      y += 20;
+      y += 20 + topShift;
       doc.setFontSize(10);
       doc.text('ออกบิลให้:', M, y);
       doc.setFont('helvetica', 'bold');
@@ -231,7 +351,7 @@
       doc.text($('toDetails').value || '', M, y + 10, { maxWidth: 90 });
 
       doc.setFontSize(9.5);
-      doc.text('วันที่ใบแจ้งหนี้: ' + fmtDate($('invDate').value), W - M, y + 5, { align: 'right' });
+      doc.text('วันที่ออกใบแจ้งหนี้: ' + fmtDate($('invDate').value), W - M, y + 5, { align: 'right' });
       doc.text('วันครบกำหนด: ' + fmtDate($('dueDate').value), W - M, y + 10, { align: 'right' });
 
       y += 24;
@@ -266,10 +386,17 @@
 
       doc.line(120, y, W - M, y);
       y += 6;
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(10);
       doc.text('Subtotal', 148, y, { align: 'right' });
       doc.text(pdfMoney(c.sub), W - M, y, { align: 'right' });
       y += 6;
-      doc.text('Tax (' + ($('taxPct').value || 0) + '%)', 148, y, { align: 'right' });
+      if (c.discPct > 0) {
+        doc.text('Discount (' + c.discPct + '%)', 148, y, { align: 'right' });
+        doc.text('-' + pdfMoney(c.disc), W - M, y, { align: 'right' });
+        y += 6;
+      }
+      doc.text('Tax (' + c.pct + '%)', 148, y, { align: 'right' });
       doc.text(pdfMoney(c.tax), W - M, y, { align: 'right' });
       y += 3;
       doc.line(120, y, W - M, y);
@@ -278,12 +405,36 @@
       doc.setFontSize(11);
       doc.text('Total', 148, y, { align: 'right' });
       doc.text(pdfMoney(c.total), W - M, y, { align: 'right' });
-      y += 10;
+      y += 6;
+      if (c.paid > 0) {
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(9.5);
+        doc.text('Amount paid', 148, y, { align: 'right' });
+        doc.text('-' + pdfMoney(c.paid), W - M, y, { align: 'right' });
+        y += 6;
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(11);
+        doc.text('ยอดค้างชำระ', 148, y, { align: 'right' });
+        doc.text(pdfMoney(c.balance), W - M, y, { align: 'right' });
+        y += 6;
+      }
+      y += 4;
 
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(9.5);
       if ($('terms').value.trim()) { doc.text('เงื่อนไขการชำระเงิน: ' + $('terms').value.trim(), M, y); y += 5; }
       if ($('notes').value.trim()) { doc.text($('notes').value.trim(), M, y, { maxWidth: W - 2 * M }); }
+
+      if (sigData) {
+        var swR = (sigData.w / sigData.h) || 1, maxSw = 40, maxSh = 16;
+        var sw2 = maxSw, sh2 = sw2 / swR;
+        if (sh2 > maxSh) { sh2 = maxSh; sw2 = sh2 * swR; }
+        try { doc.addImage(sigData.data, 'PNG', W - M - sw2, y + 4, sw2, sh2); } catch (e) {}
+        doc.setFontSize(8.5);
+        doc.setTextColor(90);
+        doc.text('ผู้มีอำนาจลงนาม', W - M, y + 8 + sh2, { align: 'right' });
+        doc.setTextColor(0);
+      }
 
       doc.setFontSize(8);
       doc.setTextColor(130);

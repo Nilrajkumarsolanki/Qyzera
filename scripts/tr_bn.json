@@ -416,6 +416,15 @@
   "Amount (₹)": "পরিমাণ (₹)",
   "Note (optional)": "নোট (ঐচ্ছিক)",
   "WhatsApp number": "হোয়াটসঅ্যাপ নম্বর",
-  "Message (optional)": "মেসেজ (ঐচ্ছিক)"
+  "Message (optional)": "মেসেজ (ঐচ্ছিক)",
+  "Discount (%)": "ছাড় (%)",
+  "Amount paid": "প্রদত্ত অর্থ",
+  "Your logo (optional)": "আপনার লোগো (ঐচ্ছিক)",
+  "Signature image (optional)": "স্বাক্ষরের ছবি (ঐচ্ছিক)",
+  "Key points (one per line)": "মূল বিষয় (প্রতি লাইনে একটি)",
+  "Custom": "কাস্টম",
+  "Click to choose files or drag & drop. JPG, PNG, WebP, HEIC and AVIF supported.": "ক্লিক করে ফাইল বাছুন বা ড্র্যাগ অ্যান্ড ড্রপ করুন। JPG, PNG, WebP, HEIC ও AVIF চলে।",
+  "Found a problem? Tell our team: one tap and it reaches us.": "কোনো সমস্যা হয়েছে? আমাদের টিমকে জানান: এক ট্যাপেই আমাদের কাছে পৌঁছে যাবে।",
+  "Report a problem": "সমস্যা জানান"
  }
 }

@@ -121,3 +121,8 @@ select:focus,input:focus,textarea:focus{outline:2px solid #c7d2fe;outline-offset
 .langbar-in label{color:var(--muted);font-weight:600}
 .langbar-in select{padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font:inherit;color:var(--ink)}
 [dir="rtl"] .langbar-in{flex-direction:row}
+
+/* feedback bar */
+.fb-bar{border-top:1px solid var(--line);background:#fff}
+.fb-row{display:flex;align-items:center;justify-content:center;gap:14px;padding:18px 0;flex-wrap:wrap}
+.fb-text{color:var(--muted);font-size:14.5px}

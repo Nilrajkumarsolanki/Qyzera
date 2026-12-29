@@ -18,6 +18,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type": "Question", "name": "Мои фото куда-то загружаются?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Сжатие полностью происходит в вашем браузере. Ваши фото читаются с устройства, сжимаются на устройстве и сохраняются браузером."}},{"@type": "Question", "name": "Мои фото останутся красивыми?", "acceptedAnswer": {"@type": "Answer", "text": "Да, для обычного использования. Чтобы уложиться в жёсткую цель вроде 50 КБ, инструмент немного снижает разрешение вместе с качеством. Для форм, фото профиля и документов это обычно незаметно. Если фото должно сохранить полное разрешение, выберите цель повыше."}},{"@type": "Question", "name": "Работает ли это на моём телефоне?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Работает в мобильных браузерах Android и iPhone, а также на Windows, Mac и Linux. Приложение не нужно."}},{"@type": "Question", "name": "Работает ли весь сайт QYZERA на моём телефоне?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Работает в мобильных браузерах Android и iPhone, а также на Windows, Mac и Linux. Устанавливать приложение не нужно."}}]} </script>
 <!-- qyzera-preload -->
   <link rel="preload" as="script" href="/assets/js/vendor/jszip.min.js" crossorigin>
+  <link rel="preload" as="script" href="/assets/js/vendor/heic2any.min.js" crossorigin>
 </head>
 <body>
 <header class="site-header">
@@ -41,7 +42,7 @@
     <div class="tool-panel">
       <div id="dropzone" class="dropzone">
         <div class="big">Добавьте свои фотографии</div>
-        <div class="small">Нажмите, чтобы выбрать файлы, или перетащите их. Поддерживаются JPG, PNG, WebP.</div>
+        <div class="small">Нажмите, чтобы выбрать файлы, или перетащите их сюда. Поддерживаются JPG, PNG, WebP, HEIC и AVIF.</div>
       </div>
 
       <div id="fileList" class="file-list"></div>
@@ -96,6 +97,19 @@
   </div>
 </main>
 
+<div class="fb-bar"><div class="wrap fb-row"><span class="fb-text">Нашли проблему? Напишите нашей команде: одно нажатие, и сообщение дойдёт до нас.</span><button class="btn" id="fbBtn" type="button">Сообщить о проблеме</button></div></div>
+<script>
+(function () {
+  var b = document.getElementById('fbBtn');
+  if (!b) return;
+  var a = ['solankinilrajlalitbhai', 'fo.wajo.ai'];
+  b.addEventListener('click', function () {
+    var s = 'QYZERA problem: ' + document.title;
+    var m = 'Page: ' + location.href + '\n\n';
+    location.href = 'mailto:' + a[0] + '@' + a[1] + '?subject=' + encodeURIComponent(s) + '&body=' + encodeURIComponent(m);
+  });
+})();
+</script>
 <footer class="site-footer">
   <div class="wrap cols">
     <div>© 2026 QYZERA. Каждый инструмент остаётся бесплатным навсегда.</div>
@@ -104,7 +118,7 @@
     </div>
   </div>
 </footer>
-<script>window.FWT_PRELOAD=['jszip'];</script>
+<script>window.FWT_PRELOAD=['jszip','heic2any'];</script>
 <script src="/assets/js/app.js"></script>
 
 <script>
@@ -124,6 +138,15 @@
 
   var items = [];
   var results = [];
+  function uniqName(n) {
+    var taken = {};
+    results.forEach(function (r) { taken[r.name] = 1; });
+    if (!taken[n]) return n;
+    var m = n.replace(/\.[^.]+$/, ''), e = (n.match(/\.[^.]+$/) || [''])[0];
+    var i = 1;
+    while (taken[m + '-' + i + e]) i++;
+    return m + '-' + i + e;
+  }
 
   function getTargetKB() {
     var v = document.querySelector('input[name=target]:checked').value;
@@ -142,7 +165,10 @@
       var size = document.createElement('span'); size.className = 'size'; size.textContent = FWT.formatBytes(it.file.size);
       var rm = document.createElement('button'); rm.className = 'iconbtn'; rm.type = 'button'; rm.textContent = '\u2715';
       rm.addEventListener('click', function () { items.splice(idx, 1); render(); });
-      row.appendChild(name); row.appendChild(size); row.appendChild(rm);
+      var th = document.createElement('img');
+      th.src = URL.createObjectURL(it.file); th.alt = '';
+      th.style.cssText = 'width:34px;height:34px;object-fit:cover;border-radius:6px;flex-shrink:0';
+      row.appendChild(th); row.appendChild(name); row.appendChild(size); row.appendChild(rm);
       listEl.appendChild(row);
     });
     convertBtn.disabled = items.length === 0;
@@ -163,8 +189,23 @@
     });
   }
 
+  function isHeic(f) { return /\.(heic|heif)$/i.test(f.name) || /heic|heif/i.test(f.type); }
+
+  function decodeAny(file) {
+    var fail = function (e) { e = e instanceof Error ? e : new Error(String(e)); e.decodeFailed = true; throw e; };
+    if (isHeic(file)) {
+      return FWT.loadLib('heic2any').then(function (heic2any) {
+        return heic2any({ blob: file, toType: 'image/jpeg', quality: 0.92 });
+      }).then(function (out) {
+        var blob = Array.isArray(out) ? out[0] : out;
+        return createImageBitmap(blob);
+      }).catch(fail);
+    }
+    return createImageBitmap(file).catch(fail);
+  }
+
   function compressToTarget(file, targetBytes) {
-    return createImageBitmap(file).then(function (bmp0) {
+    return decodeAny(file).then(function (bmp0) {
       var W = bmp0.width, H = bmp0.height;
       var c = document.createElement('canvas');
       var ctx = c.getContext('2d');
@@ -221,16 +262,16 @@
       chain = chain.then(function () {
         FWT.setStatus(statusEl, 'Сжатие ' + (idx + 1) + ' из ' + items.length + '\u2026', 'info');
         if (it.file.size <= targetBytes) {
-          results.push({ name: it.file.name, blob: it.file, before: it.file.size, after: it.file.size, kept: true });
+          results.push({ name: uniqName(it.file.name), blob: it.file, before: it.file.size, after: it.file.size, kept: true });
           progressEl.value = idx + 1;
           return;
         }
         return compressToTarget(it.file, targetBytes).then(function (blob) {
-          var outName = it.file.name.replace(/\.[^.]+$/, '') + '-' + targetKB + 'kb.jpg';
+          var outName = uniqName(it.file.name.replace(/\.[^.]+$/, '') + '-' + targetKB + 'kb.jpg');
           results.push({ name: outName, blob: blob, before: it.file.size, after: blob.size });
           progressEl.value = idx + 1;
-        }).catch(function () {
-          results.push({ name: it.file.name, blob: null, before: it.file.size, after: null });
+        }).catch(function (err) {
+          results.push({ name: it.file.name, blob: null, before: it.file.size, after: null, err: !!(err && err.decodeFailed) });
         });
       });
     });
@@ -249,7 +290,7 @@
         var line = document.createElement('div');
         line.style.cssText = 'font-size:11px;margin-top:6px';
         line.textContent = r.kept
-          ? 'Уже меньше ' + targetKB + ' KB, оставлен без изменений (' + FWT.formatBytes(r.before) + ')'
+          ? 'Уже меньше ' + targetKB + ' КБ, оставлен как есть (' + FWT.formatBytes(r.before) + ')'
           : FWT.formatBytes(r.before) + ' \u2192 ' + FWT.formatBytes(r.after);
         var a = document.createElement('a');
         a.href = r.url; a.download = r.name;
@@ -262,8 +303,13 @@
         resultLine.textContent = 'Готово! ' + ((okCount > 1) ? '{n} фото сжаты · ' : '{n} фото сжато · ').replace('{n}', String(okCount)) + FWT.formatBytes(beforeTotal) + ' \u2192 ' + FWT.formatBytes(afterTotal);
         resultBox.classList.add('show');
       }
-      var fails = results.length - okCount;
-      FWT.setStatus(statusEl, fails ? (((fails > 1) ? '{n} фото' : '{n} фото').replace('{n}', String(fails)) + ' не удалось сжать. Попробуйте для них цель выше.') : '', fails ? 'err' : '');
+      var failed = results.filter(function (r) { return !r.blob; });
+      if (failed.length) {
+        var badNames = failed.map(function (r) { return r.name + (r.err ? ' (не удалось прочитать)' : ' (целевой размер не достигнут)'); }).join(', ');
+        FWT.setStatus(statusEl, 'Не удалось обработать ' + (failed.length > 1 ? failed.length + ' фото: ' : 'это фото: ') + badNames, 'err');
+      } else {
+        FWT.setStatus(statusEl, '', '');
+      }
     }).finally(function () {
       convertBtn.disabled = items.length === 0;
       clearBtn.disabled = items.length === 0;
@@ -286,8 +332,8 @@
 
   clearBtn.addEventListener('click', function () { items = []; render(); FWT.setStatus(statusEl, '', ''); });
   FWT.wireDropzone(drop, { multiple: true, accept: 'image/*' }, function (files) {
-    var imgs = files.filter(function (f) { return /^image\//.test(f.type) || /\.(jpe?g|png|webp)$/i.test(f.name); });
-    if (!imgs.length) { FWT.setStatus(statusEl, 'Файлы изображений не найдены. Добавьте фото JPG или PNG.', 'err'); return; }
+    var imgs = files.filter(function (f) { return /^image\//.test(f.type) || /\.(jpe?g|png|webp|gif|avif|heic|heif)$/i.test(f.name); });
+    if (!imgs.length) { FWT.setStatus(statusEl, 'Файлы изображений не найдены. Добавьте фото JPG, PNG, WebP или HEIC.', 'err'); return; }
     imgs.forEach(function (f) { items.push({ file: f }); });
     render();
     FWT.setStatus(statusEl, imgs.length + (imgs.length === 1 ? ' фото добавлено.' : ' фото добавлены.'), 'info');

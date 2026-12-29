@@ -416,6 +416,15 @@
   "Amount (₹)": "จำนวนเงิน (₹)",
   "Note (optional)": "โน้ต (ไม่บังคับ)",
   "WhatsApp number": "หมายเลข WhatsApp",
-  "Message (optional)": "ข้อความ (ไม่บังคับ)"
+  "Message (optional)": "ข้อความ (ไม่บังคับ)",
+  "Discount (%)": "ส่วนลด (%)",
+  "Amount paid": "จำนวนที่ชำระแล้ว",
+  "Your logo (optional)": "โลโก้ของคุณ (ไม่บังคับ)",
+  "Signature image (optional)": "รูปลายเซ็น (ไม่บังคับ)",
+  "Key points (one per line)": "ประเด็นสำคัญ (บรรทัดละหนึ่ง)",
+  "Custom": "กำหนดเอง",
+  "Click to choose files or drag & drop. JPG, PNG, WebP, HEIC and AVIF supported.": "คลิกเพื่อเลือกไฟล์ หรือลากและวาง รองรับ JPG, PNG, WebP, HEIC และ AVIF",
+  "Found a problem? Tell our team: one tap and it reaches us.": "เจอปัญหา? บอกทีมของเราได้เลย แตะครั้งเดียวก็ถึงเรา",
+  "Report a problem": "รายงานปัญหา"
  }
 }

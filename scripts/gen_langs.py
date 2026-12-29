@@ -275,6 +275,15 @@ JSWORDS = {
   'ar': {'<span>Subtotal</span>': '<span>المجموع الفرعي</span>', '<span>Total</span>': '<span>الإجمالي</span>', '<span>Tax (': '<span>الضريبة ('},
 }
 
+try:
+    import json as _fjson
+    _fbw = _fjson.load(open("scripts/fb_jswords.json", encoding="utf-8"))
+    for _fl, _fw in _fbw.items():
+        JSWORDS.setdefault(_fl, {}).update(_fw)
+except Exception:
+    pass
+
+
 def apply_js(t, lang):
     m = JS.get(lang)
     if not m:

@@ -416,6 +416,15 @@
   "Amount (₹)": "Jumlah (₹)",
   "Note (optional)": "Catatan (opsional)",
   "WhatsApp number": "Nomor WhatsApp",
-  "Message (optional)": "Pesan (opsional)"
+  "Message (optional)": "Pesan (opsional)",
+  "Discount (%)": "Diskon (%)",
+  "Amount paid": "Jumlah yang dibayar",
+  "Your logo (optional)": "Logo Anda (opsional)",
+  "Signature image (optional)": "Gambar tanda tangan (opsional)",
+  "Key points (one per line)": "Poin penting (satu per baris)",
+  "Custom": "Kustom",
+  "Click to choose files or drag & drop. JPG, PNG, WebP, HEIC and AVIF supported.": "Klik untuk memilih berkas atau tarik dan lepas. JPG, PNG, WebP, HEIC, dan AVIF didukung.",
+  "Found a problem? Tell our team: one tap and it reaches us.": "Menemukan masalah? Beri tahu tim kami: satu ketukan, langsung sampai ke kami.",
+  "Report a problem": "Laporkan masalah"
  }
 }

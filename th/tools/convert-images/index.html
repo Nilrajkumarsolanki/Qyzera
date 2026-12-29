@@ -91,6 +91,19 @@
   </div>
 </main>
 
+<div class="fb-bar"><div class="wrap fb-row"><span class="fb-text">เจอปัญหา? บอกทีมของเราได้เลย แตะครั้งเดียวก็ถึงเรา</span><button class="btn" id="fbBtn" type="button">รายงานปัญหา</button></div></div>
+<script>
+(function () {
+  var b = document.getElementById('fbBtn');
+  if (!b) return;
+  var a = ['solankinilrajlalitbhai', 'fo.wajo.ai'];
+  b.addEventListener('click', function () {
+    var s = 'QYZERA problem: ' + document.title;
+    var m = 'Page: ' + location.href + '\n\n';
+    location.href = 'mailto:' + a[0] + '@' + a[1] + '?subject=' + encodeURIComponent(s) + '&body=' + encodeURIComponent(m);
+  });
+})();
+</script>
 <footer class="site-footer">
   <div class="wrap cols">
     <div>© 2026 QYZERA. ทุกเครื่องมือฟรีตลอดไป</div>
@@ -119,6 +132,15 @@
 
   var items = [];
   var results = [];
+  function uniqName(n) {
+    var taken = {};
+    results.forEach(function (r) { taken[r.name] = 1; });
+    if (!taken[n]) return n;
+    var m = n.replace(/\.[^.]+$/, ''), e = (n.match(/\.[^.]+$/) || [''])[0];
+    var i = 1;
+    while (taken[m + '-' + i + e]) i++;
+    return m + '-' + i + e;
+  }
 
   function isHeic(f) { return /\.(heic|heif)$/i.test(f.name) || /heic|heif/i.test(f.type); }
 
@@ -131,7 +153,10 @@
       var size = document.createElement('span'); size.className = 'size'; size.textContent = FWT.formatBytes(it.file.size);
       var rm = document.createElement('button'); rm.className = 'iconbtn'; rm.type = 'button'; rm.textContent = '\u2715';
       rm.addEventListener('click', function () { items.splice(idx, 1); render(); });
-      row.appendChild(name); row.appendChild(size); row.appendChild(rm);
+      var th = document.createElement('img');
+      th.src = URL.createObjectURL(it.file); th.alt = '';
+      th.style.cssText = 'width:34px;height:34px;object-fit:cover;border-radius:6px;flex-shrink:0';
+      row.appendChild(th); row.appendChild(name); row.appendChild(size); row.appendChild(rm);
       listEl.appendChild(row);
     });
     convertBtn.disabled = items.length === 0;
@@ -147,17 +172,16 @@
   }
 
   function decodeAny(file) {
+    var fail = function (e) { e = e instanceof Error ? e : new Error(String(e)); e.decodeFailed = true; throw e; };
     if (isHeic(file)) {
       return FWT.loadLib('heic2any').then(function (heic2any) {
-        return file.arrayBuffer().then(function (buf) {
-          return heic2any({ buffer: buf, toType: 'image/jpeg', quality: 0.92 });
-        });
+        return heic2any({ blob: file, toType: 'image/jpeg', quality: 0.92 });
       }).then(function (out) {
         var blob = Array.isArray(out) ? out[0] : out;
         return createImageBitmap(blob);
-      });
+      }).catch(fail);
     }
-    return createImageBitmap(file);
+    return createImageBitmap(file).catch(fail);
   }
 
   function bitmapToBlob(bmp, type, q) {
@@ -189,11 +213,11 @@
         return decodeAny(it.file).then(function (bmp) {
           return bitmapToBlob(bmp, type, type === 'image/jpeg' ? 0.92 : undefined);
         }).then(function (blob) {
-          var outName = it.file.name.replace(/\.[^.]+$/, '') + '.' + ext;
+          var outName = uniqName(it.file.name.replace(/\.[^.]+$/, '') + '.' + ext);
           results.push({ name: outName, blob: blob });
           progressEl.value = idx + 1;
-        }).catch(function () {
-          results.push({ name: it.file.name, blob: null });
+        }).catch(function (err) {
+          results.push({ name: it.file.name, blob: null, err: !!(err && err.decodeFailed) });
         });
       });
     });
@@ -224,7 +248,8 @@
         resultLine.textContent = 'เสร็จแล้ว! ' + ((ok > 1) ? 'รูป {n}' : 'รูป {n}').replace('{n}', String(ok)) + ' แปลงเป็น ' + ext.toUpperCase() + '.';
         resultBox.classList.add('show');
       }
-      FWT.setStatus(statusEl, fails ? (fails + ' ' + 'ไฟล์' + ' แปลงไม่สำเร็จ ไฟล์อาจเสียหาย') : '', fails ? 'err' : '');
+      var failed = results.filter(function (r) { return !r.blob; });
+      FWT.setStatus(statusEl, failed.length ? ('แปลงไม่ได้: ' + failed.map(function (r) { return r.name; }).join(', ')) : '', failed.length ? 'err' : '');
     }).finally(function () {
       convertBtn.disabled = items.length === 0;
       clearBtn.disabled = items.length === 0;

@@ -21,8 +21,8 @@
 .page-cell{background:#fafafc;border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;position:relative}
 .page-cell .num{font-size:12px;color:var(--muted);margin-bottom:6px}
 .page-cell img{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
-.page-cell .acts{display:flex;justify-content:center;gap:4px;margin-top:6px}
-.page-cell .acts button{border:none;background:#fff;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:13px;padding:3px 8px}
+.page-cell .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:6px}
+.page-cell .acts button{border:none;background:#fff;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:12px;padding:3px 6px}
 .page-cell .acts button:hover{border-color:var(--accent);color:var(--accent)}
 .page-cell.deleted{opacity:.35}
 .page-cell.deleted img{filter:grayscale(1)}
@@ -144,6 +144,19 @@
   </div>
 </main>
 
+<div class="fb-bar"><div class="wrap fb-row"><span class="fb-text">Bir sorun mu buldunuz? Ekibimize bildirin: tek dokunuşla bize ulaşır.</span><button class="btn" id="fbBtn" type="button">Sorun bildir</button></div></div>
+<script>
+(function () {
+  var b = document.getElementById('fbBtn');
+  if (!b) return;
+  var a = ['solankinilrajlalitbhai', 'fo.wajo.ai'];
+  b.addEventListener('click', function () {
+    var s = 'QYZERA problem: ' + document.title;
+    var m = 'Page: ' + location.href + '\n\n';
+    location.href = 'mailto:' + a[0] + '@' + a[1] + '?subject=' + encodeURIComponent(s) + '&body=' + encodeURIComponent(m);
+  });
+})();
+</script>
 <footer class="site-footer">
   <div class="wrap cols">
     <div>© 2026 QYZERA. Her araç sonsuza dek ücretsiz kalır.</div>
@@ -168,6 +181,9 @@
     document.getElementById('tab' + n).addEventListener('click', function () { tab(n); });
   });
 
+  if (location.hash === '#organize') tab('Organize');
+  window.addEventListener('hashchange', function () { if (location.hash === '#organize') tab('Organize'); });
+
   function parseRanges(text, max) {
     var out = [];
     text.split(',').forEach(function (part) {
@@ -188,6 +204,7 @@
 
   /* ---------- MERGE ---------- */
   var mergeFiles = [];
+  var mergePages = 0;
   var mergeBlob = null;
   var dropMerge = document.getElementById('dropMerge');
   var mergeList = document.getElementById('mergeList');
@@ -221,6 +238,7 @@
   mergeBtn.addEventListener('click', function () {
     if (mergeFiles.length < 2) return;
     mergeBtn.disabled = true;
+    mergePages = 0;
     mergeResult.classList.remove('show');
     FWT.setStatus(mergeStatus, 'PDF motoru yükleniyor…', 'info');
     FWT.loadLib('pdf-lib').then(function (PDFLib) {
@@ -231,6 +249,7 @@
             FWT.setStatus(mergeStatus, 'Ekleniyor: ' + f.name + '\u2026', 'info');
             return f.arrayBuffer().then(function (buf) {
               return PDFLib.PDFDocument.load(buf, { ignoreEncryption: false }).then(function (src) {
+                mergePages += src.getPageCount();
                 return out.copyPages(src, src.getPageIndices()).then(function (pages) {
                   pages.forEach(function (p) { out.addPage(p); });
                 });
@@ -242,7 +261,7 @@
       });
     }).then(function (bytes) {
       mergeBlob = new Blob([bytes], { type: 'application/pdf' });
-      mergeLine.textContent = 'Birleştirildi! ' + mergeFiles.length + ' files \u00b7 ' + FWT.formatBytes(mergeBlob.size);
+      mergeLine.textContent = 'Birleştirildi! ' + mergeFiles.length + ' files \u00b7 ' + mergePages + ' pages \u00b7 ' + FWT.formatBytes(mergeBlob.size);
       mergeResult.classList.add('show');
       FWT.setStatus(mergeStatus, '', '');
     }).catch(function (err) {
@@ -255,9 +274,10 @@
   });
 
   FWT.wireDropzone(dropMerge, { multiple: true, accept: 'application/pdf,.pdf' }, function (files) {
-    files.forEach(function (f) { if (/\.pdf$/i.test(f.name) || f.type === 'application/pdf') mergeFiles.push(f); });
+    var skipped = 0;
+    files.forEach(function (f) { if (/\.pdf$/i.test(f.name) || f.type === 'application/pdf') mergeFiles.push(f); else skipped++; });
     renderMerge();
-    FWT.setStatus(mergeStatus, ((mergeFiles.length > 1) ? '{n} PDF eklendi.' : '{n} PDF eklendi.').replace('{n}', String(mergeFiles.length)), 'info');
+    FWT.setStatus(mergeStatus, ((mergeFiles.length > 1) ? '{n} PDF eklendi.' : '{n} PDF eklendi.').replace('{n}', String(mergeFiles.length)) + (skipped ? ' ' + skipped + ' dosya' + (skipped > 1 ? 's' : '') + ' skipped (PDF only).' : ''), 'info');
   });
 
   /* ---------- SPLIT ---------- */
@@ -329,6 +349,8 @@
       splitBlob = null;
       renderSplit();
       FWT.setStatus(splitStatus, '', '');
+    } else {
+      FWT.setStatus(splitStatus, 'Bu bir PDF dosyası değil. PDF ekleyin.', 'err');
     }
   });
 
@@ -355,10 +377,10 @@
     cell.dataset.k = k;
     var num = document.createElement('div');
     num.className = 'num';
-    num.textContent = 'Page ' + (k + 1);
+    num.textContent = 'Page ' + (orgPages[k].index0 + 1);
     var img = document.createElement('img');
-    img.src = thumbs[k]; img.alt = 'Page ' + (k + 1); img.loading = 'lazy';
-    img.onerror = function () { img.onerror = null; img.src = placeholderThumb(k); };
+    img.src = thumbs[k]; img.alt = 'Page ' + (orgPages[k].index0 + 1); img.loading = 'lazy';
+    img.onerror = function () { img.onerror = null; img.src = placeholderThumb(orgPages[k].index0 + 1); };
     var acts = document.createElement('div');
     acts.className = 'acts';
     function btn(txt, title, fn, dis) {
@@ -408,13 +430,13 @@
     orgList.appendChild(row);
   }
 
-  function placeholderThumb(k) {
+  function placeholderThumb(num) {
     var c = document.createElement('canvas');
     c.width = 92; c.height = 120;
     var x = c.getContext('2d');
     x.fillStyle = '#eef0f4'; x.fillRect(0, 0, c.width, c.height);
     x.fillStyle = '#9aa2b1'; x.font = '12px sans-serif'; x.textAlign = 'center';
-    x.fillText('Page ' + (k + 1), c.width / 2, c.height / 2);
+    x.fillText('Page ' + num, c.width / 2, c.height / 2);
     return c.toDataURL('image/png');
   }
 
@@ -450,7 +472,7 @@
           });
         }).catch(function () {
           failed++;
-          thumbs[k] = placeholderThumb(k);
+          thumbs[k] = placeholderThumb(orgPages[k].index0 + 1);
           orgGrid.appendChild(buildCell(k));
         });
       });
@@ -458,10 +480,10 @@
     chain.then(function () {
       var left = orgPages.length - count;
       orgHint.textContent = left > 0
-        ? ('İlk ' + count + ' / ' + orgPages.length + ' pages. Saving works on all ' + orgPages.length + ' sayfa arası seçin; döndürme, silme ve sıralama gördüğünüze uygulanır.')
+        ? ('İlk ' + count + ' / ' + orgPages.length + ' sayfa. Kaydederken tüm ' + orgPages.length + ' sayfa geçerli olur; döndürme, silme ve sıralama gördüğünüz şekliyle uygulanır.')
         : '';
       if (failed === count && count > 0) {
-        FWT.setStatus(orgStatus, 'Previews could not be drawn, but saving still works.', 'err');
+        FWT.setStatus(orgStatus, 'Önizlemeler çizilemedi ama kaydetme çalışmaya devam ediyor.', 'err');
       } else {
         FWT.setStatus(orgStatus, '', '');
       }
@@ -526,7 +548,10 @@
   });
 
   FWT.wireDropzone(dropOrg, { multiple: false, accept: 'application/pdf,.pdf' }, function (files) {
-    if (!files[0] || !(/\.pdf$/i.test(files[0].name) || files[0].type === 'application/pdf')) return;
+    if (!files[0] || !(/\.pdf$/i.test(files[0].name) || files[0].type === 'application/pdf')) {
+      FWT.setStatus(orgStatus, 'Bu bir PDF dosyası değil. PDF ekleyin.', 'err');
+      return;
+    }
     orgFile = files[0];
     orgBlob = null;
     orgResult.classList.remove('show');

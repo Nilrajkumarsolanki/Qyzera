@@ -18,6 +18,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type": "Question", "name": "আমার ছবি কি কোথাও আপলোড হয়?", "acceptedAnswer": {"@type": "Answer", "text": "না। সংকুচিতকরণ পুরোপুরি আপনার ব্রাউজারে ঘটে। আপনার ছবি ডিভাইস থেকে পড়া হয়, ডিভাইসেই সংকুচিত হয়, আর ব্রাউজার সেটি সংরক্ষণ করে।"}},{"@type": "Question", "name": "আমার ছবি কি ভালো দেখাবে?", "acceptedAnswer": {"@type": "Answer", "text": "সাধারণ ব্যবহারের জন্য হ্যাঁ। 50KB-এর মতো কঠোর লক্ষ্যে পৌঁছাতে টুল মানের সাথে রেজোলিউশনও সামান্য কমায়। ফর্ম, প্রোফাইল ছবি ও নথির জন্য এটি সাধারণত চোখে পড়ে না। ছবির পূর্ণ রেজোলিউশন রাখতে হলে উচ্চতর লক্ষ্য বাছুন।"}},{"@type": "Question", "name": "আমার ফোনে কাজ করে?", "acceptedAnswer": {"@type": "Answer", "text": "হ্যাঁ। Android ও iPhone-এর মোবাইল ব্রাউজারে এবং Windows, Mac ও Linux-এ কাজ করে। অ্যাপ দরকার নেই।"}},{"@type": "Question", "name": "QYZERA-র পুরো ওয়েবসাইট কি আমার ফোনে কাজ করে?", "acceptedAnswer": {"@type": "Answer", "text": "হ্যাঁ। Android ও iPhone-এর মোবাইল ব্রাউজারে এবং Windows, Mac ও Linux ডেস্কটপে কাজ করে। কোনো অ্যাপ ইনস্টল করতে হয় না।"}}]} </script>
 <!-- qyzera-preload -->
   <link rel="preload" as="script" href="/assets/js/vendor/jszip.min.js" crossorigin>
+  <link rel="preload" as="script" href="/assets/js/vendor/heic2any.min.js" crossorigin>
 </head>
 <body>
 <header class="site-header">
@@ -41,7 +42,7 @@
     <div class="tool-panel">
       <div id="dropzone" class="dropzone">
         <div class="big">আপনার ফটো যোগ করুন</div>
-        <div class="small">ফাইল বাছাই করতে ক্লিক করুন বা টেনে আনুন এবং ছেড়ে দিন। JPG, PNG, WebP সমর্থিত।</div>
+        <div class="small">ক্লিক করে ফাইল বাছুন বা ড্র্যাগ অ্যান্ড ড্রপ করুন। JPG, PNG, WebP, HEIC ও AVIF চলে।</div>
       </div>
 
       <div id="fileList" class="file-list"></div>
@@ -96,6 +97,19 @@
   </div>
 </main>
 
+<div class="fb-bar"><div class="wrap fb-row"><span class="fb-text">কোনো সমস্যা হয়েছে? আমাদের টিমকে জানান: এক ট্যাপেই আমাদের কাছে পৌঁছে যাবে।</span><button class="btn" id="fbBtn" type="button">সমস্যা জানান</button></div></div>
+<script>
+(function () {
+  var b = document.getElementById('fbBtn');
+  if (!b) return;
+  var a = ['solankinilrajlalitbhai', 'fo.wajo.ai'];
+  b.addEventListener('click', function () {
+    var s = 'QYZERA problem: ' + document.title;
+    var m = 'Page: ' + location.href + '\n\n';
+    location.href = 'mailto:' + a[0] + '@' + a[1] + '?subject=' + encodeURIComponent(s) + '&body=' + encodeURIComponent(m);
+  });
+})();
+</script>
 <footer class="site-footer">
   <div class="wrap cols">
     <div>© 2026 QYZERA. প্রতিটি টুল চিরকাল ফ্রি থাকবে।</div>
@@ -104,7 +118,7 @@
     </div>
   </div>
 </footer>
-<script>window.FWT_PRELOAD=['jszip'];</script>
+<script>window.FWT_PRELOAD=['jszip','heic2any'];</script>
 <script src="/assets/js/app.js"></script>
 
 <script>
@@ -124,6 +138,15 @@
 
   var items = [];
   var results = [];
+  function uniqName(n) {
+    var taken = {};
+    results.forEach(function (r) { taken[r.name] = 1; });
+    if (!taken[n]) return n;
+    var m = n.replace(/\.[^.]+$/, ''), e = (n.match(/\.[^.]+$/) || [''])[0];
+    var i = 1;
+    while (taken[m + '-' + i + e]) i++;
+    return m + '-' + i + e;
+  }
 
   function getTargetKB() {
     var v = document.querySelector('input[name=target]:checked').value;
@@ -142,7 +165,10 @@
       var size = document.createElement('span'); size.className = 'size'; size.textContent = FWT.formatBytes(it.file.size);
       var rm = document.createElement('button'); rm.className = 'iconbtn'; rm.type = 'button'; rm.textContent = '\u2715';
       rm.addEventListener('click', function () { items.splice(idx, 1); render(); });
-      row.appendChild(name); row.appendChild(size); row.appendChild(rm);
+      var th = document.createElement('img');
+      th.src = URL.createObjectURL(it.file); th.alt = '';
+      th.style.cssText = 'width:34px;height:34px;object-fit:cover;border-radius:6px;flex-shrink:0';
+      row.appendChild(th); row.appendChild(name); row.appendChild(size); row.appendChild(rm);
       listEl.appendChild(row);
     });
     convertBtn.disabled = items.length === 0;
@@ -163,8 +189,23 @@
     });
   }
 
+  function isHeic(f) { return /\.(heic|heif)$/i.test(f.name) || /heic|heif/i.test(f.type); }
+
+  function decodeAny(file) {
+    var fail = function (e) { e = e instanceof Error ? e : new Error(String(e)); e.decodeFailed = true; throw e; };
+    if (isHeic(file)) {
+      return FWT.loadLib('heic2any').then(function (heic2any) {
+        return heic2any({ blob: file, toType: 'image/jpeg', quality: 0.92 });
+      }).then(function (out) {
+        var blob = Array.isArray(out) ? out[0] : out;
+        return createImageBitmap(blob);
+      }).catch(fail);
+    }
+    return createImageBitmap(file).catch(fail);
+  }
+
   function compressToTarget(file, targetBytes) {
-    return createImageBitmap(file).then(function (bmp0) {
+    return decodeAny(file).then(function (bmp0) {
       var W = bmp0.width, H = bmp0.height;
       var c = document.createElement('canvas');
       var ctx = c.getContext('2d');
@@ -221,16 +262,16 @@
       chain = chain.then(function () {
         FWT.setStatus(statusEl, 'কমপ্রেস হচ্ছে ' + (idx + 1) + ' / ' + items.length + '\u2026', 'info');
         if (it.file.size <= targetBytes) {
-          results.push({ name: it.file.name, blob: it.file, before: it.file.size, after: it.file.size, kept: true });
+          results.push({ name: uniqName(it.file.name), blob: it.file, before: it.file.size, after: it.file.size, kept: true });
           progressEl.value = idx + 1;
           return;
         }
         return compressToTarget(it.file, targetBytes).then(function (blob) {
-          var outName = it.file.name.replace(/\.[^.]+$/, '') + '-' + targetKB + 'kb.jpg';
+          var outName = uniqName(it.file.name.replace(/\.[^.]+$/, '') + '-' + targetKB + 'kb.jpg');
           results.push({ name: outName, blob: blob, before: it.file.size, after: blob.size });
           progressEl.value = idx + 1;
-        }).catch(function () {
-          results.push({ name: it.file.name, blob: null, before: it.file.size, after: null });
+        }).catch(function (err) {
+          results.push({ name: it.file.name, blob: null, before: it.file.size, after: null, err: !!(err && err.decodeFailed) });
         });
       });
     });
@@ -249,7 +290,7 @@
         var line = document.createElement('div');
         line.style.cssText = 'font-size:11px;margin-top:6px';
         line.textContent = r.kept
-          ? 'আগে থেকেই এর নিচে ' + targetKB + ' KB, যেমন ছিল তেমন রাখা (' + FWT.formatBytes(r.before) + ')'
+          ? 'আগে থেকেই এর নিচে ' + targetKB + ' KB-এর নিচে, যেমন আছে তেমনই (' + FWT.formatBytes(r.before) + ')'
           : FWT.formatBytes(r.before) + ' \u2192 ' + FWT.formatBytes(r.after);
         var a = document.createElement('a');
         a.href = r.url; a.download = r.name;
@@ -262,8 +303,13 @@
         resultLine.textContent = 'হয়ে গেছে! ' + ((okCount > 1) ? '{n}টি ছবি সংকুচিত · ' : '{n}টি ছবি সংকুচিত · ').replace('{n}', String(okCount)) + FWT.formatBytes(beforeTotal) + ' \u2192 ' + FWT.formatBytes(afterTotal);
         resultBox.classList.add('show');
       }
-      var fails = results.length - okCount;
-      FWT.setStatus(statusEl, fails ? (((fails > 1) ? '{n}টি ছবি' : '{n}টি ছবি').replace('{n}', String(fails)) + ' সংকুচিত হয়নি. এগুলির জন্য বেশি টার্গেট চেষ্টা করুন.') : '', fails ? 'err' : '');
+      var failed = results.filter(function (r) { return !r.blob; });
+      if (failed.length) {
+        var badNames = failed.map(function (r) { return r.name + (r.err ? ' (পড়া গেল না)' : ' (টার্গেট সাইজে পৌঁছায়নি)'); }).join(', ');
+        FWT.setStatus(statusEl, 'প্রসেস হয়নি ' + (failed.length > 1 ? failed.length + 'টি ছবি: ' : 'এই ছবি: ') + badNames, 'err');
+      } else {
+        FWT.setStatus(statusEl, '', '');
+      }
     }).finally(function () {
       convertBtn.disabled = items.length === 0;
       clearBtn.disabled = items.length === 0;
@@ -286,8 +332,8 @@
 
   clearBtn.addEventListener('click', function () { items = []; render(); FWT.setStatus(statusEl, '', ''); });
   FWT.wireDropzone(drop, { multiple: true, accept: 'image/*' }, function (files) {
-    var imgs = files.filter(function (f) { return /^image\//.test(f.type) || /\.(jpe?g|png|webp)$/i.test(f.name); });
-    if (!imgs.length) { FWT.setStatus(statusEl, 'কোনও ছবির ফাইল পাওয়া যায়নি. JPG বা PNG ছবি যোগ করুন.', 'err'); return; }
+    var imgs = files.filter(function (f) { return /^image\//.test(f.type) || /\.(jpe?g|png|webp|gif|avif|heic|heif)$/i.test(f.name); });
+    if (!imgs.length) { FWT.setStatus(statusEl, 'কোনো ছবির ফাইল মেলেনি। JPG, PNG, WebP বা HEIC ছবি যোগ করুন।', 'err'); return; }
     imgs.forEach(function (f) { items.push({ file: f }); });
     render();
     FWT.setStatus(statusEl, imgs.length + (imgs.length === 1 ? ' 1টি ছবি যোগ হয়েছে.' : ' 2টি ছবি যোগ হয়েছে.'), 'info');

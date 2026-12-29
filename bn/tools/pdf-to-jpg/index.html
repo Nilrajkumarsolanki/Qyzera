@@ -102,6 +102,19 @@
   </div>
 </main>
 
+<div class="fb-bar"><div class="wrap fb-row"><span class="fb-text">কোনো সমস্যা হয়েছে? আমাদের টিমকে জানান: এক ট্যাপেই আমাদের কাছে পৌঁছে যাবে।</span><button class="btn" id="fbBtn" type="button">সমস্যা জানান</button></div></div>
+<script>
+(function () {
+  var b = document.getElementById('fbBtn');
+  if (!b) return;
+  var a = ['solankinilrajlalitbhai', 'fo.wajo.ai'];
+  b.addEventListener('click', function () {
+    var s = 'QYZERA problem: ' + document.title;
+    var m = 'Page: ' + location.href + '\n\n';
+    location.href = 'mailto:' + a[0] + '@' + a[1] + '?subject=' + encodeURIComponent(s) + '&body=' + encodeURIComponent(m);
+  });
+})();
+</script>
 <footer class="site-footer">
   <div class="wrap cols">
     <div>© 2026 QYZERA. প্রতিটি টুল চিরকাল ফ্রি থাকবে।</div>
@@ -198,7 +211,7 @@
           return task.promise.then(function () {
             return new Promise(function (resolve, reject) {
               canvas.toBlob(function (blob) {
-                if (!blob) return reject(new Error('পৃষ্ঠা থেকে ছবি তৈরি হয়নি ' + i + '.'));
+                if (!blob) return reject(new Error('এই পৃষ্ঠার ছবি তৈরি হয়নি, পৃষ্ঠা ' + i + '.'));
                 resolve(blob);
               }, type, 0.92);
             });

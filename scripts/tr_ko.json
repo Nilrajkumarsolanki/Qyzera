@@ -416,6 +416,15 @@
   "Amount (₹)": "금액 (₹)",
   "Note (optional)": "메모 (선택)",
   "WhatsApp number": "WhatsApp 번호",
-  "Message (optional)": "メッセージ (선택)"
+  "Message (optional)": "メッセージ (선택)",
+  "Discount (%)": "할인 (%)",
+  "Amount paid": "지불 금액",
+  "Your logo (optional)": "내 로고 (선택)",
+  "Signature image (optional)": "서명 이미지 (선택)",
+  "Key points (one per line)": "핵심 항목 (한 줄에 하나)",
+  "Custom": "사용자 지정",
+  "Click to choose files or drag & drop. JPG, PNG, WebP, HEIC and AVIF supported.": "클릭해서 파일을 고르거나 끌어다 놓으세요. JPG, PNG, WebP, HEIC, AVIF를 지원합니다.",
+  "Found a problem? Tell our team: one tap and it reaches us.": "문제를 발견하셨나요? 우리 팀에 알려주세요. 탭 한 번이면 전달됩니다.",
+  "Report a problem": "문제 신고"
  }
 }

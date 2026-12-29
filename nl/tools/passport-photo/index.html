@@ -56,7 +56,6 @@
           <legend>Instellingen</legend>
           <div class="size-grid" id="sizeGrid"></div>
           <div class="opt-row" style="margin-top:10px">
-            <label>Achtergrondkleur<input type="color" id="bgColor" value="#ffffff"></label>
             <label><input type="checkbox" id="makeSheet" checked>Maak ook een afdrukvel van 4x6 inch</label>
           </div>
         </fieldset>
@@ -100,6 +99,19 @@
   </div>
 </main>
 
+<div class="fb-bar"><div class="wrap fb-row"><span class="fb-text">Probleem gevonden? Laat het ons team weten: één tik en het komt bij ons aan.</span><button class="btn" id="fbBtn" type="button">Probleem melden</button></div></div>
+<script>
+(function () {
+  var b = document.getElementById('fbBtn');
+  if (!b) return;
+  var a = ['solankinilrajlalitbhai', 'fo.wajo.ai'];
+  b.addEventListener('click', function () {
+    var s = 'QYZERA problem: ' + document.title;
+    var m = 'Page: ' + location.href + '\n\n';
+    location.href = 'mailto:' + a[0] + '@' + a[1] + '?subject=' + encodeURIComponent(s) + '&body=' + encodeURIComponent(m);
+  });
+})();
+</script>
 <footer class="site-footer">
   <div class="wrap cols">
     <div>© 2026 QYZERA. Elke tool blijft voor altijd gratis.</div>
@@ -131,7 +143,6 @@
   var sizeGrid = document.getElementById('sizeGrid');
   var cropCanvas = document.getElementById('cropCanvas');
   var ctx = cropCanvas.getContext('2d');
-  var bgColor = document.getElementById('bgColor');
   var makeSheet = document.getElementById('makeSheet');
   var saveBtn = document.getElementById('saveBtn');
   var sheetBtn = document.getElementById('sheetBtn');
@@ -240,8 +251,6 @@
     var c = document.createElement('canvas');
     c.width = out.w; c.height = out.h;
     var cx = c.getContext('2d');
-    cx.fillStyle = bgColor.value;
-    cx.fillRect(0, 0, out.w, out.h);
     cx.drawImage(bmp, crop.x, crop.y, crop.w, crop.h, 0, 0, out.w, out.h);
     return c;
   }
@@ -282,10 +291,18 @@
     }, 'image/jpeg', 0.95);
   });
 
-  FWT.wireDropzone(drop, { multiple: false, accept: 'image/*' }, function (files) {
-    var f = files.find(function (x) { return /^image\//.test(x.type) || /\.(jpe?g|png|webp)$/i.test(x.name); });
-    if (!f) { FWT.setStatus(statusEl, 'Voeg een foto toe.', 'err'); return; }
-    createImageBitmap(f).then(function (b) {
+  FWT.wireDropzone(drop, { multiple: false, accept: 'image/*,.heic,.heif' }, function (files) {
+    var f = files.find(function (x) { return /^image\//.test(x.type) || /\.(jpe?g|png|webp|heic|heif)$/i.test(x.name); });
+    if (!f) { FWT.setStatus(statusEl, 'Voeg eerst een foto toe. JPG, PNG of HEIC werken.', 'err'); return; }
+    var load = createImageBitmap(f).catch(function () {
+      return FWT.loadLib('heic2any').then(function (heic2any) {
+        return heic2any({ blob: f, toType: 'image/jpeg', quality: 0.92 });
+      }).then(function (out) {
+        var blob = Array.isArray(out) ? out[0] : out;
+        return createImageBitmap(blob);
+      });
+    });
+    load.then(function (b) {
       bmp = b;
       controls.style.display = 'block';
       fitDefaultCrop();
@@ -296,7 +313,6 @@
     });
   });
 
-  bgColor.addEventListener('input', draw);
   buildSizes();
 })();
 </script>

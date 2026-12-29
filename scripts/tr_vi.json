@@ -416,6 +416,15 @@
   "Amount (₹)": "Số tiền (₹)",
   "Note (optional)": "Ghi chú (tùy chọn)",
   "WhatsApp number": "Số WhatsApp",
-  "Message (optional)": "Tin nhắn (tùy chọn)"
+  "Message (optional)": "Tin nhắn (tùy chọn)",
+  "Discount (%)": "Giảm giá (%)",
+  "Amount paid": "Đã thanh toán",
+  "Your logo (optional)": "Logo của bạn (không bắt buộc)",
+  "Signature image (optional)": "Ảnh chữ ký (không bắt buộc)",
+  "Key points (one per line)": "Điểm chính (mỗi dòng một mục)",
+  "Custom": "Tùy chỉnh",
+  "Click to choose files or drag & drop. JPG, PNG, WebP, HEIC and AVIF supported.": "Bấm để chọn tệp hoặc kéo và thả vào. Hỗ trợ JPG, PNG, WebP, HEIC và AVIF.",
+  "Found a problem? Tell our team: one tap and it reaches us.": "Gặp sự cố? Hãy báo cho đội của chúng tôi: một lần chạm là đến ngay.",
+  "Report a problem": "Báo sự cố"
  }
 }

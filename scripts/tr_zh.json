@@ -416,6 +416,15 @@
   "Amount (₹)": "金额 (₹)",
   "Note (optional)": "备注（可选）",
   "WhatsApp number": "WhatsApp 号码",
-  "Message (optional)": "消息（可选）"
+  "Message (optional)": "消息（可选）",
+  "Discount (%)": "折扣 (%)",
+  "Amount paid": "已付金额",
+  "Your logo (optional)": "你的标志（可选）",
+  "Signature image (optional)": "签名图片（可选）",
+  "Key points (one per line)": "要点（每行一条）",
+  "Custom": "自定义",
+  "Click to choose files or drag & drop. JPG, PNG, WebP, HEIC and AVIF supported.": "点击选择文件，或直接拖放。支持 JPG、PNG、WebP、HEIC 和 AVIF。",
+  "Found a problem? Tell our team: one tap and it reaches us.": "发现问题？告诉我们的团队：一下就能送达。",
+  "Report a problem": "报告问题"
  }
 }

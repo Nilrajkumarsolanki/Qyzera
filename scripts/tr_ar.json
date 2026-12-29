@@ -416,6 +416,15 @@
   "Amount (₹)": "المبلغ (₹)",
   "Note (optional)": "ملاحظة (اختياري)",
   "WhatsApp number": "رقم واتساب",
-  "Message (optional)": "رسالة (اختياري)"
+  "Message (optional)": "رسالة (اختياري)",
+  "Discount (%)": "الخصم (%)",
+  "Amount paid": "المبلغ المدفوع",
+  "Your logo (optional)": "شعارك (اختياري)",
+  "Signature image (optional)": "صورة التوقيع (اختياري)",
+  "Key points (one per line)": "النقاط الأساسية (واحدة في كل سطر)",
+  "Custom": "مخصص",
+  "Click to choose files or drag & drop. JPG, PNG, WebP, HEIC and AVIF supported.": "اضغط لاختيار الملفات أو اسحبها وأفلتها. الصيغ المدعومة: JPG وPNG وWebP وHEIC وAVIF.",
+  "Found a problem? Tell our team: one tap and it reaches us.": "واجهت مشكلة؟ أخبر فريقنا: بلمسة واحدة تصل إلينا.",
+  "Report a problem": "الإبلاغ عن مشكلة"
  }
 }
