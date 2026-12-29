@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عن موقع QYZERA — أدوات مجانية تحترم خصوصيتك</title>
+<meta name="description" content="موقع QYZERA مجموعة أدوات مجانية تعمل داخل متصفحك. بلا حسابات، بلا رفع ملفات، بلا علامة مائية. تعرف على كيف أصنعها ولماذا.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://qyzera.pages.dev/ar/about/">
+<link rel="stylesheet" href="/assets/css/main.css?v=38">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap"><a class="logo" href="/ar/"><span class="mark">Q</span>QYZERA</a></div>
+</header>
+<main class="wrap section" style="max-width:720px">
+  <h1>عن موقع QYZERA</h1>
+  <p>وجد QYZERA لسبب واحد: الأدوات اليومية التي يحتاجها الناس لا ينبغي أن تكون حصرية بحسابات ودفع وعلامات مائية. معظم مواقع "الأدوات المجانية" تدعك تنفذ مهمتين أو ثلاث ثم تطلب منك التسجيل أو الاشتراك أو قبول علامة مائية على ملفك. نرى أن هذا اتفاقية خاطئة، فبنينا الاتفاقية الصحيحة.</p>
+  <h2>كيف تعمل الأدوات</h2>
+  <p>كل أداة في هذا الموقع تعمل داخل متصفحك بالكامل. عندما تحول صورة JPG إلى PDF أو ضغط صورة، تحدث المعالجة على جهازك الخاص باستخدام JavaScript. ملفاتك لا ترفع إلى خوادمنا أبداً، لأنه لا توجد خوادم ملفات من أصله. عندما تغلق اللسانة، كل شيء يزول.</p>
+  <h2>كيف يبقى الموقع مجانياً</h2>
+  <p>الإعلانات تدفع تكلفة الاستضافة. هذا كل نموذج العمل: تستخدم الأدوات مجاناً، والإعلانات تحفظ الموقع عالماً، ولا يباع ملف أحد لأحد لأننا لا نستلمها من الأصل.</p>
+  <h2>وعودنا</h2>
+  <ol class="steps">
+    <li>كل أداة مجانية بلا حد يومي، بلا تسجيل وبلا علامة مائية.</li>
+    <li>ملفاتك لا تترك جهازك أبداً.</li>
+    <li>الأدوات تعمل بنفس الطريقة على الهاتف واللابتوب والحاسوب المكتبي.</li>
+  </ol>
+  <p class="related" style="margin-top:24px"><a href="/ar/">تصفح كل الأدوات المجانية</a></p>
+</main>
+<footer class="site-footer"><div class="wrap cols"><div>&copy; 2026 QYZERA.</div><div class="related"><a href="/ar/privacy/">الخصوصية</a><a href="/ar/terms/">الشروط</a><a href="/ar/contact/">الاتصال</a></div></div></footer>
+<script id="qyzera-prefetch">
+(function () {
+  var conn = navigator.connection || {};
+  if (conn.saveData) return;
+  var done = {};
+  function warm(u) {
+    if (done[u]) return; done[u] = 1;
+    try { fetch(u, { credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+  }
+  var links = document.querySelectorAll('a[href]');
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || a.target === '_blank') return;
+      if (!/^(https?:\/\/qyzera\.pages\.dev\/|\/)/.test(a.href)) return;
+      if (a.href.indexOf('#') !== -1 && a.pathname === location.pathname) return;
+      a.addEventListener('pointerenter', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('touchstart', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('mousedown', function () { warm(a.href); }, { passive: true });
+    })(links[i]);
+  }
+})();
+</script>
+</body>
+</html>

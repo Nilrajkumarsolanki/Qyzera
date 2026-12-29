@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سياسة الخصوصية — QYZERA</title>
+<meta name="description" content="سياسة الخصوصية لموقع QYZERA: ملفاتك لا تترك جهازك أبداً، لا نجمع أي بيانات شخصية، والإعلانات هي الطرف الثالث الوحيد.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://qyzera.pages.dev/ar/privacy/">
+<link rel="stylesheet" href="/assets/css/main.css?v=38">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap"><a class="logo" href="/ar/"><span class="mark">Q</span>QYZERA</a></div>
+</header>
+<main class="wrap section" style="max-width:720px">
+  <h1>سياسة الخصوصية</h1>
+  <p><em>آخر تحديث: 26 ديسمبر 2026</em></p>
+  <h2>الملخص المختصر</h2>
+  <p>ملفاتك لا تترك جهازك أبداً. لا لدينا حسابات، لذا ليس لدينا بيانات حسابات. لا نستلم الملفات التي تعالجها ولا نخزنها ولا نراها. إغلاق تبويب المتصفح يمحو كل شيء.</p>
+  <h2>الملفات التي تعالجها</h2>
+  <p>كل أدوات QYZERA تعمل داخل متصفحك. عندما تحول أو تضغط أو تدمج أو تحرر ملفاً، تحدث المعالجة على جهازك الخاص. لا يُرسل الملف إلينا أو إلى أي شخص آخر عبر هذا الموقع أبداً.</p>
+  <h2>المعلومات التي لا نجمعها</h2>
+  <p>لا نجمع الأسماء ولا عناوين البريد ولا أرقام الهاتف ولا بيانات الدفع ولا محتوى الملفات. لا حسابات، لا تسجيل، ولا ملفات تعريف (cookies) للتتبع يضعها هذا الموقع.</p>
+  <h2>الإعلانات</h2>
+  <p>يدعم هذا الموقع الإعلان. قد تعرض شركات الإعلانات إعلانات، ومثل معظم المواقع قد تستخدم ملفات تعريف أو تقنيات مشابهة لقياس إعلاناتها وتحسينها. تعمل هذه الشركات بموجب سياسات خصوصية خاصة بها. يمكنك عادةً الاستغناء عن الإعلانات المخصصة من إعدادات متصفحك أو مورد الإعلانات.</p>
+  <h2>سجلات الخادم</h2>
+  <p>مثل كافة المواقع، قد يحفظ مزود الاستضافة سجلات تقنية قياسية (مثل عناوين IP وطلبات الصفحات) للأمان والموثوقية. لا نضيف معلومات شخصية إليها ولا نستخدمها للتعريف بالزوار.</p>
+  <h2>الأطفال</h2>
+  <p>هذا موقع مرافع عام ولا يجمع عن علم أي معلومات شخصية من أي شخص، بما في ذلك الأطفال.</p>
+  <h2>تغييرات هذه السياسة</h2>
+  <p>إذا تغيرت هذه السياسة، سيُنشر الإصدار المحدث على هذه الصفحة مع تاريخ جديد.</p>
+</main>
+<footer class="site-footer"><div class="wrap cols"><div>&copy; 2026 QYZERA.</div><div class="related"><a href="/ar/about/">عن الموقع</a><a href="/ar/terms/">الشروط</a><a href="/ar/contact/">الاتصال</a></div></div></footer>
+<script id="qyzera-prefetch">
+(function () {
+  var conn = navigator.connection || {};
+  if (conn.saveData) return;
+  var done = {};
+  function warm(u) {
+    if (done[u]) return; done[u] = 1;
+    try { fetch(u, { credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+  }
+  var links = document.querySelectorAll('a[href]');
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || a.target === '_blank') return;
+      if (!/^(https?:\/\/qyzera\.pages\.dev\/|\/)/.test(a.href)) return;
+      if (a.href.indexOf('#') !== -1 && a.pathname === location.pathname) return;
+      a.addEventListener('pointerenter', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('touchstart', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('mousedown', function () { warm(a.href); }, { passive: true });
+    })(links[i]);
+  }
+})();
+</script>
+</body>
+</html>

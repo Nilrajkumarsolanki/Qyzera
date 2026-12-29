@@ -377,9 +377,9 @@
     cell.dataset.k = k;
     var num = document.createElement('div');
     num.className = 'num';
-    num.textContent = 'Page ' + (orgPages[k].index0 + 1);
+    num.textContent = 'পৃষ্ঠা ' + (orgPages[k].index0 + 1);
     var img = document.createElement('img');
-    img.src = thumbs[k]; img.alt = 'Page ' + (orgPages[k].index0 + 1); img.loading = 'lazy';
+    img.src = thumbs[k]; img.alt = 'পৃষ্ঠা ' + (orgPages[k].index0 + 1); img.loading = 'lazy';
     img.onerror = function () { img.onerror = null; img.src = placeholderThumb(orgPages[k].index0 + 1); };
     var acts = document.createElement('div');
     acts.className = 'acts';

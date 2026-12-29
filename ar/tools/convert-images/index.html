@@ -15,7 +15,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"QYZERA Image Converter","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description": "حوّل صور HEIC وWebP وAVIF إلى JPG أو PNG قياسية مباشرة في متصفحك. تحويل دفعي حتى 50 صورة. مجاني، بلا رفع، بلا علامة مائية، بلا تسجيل."}
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type": "Question", "name": "لماذا لا تُفتح صورتي HEIC على الحاسوب؟", "acceptedAnswer": {"@type": "Answer", "text": "HEIC هو صيغة صور Apple. لا تستطيع Windows والهواتف القديمة و许多 المواقع قراءته. وبالتحويل إلى JPG تصبح الصورة قابلة للفتح في كل مكان."}},{"@type": "Question", "name": "هل تُرفع صوري إلى مكان ما؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. يجري التحويل بالكامل داخل متصفحك. صورك لا تترك جهازك أبداً."}},{"@type": "Question", "name": "هل يخفض التحويل الجودة؟", "acceptedAnswer": {"@type": "Answer", "text": "يحافظ JPG على جودة بصرية ممتازة بحجم أصغر بكثير. وPNG بلا فقد، فالبكسلات مطابقة، لكن الملفات أكبر. JPG للمشاركة، وPNG للتحرير."}},{"@type": "Question", "name": "هل تعمل موقع QYZERA كاملاً على هاتفي؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم. يعمل في متصفحات Android وiPhone المحمولة، وأيضاً على أجهزة Windows وMac وLinux المكتبية. لا حاجة لتثبيت تطبيق."}}]} </script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type": "Question", "name": "لماذا لا تُفتح صورتي HEIC على الحاسوب؟", "acceptedAnswer": {"@type": "Answer", "text": "HEIC هو صيغة صور Apple. لا تستطيع Windows والهواتف القديمة وكثير من المواقع قراءته. وبالتحويل إلى JPG تصبح الصورة قابلة للفتح في كل مكان."}},{"@type": "Question", "name": "هل تُرفع صوري إلى مكان ما؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. يجري التحويل بالكامل داخل متصفحك. صورك لا تترك جهازك أبداً."}},{"@type": "Question", "name": "هل يخفض التحويل الجودة؟", "acceptedAnswer": {"@type": "Answer", "text": "يحافظ JPG على جودة بصرية ممتازة بحجم أصغر بكثير. وPNG بلا فقد، فالبكسلات مطابقة، لكن الملفات أكبر. JPG للمشاركة، وPNG للتحرير."}},{"@type": "Question", "name": "هل تعمل موقع QYZERA كاملاً على هاتفي؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم. يعمل في متصفحات Android وiPhone المحمولة، وأيضاً على أجهزة Windows وMac وLinux المكتبية. لا حاجة لتثبيت تطبيق."}}]} </script>
 <!-- qyzera-preload -->
   <link rel="preload" as="script" href="/assets/js/vendor/heic2any.min.js" crossorigin>
   <link rel="preload" as="script" href="/assets/js/vendor/jszip.min.js" crossorigin>
@@ -56,7 +56,7 @@
       </fieldset>
 
       <div class="btn-row">
-        <button id="convertBtn" class="btn primary" disabled>يتحول</button>
+        <button id="convertBtn" class="btn primary" disabled>تحويل</button>
         <button id="clearBtn" class="btn" disabled>مسح الكل</button>
       </div>
       <progress id="progress" value="0" max="100" style="display:none"></progress>
@@ -77,7 +77,7 @@
 
     <section class="section faq">
       <h2>الأسئلة الشائعة</h2>
-      <details open><summary>لماذا لا تُفتح صورتي HEIC على الحاسوب؟</summary><p>HEIC هو صيغة صور Apple. لا تستطيع Windows والهواتف القديمة و许多 المواقع قراءته. وبالتحويل إلى JPG تصبح الصورة قابلة للفتح في كل مكان.</p></details><details><summary>هل تُرفع صوري إلى مكان ما؟</summary><p>لا. يجري التحويل بالكامل داخل متصفحك. صورك لا تترك جهازك أبداً.</p></details><details><summary>هل يخفض التحويل الجودة؟</summary><p>يحافظ JPG على جودة بصرية ممتازة بحجم أصغر بكثير. وPNG بلا فقد، فالبكسلات مطابقة، لكن الملفات أكبر. JPG للمشاركة، وPNG للتحرير.</p></details><details><summary>هل تعمل موقع QYZERA كاملاً على هاتفي؟</summary><p>نعم. يعمل في متصفحات Android وiPhone المحمولة، وأيضاً على أجهزة Windows وMac وLinux المكتبية. لا حاجة لتثبيت تطبيق.</p></details>
+      <details open><summary>لماذا لا تُفتح صورتي HEIC على الحاسوب؟</summary><p>HEIC هو صيغة صور Apple. لا تستطيع Windows والهواتف القديمة وكثير من المواقع قراءته. وبالتحويل إلى JPG تصبح الصورة قابلة للفتح في كل مكان.</p></details><details><summary>هل تُرفع صوري إلى مكان ما؟</summary><p>لا. يجري التحويل بالكامل داخل متصفحك. صورك لا تترك جهازك أبداً.</p></details><details><summary>هل يخفض التحويل الجودة؟</summary><p>يحافظ JPG على جودة بصرية ممتازة بحجم أصغر بكثير. وPNG بلا فقد، فالبكسلات مطابقة، لكن الملفات أكبر. JPG للمشاركة، وPNG للتحرير.</p></details><details><summary>هل تعمل موقع QYZERA كاملاً على هاتفي؟</summary><p>نعم. يعمل في متصفحات Android وiPhone المحمولة، وأيضاً على أجهزة Windows وMac وLinux المكتبية. لا حاجة لتثبيت تطبيق.</p></details>
     
 
     <section class="section">
@@ -108,7 +108,7 @@
   <div class="wrap cols">
     <div>© 2026 QYZERA. تبقى كل أداة مجانية للأبد.</div>
     <div class="related">
-      <a href="/about/">من نحن</a><a href="/privacy/">الخصوصية</a><a href="/terms/">الشروط</a><a href="/contact/">اتصل بنا</a>
+      <a href="/ar/about/">من نحن</a><a href="/ar/privacy/">الخصوصية</a><a href="/ar/terms/">الشروط</a><a href="/ar/contact/">اتصل بنا</a>
     </div>
   </div>
 </footer>
@@ -238,7 +238,7 @@
         line.textContent = FWT.formatBytes(r.blob.size);
         var a = document.createElement('a');
         a.href = r.url; a.download = r.name;
-        a.textContent = 'Download';
+        a.textContent = 'تحميل';
         a.style.cssText = 'display:block;font-size:12px';
         t.appendChild(img); t.appendChild(line); t.appendChild(a);
         thumbsEl.appendChild(t);

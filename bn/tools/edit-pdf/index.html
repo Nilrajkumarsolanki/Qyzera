@@ -66,13 +66,13 @@
           <button class="tool" id="toolText" type="button">পাঠ্য যোগ করুন</button>
           <button class="tool" id="toolDraw" type="button">অঙ্কন / স্বাক্ষর</button>
           <button class="tool" id="toolHighlight" type="button">হাইলাইট</button>
-          <button class="tool" id="toolErase" type="button" title="Remove the last text or stroke">পূর্বাবস্থায় ফেরান</button>
-          <select id="fontSize" title="Text size">
+          <button class="tool" id="toolErase" type="button" title="শেষ লেখা বা আঁকা মুছুন">পূর্বাবস্থায় ফেরান</button>
+          <select id="fontSize" title="লেখার সাইজ">
             <option value="14">ছোট লেখা</option>
             <option value="20" selected>মাঝারি পাঠ্য</option>
             <option value="30">বড় লেখা</option>
           </select>
-          <select id="penColor" title="Ink color">
+          <select id="penColor" title="কালির রং">
             <option value="#111827" selected>কালো কালি</option>
             <option value="#1d4ed8">নীল কালি</option>
             <option value="#dc2626">লাল কালি</option>
@@ -81,7 +81,7 @@
         <div class="stage" id="stage">
           <canvas id="base"></canvas>
           <canvas id="overlay"></canvas>
-          <div id="textEntry"><input id="textInput" type="text" placeholder="Type and press Enter"></div>
+          <div id="textEntry"><input id="textInput" type="text" placeholder="লিখুন এবং Enter চাপুন"></div>
         </div>
         <div class="pagenav">
           <button id="prevPage" type="button">← পূর্ববর্তী</button>

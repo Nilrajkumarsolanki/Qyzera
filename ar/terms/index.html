@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شروط الاستخدام — QYZERA</title>
+<meta name="description" content="شروط استخدام موقع QYZERA: الأدوات المجانية مقدمة كما هي، حقوق ملفاتك لك، ولا يجوز استخدام الخدمة لأغراض غير قانونية.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://qyzera.pages.dev/ar/terms/">
+<link rel="stylesheet" href="/assets/css/main.css?v=38">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap"><a class="logo" href="/ar/"><span class="mark">Q</span>QYZERA</a></div>
+</header>
+<main class="wrap section" style="max-width:720px">
+  <h1>شروط الاستخدام</h1>
+  <p><em>آخر تحديث: 26 ديسمبر 2026</em></p>
+  <h2>استخدام الأدوات</h2>
+  <p>يوفر QYZERA أدوات مجانية تعمل داخل المتصفح. يجوز لك استخدامها كما تشاء، للأعمال الشخصية أو التجارية، بلا تكلفة. لست بغنيَة عن حساب.</p>
+  <h2>ملفاتك</h2>
+  <p>تحتفظ بجميع الحقوق على الملفات التي تعالجها. لأن المعالجة تحدث داخل متصفحك، لا يستلم الموقع ملفاتك أبداً ولا يدّعي أي حق عليها أو محتواها.</p>
+  <h2>الاستخدام المقبول</h2>
+  <p>لا تستخدم الأدوات لمخالفة القانون، أو لمعالجة ملفات لا تملك حق استخدامها، أو لازعاج توفر الموقع. قد يقوم مزود الاستضافة بتقييد معدل الاستخدام للأفعال الآلية التي تؤذي الخدمة للآخرين.</p>
+  <h2>بلا ضمان</h2>
+  <p>تقدم الأدوات مجاناً كما هي وحسب توفرها. ونعمل بجد لإبقاء كل أداة دقيقة وموثوقة، لكن لا نوعد بخلوّ النتائج من الأخطاء أو باستمرار الخدمة بلا انقطاع. احفظ دائماً نسخة خاصة بك من الملفات المهمة قبل تحويلها أو تحريرها.</p>
+  <h2>حد المسؤولية</h2>
+  <p>إلى أقصى حد يسمح به القانون، ليس QYZERA مسؤولاً عن أي خسارة أو دماغ ناتج عن استخدام الموقع أو أدواته.</p>
+  <h2>التغييرات</h2>
+  <p>قد تحدث هذه الشروط من وقت إلى آخر. النسخة الحالية هي التي على هذه الصفحة.</p>
+</main>
+<footer class="site-footer"><div class="wrap cols"><div>&copy; 2026 QYZERA.</div><div class="related"><a href="/ar/about/">عن الموقع</a><a href="/ar/privacy/">الخصوصية</a><a href="/ar/contact/">الاتصال</a></div></div></footer>
+<script id="qyzera-prefetch">
+(function () {
+  var conn = navigator.connection || {};
+  if (conn.saveData) return;
+  var done = {};
+  function warm(u) {
+    if (done[u]) return; done[u] = 1;
+    try { fetch(u, { credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+  }
+  var links = document.querySelectorAll('a[href]');
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || a.target === '_blank') return;
+      if (!/^(https?:\/\/qyzera\.pages\.dev\/|\/)/.test(a.href)) return;
+      if (a.href.indexOf('#') !== -1 && a.pathname === location.pathname) return;
+      a.addEventListener('pointerenter', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('touchstart', function () { warm(a.href); }, { passive: true });
+      a.addEventListener('mousedown', function () { warm(a.href); }, { passive: true });
+    })(links[i]);
+  }
+})();
+</script>
+</body>
+</html>
